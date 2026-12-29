@@ -39,7 +39,7 @@ function subBadgeSet(tier, ext) {
 }
 
 const SUB_BADGE_STYLE =
-  'display:inline;width:var(--hs-badge-img,18px);height:var(--hs-badge-img,18px);vertical-align:text-bottom;margin:0 3px 0 1px;border-radius:0;cursor:default'
+  'display:inline;width:var(--hs-badge-img,18px);height:var(--hs-badge-img,18px);vertical-align:text-bottom;margin:0 2px 0 0;border-radius:0;cursor:default'
 
 /** The badge as an element for an active member's `since`, null when `since` is empty (not a member). */
 export function buildSubBadge(since) {

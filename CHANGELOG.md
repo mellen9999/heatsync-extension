@@ -9,7 +9,11 @@
 - **a row menu hides what cannot work for you**, in the same order everywhere. a right-click on an emote opens a menu instead of blocking it at once.
 - **the empty message box says the desktop app's words**: type to chat (as your name), log in · type to chat, and the lock, whisper and mentions hints.
 - **the + beside the box is 23px**, the same size in every app. the + and the logo ink most of their square button.
-- **a tab of several channels shows its name alone**, and hovering it lists every channel.
+- **a tab of several channels shows its name alone**, and hovering it lists every channel. a tab's name is the channel's name in lowercase.
+- **the mentions tab is the same list every time you open it** and holds only lines that name you and heatsync replies. a mention row reads time, platform, channel, badges, name, as the terminal's does.
+- **a youtube chat that is not live says so** in a dim gray row, once, and its [y] chip is struck through while it is off air.
+- **a name inside a filled row (the red for-you row, an event) keeps its colour and paint** on a black cutout, so it no longer reads as plain text on the fill.
+- **the user card's labels and meta are dim gray**; values and buttons stay white.
 - **the : list leads with emoji by default**; a picked "emotes first" is kept.
 - **reset everything sits at the top of the system settings page.**
 - **no yellow bar on a chatter's first line since the page opened**; the first-message switch keeps twitch's purple row.
@@ -24,6 +28,11 @@
 - **a very wide emote fits the 3:1 box**, never stretched; an overlay emote is never taller than the chat's emote height.
 - **the panel survives twitch or kick dropping the chat column for a moment**, with no second panel and no button mid-page.
 - **hashtags stay plain magenta in a whisper row.**
+- **a bare name stays a mention while that person's lines are on screen**, even in a big room or after many tabs of history.
+- **no tab changes size when it goes unread, red or active**; the bold is a thin stroke on the same glyphs, so clearing the mentions tab no longer shrinks it.
+- **the caret after an emote chip in the box stands level with the text**, not 7px low.
+- **the heatsync sub badge leaves the same 2px gap as every other badge**, and a badge whose art fails to load draws its word, never an empty picture.
+- **the hindi tab menu says move** where it said remove.
 - **a name the server could not ask about keeps its last live dot** instead of reading offline.
 - **a followed channel's line and its room frame are one row**, whichever comes first, not two.
 - **a blocked emote is marked as its row arrives**; a kick deleted line is struck from the server's frame too; kick ban and timeout lines stay in a multi-chat tab.

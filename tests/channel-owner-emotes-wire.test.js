@@ -43,7 +43,7 @@ const PROGRAM = [
   fn('withholdUnflagged'),
   fn('channelOwnerEmotesUrl'),
   fn('mapChannelOwnerEmote'),
-  between('const OUTAGE_ORDER', '\n\n'),
+  between('const OUTAGE_ORDER', '// A streamer changed their emotes'),
   fn('fetchChannelOwnerEmotes'),
   'return { fetchChannelOwnerEmotes, mapChannelOwnerEmote, channelOwnerEmotesUrl }',
 ].join('\n')

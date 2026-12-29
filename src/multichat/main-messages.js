@@ -44,6 +44,14 @@ function lclearCutFor(tabId) {
   return _lclearCut.size ? _lclearCut.get(_lclearKey(tabId)) || 0 : 0
 }
 
+// The stamp of a row that is not a chat line (a youtube status, a poll or pin notice): the same span, the same clock and
+// the same switch as a chat line's, drawn first. Off = no time anywhere. `ts` is the row's own time
+// (ms), or the moment it was first shown; no time, no stamp.
+function noticeStampHtml(ts, tabId) {
+  if (!ts || !(timestampsEnabled || tabId === 'mentions')) return ''
+  return `<span class="hs-mc-ts">${formatTimeFromTs(ts)}</span>`
+}
+
 function buildMessageDiv(m, tabId) {
   if (isMsgUserDropped(m, tabId)) return null
   // Per-tab platform filter (right-click the tab) — hides every row from a muted platform.
@@ -534,6 +542,9 @@ function buildMessageDiv(m, tabId) {
     if (m.text || m.systemMsg) {
       const div = document.createElement('div')
       div.className = `hs-mc-msg hs-mc-system ${noticeKind}`.trim()
+      // the row's own time first, as a chat line draws it (off = none); a row that came with no time is stamped when drawn
+      const stamp = noticeStampHtml(m.time || Date.now(), tabId)
+      if (stamp) div.insertAdjacentHTML('beforeend', stamp)
       // .hs-mc-system-text span so the per-kind text-color rules apply
       const span = document.createElement('span')
       span.className = 'hs-mc-system-text'

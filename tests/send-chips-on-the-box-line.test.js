@@ -225,7 +225,8 @@ describe('a chip is struck through while its line cannot go there', () => {
   test("it is read from youtube's last word, set when that word comes (the poll), not per key", () => {
     const SOCIAL = ml('social.js')
     expect(ml('yt-leg-status.js')).toContain("return s === 'not-live' || s === 'ended'")
-    expect(SOCIAL).toContain('ytLegStatus.set(targetChannelId, msg.status)')
+    expect(SOCIAL).toContain('ytLegSet(targetChannelId, msg.status)')
+    expect(ml('yt-leg-status.js')).toContain('ytLegStatus.set(tabId, status)')
     // redrawn when the word flips, nowhere else: no listener of the strip's reads it on a typed key
     expect(SOCIAL).toContain('if (wasOff !== ytLegIsOff(targetChannelId)')
     expect(ml('send-strip.js')).not.toMatch(/ytLegStatus|keyup|'input'/)

@@ -6,6 +6,13 @@
 
 /** youtube's last word per tab (`not-live`, `ended`, `connected`...), what strikes the box's [Y] chip while the channel is not on air */
 const ytLegStatus = new Map()
+/** when each tab's current answer first came (ms): the stamp of its status row, kept while the same answer repeats */
+const ytLegSince = new Map()
+/** record youtube's word for a tab; a different word than before starts a new state with a new time */
+function ytLegSet(tabId, status) {
+  if (ytLegStatus.get(tabId) !== status) ytLegSince.set(tabId, Date.now())
+  ytLegStatus.set(tabId, status)
+}
 /** youtube said the tab's channel is not on air (not live, or the stream ended): the site's rule (utils/youtube-leg.js ytLegOff) */
 function ytLegIsOff(tabId) {
   const s = ytLegStatus.get(tabId)
@@ -29,7 +36,7 @@ function ytNotLiveRow(msgsEl, tabId, words) {
   el.dataset.hsYtState = 'not-live'
   el.dataset.hsYtStatusTab = String(tabId)
   el.style.color = 'var(--hs-dim)'
-  el.innerHTML = `${platformMarkHtml('youtube', { enabled: platformBadgesEnabled, host: hostPlatform })}${escapeHtml(words)}`
+  el.innerHTML = `${noticeStampHtml(ytLegSince.get(tabId) || Date.now(), tabId)}${platformMarkHtml('youtube', { enabled: platformBadgesEnabled, host: hostPlatform })}${escapeHtml(words)}`
   msgsEl.appendChild(el)
   return el
 }

@@ -21,8 +21,10 @@ const ytNotLiveRow = new Function(
   'platformMarkHtml',
   'platformBadgesEnabled',
   'hostPlatform',
+  'noticeStampHtml',
+  'ytLegSince',
   `${LEG.slice(at, LEG.indexOf('\n}\n', at) + 3)}; return ytNotLiveRow`,
-)(doc, escapeHtml, platformMarkHtml, true, 'twitch')
+)(doc, escapeHtml, platformMarkHtml, true, 'twitch', () => '', new Map())
 
 test("the copy is the desktop app's words, lowercase", () => {
   expect(EN.mc_social_yt_not_live.message).toBe('youtube: not live right now')
@@ -83,6 +85,8 @@ function rig(urls, status) {
     'platformBadgesEnabled',
     'hostPlatform',
     'trimChildren',
+    'noticeStampHtml',
+    'ytLegSince',
     `${grab('ytNotLiveRow')}${grab('ytNotLiveShow')}; return { ytNotLiveShow }`,
   )(
     doc,
@@ -94,6 +98,8 @@ function rig(urls, status) {
     true,
     'twitch',
     () => {},
+    () => '',
+    new Map(),
   )
   return fn
 }

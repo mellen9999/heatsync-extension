@@ -1697,7 +1697,7 @@ function listenForSocialEvents() {
       // the box's [Y] chip is struck through while the channel is not on air: redrawn when the word changes, never per key
       if (targetChannelId && targetChannelId !== 'global') {
         const wasOff = ytLegIsOff(targetChannelId)
-        ytLegStatus.set(targetChannelId, msg.status)
+        ytLegSet(targetChannelId, msg.status)
         if (wasOff !== ytLegIsOff(targetChannelId) && typeof updateSendStrip === 'function') updateSendStrip()
       }
       if (ytFeeding) {
@@ -1790,17 +1790,25 @@ function listenForSocialEvents() {
           const upsertNotice = (text, color) => {
             if (!msgsEl) return
             // Remove any existing yt-status notice — there should be at most one,
-            // showing the latest state.
-            for (const el of msgsEl.querySelectorAll('.hs-mc-empty[data-hs-yt-status]')) el.remove()
+            // showing the latest state. The same words again keep their first stamp: it is when the state began.
+            let since = Date.now()
+            for (const el of /** @type {NodeListOf<HTMLElement>} */ (
+              msgsEl.querySelectorAll('.hs-mc-empty[data-hs-yt-status]')
+            )) {
+              if (el.dataset.hsYtText === text && Number(el.dataset.hsYtSince) > 0) since = Number(el.dataset.hsYtSince)
+              el.remove()
+            }
             const el = document.createElement('div')
             el.className = 'hs-mc-empty'
             el.dataset.hsYtStatus = '1'
+            el.dataset.hsYtText = text
+            el.dataset.hsYtSince = String(since)
             // Tag with the tab id this notice belongs to so renderMessages can
             // drop it on tab switch (otherwise the YT-offline notice from one
             // channel follows the user to other tabs and looks like a bug:
             // "stream is live, why does it say not live?").
             el.dataset.hsYtStatusTab = String(targetChannelId)
-            el.textContent = text
+            el.innerHTML = `${noticeStampHtml(since, targetChannelId)}${escapeHtml(text)}`
             if (color) el.style.color = color
             msgsEl.appendChild(el)
             trimChildren(msgsEl, 150)

@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import {
   BUSY_LINES,
   HOT_LINES,
+  kickIdIn7tv,
   linesInWindow,
   NoBusyRoom,
   noBusyReason,
@@ -182,5 +183,21 @@ describe('the wiring', () => {
     expect(y).toContain('id: scenarios')
     expect(y).toContain('- name: shard skipped')
     expect(y).toContain("steps.scenarios.outputs.skipped != '0'")
+  })
+})
+
+describe('kickIdIn7tv: a kick room has a 7tv set only when 7tv holds its kick connection', () => {
+  const users = [
+    { connections: [{ platform: 'TWITCH', id: '1', username: 'bob' }] },
+    { connections: [{ platform: 'KICK', id: '88989548', username: 'Bob' }] },
+  ]
+  test('the numeric kick id of the matching connection, name compared lowercase', () => {
+    expect(kickIdIn7tv(users, 'bob')).toBe('88989548')
+  })
+  test('no kick connection, a twitch-only user, a slug id or no users at all is null', () => {
+    expect(kickIdIn7tv([], 'bob')).toBeNull()
+    expect(kickIdIn7tv(users, 'alice')).toBeNull()
+    expect(kickIdIn7tv([{ connections: [{ platform: 'KICK', id: 'bob', username: 'bob' }] }], 'bob')).toBeNull()
+    expect(kickIdIn7tv(null, 'bob')).toBeNull()
   })
 })

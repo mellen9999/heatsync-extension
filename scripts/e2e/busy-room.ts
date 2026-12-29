@@ -78,3 +78,19 @@ export function noBusyReason(wanted: number, found: number, looked: Look[]): str
     : 'no kick room was live to ask about'
   return `no busy kick room: wanted ${wanted} with ${BUSY_LINES}+ lines in the last ${WINDOW_S}s, found ${found} (lines each room took: ${saw})`
 }
+
+/**
+ * The numeric kick user id 7tv holds for a kick slug, from 7tv's `users(query)` answer: the same read the
+ * add-on makes before it fetches a kick channel's set (src/background/03-identity-cosmetics.js). null when
+ * 7tv has no such kick connection, which means the room has no 7tv set and no 7tv/bttv/ffz emote of its own
+ * (bttv and ffz carry no kick channels). A numeric id only: a slug would 404 every later read.
+ */
+export function kickIdIn7tv(users: unknown, slug: string): string | null {
+  if (!Array.isArray(users)) return null
+  for (const u of users) {
+    for (const c of (u as { connections?: { platform?: string; id?: unknown; username?: string }[] })?.connections ?? []) {
+      if (c?.platform === 'KICK' && String(c.username ?? '').toLowerCase() === slug.toLowerCase() && /^\d+$/.test(String(c.id ?? ''))) return String(c.id)
+    }
+  }
+  return null
+}

@@ -20,7 +20,7 @@ import { join } from 'node:path'
 import { CHROME_BIN, loadChromium } from '../lib/chromium'
 import { mkTmp, sweepStale } from '../lib/tmp'
 import { scrub, scrubDeep, noteChat } from './chat-scrub'
-import { linesInWindow, NoBusyRoom, noBusyReason, pickBusy } from './busy-room'
+import { kickIdIn7tv, linesInWindow, NoBusyRoom, noBusyReason, pickBusy } from './busy-room'
 import { type Finding, norm } from './confirm'
 import { excusedByYtWall, noteFfYtWall, noteYtWall } from './yt-wall'
 import { HOST_DIALOG_OPEN, isPanelTarget, lastClick, panelState, settleHostDialog, shownDetail, watchClicks } from './click-box'
@@ -374,12 +374,30 @@ export async function liveChannels(platform: 'twitch' | 'kick', n: number): Prom
  * rooms (or none live) throws NoBusyRoom: the scenario is a loud SKIP (run.ts), never a pass.
  */
 export const KICK_SKIP = 5
-export async function liveKickCalmer(n: number): Promise<string[]> {
+export async function liveKickCalmer(n: number, withEmotes = false): Promise<string[]> {
   const names = await liveNames('kick', KICK_SKIP + n).catch(() => [] as string[])
-  const candidates = names.length >= KICK_SKIP + n ? names.slice(KICK_SKIP) : names
+  let candidates = names.length >= KICK_SKIP + n ? names.slice(KICK_SKIP) : names
+  // a leg that types an emote of the room's own set needs a room that has one: most kick rooms have no 7tv
+  // set (nightly 12-29: rezaauditore, no 7tv user at all, s18 "no 7tv/bttv/ffz emote" twice)
+  if (withEmotes) {
+    const has = await Promise.all(candidates.slice(0, EMOTE_PROBES).map(kickHas7tvSet))
+    candidates = candidates.slice(0, EMOTE_PROBES).filter((_, i) => has[i])
+  }
   const { busy, looked } = await pickBusy(candidates, n, kickLines)
   if (busy.length < n) throw new NoBusyRoom(noBusyReason(n, busy.length, looked))
   return busy
+}
+/** kick rooms asked whether they have a 7tv set, in list order */
+const EMOTE_PROBES = 30
+/** a kick room has a 7tv emote set with emotes in it (7tv's public api, the read the add-on makes); false when unanswered */
+async function kickHas7tvSet(slug: string): Promise<boolean> {
+  const get = (url: string, init?: RequestInit) => fetch(url, { ...init, signal: AbortSignal.timeout(10_000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  const q = `query { users(query: "${slug.replace(/[^a-z0-9_-]/gi, '')}") { connections { platform id username } } }`
+  const g: any = await get('https://7tv.io/v3/gql', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: q }) })
+  const id = kickIdIn7tv(g?.data?.users, slug)
+  if (!id) return false
+  const u: any = await get(`https://7tv.io/v3/users/kick/${id}`)
+  return (u?.emote_set?.emotes?.length ?? 0) > 0
 }
 /** lines a kick room took in the last minute (heatsync's own recent-lines answer); null when it did not answer */
 async function kickLines(slug: string): Promise<number | null> {

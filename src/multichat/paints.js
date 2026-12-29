@@ -1484,6 +1484,10 @@ function clearHsPaintFromElement(el) {
     delete el.dataset.hsPaintSplit
   }
   if (el.style) {
+    // A painted name carries no `color` (it would beat the paint class); the row's colour rides --hs-name-c.
+    // Hand it back as the colour, or the link is left with none and draws in the browser's own link colour.
+    const own = el.style.getPropertyValue('--hs-name-c')
+    if (own && !el.style.color) el.style.color = own
     el.style.removeProperty('--hsp-t')
     el.style.removeProperty('--hs-name-c')
   }

@@ -8842,6 +8842,9 @@
   "wd_err_rejected": {
     "message": "twitch refused this whisper: empty, blocked words, or sent to yourself"
   },
+  "wd_err_self": {
+    "message": "twitch does not let you whisper yourself"
+  },
   "wd_err_phone": {
     "message": "twitch needs a verified phone on your account to send whispers: twitch.tv/settings/security"
   },

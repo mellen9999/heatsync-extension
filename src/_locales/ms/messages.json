@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch menolak bisikan ini: kosong, perkataan disekat, atau dihantar kepada diri sendiri"
   },
+  "wd_err_self": {
+    "message": "twitch tidak membenarkan anda berbisik kepada diri sendiri"
+  },
   "wd_err_phone": {
     "message": "twitch perlukan telefon yang disahkan pada akaun anda untuk menghantar bisikan: twitch.tv/settings/security"
   },

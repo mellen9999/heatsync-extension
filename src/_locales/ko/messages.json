@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch가 귓속말을 거부했습니다: 빈 내용, 차단된 단어 또는 자신에게 보냄"
   },
+  "wd_err_self": {
+    "message": "twitch에서는 자기 자신에게 귓속말을 보낼 수 없어요"
+  },
   "wd_err_phone": {
     "message": "귓속말을 보내려면 twitch 계정에 인증된 전화번호가 필요합니다: twitch.tv/settings/security"
   },

@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch がこのウィスパーを拒否しました: 空、禁止ワード、または自分宛てです"
   },
+  "wd_err_self": {
+    "message": "twitch では自分自身にウィスパーを送れません"
+  },
   "wd_err_phone": {
     "message": "ウィスパーの送信には twitch アカウントの電話番号認証が必要です: twitch.tv/settings/security"
   },

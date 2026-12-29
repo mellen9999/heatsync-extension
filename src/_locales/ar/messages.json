@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "رفض twitch هذه الهمسة: فارغة أو بها كلمات محظورة أو مرسلة إلى نفسك"
   },
+  "wd_err_self": {
+    "message": "تويتش لا تسمح لك بإرسال همسة إلى نفسك"
+  },
   "wd_err_phone": {
     "message": "يتطلب twitch هاتفًا موثقًا في حسابك لإرسال الهمسات: twitch.tv/settings/security"
   },

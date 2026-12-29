@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch tento šepot odmietol: prázdny, zakázané slová alebo poslaný sebe"
   },
+  "wd_err_self": {
+    "message": "twitch ti nedovolí šepkať sám sebe"
+  },
   "wd_err_phone": {
     "message": "twitch vyžaduje na posielanie šepotov overený telefón na účte: twitch.tv/settings/security"
   },

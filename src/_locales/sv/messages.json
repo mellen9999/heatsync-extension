@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch nekade viskningen: tom, blockerade ord eller skickad till dig själv"
   },
+  "wd_err_self": {
+    "message": "twitch låter dig inte viska till dig själv"
+  },
   "wd_err_phone": {
     "message": "twitch kräver ett verifierat telefonnummer på kontot för att skicka viskningar: twitch.tv/settings/security"
   },

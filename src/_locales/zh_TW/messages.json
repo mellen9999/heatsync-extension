@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch 拒絕了這則悄悄話：內容空白、含封鎖字詞或傳給自己"
   },
+  "wd_err_self": {
+    "message": "twitch 不允許傳私訊給自己"
+  },
   "wd_err_phone": {
     "message": "傳送悄悄話需要在 twitch 帳號上驗證手機號碼：twitch.tv/settings/security"
   },

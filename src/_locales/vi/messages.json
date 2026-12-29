@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch từ chối tin này: trống, có từ bị chặn hoặc gửi cho chính bạn"
   },
+  "wd_err_self": {
+    "message": "twitch không cho bạn thì thầm với chính mình"
+  },
   "wd_err_phone": {
     "message": "twitch cần số điện thoại đã xác minh trên tài khoản để gửi thì thầm: twitch.tv/settings/security"
   },

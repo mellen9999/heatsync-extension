@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch ha rifiutato il sussurro: vuoto, parole bloccate o inviato a te stesso"
   },
+  "wd_err_self": {
+    "message": "twitch non ti lascia sussurrare a te stesso"
+  },
   "wd_err_phone": {
     "message": "twitch richiede un telefono verificato sul tuo account per inviare sussurri: twitch.tv/settings/security"
   },

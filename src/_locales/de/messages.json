@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch hat die nachricht abgelehnt: leer, gesperrte wörter oder an dich selbst"
   },
+  "wd_err_self": {
+    "message": "twitch lässt dich nicht an dich selbst flüstern"
+  },
   "wd_err_phone": {
     "message": "zum flüstern verlangt twitch eine bestätigte telefonnummer im konto: twitch.tv/settings/security"
   },

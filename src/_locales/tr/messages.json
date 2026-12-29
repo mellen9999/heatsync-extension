@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch bu fısıltıyı reddetti: boş, yasaklı kelimeler ya da kendine gönderilmiş"
   },
+  "wd_err_self": {
+    "message": "twitch kendine fısıldamana izin vermiyor"
+  },
   "wd_err_phone": {
     "message": "fısıltı göndermek için twitch hesabında doğrulanmış telefon ister: twitch.tv/settings/security"
   },

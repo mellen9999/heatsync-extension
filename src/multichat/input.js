@@ -8353,6 +8353,11 @@ async function resolveWhisperTarget(platform, username) {
 }
 
 async function sendSlashWhisper(platform, username, text, input) {
+  // twitch refuses a whisper to your own name: said so before anything is looked up or sent, the line stays in the box
+  if (platform === 'twitch' && currentUsername && username.toLowerCase() === String(currentUsername).toLowerCase()) {
+    showToast(t('wd_err_self'), 'error')
+    return
+  }
   const key = await resolveWhisperTarget(platform, username)
   if (!key) return
   // Containment: a quick /w or /dm from a channel must NOT yank the view to the

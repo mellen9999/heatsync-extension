@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch דחה את הלחישה: ריקה, מילים חסומות או שנשלחה לעצמך"
   },
+  "wd_err_self": {
+    "message": "twitch לא מאפשרת לשלוח לחישה לעצמך"
+  },
   "wd_err_phone": {
     "message": "twitch דורש טלפון מאומת בחשבון כדי לשלוח לחישות: twitch.tv/settings/security"
   },

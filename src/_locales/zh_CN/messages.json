@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch 拒绝了这条悄悄话：内容为空、含屏蔽词或发给了自己"
   },
+  "wd_err_self": {
+    "message": "twitch 不允许给自己发私信"
+  },
   "wd_err_phone": {
     "message": "发送悄悄话需要在 twitch 账号上验证手机号：twitch.tv/settings/security"
   },

@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch hylkäsi kuiskauksen: tyhjä, estettyjä sanoja tai lähetetty itsellesi"
   },
+  "wd_err_self": {
+    "message": "twitch ei anna kuiskata itsellesi"
+  },
   "wd_err_phone": {
     "message": "twitch vaatii kuiskausten lähettämiseen vahvistetun puhelinnumeron tililläsi: twitch.tv/settings/security"
   },

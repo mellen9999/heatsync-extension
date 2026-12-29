@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch afviste hviskningen: tom, blokerede ord, eller sendt til dig selv"
   },
+  "wd_err_self": {
+    "message": "twitch lader dig ikke hviske til dig selv"
+  },
   "wd_err_phone": {
     "message": "twitch kræver et bekræftet telefonnummer på din konto for at sende hviskninger: twitch.tv/settings/security"
   },

@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch a respins șoapta: goală, cuvinte blocate sau trimisă ție"
   },
+  "wd_err_self": {
+    "message": "twitch nu te lasă să-ți trimiți șoapte ție însuți"
+  },
   "wd_err_phone": {
     "message": "twitch cere un telefon verificat pe contul tău pentru a trimite șoapte: twitch.tv/settings/security"
   },

@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "a twitch elutasította a suttogást: üres, tiltott szavak, vagy magadnak küldted"
   },
+  "wd_err_self": {
+    "message": "a twitch nem engedi, hogy magadnak suttogj"
+  },
   "wd_err_phone": {
     "message": "a suttogás küldéséhez a twitch ellenőrzött telefonszámot kér a fiókodon: twitch.tv/settings/security"
   },

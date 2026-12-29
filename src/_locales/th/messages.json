@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch ปฏิเสธข้อความนี้: ว่างเปล่า มีคำต้องห้าม หรือส่งถึงตัวเอง"
   },
+  "wd_err_self": {
+    "message": "twitch ไม่อนุญาตให้กระซิบหาตัวเอง"
+  },
   "wd_err_phone": {
     "message": "ต้องยืนยันเบอร์โทรในบัญชี twitch ก่อนจึงจะกระซิบได้: twitch.tv/settings/security"
   },

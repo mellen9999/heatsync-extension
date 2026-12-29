@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch a refusé ce chuchotement : vide, mots bloqués ou envoyé à toi-même"
   },
+  "wd_err_self": {
+    "message": "twitch ne te laisse pas te chuchoter à toi-même"
+  },
   "wd_err_phone": {
     "message": "twitch exige un téléphone vérifié sur ton compte pour envoyer des chuchotements : twitch.tv/settings/security"
   },

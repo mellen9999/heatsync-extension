@@ -131,9 +131,14 @@ let selfWhisperColor = null // current user's Twitch color
 
 // The whispers-tab usage line. /w is a twitch whisper, so a viewer with no twitch
 // identity (kick/youtube only) is told about heatsync DMs first, not a command
-// that can't work for them.
+// that can't work for them. This device's own twitch login (whispers-direct.js) is a twitch identity: on a kick
+// or youtube page it sends /w all the same, so the line names it and never sends that viewer to a heatsync login.
 function whisperHint() {
-  const hasTwitch = !!(currentUsername || (typeof authState !== 'undefined' && authState?.nick))
+  const hasTwitch = !!(
+    currentUsername ||
+    (typeof authState !== 'undefined' && authState?.nick) ||
+    (typeof wdCanSend === 'function' && wdCanSend())
+  )
   return t(hasTwitch ? 'mc_whisper_hint' : 'mc_whisper_hint_dm')
 }
 
@@ -705,6 +710,12 @@ async function sendTwitchWhisper(toUserId, message, key = '') {
 
   const respStatus = Number(serverResp?.status) || 0
   const respError = String(serverResp?.error || '')
+  // the add-on was updated under this open page: reload it (said so, not a server fault)
+  if (respError === 'context invalidated') {
+    const emsg = t('common_extension_updated')
+    showToast(emsg, 'error')
+    return { ok: false, error: emsg }
+  }
   // the account has no twitch login for heatsync to send with
   if (respStatus === 401 && /no twitch token|not authenticated|re-login/i.test(respError)) return connect()
   // Distinct from auth: the account is logged in but its twitch OAuth is missing the user:manage:whispers scope.
@@ -716,6 +727,8 @@ async function sendTwitchWhisper(toUserId, message, key = '') {
   ) {
     const emsg = respError || t('mc_whisper_not_enabled')
     showToast(emsg, 'error')
+    // the heatsync login cannot whisper, but this device's own twitch login can: its connect box shows in the whispers tab
+    if (typeof wdNeedConnect === 'function') wdNeedConnect()
     return { ok: false, error: emsg, errorKind: 'relink' }
   }
   if (serverThrew || respStatus >= 500 || !serverResp) {

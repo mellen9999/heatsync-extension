@@ -429,7 +429,9 @@ function createWhisperDirect(deps) {
     const to = wdId(String(toUserId ?? ''))
     const message = typeof text === 'string' ? text.slice(0, WD_TEXT_MAX) : ''
     if (!to) return { ok: false, error: 'wd_err_nouser' }
-    if (!message.trim() || to === me.userId) return { ok: false, error: 'wd_err_rejected' }
+    // twitch refuses a whisper to yourself: said as that, not lumped in with an empty line or blocked words
+    if (to === me.userId) return { ok: false, error: 'wd_err_self' }
+    if (!message.trim()) return { ok: false, error: 'wd_err_rejected' }
     let res
     try {
       res = await helix(`whispers?from_user_id=${me.userId}&to_user_id=${to}`, {

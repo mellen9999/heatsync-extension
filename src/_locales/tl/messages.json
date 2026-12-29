@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "tinanggihan ng twitch ang bulong: walang laman, may bawal na salita, o sa sarili mo ipinadala"
   },
+  "wd_err_self": {
+    "message": "hindi ka pinapayagan ng twitch na mag-whisper sa sarili mo"
+  },
   "wd_err_phone": {
     "message": "kailangan ng twitch ng beripikadong telepono sa account mo para makapagbulong: twitch.tv/settings/security"
   },

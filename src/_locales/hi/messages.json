@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch ने यह व्हिस्पर ठुकरा दिया: खाली, प्रतिबंधित शब्द, या खुद को भेजा गया"
   },
+  "wd_err_self": {
+    "message": "twitch आपको खुद को व्हिस्पर भेजने नहीं देता"
+  },
   "wd_err_phone": {
     "message": "व्हिस्पर भेजने के लिए twitch को आपके खाते पर सत्यापित फ़ोन चाहिए: twitch.tv/settings/security"
   },

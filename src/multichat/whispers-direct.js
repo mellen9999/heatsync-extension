@@ -19,7 +19,10 @@ function wdTake(res) {
   wdNote = res.note || ''
   wdCode = res.code || ''
   wdUrl = res.url || wdUrl
-  if (currentTab === 'whispers') renderWhispersTab()
+  if (currentTab === 'whispers') {
+    renderWhispersTab()
+    updateInputPlaceholder() // the box's usage line names /w once this device can send one
+  }
 }
 
 function wdRow(row) {
@@ -99,7 +102,15 @@ async function wdSend(toUserId, message, key) {
     text: message,
   })
   if (res?.ok) return { ok: true, id: res.row?.id || '' }
-  const error = t(String(res?.error || '').startsWith('wd_') ? res.error : 'wd_err_unreachable')
+  // the add-on was updated under this open page: the worker answers nobody here until the page is reloaded
+  // (said so, not "could not reach twitch")
+  const error = t(
+    res?.error === 'context invalidated'
+      ? 'common_extension_updated'
+      : String(res?.error || '').startsWith('wd_')
+        ? res.error
+        : 'wd_err_unreachable',
+  )
   showToast(t('mc_whisper_failed', [error]), 'error')
   return { ok: false, error }
 }

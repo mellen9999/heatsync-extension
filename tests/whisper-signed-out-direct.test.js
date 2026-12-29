@@ -292,6 +292,12 @@ describe('send', () => {
     expect(JSON.parse(c.init.body)).toEqual({ message: 'hi there' })
   })
 
+  test('a whisper to your own id is its own plain answer and never reaches twitch', async () => {
+    const r = await live()
+    expect(await r.wd.send('100', 'hi')).toEqual({ ok: false, error: 'wd_err_self' })
+    expect(r.calls.some((c) => c.url.includes('helix/whispers'))).toBe(false)
+  })
+
   for (const [status, key] of [
     [400, 'wd_err_rejected'],
     [401, 'wd_err_phone'],
@@ -314,6 +320,69 @@ describe('the panel', () => {
     return src.slice(i, src.indexOf('\n}\n', i) + 3)
   }
   const whispers = read('src/multichat/whispers.js')
+
+  test('a heatsync login that twitch will not send with offers the device login in the whispers tab', async () => {
+    const asked = []
+    const scope = {
+      wdCanSend: () => false,
+      wdNeedConnect: () => asked.push('connect'),
+      hsAuthToken: 'tok',
+      apiFetch: async () => ({ ok: false, status: 401, relink_required: true, error: 'twitch whispers not enabled' }),
+      showToast: () => {},
+      t: (k) => k,
+    }
+    const out = await new Function(
+      ...Object.keys(scope),
+      `${carve(whispers, 'async function sendTwitchWhisper(')}\nreturn sendTwitchWhisper('7', 'hi')`,
+    )(...Object.values(scope))
+    expect(out.errorKind).toBe('relink')
+    expect(asked).toEqual(['connect'])
+  })
+
+  test('a page the add-on was updated under says to reload it, not "could not reach twitch"', async () => {
+    const toasts = []
+    const scope = {
+      safeSendMessage: async () => ({ ok: false, error: 'context invalidated' }),
+      t: (k) => k,
+      showToast: (m) => toasts.push(m),
+    }
+    const out = await new Function(
+      ...Object.keys(scope),
+      `${carve(read('src/multichat/whispers-direct.js'), 'async function wdSend(')}\nreturn wdSend(7, 'hi', 'twitch:x')`,
+    )(...Object.values(scope))
+    expect(out).toEqual({ ok: false, error: 'common_extension_updated' })
+    expect(toasts).toEqual(['mc_whisper_failed'])
+  })
+
+  test('on a kick or youtube page the usage line names /w once this device holds a twitch login, never only /dm', () => {
+    const line = (wdCanSend) =>
+      new Function(
+        'currentUsername',
+        'authState',
+        'wdCanSend',
+        't',
+        `${carve(whispers, 'function whisperHint(')}\nreturn whisperHint()`,
+      )('', { nick: '' }, wdCanSend, (k) => k)
+    expect(line(() => false)).toBe('mc_whisper_hint_dm')
+    expect(line(() => true)).toBe('mc_whisper_hint')
+  })
+
+  test('/w to your own name says twitch refuses it, before anything is looked up or sent', async () => {
+    const calls = []
+    const scope = {
+      currentUsername: 'Me_Login',
+      showToast: (m, kind) => calls.push(['toast', m, kind]),
+      t: (k) => k,
+      resolveWhisperTarget: async () => calls.push(['resolve']),
+      sendWhisperMessage: async () => calls.push(['send']),
+    }
+    const input = read('src/multichat/input.js')
+    await new Function(
+      ...Object.keys(scope),
+      `${carve(input, 'async function sendSlashWhisper(')}\nreturn sendSlashWhisper('twitch', 'me_login', 'hi', null)`,
+    )(...Object.values(scope))
+    expect(calls).toEqual([['toast', 'wd_err_self', 'error']])
+  })
 
   test('direct rows, and people known only from them, are never written to disk', async () => {
     let written = null

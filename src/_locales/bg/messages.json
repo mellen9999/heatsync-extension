@@ -8810,6 +8810,9 @@
   "wd_err_rejected": {
     "message": "twitch отказа този шепот: празен, със забранени думи или до самия теб"
   },
+  "wd_err_self": {
+    "message": "twitch не позволява да шепнеш на себе си"
+  },
   "wd_err_phone": {
     "message": "twitch изисква потвърден телефон в акаунта ти за изпращане на шепоти: twitch.tv/settings/security"
   },

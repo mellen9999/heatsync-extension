@@ -2022,6 +2022,9 @@ function appendMessage(msg, tabId) {
   // The vod tab holds replay rows and nothing else: a live event aimed at it (a followed channel's
   // went-live, a game switch) is handled and dropped, never drawn there
   if (tabId === 'vod' && !msg?.replay) return true
+  // The mentions tab draws what its door took (mentions.js mentionsAdd) and nothing else: a hot chat, a went-live, a
+  // follow, a raid, a whisper aimed at the chat on screen is handled and dropped, never drawn there
+  if (tabId === 'mentions' && !mentionsTabTakes(msg)) return true
   // Skip live append while profile card is open — buffer keeps the msg, restored on close
   if (typeof activeProfileCard !== 'undefined' && activeProfileCard) return true
   if (hsPanePanelOpen()) return true // a confirm panel covers the pane; close repaints

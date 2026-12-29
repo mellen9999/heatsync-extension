@@ -1130,16 +1130,14 @@ async function init() {
     const _mentRule = !_mentReal && ruleAlertsMention(msg, _frTw)
     const isMent = _mentReal || _mentRule
     bumpStreamStats(msg.channel, msg, _mentReal)
-    if (isMent) {
-      mentionsBuffer.push(msg)
-      if (mentionsBuffer.length > MAX_BUFFER + 50) mentionsBuffer.splice(0, mentionsBuffer.length - MAX_BUFFER)
+    if (isMent && mentionsAdd(msg)) {
       persistMentions()
       notifyMention(msg, _mentRule)
       noteSeenEvent('mentions', msg.time || Date.now())
 
       if (currentTab === 'mentions') {
         bumpSeen('mentions')
-        if (!appendMessage(msg, 'mentions')) renderMessages('mentions')
+        mentionsShow(msg)
       } else {
         updateTabIndicator('mentions')
       }
@@ -1251,16 +1249,14 @@ async function init() {
     const _mentRule = !_mentReal && ruleAlertsMention(msg, _frKi)
     const isMent = _mentReal || _mentRule
     bumpStreamStats(msg.channel, msg, _mentReal)
-    if (isMent) {
-      mentionsBuffer.push(msg)
-      if (mentionsBuffer.length > MAX_BUFFER + 50) mentionsBuffer.splice(0, mentionsBuffer.length - MAX_BUFFER)
+    if (isMent && mentionsAdd(msg)) {
       persistMentions()
       notifyMention(msg, _mentRule)
       noteSeenEvent('mentions', msg.time || Date.now())
 
       if (currentTab === 'mentions') {
         bumpSeen('mentions')
-        if (!appendMessage(msg, 'mentions')) renderMessages('mentions')
+        mentionsShow(msg)
       } else {
         updateTabIndicator('mentions')
       }

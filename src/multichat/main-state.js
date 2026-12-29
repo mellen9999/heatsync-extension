@@ -1258,7 +1258,7 @@ function restoreTabState(tabId) {
   if (!msgsEl) return false
   _snapCompleteEmotes(cache.frag)
   flushHeldOlder() // never carry another tab's held rows into this one
-  holdOlderRows(tabId, cache.frag)
+  if (tabId !== 'mentions') holdOlderRows(tabId, cache.frag) // the mentions list comes back whole, in one frame
   msgsEl.appendChild(cache.frag)
   _heldOlder && growHeldOlder(tabId)
   _cacheJustRestored = true
@@ -1523,10 +1523,11 @@ async function restorePersistedBuffers() {
       }
       ingest(mChrome)
       const merged = [...byId.values(), ...noId].sort((a, b) => (a.time || 0) - (b.time || 0))
+      // by their clock, among any line that landed before the saved list came back
       for (const m of merged) {
         m.isHistory = true
         normalizeLegacyRetag(m)
-        mentionsBuffer.push(m)
+        mentionsAdd(m)
       }
       if (mentionsBuffer.length > PERSIST_MAX_MENTIONS) {
         mentionsBuffer.splice(0, mentionsBuffer.length - PERSIST_MAX_MENTIONS)

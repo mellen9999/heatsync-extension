@@ -344,6 +344,7 @@ function _renderMessagesImpl(id, opts) {
   if (_paintFor === id) _cap = Math.min(_cap, _paintCap)
   else if (
     _paintFor === null &&
+    id !== 'mentions' && // its list is whole on the first frame: rows mounting above the ones in view move them
     !justRestored &&
     toRender.length > FIRST_PAINT_ROWS &&
     !msgsEl.querySelector('[data-msg-key]')
@@ -409,7 +410,14 @@ function _renderMessagesImpl(id, opts) {
   // msgs the user didn't see yet (those whose key isn't in DOM). This
   // eliminates the brief "reorder shimmer" from fairMerge proportions
   // shifting after new msgs arrived during the user's absence.
-  if (justRestored) {
+  // …unless a row belongs above one already drawn (a mention stamped earlier than the newest, which came while the
+  // tab was away): that one takes its place in the diff below, which moves no row either
+  let _slotted = false
+  if (justRestored && id === 'mentions') {
+    const gap = desiredKeys.findIndex((k) => !_msgKeyIndex.has(k))
+    _slotted = gap >= 0 && desiredKeys.slice(gap).some((k) => _msgKeyIndex.has(k))
+  }
+  if (justRestored && !_slotted) {
     const _rp0 = performance.now()
     dropRestoredFiltered(msgsEl, msgs, desiredSet)
     const insertedKeys = _rmInsertedKeys

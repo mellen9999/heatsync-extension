@@ -400,14 +400,13 @@ function scanExistingMentions() {
       const rowPlatform = msgEl.matches('[data-a-target="chat-line-message"]') ? 'twitch' : 'kick'
       if (!senderMayPing({ user: username, platform: rowPlatform })) return
 
-      mentionsBuffer.push({
+      mentionsAdd({
         user: username,
         text: text,
         color: '#fff',
         channel: getCurrentChannel() || 'live',
         time: Date.now() - (messages.length - found) * 1000, // Approximate time
       })
-      if (mentionsBuffer.length > MAX_BUFFER) mentionsBuffer.splice(0, mentionsBuffer.length - MAX_BUFFER)
       found++
     }
   })
@@ -422,6 +421,31 @@ function scanExistingMentions() {
 // tab: a reply to your post, an @ in a post, a fixed report. Rust shows the same in
 // its notifs tab; the ext used to keep only the toolbar count.
 const HS_NOTIF_KINDS = new Set(['reply', 'mention', 'feedback_fixed'])
+
+// The mentions tab's one door. It holds the lines that name you (a chat line, or a sub notice with words) and the
+// heatsync notifications above, and nothing else: a hot chat, a went-live, a raid, a follow, a whisper, a receipt
+// is refused here, once, not denied type by type where it comes from. Rows go in by the chat's own clock (ordOf: a line that reached us long after it was sent takes the visual now, as in every room tab), so the list is
+// in its final order when it arrives and opening the tab moves nothing. `true` = taken.
+function mentionsAdd(msg) {
+  const ok =
+    msg && (msg.type === 'inline-notif' ? HS_NOTIF_KINDS.has(msg.kind) : !msg.type || msg.type === 'usernotice')
+  if (!ok) return false
+  sortedInsert(mentionsBuffer, msg)
+  if (mentionsBuffer.length > MAX_BUFFER + 50) mentionsBuffer.splice(0, mentionsBuffer.length - MAX_BUFFER)
+  return true
+}
+
+// what the tab on screen may draw: exactly what went in at the door (the newest is the last), and your own slash
+// command's receipt, which answers what you just did and is no notification
+function mentionsTabTakes(msg) {
+  return msg?.type === 'cmd-receipt' || mentionsBuffer.lastIndexOf(msg) !== -1
+}
+
+// a taken line on the open tab: appended when it is the newest, else the render slots it in (insert-only, no row moves)
+function mentionsShow(msg) {
+  if (mentionsBuffer[mentionsBuffer.length - 1] === msg && appendMessage(msg, 'mentions')) return
+  renderMessages('mentions')
+}
 function hsNotifText(d) {
   const who = d.anon ? `${t('mc_ircx_anonymous')}: ` : ''
   if (d.kind === 'reply') {
@@ -435,7 +459,7 @@ function hsNotifText(d) {
 }
 
 function hsNotifIn(d) {
-  if (!isEnabled('mentions') || !HS_NOTIF_KINDS.has(d.kind)) return
+  if (!isEnabled('mentions')) return
   const msg = {
     type: 'inline-notif',
     kind: d.kind,
@@ -447,15 +471,14 @@ function hsNotifIn(d) {
     time: d.time || Date.now(),
     id: `hsn-${d.time || Date.now()}-${d.id || ''}`,
   }
-  mentionsBuffer.push(msg)
-  if (mentionsBuffer.length > MAX_BUFFER + 50) mentionsBuffer.splice(0, mentionsBuffer.length - MAX_BUFFER)
+  if (!mentionsAdd(msg)) return
   persistMentions()
   notifyMention(msg)
   noteSeenEvent('mentions', msg.time)
   if (currentTab === 'mentions') {
     bumpSeen('mentions')
     hsNotifsRead()
-    if (!appendMessage(msg, 'mentions')) renderMessages('mentions')
+    mentionsShow(msg)
   } else {
     updateTabIndicator('mentions')
   }

@@ -1396,15 +1396,13 @@ function handleYoutubeChatMsg(msg) {
     const _mentRule = !_mentReal && ruleAlertsMention(ytMsg, _frYt)
     const isMent = _mentReal || _mentRule
     bumpStreamStats(ytChannelHint || ytEmoteKey, ytMsg, _mentReal)
-    if (isMent) {
-      mentionsBuffer.push(ytMsg)
-      if (mentionsBuffer.length > MAX_BUFFER + 50) mentionsBuffer.splice(0, mentionsBuffer.length - MAX_BUFFER)
+    if (isMent && mentionsAdd(ytMsg)) {
       persistMentions()
       notifyMention(ytMsg, _mentRule, targetChannelId)
       noteSeenEvent('mentions', ytMsg.time || Date.now())
       if (currentTab === 'mentions') {
         bumpSeen('mentions')
-        if (!appendMessage(ytMsg, 'mentions')) renderMessages('mentions')
+        mentionsShow(ytMsg)
       } else {
         updateTabIndicator('mentions')
       }

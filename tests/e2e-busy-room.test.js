@@ -15,6 +15,7 @@ import {
   noBusyReason,
   PROBES,
   pickBusy,
+  pickCool,
 } from '../scripts/e2e/busy-room.ts'
 import { runConfirmed } from '../scripts/e2e/confirm-run.ts'
 
@@ -72,6 +73,31 @@ describe('pickBusy', () => {
     const r = await pickBusy(names, 1, said({}))
     expect(r.looked).toHaveLength(PROBES)
     expect(r.busy).toEqual([])
+  })
+})
+
+describe('pickCool', () => {
+  const said = (m) => async (slug) => (slug in m ? m[slug] : null)
+
+  test('a room under HOT_LINES in list order, a hot one passed over, stopped at n', async () => {
+    const asked = []
+    const ask = async (s) => {
+      asked.push(s)
+      return { hot: HOT_LINES, a: 3, b: 120 }[s] ?? null
+    }
+    expect(await pickCool(['hot', 'a', 'b'], 1, ask)).toEqual(['a'])
+    expect(asked).toEqual(['hot', 'a'])
+  })
+
+  test('a quiet room counts: the check needs the page, not the flow', async () => {
+    expect(await pickCool(['q'], 1, said({ q: 0 }))).toEqual(['q'])
+  })
+
+  test('hot and unanswered rooms fill the seats only when no cool one is left, so it is never short', async () => {
+    expect(await pickCool(['hot', 'x'], 1, said({ hot: HOT_LINES + 1 }))).toEqual(['hot'])
+    expect(await pickCool(['hot', 'a'], 2, said({ hot: HOT_LINES, a: 5 }))).toEqual(['a', 'hot'])
+    const names = Array.from({ length: PROBES + 3 }, (_, i) => `r${i}`)
+    expect(await pickCool(names, 1, said({}))).toEqual(['r0'])
   })
 })
 
@@ -168,6 +194,13 @@ describe('the wiring', () => {
     expect(lib).toContain('throw new NoBusyRoom(noBusyReason(')
     expect(lib).toContain('https://heatsync.org/api/recent/kick/')
     expect(lib).toContain('pickBusy(candidates, n, kickLines)')
+  })
+
+  test('s28 reads its kick settings on a room that is not the busiest or hot', () => {
+    expect(read('scripts/e2e/lib.ts')).toContain('pickCool(candidates, n, kickLines)')
+    const s28 = read('scripts/e2e/s28-settings-rest.ts')
+    expect(s28).toContain('await liveKickCool(1)')
+    expect(s28).not.toContain("liveChannels('kick'")
   })
 
   test('the runner says a skip on the log, the summary, an annotation and a step output; the shard stays green', () => {

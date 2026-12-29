@@ -71,6 +71,28 @@ export async function pickBusy(
   return { busy: [...calm, ...hot].slice(0, n), looked }
 }
 
+/**
+ * The first `n` candidates that are not hot, for a check that needs a kick page but no chat flow (s28's
+ * settings controls): a room under HOT_LINES first, in list order; hot and unanswered ones fill the seats
+ * left only when the list runs out. Never short while candidates last: a calm night is not a skip here.
+ */
+export async function pickCool(
+  candidates: string[],
+  n: number,
+  ask: (slug: string) => Promise<number | null>,
+  probes = PROBES,
+): Promise<string[]> {
+  const cool: string[] = []
+  const rest: string[] = []
+  for (const slug of candidates.slice(0, probes)) {
+    const lines = await ask(slug).catch(() => null)
+    if (lines !== null && lines < HOT_LINES) cool.push(slug)
+    else rest.push(slug)
+    if (cool.length >= n) break
+  }
+  return [...cool, ...rest, ...candidates.slice(probes)].slice(0, n)
+}
+
 /** the reason a scenario is skipped: what was wanted, what was looked at and what each room said */
 export function noBusyReason(wanted: number, found: number, looked: Look[]): string {
   const saw = looked.length

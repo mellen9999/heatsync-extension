@@ -20,7 +20,7 @@ import { join } from 'node:path'
 import { CHROME_BIN, loadChromium } from '../lib/chromium'
 import { mkTmp, sweepStale } from '../lib/tmp'
 import { scrub, scrubDeep, noteChat } from './chat-scrub'
-import { kickIdIn7tv, linesInWindow, NoBusyRoom, noBusyReason, pickBusy } from './busy-room'
+import { kickIdIn7tv, linesInWindow, NoBusyRoom, noBusyReason, pickBusy, pickCool } from './busy-room'
 import { type Finding, norm } from './confirm'
 import { excusedByYtWall, noteFfYtWall, noteYtWall } from './yt-wall'
 import { HOST_DIALOG_OPEN, isPanelTarget, lastClick, panelState, settleHostDialog, shownDetail, watchClicks } from './click-box'
@@ -398,6 +398,18 @@ async function kickHas7tvSet(slug: string): Promise<boolean> {
   if (!id) return false
   const u: any = await get(`https://7tv.io/v3/users/kick/${id}`)
   return (u?.emote_set?.emotes?.length ?? 0) > 0
+}
+/**
+ * n live kick channels for a check that needs the page, not the flow: past the busiest, and not a hot room
+ * (busy-room.ts pickCool). The busiest room starves its page and every click on the panel there times out
+ * (nightly 12-29: s28 on deepins02, the settings tabs never switched and three controls read "not on the
+ * page", twice on a fresh profile; green on a calmer room that morning). Never throws for a calm night.
+ */
+export async function liveKickCool(n: number): Promise<string[]> {
+  const names = await liveNames('kick', KICK_SKIP + n)
+  if (names.length < n) throw new Error(`only ${names.length} live kick channels found, wanted ${n}`)
+  const candidates = names.length >= KICK_SKIP + n ? names.slice(KICK_SKIP) : names
+  return pickCool(candidates, n, kickLines)
 }
 /** lines a kick room took in the last minute (heatsync's own recent-lines answer); null when it did not answer */
 async function kickLines(slug: string): Promise<number | null> {

@@ -25,7 +25,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { SETTINGS } from '../../src/lib/settings-schema.js'
-import { bad, badAs, info, launch, liveChannels, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, setUiSetting, shot, sleep, waitPanel, watchErrors } from './lib'
+import { bad, badAs, info, launch, liveChannels, liveKickCool, liveYtVideo, ok, panel, ringSince, rowsFlow, scenario, setUiSetting, shot, sleep, waitPanel, watchErrors } from './lib'
 
 type Def = {
   key: string
@@ -111,7 +111,7 @@ function eff(d: Def, s: Store) {
 export async function s28SettingsRest() {
   scenario('s28 the other settings, reset, export / import and the local slash commands')
   const [tw, tw2] = await liveChannels('twitch', 2)
-  const [kk] = await liveChannels('kick', 1)
+  const [kk] = await liveKickCool(1)
   const yt = await liveYtVideo()
   const env = await launch()
   const errs: string[] = []

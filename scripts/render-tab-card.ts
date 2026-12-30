@@ -94,8 +94,10 @@ try {
   // the page's own live checks ask on load: what the card asks is counted from here
   const base = asked.live
   // a. passing over a tab: nothing
-  await p.hover(TAB)
-  await p.waitForTimeout(120)
+  // a bare pointer move (hover() waits on the page and can rest past the dwell on its own): 100ms on the tab, then away
+  const box = await p.locator(TAB).boundingBox()
+  if (box) await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await p.waitForTimeout(100)
   await p.mouse.move(700, 600)
   await p.waitForTimeout(600)
   check((await card()) === null && asked.live === base, `a. a pass over the tab shows nothing and asks nothing (live ${asked.live - base})`)

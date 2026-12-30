@@ -4,8 +4,8 @@
 //
 // What it reads, in this order, and nothing before the card is due:
 //   - a leg you follow that is live: the followed snapshot the overlay already holds (follows-view.js) — no ask
-//   - any other leg, once per hover and kept 60s (a failed one is asked again after 10s): twitch from its own page
-//     (the /status query: it knows when the stream began), kick and youtube from heatsync's /api/live/info
+//   - any other leg, once per hover and kept 60s (a failed one is asked again after 10s), from heatsync's
+//     /api/live/info (it carries no start time, so a leg you do not follow shows no uptime)
 //   - a twitch preview picture is twitch's own template for the login (no ask); a kick or youtube one is what
 //     /api/live/info names. Only https pictures on twitch, youtube or kick's hosts are drawn, through the
 //     picture proxy for the hosts the overlay does not load directly (hsProxyImg)
@@ -15,8 +15,6 @@
 // are shared globals.
 
 const TAB_CARD_DWELL_MS = 350 // the pointer rests this long on a tab before its card comes up (the site's)
-const TAB_CARD_WARM_MS = 80 // ...and this long when a card was up a moment ago: tab to tab reads one after another
-const TAB_CARD_WARM_WINDOW_MS = 600
 const TAB_CARD_FRESH_MS = 60 * 1000 // what a leg's lookup is kept for
 const TAB_CARD_RETRY_MS = 10 * 1000 // a failed ask is made again after this
 const TAB_CARD_ASK_MS = 4000 // an ask that has not answered by now is no answer
@@ -60,51 +58,39 @@ function tabCardTwitchThumb(login, now = Date.now()) {
   return `https://static-cdn.jtvnw.net/previews-ttv/live_user_${l}-320x180.jpg?t=${Math.floor(now / TAB_CARD_THUMB_WINDOW_MS)}`
 }
 
-/** heatsync's /api/live/info answer as a card's words; null = not an answer */
-function tabCardFromLive(d) {
-  if (!d || typeof d !== 'object' || Array.isArray(d)) return null
-  const live = d.isLive === true && d.exists !== false
-  const viewers = Math.min(Math.max(Number(d.viewerCount) || 0, 0), TAB_CARD_MAX_VIEWERS)
+/** one leg's words, every value bounded: lines are capped, viewers clamped, a start in the future is none */
+function tabCardInfo(live, name, viewers, since, title, game, thumb, now = Date.now()) {
   return {
     live,
-    name: tabCardLine(d.displayName, 40),
-    viewers: live ? viewers : 0,
-    since: 0,
-    title: tabCardLine(d.title, 140),
-    game: tabCardLine(d.gameName, 80),
-    thumb: live ? tabCardThumb(d.thumbnailUrl) : '',
+    name: tabCardLine(name, 40),
+    viewers: live ? Math.min(Math.max(Number(viewers) || 0, 0), TAB_CARD_MAX_VIEWERS) : 0,
+    since: since > 0 && since <= now ? since : 0,
+    title: tabCardLine(title, 140),
+    game: tabCardLine(game, 80),
+    thumb: live ? thumb : '',
   }
 }
 
-/** twitch's own page for a channel (the /status query's `user`) as a card's words; null = not an answer */
-function tabCardFromTwitch(user, login, now = Date.now()) {
-  if (!user || typeof user !== 'object') return null
-  const s = user.stream && user.stream.type === 'live' ? user.stream : null
-  const since = s ? Date.parse(s.createdAt) : 0
-  return {
-    live: !!s,
-    name: tabCardLine(user.displayName, 40),
-    viewers: s ? Math.min(Math.max(Number(s.viewersCount) || 0, 0), TAB_CARD_MAX_VIEWERS) : 0,
-    since: Number.isFinite(since) && since > 0 && since <= now ? since : 0,
-    title: tabCardLine(user.broadcastSettings?.title, 140),
-    game: s ? tabCardLine(s.game?.name, 80) : '',
-    thumb: s ? tabCardTwitchThumb(login, now) : '',
-  }
+/** heatsync's /api/live/info answer as a card's words; null = not an answer */
+function tabCardFromLive(d, platform, login) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return null
+  const thumb = platform === 'twitch' ? tabCardTwitchThumb(login) : tabCardThumb(d.thumbnailUrl)
+  return tabCardInfo(
+    d.isLive === true && d.exists !== false,
+    d.displayName,
+    d.viewerCount,
+    0,
+    d.title,
+    d.gameName,
+    thumb,
+  )
 }
 
 /** a row of the followed snapshot (follows-view.js) as a card's words: it is live, or it would not be there */
 function tabCardFromFollow(f, now = Date.now()) {
   if (!f) return null
-  const since = Date.parse(f.startedAt || '')
-  return {
-    live: true,
-    name: tabCardLine(f.name, 40),
-    viewers: Math.min(Math.max(Number(f.viewers) || 0, 0), TAB_CARD_MAX_VIEWERS),
-    since: Number.isFinite(since) && since > 0 && since <= now ? since : 0,
-    title: tabCardLine(f.title, 140),
-    game: tabCardLine(f.game, 80),
-    thumb: f.platform === 'twitch' ? tabCardTwitchThumb(f.username, now) : '',
-  }
+  const thumb = f.platform === 'twitch' ? tabCardTwitchThumb(f.username, now) : ''
+  return tabCardInfo(true, f.name, f.viewers, Date.parse(f.startedAt || ''), f.title, f.game, thumb, now)
 }
 
 /** the followed snapshot's row for a leg, or null */
@@ -179,7 +165,7 @@ function tabCardEl(card, tr) {
   }
   for (const b of card.live) {
     const pic = document.createElement('div')
-    pic.className = 'hs-tabcard-pic'
+    pic.className = root.firstChild ? 'hs-tabcard-pic hs-tabcard-sep' : 'hs-tabcard-pic'
     const none = () => {
       pic.textContent = tr('mc_tabcard_no_preview')
     }
@@ -218,22 +204,12 @@ function tabCardPut(key, info, now = Date.now()) {
   while (_tabCardKept.size > TAB_CARD_MAX_KEPT) _tabCardKept.delete(_tabCardKept.keys().next().value)
 }
 
-/** one leg, asked: twitch at its own page then heatsync's, the rest at heatsync's. Never throws */
+/** one leg, asked at heatsync's /api/live/info. Never throws */
 async function tabCardAsk(leg) {
-  if (leg.platform === 'twitch' && typeof twitchGql === 'function' && TAB_CARD_TWITCH_LOGIN.test(leg.channel)) {
-    try {
-      const login = String(leg.channel).toLowerCase()
-      const r = await twitchGql(
-        `{ user(login:"${login}") { displayName stream { type viewersCount createdAt game { name } } broadcastSettings { title } } }`,
-      )
-      const info = tabCardFromTwitch(r?.data?.user, login)
-      if (info) return info
-    } catch (_) {}
-  }
   try {
     const name = encodeURIComponent(String(leg.channel).replace(/^@/, '').toLowerCase())
     const r = await apiFetch(`/api/live/info?platform=${leg.platform}&channel=${name}`)
-    return r?.ok ? tabCardFromLive(r.data) : null
+    return r?.ok ? tabCardFromLive(r.data, leg.platform, name) : null
   } catch (_) {
     return null
   }
@@ -284,12 +260,24 @@ function setupTabCardHandlers() {
   let held = null // a click, a scroll or a blur sent the card away: it stays away until the pointer leaves the tab
   let timer = null
   let shown = null
-  let warmUntil = 0
   let lastTouch = 0
+
+  // the native tip would sit beside the card: the tab's own title is held aside while the pointer is on it
+  function holdTip(tab) {
+    if (tab.title) {
+      tab.dataset.hsTip = tab.title
+      tab.removeAttribute('title')
+    }
+  }
+  function giveTip(tab) {
+    if (tab.dataset.hsTip != null) {
+      if (!tab.title) tab.title = tab.dataset.hsTip
+      delete tab.dataset.hsTip
+    }
+  }
 
   function hide() {
     if (shown && _userTooltipTarget === shown) hideUserTooltip()
-    if (shown) warmUntil = Date.now() + TAB_CARD_WARM_WINDOW_MS
     shown = null
   }
 
@@ -337,16 +325,17 @@ function setupTabCardHandlers() {
         if (timer) cleanup.clearTimeout(timer)
         timer = null
         hide()
+        giveTip(hovered)
       }
       hovered = target
       held = null
+      holdTip(target)
       if (e.sourceCapabilities?.firesTouchEvents || Date.now() - lastTouch < 1000) return
       if (!getChannelById(target.dataset.tab)) return
-      const wait = Date.now() < warmUntil ? TAB_CARD_WARM_MS : TAB_CARD_DWELL_MS
       timer = cleanup.setTimeout(() => {
         timer = null
         if (hovered === target && held !== target) show(target)
-      }, wait)
+      }, TAB_CARD_DWELL_MS)
     },
     'mc-tab-card-mouseover',
   )
@@ -362,6 +351,7 @@ function setupTabCardHandlers() {
       if (timer) cleanup.clearTimeout(timer)
       timer = null
       hide()
+      giveTip(target)
       hovered = null
       held = null
     },

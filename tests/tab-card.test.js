@@ -13,7 +13,6 @@ const SRC = read('src', 'multichat', 'tab-card.js')
 const FOLLOWS = read('src', 'multichat', 'follows-view.js')
 
 const calls = []
-let gqlAnswer
 let liveAnswer
 function load(snap = []) {
   calls.length = 0
@@ -21,11 +20,6 @@ function load(snap = []) {
     apiFetch: async (path) => {
       calls.push(path)
       return typeof liveAnswer === 'function' ? liveAnswer(path) : liveAnswer
-    },
-    twitchGql: async (q) => {
-      calls.push(`gql ${q.slice(0, 30)}`)
-      if (gqlAnswer instanceof Error) throw gqlAnswer
-      return gqlAnswer
     },
     hsProxyImg: (u) => (/jtvnw\.net/.test(u) ? u : `https://heatsync.org/api/img?url=${encodeURIComponent(u)}`),
     followsAbbrev: (n) => String(n),
@@ -36,7 +30,7 @@ function load(snap = []) {
   const keys = Object.keys(env)
   return new Function(
     ...keys,
-    `${SRC}\nreturn { tabCardThumb, tabCardTwitchThumb, tabCardFromLive, tabCardFromTwitch, tabCardFromFollow, tabCardBuild, tabCardGather, tabCardLeg, _tabCardKept, TAB_CARD_FRESH_MS, TAB_CARD_RETRY_MS }`,
+    `${SRC}\nreturn { tabCardThumb, tabCardTwitchThumb, tabCardFromLive, tabCardFromFollow, tabCardBuild, tabCardGather, tabCardLeg, _tabCardKept, TAB_CARD_FRESH_MS, TAB_CARD_RETRY_MS }`,
   )(...keys.map((k) => env[k]))
 }
 
@@ -44,7 +38,6 @@ const NOW = Date.parse('2026-12-30T04:00:00Z')
 const words = { watching: (n) => `${n} watching`, now: NOW }
 let C
 beforeEach(() => {
-  gqlAnswer = { data: { user: null } }
   liveAnswer = { ok: true, data: { isLive: false } }
   C = load()
 })
@@ -89,22 +82,11 @@ describe('what an answer says', () => {
     expect(C.tabCardFromLive(null)).toBeNull()
     expect(C.tabCardFromLive([1])).toBeNull()
   })
-  test('twitch: the page knows when the stream began; a start in the future is none', () => {
-    const user = {
-      displayName: 'Kripp',
-      stream: { type: 'live', viewersCount: 7, createdAt: '2026-12-30T01:00:00Z', game: { name: 'Chess' } },
-      broadcastSettings: { title: 'hi' },
-    }
-    const i = C.tabCardFromTwitch(user, 'kripp', NOW)
-    expect(i.since).toBe(Date.parse('2026-12-30T01:00:00Z'))
-    expect(i.thumb).toContain('live_user_kripp')
-    expect(
-      C.tabCardFromTwitch({ ...user, stream: { ...user.stream, createdAt: '2027-01-01T00:00:00Z' } }, 'k', NOW).since,
-    ).toBe(0)
-    expect(C.tabCardFromTwitch({ displayName: 'K', stream: null, broadcastSettings: { title: 'old' } }, 'k').live).toBe(
-      false,
-    )
-    expect(C.tabCardFromTwitch(null, 'k')).toBeNull()
+  test('a twitch leg takes the picture twitch itself draws for the login, a kick or youtube leg the one named', () => {
+    const live = { isLive: true, title: 't', thumbnailUrl: 'https://i.ytimg.com/a.jpg' }
+    expect(C.tabCardFromLive(live, 'twitch', 'kripp').thumb).toContain('live_user_kripp')
+    expect(C.tabCardFromLive(live, 'youtube', 'kripp').thumb).toContain('heatsync.org/api/img')
+    expect(C.tabCardFromLive({ ...live, isLive: false }, 'twitch', 'kripp').thumb).toBe('')
   })
 })
 
@@ -161,12 +143,12 @@ describe('where each leg is read from', () => {
     expect(got.get('kick/kripp').title).toBe('snap')
     expect(got.get('kick/kripp').thumb).toContain('images.kick.com')
   })
-  test('any other twitch leg asks its own page once; a failed page falls back to heatsync', async () => {
-    gqlAnswer = new Error('nope')
+  test("any other twitch leg asks heatsync once, and draws twitch's own picture", async () => {
     liveAnswer = { ok: true, data: { isLive: true, title: 'from heatsync' } }
     const got = await C.tabCardGather([tw], NOW)
-    expect(calls.map((c) => c.split(' ')[0])).toEqual(['gql', '/api/live/info?platform=twitch&channel=kripp'])
+    expect(calls).toEqual(['/api/live/info?platform=twitch&channel=kripp'])
     expect(got.get('twitch/kripp').title).toBe('from heatsync')
+    expect(got.get('twitch/kripp').thumb).toContain('live_user_kripp')
   })
   test('kick and youtube ask heatsync, the channel encoded', async () => {
     await C.tabCardGather([{ platform: 'youtube', channel: '@Ki pp' }], NOW)
@@ -207,6 +189,11 @@ describe('wired in, and off the typing path', () => {
     expect(SRC).toContain('TAB_CARD_DWELL_MS = 350')
     const setup = SRC.slice(SRC.indexOf('function setupTabCardHandlers'))
     expect(setup.lastIndexOf('show(target)')).toBeGreaterThan(setup.indexOf('cleanup.setTimeout'))
+  })
+  test('the tab keeps its native title for the keyboard, held aside only while the card may be up', () => {
+    expect(read('src', 'multichat', 'main-tabs.js')).toContain('tab.title = tabLegsTitle(ch)')
+    expect(SRC).toContain('holdTip(target)')
+    expect(SRC).toContain('giveTip(target)')
   })
   test('built into the bundle, set up with the other hover cards, and its picture rule is the card hosts', () => {
     expect(read('build.js')).toContain("'tab-card.js'")

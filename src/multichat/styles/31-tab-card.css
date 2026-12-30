@@ -8,8 +8,8 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #000000;
-  color: #ffffff;
+  background: var(--hs-bg);
+  color: var(--hs-fg);
   font-size: 13px;
 }
 .hs-tabcard-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -17,5 +17,5 @@
 .hs-tabcard-head { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hs-tabcard-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hs-tabcard-game { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hs-tabcard-dim { color: #808080; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hs-tabcard-meta + .hs-tabcard-pic { border-top: 1px solid #ffffff; }
+.hs-tabcard-dim { color: var(--hs-dim); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-tabcard-pic.hs-tabcard-sep { border-top: 1px solid var(--hs-fg); }

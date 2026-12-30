@@ -358,7 +358,7 @@ function updateTabBar() {
     // a tab of several channels is its first channel's name; the hover lists them all. Lowercase at draw only: a
     // display name (a youtube channel's) or an older saved name keeps its capitals in storage, the tab never shows them
     tab.textContent = label.toLowerCase()
-    // a tab of several channels names them in its card (tab-card.js), on a hover: no native title beside it
+    tab.title = tabLegsTitle(ch) // the tab card (tab-card.js) holds it aside while it is open, so no native tip sits beside it
     // Restore live dot from cached liveChannelSet (survives tab recreate).
     // Check BOTH twitch and kick slugs — a Kick-only channel or a paired
     // channel whose twitch handle differs from its kick slug would otherwise

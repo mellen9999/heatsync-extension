@@ -63,6 +63,18 @@ function hasClassOrId(compound) {
   return /[.#][\w-]/.test(flat)
 }
 
+/** the compound without any :not()/:is()/:where() argument */
+function flatten(compound) {
+  let depth = 0
+  let flat = ''
+  for (const c of compound) {
+    if (c === '(') depth++
+    else if (c === ')') depth--
+    else if (depth === 0) flat += c
+  }
+  return flat
+}
+
 /** every selector (one per comma part) of every rule, at-rule bodies included */
 function selectors(css) {
   const out = []
@@ -77,6 +89,7 @@ function selectors(css) {
 describe(':has() rules stay on the elements they are written for', () => {
   const files = readdirSync(STYLES).filter((f) => f.endsWith('.css'))
   const bad = []
+  const bare = []
   let seen = 0
   for (const f of files) {
     for (const sel of selectors(readFileSync(join(STYLES, f), 'utf8'))) {
@@ -89,6 +102,15 @@ describe(':has() rules stay on the elements they are written for', () => {
       // body and html are one element each: trying :has() on them costs nothing
       const single = /^(body|html)\b/.test(cs[subject])
       if (!anchored && !single) bad.push(`${f}: ${sel.slice(0, 110)}`)
+      // and the compound that HOLDS the :has() is the one the engine re-asks, for every element added under
+      // it: a class or id on an ancestor spares the page, not every div below it (kick, 12-30: `main
+      // div:has(> #injected-channel-player)` was re-asked of each div above the chat for every row: 400ms of
+      // style a second). It needs a class, id or attribute of its own.
+      // (a rule gated to twitch or youtube costs a kick page nothing: its body class, `.hs-native-hidden` and
+      // twitch's callout nodes never exist there)
+      const otherHost = /^body\.hs-platform-(twitch|yt)\b|\.hs-native-hidden|\[data-test-selector=/.test(sel)
+      if (!single && !otherHost && !/[.#[][\w-]/.test(flatten(cs[subject].slice(0, cs[subject].indexOf(':has(')))))
+        bare.push(`${f}: ${sel.slice(0, 110)}`)
     }
   }
   test('the stylesheets have :has() rules to check (the walk is not empty)', () => {
@@ -96,5 +118,8 @@ describe(':has() rules stay on the elements they are written for', () => {
   })
   test('no :has() rule is tried on every element', () => {
     expect(bad).toEqual([])
+  })
+  test('the compound a :has() hangs on has a class, id or attribute of its own', () => {
+    expect(bare).toEqual([])
   })
 })

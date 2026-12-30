@@ -899,8 +899,8 @@
     }
     /* kick's 12-17 player wrapper keeps a 6px top margin at its full height: docked top or bottom it ran 6px
        into the panel (s7: 5500px² of video under it) */
-    body.hs-platform-kick.hs-chat-top main div:has(> #injected-channel-player),
-    body.hs-platform-kick.hs-chat-bottom main div:has(> #injected-channel-player) {
+    body.hs-platform-kick.hs-chat-top main [data-hs-kick-player-box],
+    body.hs-platform-kick.hs-chat-bottom main [data-hs-kick-player-box] {
       margin-top: 0 !important;
     }
     body.hs-platform-kick:not(.hs-kick-no-channel).hs-chat-bottom main {
@@ -909,7 +909,7 @@
     /* Kick wraps the player in a fixed-width div (w-xvw) inside <main>'s
        flex-col. With chat hidden it leaves blank space on the right; center
        the wrapper horizontally. */
-    body.hs-platform-kick.hs-chat-bottom main > div:has(#injected-channel-player) {
+    body.hs-platform-kick.hs-chat-bottom main > [data-hs-kick-player-col] {
       align-self: center !important;
     }
     /* Kick theatre: main has data-theatre="true"; player fills viewport.

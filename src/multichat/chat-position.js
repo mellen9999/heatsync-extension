@@ -633,6 +633,32 @@ function applyChatPosition({ settled = false } = {}) {
   }
 }
 
+/**
+ * The two boxes around kick's player that the panel's css moves (data-hs-kick-player-box: the player's own parent,
+ * which keeps a 6px top margin; data-hs-kick-player-col: the child of <main> that holds it, which is centred when the
+ * chat is hidden). They are marked here, not found by `main div:has(> #injected-channel-player)`: a :has() whose
+ * subject is every div under <main> is re-asked of each div above a row for every row drawn, and on a 500-row
+ * chat that was 400ms of style a second (measured 12-30). An attribute, not a class: react rewrites className.
+ */
+function markKickPlayerBoxes(injected) {
+  const parent = injected ? injected.parentElement : null
+  const box = parent?.closest('main') ? parent : null
+  let col = null
+  for (let n = injected; n?.parentElement; n = n.parentElement) {
+    if (n.parentElement.tagName === 'MAIN') {
+      col = n
+      break
+    }
+  }
+  for (const [attr, el] of [
+    ['data-hs-kick-player-box', box],
+    ['data-hs-kick-player-col', col],
+  ]) {
+    for (const stale of document.querySelectorAll(`[${attr}]`)) if (stale !== el) stale.removeAttribute(attr)
+    if (el && !el.hasAttribute(attr)) el.setAttribute(attr, '')
+  }
+}
+
 // Inline-style overrides keyed off chatPosition. These run AFTER class
 // toggling. They exist because Twitch/Kick/YT set inline width/height/
 // padding with !important that beats CSS rules — only inline can fight
@@ -919,6 +945,7 @@ function applyPlatformPositionOverrides() {
       kickPlayerSane,
       '#injected-channel-player',
     )
+    markKickPlayerBoxes(injected)
     const playerWrap = kickPlayerWrap(injected) // div.bg-black, immediate player box, when it is that
     const kickPlayerEls = [playerWrap, injected].filter(Boolean)
     const KICK_PLAYER_GEOM = ['width', 'height', 'max-width', 'max-height', 'min-height', 'aspect-ratio']

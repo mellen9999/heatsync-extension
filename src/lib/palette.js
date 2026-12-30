@@ -69,6 +69,8 @@ const LETTER_STYLE = 'font-size:13px;margin-right:3px;font-weight:700;vertical-a
 // whatever the platform-badges setting says (the number is what tells the channels apart), and `title` is its hover text.
 export function platformMarkHtml(platform, { enabled = true, host = '', leg = '', title = '' } = {}) {
   const mk = platformMark(platform)
+  // a line that lives only on heatsync has no platform to name: no mark (the [H] tag is gone)
+  if (mk.key === 'heatsync') return ''
   if (!enabled && !leg && mk.key === platformMark(host).key) return ''
   const tip = title ? ` title="${escapeHtml(title)}"` : ''
   if (mk.logo) {
@@ -80,16 +82,12 @@ export function platformMarkHtml(platform, { enabled = true, host = '', leg = ''
   return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)}"${tip} style="${LETTER_STYLE};color:${escapeHtml(mk.color)}">${platformMarkInner(mk, { num: leg })}</span>`
 }
 
-/** The one DOM patch for "this row's mark is now that platform's": the mark span's class, style and inside (the simulcast fold's [H], a corrected tag). */
-export function platformMarkPatch(pb, platform) {
-  const mk = platformMark(platform)
-  pb.className = `hs-mc-platform-badge hs-mc-pb-${mk.cls}${mk.logo ? ' hs-mc-plat-logo' : ''}`
-  pb.style.cssText = mk.logo ? LOGO_STYLE : `${LETTER_STYLE};color:${mk.color}`
-  if (mk.logo) {
-    pb.dataset.mark = mk.label
-    pb.innerHTML = platformMarkInner(mk)
-  } else {
-    delete pb.dataset.mark
-    pb.textContent = mk.label
-  }
+/**
+ * One mark per chat a line is in, side by side, leftmost: a send that reached twitch and kick wears both logos. `keys`
+ * is the list of platforms (hs-origins.js hsRowMarks); an empty list draws nothing. The `leg` number only goes on a
+ * single mark.
+ */
+export function platformMarksHtml(keys, { enabled = true, host = '', leg = '', title = '' } = {}) {
+  const one = keys.length === 1
+  return keys.map((k) => platformMarkHtml(k, one ? { enabled, host, leg, title } : { enabled, host })).join('')
 }

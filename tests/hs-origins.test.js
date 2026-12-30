@@ -5,14 +5,16 @@
  */
 import { afterAll, beforeEach, expect, test } from 'bun:test'
 import { Window } from 'happy-dom'
-import { platformMark, platformMarkPatch } from '../src/lib/palette.js'
+import { platformMark, platformMarksHtml } from '../src/lib/palette.js'
 
 // a logo's letters ride on data-mark; a letter mark is its text
 const letters = (pb) => pb.dataset.mark ?? pb.textContent
 const asked = []
 let reply = { ok: true, origins: [] }
 globalThis.platformMark = platformMark
-globalThis.platformMarkPatch = platformMarkPatch
+globalThis.platformMarksHtml = platformMarksHtml
+globalThis.platformBadgesEnabled = true
+globalThis.hostPlatform = 'twitch'
 globalThis.safeSendMessage = (m) => {
   asked.push(m)
   return Promise.resolve(reply)
@@ -22,7 +24,15 @@ globalThis.document = win.document
 const lib = await import('../src/multichat/hs-origins.js')
 const { platformMarkHtml } = await import('../src/lib/palette.js')
 afterAll(() => {
-  for (const k of ['platformMark', 'platformMarkPatch', 'safeSendMessage', 'document']) delete globalThis[k]
+  for (const k of [
+    'platformMark',
+    'platformMarksHtml',
+    'platformBadgesEnabled',
+    'hostPlatform',
+    'safeSendMessage',
+    'document',
+  ])
+    delete globalThis[k]
 })
 
 beforeEach(() => {
@@ -110,12 +120,29 @@ test('a live origin gives the row on screen its send id, and no other row; the l
   expect(letters(pb)).toBe('[T]')
   expect(a._hsMsg.hsSendId).toBe('send_l')
   expect(b._hsMsg.hsSendId).toBeUndefined()
-  // the send proving to have reached 2+ chats flips that row in place, and no other
+  // the server says the send reached 2+ chats but not which: this line draws no logo rather than a wrong one
   a._hsMsg.hsMulti = true
   lib.hsOriginRepaint()
-  expect(letters(pb)).toBe('[H]')
-  expect(pb.className).toContain('hs-mc-pb-heatsync')
+  expect(a.querySelectorAll('.hs-mc-platform-badge')).toHaveLength(0)
   expect(letters(b.querySelector('.hs-mc-platform-badge'))).toBe('[T]')
+  host.remove()
+})
+
+test('a send known to have reached twitch and kick wears both logos, side by side, twitch first', () => {
+  const host = document.createElement('div')
+  host.id = 'hs-mc-messages'
+  document.body.append(host)
+  const d = document.createElement('div')
+  d._hsMsg = { platform: 'kick', id: 'multi-1', channel: 'room', hsMulti: true, hsLegs: ['twitch'] }
+  d.innerHTML = `<span class="hs-mc-ts">1:00</span>${platformMarkHtml('kick')}<span class="hs-mc-user">amy</span>`
+  host.append(d)
+  lib.hsOriginRepaint()
+  expect([...d.querySelectorAll('.hs-mc-platform-badge')].map((p) => p.dataset.mark)).toEqual(['[T]', '[K]'])
+  // the marks stand where the first stood: before the name, after the stamp
+  expect(d.children[1].dataset.mark).toBe('[T]')
+  expect(d.children[3].className).toContain('hs-mc-user')
+  expect(lib.hsRowMarks({ platform: 'heatsync' })).toEqual([])
+  expect(lib.hsRowMarks({ platform: 'yt' })).toEqual(['youtube'])
   host.remove()
 })
 

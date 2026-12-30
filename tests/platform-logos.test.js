@@ -8,7 +8,7 @@ import { describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { platformMark, platformMarkHtml, platformMarkInner } from '../src/lib/palette.js'
+import { platformMark, platformMarkHtml, platformMarkInner, platformMarksHtml } from '../src/lib/palette.js'
 import { hasPlatformLogo, LOGO_PX, PLATFORM_LOGOS, platformLogoSvg } from '../src/lib/platform-logos.js'
 
 const FIX = join(import.meta.dir, 'fixtures', 'platform-logos')
@@ -100,14 +100,19 @@ describe('the mark in a row', () => {
       expect(platformMark(p).logo).toBe(true)
     }
   })
+  test("a send on several chats draws each chat's logo, side by side, leftmost, nothing between them", () => {
+    const h = platformMarksHtml(['twitch', 'kick', 'youtube'])
+    expect([...h.matchAll(/data-mark="([^"]*)"/g)].map((x) => x[1])).toEqual(['[T]', '[K]', '[Y]'])
+    expect(h).not.toContain('[H]')
+    expect(platformMarksHtml([])).toBe('')
+  })
   test('a leg number follows the logo', () => {
     expect(platformMarkHtml('twitch', { leg: '2' })).toContain('<span class="hs-plat-leg">2</span>')
     expect(platformMarkHtml('twitch', { leg: '2' })).toContain('data-mark="[T2]"')
   })
-  test('heatsync and an unknown platform stay letters', () => {
+  test('heatsync draws no mark (the [H] tag is gone); an unknown platform stays its letter', () => {
     expect(hasPlatformLogo('heatsync')).toBe(false)
-    expect(platformMarkHtml('heatsync')).toContain('[H]')
-    expect(platformMarkHtml('heatsync')).not.toContain('<svg')
+    expect(platformMarkHtml('heatsync')).toBe('')
     expect(platformMarkInner(platformMark('mixer'))).toBe('[?]')
   })
   test("the platform-badges setting still hides the page's own platform's mark", () => {

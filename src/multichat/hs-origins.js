@@ -76,7 +76,8 @@ function normalizeLegacyRetag(m) {
   return m
 }
 
-// The tag a row wears: 'heatsync' for [H], else its own chat. The ONE decision, same in every app.
+// The tag a row wears: 'heatsync' = the line stands for 2+ chats or lives only on heatsync (no [H] is drawn any more:
+// hsRowMarks below says which logos), else its own chat. The ONE decision, same in every app.
 //  1. a line posted only on heatsync (platform 'heatsync')
 //  2. one row folded from 2+ legs of one send (merged-tab.js), or 3. your own send this app fanned
 //     out to 2+ chats (m.hsMulti, from the tracked send's leg count once the echo is proven ours; it
@@ -89,6 +90,25 @@ function hsRowTag(m) {
   if (m.platform === 'heatsync') return 'heatsync'
   if (m.hsMulti || (typeof rowStandsForLegs === 'function' && rowStandsForLegs(m))) return 'heatsync'
   return m.platform || 'twitch'
+}
+
+// The chats a line is in, as the marks before its name: one logo per chat, in the platforms' fixed order.
+//  - a line posted only on heatsync: none (no platform to name)
+//  - a line that stands for 2+ chats: a logo for each chat the client KNOWS it is in (the legs folded into the row,
+//    or the platforms your own send went to). The server's `legs` field says only HOW MANY chats a send reached, not
+//    which: another person's line the server counts as 2+ chats but whose legs this client has not seen draws NO logo
+//    (never a wrong one). Fewer than two known chats = none.
+//  - else the one chat the line is in
+const HS_MARK_ORDER = ['twitch', 'kick', 'youtube']
+function hsRowMarks(m) {
+  if (!m) return ['twitch']
+  if (m.platform === 'heatsync') return []
+  const own = hsOriginPlat(m.platform)
+  if (hsRowTag(m) !== 'heatsync') return [own]
+  const known = new Set([own, ...(m.hsLegs || [])])
+  if (typeof foldedLegsOf === 'function') for (const l of foldedLegsOf(m)) known.add(hsOriginPlat(l.platform))
+  const list = HS_MARK_ORDER.filter((p) => known.has(p))
+  return list.length >= 2 ? list : []
 }
 
 // Take the send id the server named for a row's message id (m.hsSendId), the key the fold joins legs
@@ -277,9 +297,13 @@ function hsKickSendAck(slug, ack, sendId, text) {
   if (typeof scheduleMergedRender === 'function') scheduleMergedRender()
 }
 
-// the one DOM patch for "this row is [H] now": the mark span's class, colour, text
-function hsMarkBadgeSet(pb, plat = 'heatsync') {
-  platformMarkPatch(pb, plat)
+// the one DOM patch for "this row's marks are these chats now": every mark span of the row goes, the new ones stand
+// where the first was (no mark span = nothing to patch: a row that hides its host's mark)
+function hsMarksSet(div, keys, opts) {
+  const old = [...div.querySelectorAll('.hs-mc-platform-badge')]
+  if (!old.length) return
+  old[0].insertAdjacentHTML('beforebegin', platformMarksHtml(keys, opts))
+  for (const pb of old) pb.remove()
 }
 
 // flip every on-screen row whose id just became known, or whose send just proved to have 2+ legs. Two
@@ -295,11 +319,11 @@ function hsOriginRepaint() {
     const m = div._hsMsg
     if (!m) continue
     hsOriginStamp(m)
-    const pb = div.querySelector('.hs-mc-platform-badge')
-    if (pb) {
-      const tag = hsRowTag(m)
-      if (!String(pb.className).includes(`hs-mc-pb-${platformMark(tag).cls}`)) hsMarkBadgeSet(pb, tag)
-    }
+    const keys = hsRowMarks(m)
+    const drawn = [...div.querySelectorAll('.hs-mc-platform-badge')].map((pb) => pb.dataset.mark || '')
+    const want = keys.map((k) => platformMark(k).label)
+    if (drawn.length && drawn.join() !== want.join())
+      hsMarksSet(div, keys, { enabled: platformBadgesEnabled, host: hostPlatform })
     if (m.hsSendId) {
       if (sends.has(m.hsSendId)) twice = true
       sends.add(m.hsSendId)
@@ -314,6 +338,9 @@ function hsEntryMulti(entry, platform) {
   const row = entry?.row
   if (!row || row.hsMulti || (platform && entry.legs && !entry.legs.includes(platform))) return
   row.hsMulti = true
+  // the chats the send went to, as far as this app knows them (its own legs, the platforms that echoed it)
+  const known = [...(entry.seenPlatforms || []), ...(entry.legs || []).filter((l) => typeof l === 'string')]
+  row.hsLegs = known.map(hsOriginPlat)
   hsOriginRepaint()
 }
 
@@ -375,7 +402,7 @@ export {
   hsHeldRows,
   hsHoldOwnEcho,
   hsKickSendAck,
-  hsMarkBadgeSet,
+  hsMarksSet,
   hsNewSendId,
   hsOriginLive,
   hsOriginNote,
@@ -384,6 +411,7 @@ export {
   hsOriginsReseed,
   hsPendingRefsSend,
   hsReleaseHeld,
+  hsRowMarks,
   hsRowTag,
   hsTagTwitchSend,
   hsWitnessOwnEcho,

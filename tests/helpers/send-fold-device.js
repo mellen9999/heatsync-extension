@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { platformMark, platformMarkPatch } from '../../src/lib/palette.js'
+import { platformMark, platformMarksHtml } from '../../src/lib/palette.js'
 import { mainSource } from '../main-src.js'
 
 const MC = join(import.meta.dir, '..', '..', 'src', 'multichat')
@@ -50,7 +50,9 @@ const YT_OWN = between(SOCIAL, '// Recorded before the dual-send drop', '// Same
 const saved = {}
 const GLOBALS = [
   'platformMark',
-  'platformMarkPatch',
+  'platformMarksHtml',
+  'platformBadgesEnabled',
+  'hostPlatform',
   'safeSendMessage',
   'document',
   'isSelf',
@@ -66,7 +68,9 @@ const GLOBALS = [
 export async function setupDevices() {
   for (const k of GLOBALS) saved[k] = globalThis[k]
   globalThis.platformMark = platformMark
-  globalThis.platformMarkPatch = platformMarkPatch
+  globalThis.platformMarksHtml = platformMarksHtml
+  globalThis.platformBadgesEnabled = true
+  globalThis.hostPlatform = 'twitch'
   // the tracker's own lookup, of whichever device is under test (hs-origins.js reads it as a bundle global)
   globalThis.peekSentRefs = (...a) => H.cur?.inp?.peekSentRefs(...a)
   globalThis.peekSentLegs = (...a) => H.cur?.inp?.peekSentLegs(...a) ?? 0
@@ -150,7 +154,6 @@ export function device({ kind, host, names = SELF }) {
     cleanup: { addListener() {} },
     document: globalThis.document,
     hostPlatform: host || 'twitch',
-    hsMarkBadgeSet: H.origins.hsMarkBadgeSet,
     hsEntryMulti: H.origins.hsEntryMulti,
     stampSentHost: H.origins.stampSentHost,
     removeRow: (div) => div?.remove(),
@@ -162,32 +165,35 @@ export function device({ kind, host, names = SELF }) {
   return d
 }
 
+// a mark span as the row has it: a logo's letters ride on data-mark
+const fakeMark = (label) => ({ className: 'hs-mc-platform-badge', dataset: { mark: label }, remove() {} })
+
 export function buildRow(d, m) {
-  // a mark span as the row has it: a logo's letters ride on data-mark, a letter mark is its text
-  const badge = {
-    className: '',
-    style: {},
-    dataset: {},
-    _t: '',
-    set textContent(v) {
-      this._t = v
-    },
-    get textContent() {
-      return this.dataset.mark ?? this._t
-    },
-    innerHTML: '',
-  }
   H.origins.hsOriginStamp(m)
-  platformMarkPatch(badge, H.origins.hsRowTag(m))
   const row = {
     _hsMsg: m,
-    badge,
-    querySelector: (sel) => (sel === '.hs-mc-platform-badge' ? badge : null),
+    marks: H.origins.hsRowMarks(m).map((k) => fakeMark(platformMark(k).label)),
+    // the decision the row's marks come from, as the old tag letter: '[H]' = the line stands for 2+ chats or lives
+    // only on heatsync (drawn as a logo per chat, or nothing: see `marks`), else its own chat's letter
+    get badge() {
+      const tag = H.origins.hsRowTag(m)
+      return { textContent: tag === 'heatsync' ? '[H]' : platformMark(tag).label }
+    },
+    querySelectorAll: (sel) => (sel === '.hs-mc-platform-badge' ? row.marks : []),
     remove() {
       const i = d.pane.children.indexOf(row)
       if (i >= 0) d.pane.children.splice(i, 1)
     },
   }
+  // the patch hsMarksSet makes: the first mark takes the new html (data-mark of each) and every old one goes
+  const redraw = (html) => {
+    row.marks = [...html.matchAll(/data-mark="([^"]*)"/g)].map((x) => fakeMark(x[1]))
+  }
+  row.marks.forEach((x, i) => {
+    x.insertAdjacentHTML = (_pos, html) => redraw(html)
+    x.remove = () => {}
+    if (i) x.insertAdjacentHTML = () => {}
+  })
   return row
 }
 

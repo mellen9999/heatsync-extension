@@ -12,7 +12,7 @@ import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { platformMark } from '../src/lib/palette.js'
-import { hsRowTag, normalizeLegacyRetag, stampSentHost } from '../src/multichat/hs-origins.js'
+import { hsRowMarks, hsRowTag, normalizeLegacyRetag, stampSentHost } from '../src/multichat/hs-origins.js'
 import { mainSource } from './main-src.js'
 
 // the tracker's lookup is a bundle global (input.js): no send is tracked here, so none carries picks
@@ -49,9 +49,10 @@ function identity(m) {
     _hsUserIdCache: new Map(),
     userKey: (n, p) => `${p}:${n}`,
     platformMark,
-    platformMarkHtml: (p) => `[${p}]`,
+    platformMarksHtml: (ks) => ks.map((p) => `[${p}]`).join(''),
     hsOriginStamp: () => false,
     hsRowTag,
+    hsRowMarks,
     queueKickNameToCosmetics: (...a) => calls.kickLookup.push(a),
     renderThirdPartyBadges: (uid) => {
       calls.thirdParty.push(uid)
@@ -134,10 +135,12 @@ describe('own echo identity vs visible tag', () => {
     expect(r.calls.selfMarks).toEqual([])
   })
 
-  test('a row of a send that reached 2+ chats wears [H], and only that does', () => {
-    const m = { user: 'me', userId: SELF_ID, hsMulti: true }
+  test('a row of a send that reached 2+ chats wears the logo of each chat it is known in, and only that does', () => {
+    const m = { user: 'me', userId: SELF_ID, hsMulti: true, hsLegs: ['kick'] }
     stampSentHost(m, 'kick')
-    expect(identity(m).platformBadge).toBe('[heatsync]')
+    expect(identity(m).platformBadge).toBe('[twitch][kick]')
+    // the chats unknown (the server counts, never names): no logo rather than a wrong one
+    expect(identity({ user: 'me', userId: SELF_ID, hsMulti: true }).platformBadge).toBe('')
     // a send id, an origin, a host the line was typed on: none of them makes [H]
     expect(identity({ user: 'me', userId: SELF_ID, hsSendId: 's1', sentHost: 'heatsync' }).platformBadge).toBe(
       '[twitch]',
@@ -150,15 +153,15 @@ describe('own echo identity vs visible tag', () => {
   })
 })
 
-describe('retro-fold survivor keeps its chat identity, wears [H]', () => {
+describe('retro-fold survivor keeps its chat identity, wears a logo per chat', () => {
   test('(c) fold sets sentHost, never platform', () => {
     const fold = carve(INPUT, 'function retroFoldOwnEchoes()', '\n}\n')
     expect(fold).not.toMatch(/\.platform\s*=\s*'heatsync'/)
     expect(fold).not.toContain('badgePlatform')
     expect(fold).toContain("m.sentHost = 'heatsync'")
-    const m = { user: 'me', userId: SELF_ID, platform: 'twitch', sentHost: 'heatsync', hsMulti: true }
+    const m = { user: 'me', userId: SELF_ID, platform: 'twitch', sentHost: 'heatsync', hsMulti: true, hsLegs: ['kick'] }
     const r = identity(m)
-    expect(r.platformBadge).toBe('[heatsync]')
+    expect(r.platformBadge).toBe('[twitch][kick]')
     expect(r.userHref).toBe('https://twitch.tv/me')
     expect(r.calls.marks).toEqual([SELF_ID])
   })

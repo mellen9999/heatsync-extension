@@ -131,6 +131,24 @@ describe("somebody else's lines", () => {
   })
 })
 
+describe('the logos a row draws (the [H] tag is gone)', () => {
+  const drawn = (d, m) => buildRow(d, m).marks.map((x) => x.dataset.mark)
+  test('a heatsync-only line has none; a plain chat row has its own', () => {
+    const d = screen({ kind: 'viewer' })
+    expect(drawn(d, { platform: 'heatsync', user: 'someone', text: 'hi', id: 'hs-only-2' })).toEqual([])
+    expect(drawn(d, { platform: 'kick', user: 'someone', text: 'hi', id: 'plain-2' })).toEqual(['[K]'])
+  })
+  test('a send on 2+ chats draws each chat it is known in, in twitch, kick, youtube order', () => {
+    const d = screen({ kind: 'viewer' })
+    const m = { platform: 'youtube', user: 'me', text: 'hi', id: 'multi-2', hsMulti: true, hsLegs: ['kick', 'twitch'] }
+    expect(drawn(d, m)).toEqual(['[T]', '[K]', '[Y]'])
+  })
+  test("the server counts the chats but never names them: another person's line draws none, never a wrong one", () => {
+    const d = screen({ kind: 'viewer' })
+    expect(drawn(d, { platform: 'twitch', user: 'them', text: 'hi', id: 'multi-3', hsMulti: true })).toEqual([])
+  })
+})
+
 describe('a line only on heatsync', () => {
   test('is [H]; a plain chat row of the same name is not', () => {
     const d = screen({ kind: 'viewer' })

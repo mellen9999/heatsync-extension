@@ -45,9 +45,9 @@ describe('platformMarkHtml', () => {
       ['yt', 'yt'],
     ])
       expect(platformMarkHtml(plat, { enabled: false, host })).toBe('')
-    // twitch, kick and youtube draw as logos (their letters ride on data-mark); heatsync stays a letter
+    // twitch, kick and youtube draw as logos (their letters ride on data-mark); heatsync draws no mark at all
     expect(platformMarkHtml('youtube', { enabled: false, host: 'kick' })).toContain('data-mark="[Y]"')
-    expect(platformMarkHtml('heatsync', { enabled: false, host: 'twitch' })).toContain('[H]')
+    expect(platformMarkHtml('heatsync', { enabled: false, host: 'twitch' })).toBe('')
     expect(platformMarkHtml('kick', { enabled: true, host: 'kick' })).toContain('data-mark="[K]"')
   })
 })

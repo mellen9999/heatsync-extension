@@ -43,7 +43,9 @@
     .hs-th-title { width: 100%; margin-top: 6px; font-size: 13px; font-weight: 700; }
     .hs-th-slots {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      /* a slot is a swatch, its name and a 9ch hex box (~110px apart from the name): a second column only where the
+       * longest colour name of a language (~70px) still fits whole, never an ellipsis on a name */
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 4px 8px;
       width: 100%;
     }

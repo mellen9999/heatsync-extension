@@ -1974,6 +1974,16 @@ function handleWSMessage(msg) {
         }
         break
 
+      case 'channel-emotes:changed': {
+        // A room's emote set changed on its provider (or heatsync's copy of it): read that one set again now.
+        // The frame is hostile input: platform and provider are picked from lists, the name must look like a channel.
+        const platform = ['twitch', 'kick', 'youtube'].includes(msg.platform) ? msg.platform : null
+        const provider = ['7tv', 'bttv', 'ffz', 'twitch', 'kick'].includes(msg.provider) ? msg.provider : null
+        const channel = typeof msg.channel === 'string' && /^[\w@.-]{1,64}$/.test(msg.channel) ? msg.channel : null
+        if (platform && provider && channel) rereadChannelSet(platform, channel, provider)
+        break
+      }
+
       case 'emotes:refresh':
         // Bulk inventory change from the site (apply saved set, channel-import,
         // shared-set import, undo/redo). Without this case the event fell through

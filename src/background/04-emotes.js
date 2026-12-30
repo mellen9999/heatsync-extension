@@ -1879,7 +1879,7 @@ function applyThirdPartyDiff(key, source, fetched) {
   updatedEmotes.push(...added)
   channelEmotesMap[key] = updatedEmotes
 
-  const label = source === 'bttv' ? 'BTTV' : 'FFZ'
+  const label = { bttv: 'BTTV', ffz: 'FFZ', twitch: 'Twitch', kick: 'Kick' }[source] || 'FFZ'
   const baselined = thirdPartyPolledChannels.has(`${key}|${source}`)
   if (baselined) {
     const isBulk = added.length > 3 || removed.length > 3
@@ -1974,6 +1974,40 @@ async function pollThirdPartyEmotes() {
       } catch {}
     }
   }
+}
+
+// A push said one provider's set for one room changed (channel-emotes:changed): that one set is asked again now and
+// diffed in through the same pipeline as the poll above, so nothing else is read and the panels hear only the usual
+// emote update (no reload, nothing written to a box). A room no tab holds is not patched: it reads fresh on its next
+// join. The timers stay as the fallback for a push that never comes. Hostile or chatty frames: one read per set per 5s.
+const SET_PUSH_GAP_MS = 5000
+const setPushedAt = new Map()
+async function rereadChannelSet(platform, channel, provider) {
+  const key = chKey(platform, channel)
+  if (!Array.isArray(channelEmotesMap[key])) return
+  const at = `${key}|${provider}`
+  if (Date.now() - (setPushedAt.get(at) || 0) < SET_PUSH_GAP_MS) return
+  if (setPushedAt.size > 500) setPushedAt.clear()
+  setPushedAt.set(at, Date.now())
+  try {
+    if (provider === '7tv') return await poll7TVEmoteSet(key)
+    let got = null
+    if (provider === 'ffz' && platform === 'twitch') {
+      ffzRoom404At.delete(channel.toLowerCase()) // a room that did not exist a minute ago may now
+      got = await fetchFFZChannelEmotes(channel)
+    } else if (provider === 'bttv' && (platform === 'twitch' || platform === 'youtube')) {
+      const ucid = platform === 'youtube' ? ytChannelIdCache.get(channel) : null
+      if (platform === 'youtube' && !ucid) return
+      got = await fetchBTTVChannelEmotes(channel, ucid, platform)
+    } else if (provider === 'twitch' && platform === 'twitch') {
+      got = await fetchTwitchChannelEmotes(channel)
+    } else if (provider === 'kick' && platform === 'kick') {
+      got = await fetchKickChannelEmotes(channel)
+    }
+    if (!Array.isArray(got)) return // not answering: what the tabs hold stands
+    thirdPartyPolledChannels.add(`${key}|${provider}`)
+    applyThirdPartyDiff(key, provider, got)
+  } catch {}
 }
 
 // ========== 7TV Polling Fallback ==========

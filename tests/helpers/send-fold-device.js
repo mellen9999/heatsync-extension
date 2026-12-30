@@ -166,13 +166,30 @@ export function device({ kind, host, names = SELF }) {
 }
 
 // a mark span as the row has it: a logo's letters ride on data-mark
-const fakeMark = (label) => ({ className: 'hs-mc-platform-badge', dataset: { mark: label }, remove() {} })
+const fakeMark = (label, patch) => ({
+  className: 'hs-mc-platform-badge',
+  dataset: { mark: label },
+  remove() {},
+  insertAdjacentHTML: patch || (() => {}),
+})
 
 export function buildRow(d, m) {
   H.origins.hsOriginStamp(m)
+  // the patch hsMarksSet makes: the first mark takes the new html (data-mark of each) and every old one goes
+  const marksOf = (labels) =>
+    labels.map((l, i) =>
+      fakeMark(
+        l,
+        i
+          ? undefined
+          : (_pos, html) => {
+              row.marks = marksOf([...html.matchAll(/data-mark="([^"]*)"/g)].map((x) => x[1]))
+            },
+      ),
+    )
   const row = {
     _hsMsg: m,
-    marks: H.origins.hsRowMarks(m).map((k) => fakeMark(platformMark(k).label)),
+    marks: marksOf(H.origins.hsRowMarks(m).map((k) => platformMark(k).label)),
     // the decision the row's marks come from, as the old tag letter: '[H]' = the line stands for 2+ chats or lives
     // only on heatsync (drawn as a logo per chat, or nothing: see `marks`), else its own chat's letter
     get badge() {
@@ -185,15 +202,6 @@ export function buildRow(d, m) {
       if (i >= 0) d.pane.children.splice(i, 1)
     },
   }
-  // the patch hsMarksSet makes: the first mark takes the new html (data-mark of each) and every old one goes
-  const redraw = (html) => {
-    row.marks = [...html.matchAll(/data-mark="([^"]*)"/g)].map((x) => fakeMark(x[1]))
-  }
-  row.marks.forEach((x, i) => {
-    x.insertAdjacentHTML = (_pos, html) => redraw(html)
-    x.remove = () => {}
-    if (i) x.insertAdjacentHTML = () => {}
-  })
   return row
 }
 

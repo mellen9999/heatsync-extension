@@ -192,6 +192,15 @@ function kickLockCode(raw) {
 // a chatroom that refuses links says so in its own message (link / url / hyperlink)
 const KICK_LINKS_OFF = /\b(links?|urls?|hyperlinks?)\b/i
 
+// What a followers-only refusal says when the room's minimum is known (kick's followers_mode.min_duration, in
+// minutes): how long to have followed, not "follow the channel" (a person who already followed was told to follow).
+// null with no minimum (0 or unknown): the caller keeps its plain words. The same words are the site's and every app's.
+export function kickFollowWords(mins) {
+  const n = Math.floor(Number(mins))
+  if (!(n > 0)) return null
+  return `followers-only mode: you need to have followed for ${n} ${n === 1 ? 'minute' : 'minutes'}`
+}
+
 // Translate kick's send-endpoint rejection into the same copy twitch's IRC
 // NOTICE handler uses for the equivalent case (src/_locales/en/messages.json
 // mc_irc_notice_*) — never the raw status/body, which used to land straight
@@ -201,7 +210,7 @@ const KICK_LINKS_OFF = /\b(links?|urls?|hyperlinks?)\b/i
 // matches on the response's own message text rather than a fixed status
 // code per condition, and degrades to a clean generic line instead of ever
 // surfacing kick's raw body.
-export function explainKickSendError(status, raw) {
+export function explainKickSendError(status, raw, followMins) {
   let body = null
   try {
     body = JSON.parse(raw)
@@ -209,7 +218,8 @@ export function explainKickSendError(status, raw) {
   const msg = String(body?.message || body?.status?.message || raw || '').toLowerCase()
   const cause = kickRefusalCause(raw)
   if (cause === 'banned') return 'you are banned from this channel'
-  if (cause === 'followers_only') return 'followers-only mode — follow the channel to chat'
+  if (cause === 'followers_only')
+    return kickFollowWords(followMins) || 'followers-only mode — follow the channel to chat'
   if (cause === 'subs_only') return 'subscribers-only — sub to chat here'
   if (cause === 'slow_mode') return 'slow mode — please wait a moment'
   if (status === 429 || /rate.?limit/.test(msg)) return 'kick rate limited — wait a moment'

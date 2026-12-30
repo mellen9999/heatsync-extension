@@ -45,7 +45,7 @@ async function resolveKickChannelId(slug) {
   return null
 }
 
-function _kickSendOnce(channelId, text, reply = null) {
+function _kickSendOnce(channelId, text, reply = null, slug = '') {
   return new Promise((resolve) => {
     let settled = false
     const timer = setTimeout(() => {
@@ -53,7 +53,7 @@ function _kickSendOnce(channelId, text, reply = null) {
       settled = true
       resolve({ ok: false, error: 'timeout' })
     }, KICK_SEND_TIMEOUT_MS)
-    safeSendMessage({ type: 'kick_send_message', channelId, content: text, reply })
+    safeSendMessage({ type: 'kick_send_message', channelId, content: text, reply, slug })
       .then((resp) => {
         if (settled) return
         settled = true
@@ -78,7 +78,7 @@ async function sendKickMessage(kickSlug, text, reply = null, sendId = '', typed 
   let body = text
   for (let attempt = 0; attempt <= KICK_SEND_RETRY_BACKOFF_MS.length; attempt++) {
     try {
-      const resp = await _kickSendOnce(channelId, body, replyRef)
+      const resp = await _kickSendOnce(channelId, body, replyRef, kickSlug)
       if (resp?.ok) {
         if (typeof hsKickSendAck === 'function') hsKickSendAck(kickSlug, resp, sendId, typed)
         if (typeof chatLockKickSent === 'function') chatLockKickSent(kickSlug)

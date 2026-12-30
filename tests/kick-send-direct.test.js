@@ -199,6 +199,59 @@ describe('kick send with a kick tab open: unchanged, the tab does it', () => {
   })
 })
 
+describe('followers-only: the refusal says how long, read once per room', () => {
+  const FOLLOW = '{"message":"This chatroom is in followers-only mode"}'
+  const CHATROOM = 'https://kick.com/api/v2/channels/theburntpeanut/chatroom'
+  const route = (min) => async (url) =>
+    url === CHATROOM
+      ? new Response(JSON.stringify({ followers_mode: { enabled: true, min_duration: min } }), { status: 200 })
+      : new Response(FOLLOW, { status: 403 })
+  const send = (w, slug = 'theburntpeanut') => w.sendKickMessageViaTab(555, 'hi', null, slug)
+
+  test('a known minimum is in the words; the public record is read without a login', async () => {
+    const w = world({ fetchFn: route(6) })
+    const r = await send(w)
+    expect(r.error).toBe('followers-only mode: you need to have followed for 6 minutes')
+    expect(r.lock).toBe('followers_only')
+    const get = w.fetches.find((f) => f.url === CHATROOM)
+    expect(get.init?.credentials).not.toBe('include')
+    expect(get.init?.headers?.Authorization).toBeUndefined()
+  })
+  test('one minute is singular', async () => {
+    expect((await send(world({ fetchFn: route(1) }))).error).toBe(
+      'followers-only mode: you need to have followed for 1 minute',
+    )
+  })
+  test('the second refusal in a room reads nothing new', async () => {
+    const w = world({ fetchFn: route(6) })
+    await send(w)
+    await send(w)
+    expect(w.fetches.filter((f) => f.url === CHATROOM).length).toBe(1)
+  })
+  test('no minimum (0), an unreadable record, or no room name keeps the follow-the-channel words', async () => {
+    const old = 'followers-only mode — follow the channel to chat'
+    expect((await send(world({ fetchFn: route(0) }))).error).toBe(old)
+    const bad = async (url) =>
+      url === CHATROOM ? new Response('nope', { status: 500 }) : new Response(FOLLOW, { status: 403 })
+    expect((await send(world({ fetchFn: bad }))).error).toBe(old)
+    const w = world({ fetchFn: route(6) })
+    expect((await send(w, '')).error).toBe(old)
+    expect(w.fetches.filter((f) => f.url === CHATROOM).length).toBe(0)
+  })
+  test('a send that works, or another refusal, never reads the record', async () => {
+    const ok = world({ fetchFn: reply(200, {}) })
+    await send(ok)
+    const sub = world({ fetchFn: reply(403, '{"message":"Subscribers only chatroom"}') })
+    await send(sub)
+    expect(ok.fetches.length + sub.fetches.length).toBe(2)
+  })
+  test('the tab sends the room name along', () => {
+    expect(readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'kick-send.js'), 'utf8')).toContain(
+      "type: 'kick_send_message', channelId, content: text, reply, slug",
+    )
+  })
+})
+
 describe('one wire, two paths: the page relay shares the helpers', () => {
   const CONTENT = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'content.js'), 'utf8')
   test('the page relay builds its request and answer with the shared helpers, no local copy', () => {

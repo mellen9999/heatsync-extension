@@ -556,7 +556,7 @@ async function kickFetchDirect(req, answer, thrown) {
 // open the send goes straight from here (same request, same answer mapping as
 // the tab: kick-send-wire.js). Shared by the kick_send_message
 // runtime-message handler and the kick:relay_send ws path.
-async function sendKickMessageViaTab(channelId, content, reply = null) {
+async function sendKickMessageViaTab(channelId, content, reply = null, slug = '') {
   if (!channelId || !content) return { ok: false, error: 'missing params' }
   // Kick's send API demands Authorization: Bearer <session_token> (2026-07);
   // the laravel session cookie + XSRF alone 403s. No session_token = logged out —
@@ -571,9 +571,44 @@ async function sendKickMessageViaTab(channelId, content, reply = null) {
     xsrfToken: cookie?.value || '',
     sessionToken: session?.value || '',
   }
-  return relayViaKickTab(message, {
+  const ans = await relayViaKickTab(message, {
     direct: () => kickFetchDirect(kickSendRequest(message), kickSendAnswer, kickSendThrown),
   })
+  // followers-only: say how long the room asks to have followed, when kick's record names it
+  if (ans && ans.ok === false && ans.lock === 'followers_only') {
+    const words = kickFollowWords(await kickFollowMins(slug))
+    if (words) return { ...ans, error: words }
+  }
+  return ans
+}
+
+// A room's followers-only minimum (minutes) from kick's public chatroom record, no login. Read only when kick has
+// just refused a line for followers-only, once per room and kept two minutes (a mod can change it). 0 = none known.
+const kickFollowMinsCache = new Map()
+const KICK_FOLLOW_MINS_KEEP_MS = 120000
+async function kickFollowMins(slug) {
+  slug = String(slug || '').toLowerCase()
+  if (!/^[a-z0-9_-]{1,64}$/.test(slug)) return 0
+  const hit = kickFollowMinsCache.get(slug)
+  if (hit && Date.now() - hit.at < KICK_FOLLOW_MINS_KEEP_MS) return hit.mins
+  try {
+    const r = await fetch(`https://kick.com/api/v2/channels/${slug}/chatroom`, {
+      headers: { accept: 'application/json' },
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!r.ok) {
+      r.body?.cancel?.()
+      return 0
+    }
+    const m = (await r.json().catch(() => null))?.followers_mode
+    const mins =
+      m?.enabled === true && Number.isFinite(m.min_duration) && m.min_duration > 0 ? Math.floor(m.min_duration) : 0
+    if (kickFollowMinsCache.size >= 100) kickFollowMinsCache.delete(kickFollowMinsCache.keys().next().value)
+    kickFollowMinsCache.set(slug, { mins, at: Date.now() })
+    return mins
+  } catch {
+    return 0
+  }
 }
 
 // Kick chat modes — PUT /api/v1/chatrooms/<chatroomId>. Route discovered

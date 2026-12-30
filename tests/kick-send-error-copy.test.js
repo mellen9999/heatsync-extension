@@ -15,9 +15,9 @@ import { join } from 'node:path'
 // the one wire file both the page relay and the service worker carry (build.js)
 const WIRE = readFileSync(join(import.meta.dir, '..', 'src', 'lib', 'kick-send-wire.js'), 'utf8')
 
-const { explainKickSendError, kickSendErrorCode } = new Function(
+const { explainKickSendError, kickSendErrorCode, kickFollowWords } = new Function(
   `${WIRE.replace(/^export\s+/gm, '')}
-   return { explainKickSendError, kickSendErrorCode }`,
+   return { explainKickSendError, kickSendErrorCode, kickFollowWords }`,
 )()
 
 describe('explainKickSendError', () => {
@@ -35,6 +35,26 @@ describe('explainKickSendError', () => {
     expect(explainKickSendError(403, '{"message":"This chatroom is in followers-only mode"}')).toBe(
       'followers-only mode — follow the channel to chat',
     )
+  })
+  test('followers-only with a known minimum says how long, with the real number', () => {
+    const raw = '{"message":"This chatroom is in followers-only mode"}'
+    expect(explainKickSendError(403, raw, 6)).toBe('followers-only mode: you need to have followed for 6 minutes')
+    expect(explainKickSendError(403, raw, 1)).toBe('followers-only mode: you need to have followed for 1 minute')
+    expect(explainKickSendError(403, raw, 1440)).toBe('followers-only mode: you need to have followed for 1440 minutes')
+  })
+  test('followers-only with no known minimum keeps the follow-the-channel words', () => {
+    const raw = '{"message":"This chatroom is in followers-only mode"}'
+    for (const m of [0, -1, undefined, null, NaN, 'six'])
+      expect(explainKickSendError(403, raw, m)).toBe('followers-only mode — follow the channel to chat')
+  })
+  test('a minimum changes no other refusal', () => {
+    expect(explainKickSendError(403, '{"message":"Subscribers only chatroom"}', 6)).toBe(
+      'subscribers-only — sub to chat here',
+    )
+  })
+  test('kickFollowWords: null with no minimum', () => {
+    expect(kickFollowWords(0)).toBeNull()
+    expect(kickFollowWords(6)).toBe('followers-only mode: you need to have followed for 6 minutes')
   })
   test('subscribers-only → same copy as twitch mc_irc_notice_subsonly', () => {
     expect(explainKickSendError(403, '{"message":"Subscribers only chatroom"}')).toBe(

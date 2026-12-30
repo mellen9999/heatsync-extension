@@ -1564,7 +1564,7 @@ async function handleMessage(message, sender, sendResponse) {
     // Route Kick chat send through a kick.com tab (same-origin cookies)
     ;(async () => {
       try {
-        sendResponse(await sendKickMessageViaTab(message.channelId, message.content, message.reply))
+        sendResponse(await sendKickMessageViaTab(message.channelId, message.content, message.reply, message.slug))
       } catch (e) {
         log('kick_send_message error:', e.message)
         sendResponse({ ok: false, error: e.message })

@@ -51,6 +51,8 @@ const saved = {}
 const GLOBALS = [
   'platformMark',
   'platformMarksHtml',
+  'ytMarkRef',
+  'currentTab',
   'platformBadgesEnabled',
   'hostPlatform',
   'safeSendMessage',
@@ -69,6 +71,8 @@ export async function setupDevices() {
   for (const k of GLOBALS) saved[k] = globalThis[k]
   globalThis.platformMark = platformMark
   globalThis.platformMarksHtml = platformMarksHtml
+  globalThis.ytMarkRef = () => null
+  globalThis.currentTab = 't1'
   globalThis.platformBadgesEnabled = true
   globalThis.hostPlatform = 'twitch'
   // the tracker's own lookup, of whichever device is under test (hs-origins.js reads it as a bundle global)

@@ -54,9 +54,9 @@ export function platformMark(platform) {
 /**
  * The mark's inside: the platform's logo (twitch, kick, youtube) between its hidden text tag, or the letters `[T]` /
  * `[H]` / `[?]` where no logo is drawn (youtube with no video or channel id to link to). `num` is a leg's number,
- * `title` the hover, `ref` the line's youtube ids.
+ * `title` the hover, `ref` what the line can link to (platform-logos.js youtubeHref).
  * @param {any} mk
- * @param {{num?: string, title?: string, ref?: {videoId?: unknown}|null}} [o]
+ * @param {{num?: string, title?: string, ref?: import('./platform-logos.js').YtRef|null}} [o]
  */
 export function platformMarkInner(mk, { num = '', title = '', ref = null } = {}) {
   if (!mk.logo || !canDrawLogo(mk.key, ref)) return escapeHtml(`[${mk.letter}${num}]`)
@@ -87,10 +87,10 @@ const LETTER_STYLE = 'font-size:13px;margin-right:3px;font-weight:700;vertical-a
 // OWN platform's mark is hidden (documented rule, same for every platform).
 // `leg` is the channel's number in a tab that reads two or more channels of this platform ([T2]); it always shows,
 // whatever the platform-badges setting says (the number is what tells the channels apart), and `title` is its hover text.
-// `ref` ({videoId}) is the youtube line's id: its logo is a link, drawn only with a valid one, else the letter.
+// `ref` is what the youtube line can link to ({videoId, channelId, handle}): its logo is that link, drawn only with a valid one, else the letter.
 /**
  * @param {string} platform
- * @param {{enabled?: boolean, host?: string, leg?: string, title?: string, ref?: {videoId?: unknown}|null}} [o]
+ * @param {{enabled?: boolean, host?: string, leg?: string, title?: string, ref?: import('./platform-logos.js').YtRef|null}} [o]
  */
 export function platformMarkHtml(platform, { enabled = true, host = '', leg = '', title = '', ref = null } = {}) {
   const mk = platformMark(platform)
@@ -109,7 +109,7 @@ export function platformMarkHtml(platform, { enabled = true, host = '', leg = ''
  * is the list of platforms (hs-origins.js hsRowMarks); an empty list draws nothing. The `leg` number only goes on a
  * single mark.
  * @param {string[]} keys
- * @param {{enabled?: boolean, host?: string, leg?: string, title?: string, ref?: {videoId?: unknown}|null}} [o]
+ * @param {{enabled?: boolean, host?: string, leg?: string, title?: string, ref?: import('./platform-logos.js').YtRef|null}} [o]
  */
 export function platformMarksHtml(keys, { enabled = true, host = '', leg = '', title = '', ref = null } = {}) {
   const one = keys.length === 1

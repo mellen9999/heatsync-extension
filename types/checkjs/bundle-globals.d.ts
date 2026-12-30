@@ -164,6 +164,7 @@ declare const UNDERLAY_NAME_MIN_LUM: typeof import('../../src/lib/paint-core.js'
 declare const UndoManager: typeof import('../../src/lib/undo-manager.js').UndoManager
 declare const VECTOR_SIZES: typeof import('../../src/lib/font-grid.js').VECTOR_SIZES
 declare const WD_PAIR_URL: typeof import('../../src/lib/whisper-direct.js').WD_PAIR_URL
+declare const YtRef: typeof import('../../src/lib/platform-logos.js').YtRef
 declare const _applyHsGlyphMasksForTests: typeof import('../../src/multichat/paints.js')._applyHsGlyphMasksForTests
 declare const _buildChannelEmoteCache: typeof import('../../src/multichat/emotes.js')._buildChannelEmoteCache
 declare const _flushHsPaintBatchForTests: typeof import('../../src/multichat/paints.js')._flushHsPaintBatchForTests

@@ -37,7 +37,7 @@ function ytNotLiveRow(msgsEl, tabId, words, before = null) {
   el.dataset.hsYtState = 'not-live'
   el.dataset.hsYtStatusTab = String(tabId)
   el.style.color = 'var(--hs-dim)'
-  el.innerHTML = `${noticeStampHtml(ytLegSince.get(tabId) || Date.now(), tabId)}${platformMarkHtml('youtube', { enabled: platformBadgesEnabled, host: hostPlatform })}${escapeHtml(words)}`
+  el.innerHTML = `${noticeStampHtml(ytLegSince.get(tabId) || Date.now(), tabId)}${platformMarkHtml('youtube', { enabled: platformBadgesEnabled, host: hostPlatform, ref: ytMarkRef(null, tabId, { channelFirst: true }) })}${escapeHtml(words)}`
   msgsEl.insertBefore(el, before)
   return el
 }

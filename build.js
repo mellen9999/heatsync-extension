@@ -892,6 +892,7 @@ const MULTICHAT_MODULES = [
   'send-targets.js',
   'tab-legs.js',
   'yt-leg-status.js',
+  'yt-mark-ref.js',
   'send-strip.js',
   'edit-legs.js',
   'leg-unlinked.js',

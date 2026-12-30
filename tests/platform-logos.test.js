@@ -2,7 +2,7 @@
  * The platform logos (src/lib/platform-logos.js): twitch's glitch, the K of kick's wordmark and youtube's official
  * 18px icon, as the bundled files in chrome/logos (the site's own, public/img/platform). The art is the platforms':
  * the files are pinned by sha256, nothing recolours or crops them, the widths are their own shape at the badge
- * height, and youtube's icon is a link drawn only with a valid id (its rule), the letter [Y] otherwise.
+ * height, and youtube's icon is a link drawn only with a valid video or channel id (its rule), the letter [Y] otherwise.
  */
 import { describe, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
@@ -60,7 +60,9 @@ describe('the logo files', () => {
 describe('youtube link rule', () => {
   test('only a valid video id makes a link; nothing else is ever put in the address', () => {
     expect(youtubeHref({ videoId: VIDEO })).toBe(`https://www.youtube.com/watch?v=${VIDEO}`)
-    expect(youtubeHref({ channelId: `UC${'a'.repeat(22)}` })).toBe('') // a row carries no channel id to fall back to
+    expect(youtubeHref({ channelId: `UC${'a'.repeat(22)}` })).toBe(
+      `https://www.youtube.com/channel/UC${'a'.repeat(22)}`,
+    ) // no video: the channel page
     for (const bad of ['', 'short', `${VIDEO}x`, '@handle', 'a b c d e f g', '"><script>', null, 5])
       expect(youtubeHref({ videoId: bad })).toBe('')
     expect(youtubeHref(null)).toBe('')

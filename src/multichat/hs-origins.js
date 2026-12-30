@@ -339,7 +339,11 @@ function hsOriginRepaint() {
     )
     const want = keys.map((k) => platformMark(k).label)
     if (drawn.length && drawn.join() !== want.join())
-      hsMarksSet(div, keys, { enabled: platformBadgesEnabled, host: hostPlatform, ref: { videoId: m.videoId } })
+      hsMarksSet(div, keys, {
+        enabled: platformBadgesEnabled,
+        host: hostPlatform,
+        ref: keys.includes('youtube') ? ytMarkRef(m, currentTab) : null,
+      })
     if (m.hsSendId) {
       if (sends.has(m.hsSendId)) twice = true
       sends.add(m.hsSendId)

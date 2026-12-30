@@ -24,8 +24,18 @@ const ytNotLiveRow = new Function(
   'hostPlatform',
   'noticeStampHtml',
   'ytLegSince',
+  'ytMarkRef',
   `${LEG.slice(at, LEG.indexOf('\n}\n', at) + 3)}; return ytNotLiveRow`,
-)(doc, escapeHtml, platformMarkHtml, true, 'twitch', () => '', new Map())
+)(
+  doc,
+  escapeHtml,
+  platformMarkHtml,
+  true,
+  'twitch',
+  () => '',
+  new Map(),
+  () => null,
+)
 
 test("the copy is the desktop app's words, lowercase", () => {
   expect(EN.mc_social_yt_not_live.message).toBe('youtube: not live right now')
@@ -92,6 +102,7 @@ function rig(urls, status) {
     'ytLegSince',
     'ytNotLiveAt',
     'ytSlotUrl',
+    'ytMarkRef',
     `const YT_NOT_LIVE_ROW = '.hs-mc-empty[data-hs-yt-state="not-live"]'; ${grab('ytLineKeyFrom')}${grab('ytNotLiveNote')}${grab('ytNotLiveBefore')}${grab('ytNotLiveRow')}${grab('ytNotLiveShow')}; return { ytNotLiveShow, ytNotLiveNote }`,
   )(
     doc,
@@ -107,6 +118,7 @@ function rig(urls, status) {
     since,
     ytNotLiveAt,
     ytSlotUrl,
+    () => null,
   )
   return Object.assign(fn, { ytNotLiveAt, since })
 }

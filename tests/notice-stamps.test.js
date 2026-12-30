@@ -64,6 +64,7 @@ describe('the youtube status rows', () => {
       platformBadgesEnabled: true,
       hostPlatform: 'twitch',
       noticeStampHtml: h.noticeStampHtml,
+      ytMarkRef: () => null,
     }
     return new Function(
       'scope',

@@ -97,10 +97,12 @@ function buildMessageDiv(m, tabId) {
     const evtPlat = streamEventPlatform(m.platform)
     // [T]/[K]/[Y] platform badge on every went-live / switch / offline row — the same
     // span and gate as regular chat rows (platformMarkHtml).
-    // a row two or more platforms told wears a mark each, [T][K] (join-row.js)
+    // a row two or more platforms told wears a mark each, [T][K] (join-row.js); a youtube mark links (yt-mark-ref.js)
+    const evtRef =
+      m.platform === 'youtube' || m.also?.some((p) => streamEventPlatform(p) === 'youtube') ? ytMarkRef(m, tabId) : null
     const platBadge = m.also?.length
-      ? joinedMarksHtml(m.platform || 'twitch', m.also, hostPlatform)
-      : platformMarkHtml(m.platform || 'twitch', { enabled: platformBadgesEnabled, host: hostPlatform })
+      ? joinedMarksHtml(m.platform || 'twitch', m.also, hostPlatform, evtRef)
+      : platformMarkHtml(m.platform || 'twitch', { enabled: platformBadgesEnabled, host: hostPlatform, ref: evtRef })
     // For redeems, the actor is the redeemer (m.actor). For other events the channel is the actor.
     const ch = m.actor || m.channel || ''
     const chLc = ch.toLowerCase()
@@ -396,6 +398,7 @@ function buildMessageDiv(m, tabId) {
     const platBadge = platformMarkHtml(m.momentPlatform || 'twitch', {
       enabled: platformBadgesEnabled,
       host: hostPlatform,
+      ref: m.momentPlatform === 'youtube' ? ytMarkRef(m, tabId) : null,
     })
     // no permalink (the site's row has none either): the row itself opens that chat
     div.innerHTML = `${tsSpan}${platBadge}\u{1F30B} ${escapeHtml(m.text || '')}`
@@ -696,8 +699,8 @@ function buildMessageDiv(m, tabId) {
   // the tag: the chat the line is in, or [H] for one send on 2+ chats / a heatsync-only line (hs-origins.js)
   hsOriginStamp(m)
   const markPlats = hsRowMarks(m)
-  // a youtube logo links to the line's own video (platform-logos.js): drawn only with a valid id, else the letter
-  const markRef = { videoId: m.videoId }
+  // a youtube logo links to the line's own video, else the tab's live one, else the channel's page (yt-mark-ref.js)
+  const markRef = markPlats.includes('youtube') ? ytMarkRef(m, tabId) : null
   const plat = mark.cls
   // after the chatterino badge, before the name: sub flair, sub badge, heat bar. twitch rows; kick and youtube rows wear
   // the sub badge only. your own line on any chat (the first echo of a multi-chat send is the one kept, often the kick or youtube copy)

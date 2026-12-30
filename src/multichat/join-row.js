@@ -22,10 +22,12 @@ function joinedPlatforms(first, also) {
   return JOIN_ORDER.filter((p) => set.has(p))
 }
 
-// the marks of a row two or more platforms told: [T][K], on any tab (a lone platform's row keeps its setting)
-function joinedMarksHtml(first, also, host) {
+// the marks of a row two or more platforms told: [T][K], on any tab (a lone platform's row keeps its setting); `ref` is
+// what a youtube mark can link to (yt-mark-ref.js)
+/** @param {any} [ref] */
+function joinedMarksHtml(first, also, host, ref = null) {
   return joinedPlatforms(first, also)
-    .map((p) => platformMarkHtml(p, { enabled: true, host }))
+    .map((p) => platformMarkHtml(p, { enabled: true, host, ref }))
     .join('')
 }
 

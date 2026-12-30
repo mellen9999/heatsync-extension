@@ -6,13 +6,17 @@
  * stretched). The same sizes as the site (docs/planning/platform-logo-badges.md there): every logo the full badge
  * height, its own width, the leftmost badge, the badges' own 2px after it, nothing before it.
  *
- * Youtube's rules say its icon must link to youtube content, so it is drawn only where a video or channel id that
- * passes its shape is known (the link is built from nothing else); with none the row keeps the letter [Y].
+ * Youtube's rules say its icon must link to youtube content, and a channel page is youtube content. So the link is
+ * the line's own video when known, else the tab's live video, else the channel's page (its UC id, else its @handle);
+ * each id is checked by its shape and the link is built from nothing else. Only a line with no video AND no channel
+ * keeps the letter [Y].
  *
  * The files are bundled and served from the extension itself (web_accessible_resources): no third party, no
  * svg markup in script.
  */
 import { escapeHtml } from './utils.js'
+
+/** @typedef {{videoId?: unknown, channelId?: unknown, handle?: unknown}} YtRef what a youtube mark can link to */
 
 /** the mark's height in css px: the badge height. Change it here and nowhere else. */
 export const LOGO_PX = 18
@@ -25,19 +29,26 @@ export const PLATFORM_LOGOS = {
 }
 
 const YT_VIDEO = /^[\w-]{11}$/
+const YT_CHANNEL = /^UC[\w-]{22}$/
+const YT_HANDLE = /^[\w.-]{3,30}$/
 
 /** the platforms that have a logo; any other mark (heatsync, unknown) is not drawn as one */
 export const hasPlatformLogo = (key) => Object.hasOwn(PLATFORM_LOGOS, key)
 
 /**
- * Where a youtube mark links: the line's own video, '' (no link, so no icon) when it has none that passes its shape.
- * Built only from that id, never from a raw string. (The site also falls back to the tab's channel page; a row here
- * carries no channel id, so there is nothing to fall back to.)
- * @param {{videoId?: unknown}|null|undefined} ref
+ * Where a youtube mark links, first that passes its shape: the video (`videoId`), else the channel's page by its UC id
+ * (`channelId`), else by its handle (`handle`, at sign or not). '' (no link, so no icon) when none does. Built
+ * only from those ids, never from a raw string; the callers fill the ref in that order of trust (a line's own video,
+ * the tab's live video, the tab's channel: multichat/yt-mark-ref.js).
+ * @param {YtRef|null|undefined} ref
  */
 export function youtubeHref(ref) {
   const v = ref?.videoId
-  return typeof v === 'string' && YT_VIDEO.test(v) ? `https://www.youtube.com/watch?v=${v}` : ''
+  if (typeof v === 'string' && YT_VIDEO.test(v)) return `https://www.youtube.com/watch?v=${v}`
+  const c = ref?.channelId
+  if (typeof c === 'string' && YT_CHANNEL.test(c)) return `https://www.youtube.com/channel/${c}`
+  const h = typeof ref?.handle === 'string' ? ref.handle.replace(/^@/, '') : ''
+  return YT_HANDLE.test(h) ? `https://www.youtube.com/@${h}` : ''
 }
 
 /** the bundled file's address: the extension's own, a plain relative path where there is no extension (tests) */
@@ -53,7 +64,7 @@ export const canDrawLogo = (key, ref) => hasPlatformLogo(key) && (key !== 'youtu
  * The logo as markup: an `<img>` of the platform's file at the badge height and its own width, empty alt (the text
  * tag beside it says the name), the name as hover. Youtube's is wrapped in the link its rules ask for.
  * @param {string} key twitch | kick | youtube
- * @param {{title?: string, ref?: {videoId?: unknown}|null}} [o]
+ * @param {{title?: string, ref?: YtRef|null}} [o]
  */
 export function platformLogoHtml(key, { title = '', ref = null } = {}) {
   const l = PLATFORM_LOGOS[key]

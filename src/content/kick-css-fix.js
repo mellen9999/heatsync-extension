@@ -473,7 +473,9 @@
     done.add(link)
     try {
       const css = await api.runtime.sendMessage({ type: 'kick_css_text', url: link.href })
-      const runs = typeof css === 'string' ? plan(css) : []
+      // no text (the worker's fetch failed, or it had no answer): kick's own sheet stays on, nothing is switched off
+      if (typeof css !== 'string' || !css) return
+      const runs = plan(css)
       if (!link.parentNode || runs.map((r) => r.css).join('') === css) return
       for (const run of runs) {
         const style = document.createElement('style')
@@ -488,7 +490,16 @@
           watchBody()
         }
       }
+      // `link.disabled = true` does not switch off a sheet that is already in force: one that loaded before the worker
+      // answered (kick's are cached, so it usually has) stays on, and so does one still loading, which comes on when it
+      // arrives. Left on, either asks every row drawn about the rules we cut (one load in three, measured 12-30: 500k
+      // elements re-styled in 5s instead of 20k). So the sheet itself is switched off, now or when it lands.
       link.disabled = true
+      const off = () => {
+        if (link.sheet) link.sheet.disabled = true
+      }
+      if (link.sheet) off()
+      else link.addEventListener('load', off, { once: true })
     } catch {
       // kick's own sheet stays on
     }

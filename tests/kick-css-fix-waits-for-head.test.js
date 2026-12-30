@@ -17,7 +17,7 @@ const HEAVY = '.x:is(:where(.group\\/card):has(:focus) *){display:none}'
 let win
 afterEach(() => win?.close?.())
 
-function start({ withoutHtml = false } = {}) {
+function start({ withoutHtml = false, answer = () => HEAVY } = {}) {
   win = new Window({ url: 'https://kick.com/zq7' })
   const document = win.document
   document.documentElement.remove?.()
@@ -37,7 +37,7 @@ function start({ withoutHtml = false } = {}) {
     runtime: {
       sendMessage: async (m) => {
         asked.push(m.url)
-        return HEAVY
+        return answer()
       },
     },
   }
@@ -122,4 +122,56 @@ test('even when <html> itself is not there yet', async () => {
   await tick(30)
   expect(asked).toEqual([link.href])
   for (const s of seen) expect(s.opts.subtree, 'a subtree watch').toBeFalsy()
+})
+
+// the worker's fetch of a sheet can fail (null), and a send to a worker that has nothing to say comes back undefined or throws:
+// whichever it is, kick keeps its own sheet. A switched-off link with no copy beside it is a page with a sheet missing.
+for (const [name, answer] of [
+  ['null', () => null],
+  ['nothing', () => undefined],
+  ['an empty sheet', () => ''],
+  ['a throw', () => Promise.reject(new Error('worker gone'))],
+]) {
+  test(`a worker that answers ${name} leaves kick's own sheet on`, async () => {
+    const { document } = start({ answer })
+    const head = document.createElement('head')
+    document.documentElement.appendChild(head)
+    await tick()
+    const link = sheet(document)
+    head.appendChild(link)
+    await tick(30)
+    expect(link.disabled).toBeFalsy()
+    expect(head.querySelector('style')).toBeNull()
+  })
+}
+
+// the worker answers after kick's sheet has loaded (a cached sheet usually has): `disabled` on the link alone leaves that sheet
+// in force, so the loaded sheet is switched off too
+test('a sheet that loaded before the worker answered is switched off, not just its link', async () => {
+  const { document } = start()
+  const head = document.createElement('head')
+  document.documentElement.appendChild(head)
+  await tick()
+  const link = sheet(document)
+  const loaded = { disabled: false }
+  Object.defineProperty(link, 'sheet', { value: loaded })
+  head.appendChild(link)
+  await tick(30)
+  expect(link.disabled).toBe(true)
+  expect(loaded.disabled).toBe(true)
+})
+
+test('a sheet still loading when the worker answered is switched off when it lands', async () => {
+  const { document } = start()
+  const head = document.createElement('head')
+  document.documentElement.appendChild(head)
+  await tick()
+  const link = sheet(document)
+  head.appendChild(link)
+  await tick(30)
+  expect(link.disabled).toBe(true)
+  const landed = { disabled: false }
+  Object.defineProperty(link, 'sheet', { value: landed })
+  link.dispatchEvent(new win.Event('load'))
+  expect(landed.disabled).toBe(true)
 })

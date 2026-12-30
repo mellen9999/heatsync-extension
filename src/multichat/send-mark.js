@@ -92,8 +92,8 @@ function sendOwedLegs(entry) {
 
 /**
  * Put the mark in the chat of the room the line went to. Twitch rooms through the irc client,
- * kick through its buffer; a youtube-only send has no room buffer to put a row in, so it keeps
- * the toast alone.
+ * kick through its buffer; a youtube-only send has no room of either, so its row goes in the youtube
+ * feed of the tab it was typed in (the buffer the tab draws from, so a repaint keeps it).
  * @param {{ synthId: string, text: string, channel: string, platforms?: Iterable<string>, markId?: string }} entry
  * @param {string} reason
  * @returns {string} the row's id ('' when no room could take it)
@@ -135,6 +135,14 @@ function injectSendMark(entry, reason) {
       kickChat.emit('message', { ...m, platform: 'kick' })
       return id
     }
+    // a line owed only to youtube: the tab's youtube feed (an extra leg's own feed when the send named one)
+    if (owed.includes('yt') && typeof commitPacedYtMsg === 'function') {
+      const leg = entry.legs?.find((l) => l.platform === 'yt')?.id
+      const key = leg && leg !== 'youtube' ? leg : String(entry.channel)
+      commitPacedYtMsg(key, { ...m, user: '', platform: 'youtube', channel: 'youtube' })
+      entry.markYtFeed = key
+      return id
+    }
   } catch (_) {}
   return ''
 }
@@ -154,6 +162,8 @@ function retireSendMark(entry) {
     const kb = typeof kickChat !== 'undefined' ? kickChat?.channels?.get(ch) : null
     const krow = kb?.getAll?.().find((m) => m.id === id)
     if (krow) krow.resolved = true
+    const yrow = entry.markYtFeed ? channelYtMessages?.get(entry.markYtFeed)?.find((m) => m.id === id) : null
+    if (yrow) yrow.resolved = true
     const safe = CSS.escape ? CSS.escape(id) : id.replace(/"/g, '\\"')
     const el = document.querySelector(`.hs-mc-msg[data-msg-id="${safe}"]`)
     if (el) removeRow(el)

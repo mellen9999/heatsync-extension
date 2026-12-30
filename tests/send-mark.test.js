@@ -21,6 +21,8 @@ let kickBuf
 let api
 let pending
 let retried
+let ytBuf
+let ytCommitted
 
 beforeEach(() => {
   win = new Window()
@@ -28,6 +30,8 @@ beforeEach(() => {
   removed = []
   pending = new Map()
   retried = []
+  ytBuf = new Map()
+  ytCommitted = []
   const store = []
   irc = {
     channels: new Map([['chan', {}]]),
@@ -49,6 +53,8 @@ beforeEach(() => {
     'removeRow',
     'pendingSends',
     'retryPendingSend',
+    'commitPacedYtMsg',
+    'channelYtMessages',
     `${MARK}\nreturn { sendMarkKind, sendFailWhy, injectSendMark, retireSendMark, sendMarkMenu }`,
   )(
     t,
@@ -59,6 +65,12 @@ beforeEach(() => {
     (el) => removed.push(el),
     pending,
     (id) => retried.push(id),
+    (key, m) => {
+      ytCommitted.push([key, m])
+      if (!ytBuf.has(key)) ytBuf.set(key, [])
+      ytBuf.get(key).push(m)
+    },
+    ytBuf,
   )
 })
 
@@ -111,6 +123,42 @@ describe('which mark', () => {
     expect(api.sendFailWhy('yt_auth_required')).toBe('log into youtube to send')
     // the same code from any other leg is not a youtube sign-in
     expect(api.sendFailWhy('auth_required')).not.toBe('log into youtube to send')
+  })
+
+  test('a youtube-only send that failed leaves its red row in the youtube tab, which has no twitch or kick room', () => {
+    const e = entry({ channel: 'yt_tab1', platforms: ['yt'] })
+    const id = api.injectSendMark(e, 'yt_not_linked')
+    expect(id).toBe('hs-synth-send-refused-s1')
+    expect(heard).toEqual([])
+    expect(ytCommitted.length).toBe(1)
+    const [key, m] = ytCommitted[0]
+    expect(key).toBe('yt_tab1')
+    expect(m.sendMark).toBe('refused')
+    expect(m.noticeType).toBe('hs_send_refused')
+    expect(m.platform).toBe('youtube')
+    expect(m.user).toBe('')
+    expect(m.text).toBe('✗ link youtube at heatsync.org to send here without its tab: "hello there"')
+  })
+
+  test('the same refusal twice is two red rows, never one told once and then nothing', () => {
+    api.injectSendMark(entry({ synthId: 'a', channel: 'yt_tab1', platforms: ['yt'] }), 'yt_not_linked')
+    api.injectSendMark(entry({ synthId: 'b', channel: 'yt_tab1', platforms: ['yt'] }), 'yt_not_linked')
+    expect(ytBuf.get('yt_tab1').map((m) => m.id)).toEqual(['hs-synth-send-refused-a', 'hs-synth-send-refused-b'])
+  })
+
+  test("a youtube leg of a tab with extra legs goes to that leg's own feed", () => {
+    api.injectSendMark(
+      entry({ channel: 'yt_tab1', platforms: ['yt'], legs: [{ id: 'yt_tab1~y2', platform: 'yt', channel: '@other' }] }),
+      'yt_rate_limited',
+    )
+    expect(ytCommitted[0][0]).toBe('yt_tab1~y2')
+  })
+
+  test('a late echo or a retry retires the youtube row too', () => {
+    const e = entry({ channel: 'yt_tab1', platforms: ['yt'] })
+    e.markId = api.injectSendMark(e, 'yt_not_linked')
+    api.retireSendMark(e)
+    expect(ytBuf.get('yt_tab1')[0].resolved).toBe(true)
   })
 
   test('the row for a refused youtube send names the reason and keeps what you typed', () => {

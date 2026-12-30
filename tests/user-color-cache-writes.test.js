@@ -81,3 +81,16 @@ describe('the specs that diff storage list the key the extension writes', () => 
     })
   }
 })
+
+describe('the upgrade spec treats the dropped old key as one planned migration', () => {
+  const spec = readFileSync(join(ROOT, 'scripts', 'e2e', 's26-upgrade.ts'), 'utf8')
+  test('a named move, not a volatile entry: only the old key, only when it is gone', () => {
+    expect(spec).toContain('function colourCacheDropped')
+    expect(spec).toContain("k === 'hs_user_color_cache'")
+    expect(spec).toContain('colourCacheDropped(k, a, b)')
+  })
+  test('the product still removes that key and nothing reads it', () => {
+    expect(SRC).toContain("storage.local.remove('hs_user_color_cache')")
+    expect(SRC.match(/hs_user_color_cache(?!2)/g)?.length).toBe(1)
+  })
+})

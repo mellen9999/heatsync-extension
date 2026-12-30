@@ -156,6 +156,16 @@ function kickRingMoved(k: string, v: any, a: Snap, b: Snap) {
   )
 }
 
+/**
+ * MIGRATION: the first boot of a build that keeps name colours in hs_user_color_cache2 removes the old
+ * hs_user_color_cache, once (multichat/input.js). The old cache held twitch's own palette colour for names
+ * with none of their own, which no other heatsync chat shows; the new one keeps only a colour somebody
+ * really set, and refills as names are seen. Only that: the old key gone, from a build that never had the new one.
+ */
+function colourCacheDropped(k: string, a: Snap, b: Snap) {
+  return k === 'hs_user_color_cache' && !(k in b.local) && !('hs_user_color_cache2' in a.local)
+}
+
 /** keys of `a` that are gone from `b` or hold another value, minus the volatile ones */
 function lost(a: Snap, b: Snap) {
   const out: { key: string; before: string; after: string }[] = []
@@ -165,6 +175,7 @@ function lost(a: Snap, b: Snap) {
       if (`${area}.${k}` in VOLATILE || `${area}.${k}` === 'local.hs_errors') continue
       if (KEEPS[`${area}.${k}`]?.(v, b[area][k])) continue
       if (area === 'local' && kickRingMoved(k, v, a, b)) continue
+      if (area === 'local' && colourCacheDropped(k, a, b)) continue
       if (!(k in b[area])) out.push({ key: `${area}.${k}`, before: show(k, v), after: '(gone)' })
       else if (stable(v) !== stable(b[area][k])) out.push({ key: `${area}.${k}`, before: show(k, v), after: show(k, b[area][k]) })
     }

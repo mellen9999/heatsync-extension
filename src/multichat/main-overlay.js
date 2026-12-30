@@ -346,10 +346,15 @@ document.addEventListener(
 // The browser keeps :hover where the pointer last sat after the window loses focus (and on some
 // systems after the pointer leaves the window), so a tab stayed white beside the active one: two
 // tabs that both read as selected. The panel drops hover then, and takes it back on the next move.
+// Only while the pointer is on the panel: the class change makes the engine re-match every element under the
+// container (about 100ms on a 500-row chat, measured 12-30), and with the pointer elsewhere nothing in the panel is
+// held in :hover, so there is nothing to drop. A pointer that comes back first moves, which turns hover on again.
 let _hoverOff = false
 function hoverOff() {
+  const box = document.getElementById('hs-mc-container')
+  if (_hoverOff || !box?.matches(':hover')) return
   _hoverOff = true
-  document.getElementById('hs-mc-container')?.classList.add('hs-hover-off')
+  box.classList.add('hs-hover-off')
 }
 window.addEventListener('blur', hoverOff, { passive: true, signal: mcSignal })
 document.documentElement.addEventListener('mouseleave', hoverOff, { passive: true, signal: mcSignal })

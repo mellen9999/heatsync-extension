@@ -25,10 +25,35 @@ describe('a tab under a resting pointer is not a second selected tab once the wi
     const start = OVERLAY.indexOf('let _hoverOff = false')
     expect(start).toBeGreaterThan(-1)
     const body = OVERLAY.slice(start, OVERLAY.indexOf('function createTabBar()', start))
-    expect(body).toMatch(/getElementById\('hs-mc-container'\)\?\.classList\.add\('hs-hover-off'\)/)
+    expect(body).toMatch(/box\.classList\.add\('hs-hover-off'\)/)
     expect(body).toMatch(/window\.addEventListener\('blur', hoverOff/)
     expect(body).toMatch(/documentElement\.addEventListener\('mouseleave', hoverOff/)
     expect(body).toMatch(/'pointermove',[\s\S]*if \(!_hoverOff\) return[\s\S]*classList\.remove\('hs-hover-off'\)/)
+  })
+
+  test('the class is only set while the pointer is on the panel: setting it restyles every element under the panel', () => {
+    const start = OVERLAY.indexOf('function hoverOff()')
+    const fn = OVERLAY.slice(start, OVERLAY.indexOf('\n}\n', start))
+    expect(fn).toContain("matches(':hover')")
+    expect(fn.indexOf("matches(':hover')")).toBeLessThan(fn.indexOf('classList.add'))
+    expect(fn.indexOf("matches(':hover')")).toBeLessThan(fn.indexOf('_hoverOff = true'))
+  })
+
+  test('with the pointer off the panel hoverOff touches nothing; on it, the class goes on, once', () => {
+    const start = OVERLAY.indexOf('function hoverOff()')
+    const src = OVERLAY.slice(start, OVERLAY.indexOf('\n}\n', start) + 2)
+    const run = (hovered, already) => {
+      const adds = []
+      const box = { matches: (q) => q === ':hover' && hovered, classList: { add: (c) => adds.push(c) } }
+      const make = new Function('document', `let _hoverOff = ${already}\n${src}\nreturn [hoverOff, () => _hoverOff]`)
+      const [hoverOff, flag] = make({ getElementById: () => box })
+      hoverOff()
+      hoverOff()
+      return { adds, flag: flag() }
+    }
+    expect(run(false, false)).toEqual({ adds: [], flag: false })
+    expect(run(true, false)).toEqual({ adds: ['hs-hover-off'], flag: true })
+    expect(run(true, true)).toEqual({ adds: [], flag: true })
   })
 
   test('every tab hover that changes the look is off while the panel has hs-hover-off', () => {

@@ -18,7 +18,7 @@ import { join } from 'node:path'
 import { launch, liveChannels, liveKickCalmer, liveYtVideo, OUT, panel, rowsFlow, sleep, waitPanel } from '../e2e/lib'
 import { collect, format, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
 import { blankChat, chatIsBlank } from './blank'
-import { costSentence, ELEMENT_LIMIT, measureCost } from './cost'
+import { costSentence, ELEMENT_LIMIT, measureCost, measureHoverToggle, TOGGLE_LIMIT, toggleSentence } from './cost'
 import { plain } from './plain'
 import { sentBy, watchSent } from './sent'
 import { decide, type Outcome, sentence } from './verdict'
@@ -79,6 +79,14 @@ export async function look(env: Awaited<ReturnType<typeof launch>>, host: Host, 
         await p.keyboard.press('Backspace')
       } catch {
         problems.push({ check: 'composer', text: 'composer takes no click' })
+      }
+    }
+    // every host: the panel's hover gate must not re-style the panel when the pointer is elsewhere (see cost.ts)
+    if (mounted) {
+      const hov = await measureHoverToggle(p).catch(() => null)
+      if (hov) {
+        console.log(`${host}: ${hov.elements} elements re-styled by 12 blur/leave/move rounds off the panel (${hov.recalcs} recalcs, limit ${TOGGLE_LIMIT})`)
+        if (hov.elements > TOGGLE_LIMIT) problems.push({ check: 'hover gate', text: toggleSentence(hov) })
       }
     }
     // kick only: drawing 25 rows a second into a 500-row list must not re-style the page (see cost.ts)

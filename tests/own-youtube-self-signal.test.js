@@ -1,7 +1,7 @@
 /**
  * A youtube name is learned as yours only from a row youtube shows as the signed-in account's.
  *
- * The send's confirm watcher takes the first row that loosely says our words, so a stranger's "gg wp"
+ * The send's confirm watcher used to take the first row that loosely says our words, so a stranger's "gg wp"
  * (or the same "gg") landing first used to be read as ours: their name became self and every later line
  * of theirs was stamped with our send id and folded away. Now the name is taken only when the row's
  * author is the one named in the box's own author chip (the signed-in account, in the same chat frame).
@@ -158,18 +158,35 @@ describe('what the confirm watcher says is ours', () => {
     expect(r.ok).toBe(true)
     expect(r.ytSelf).toBe('devownpvp')
   })
-  test('a stranger\'s "gg wp" landing first: delivery still confirmed, nobody learned', async () => {
+  test('a stranger\'s "gg wp" and nothing of ours: not confirmed, never called sent', async () => {
     const r = await confirmWith('gg', [['somebody', 'gg wp']])
+    expect(r).toEqual({ ok: false, error: 'send_not_confirmed' })
+  }, 8000)
+  test('a stranger\'s "hi" or "hiya" is not our "hi" landing', async () => {
+    const r = await confirmWith('hi', [
+      ['somebody', 'hi'],
+      ['other', 'hiya'],
+    ])
+    expect(r).toEqual({ ok: false, error: 'send_not_confirmed' })
+  }, 8000)
+  test('a stranger first, then our own row: confirmed on ours', async () => {
+    const r = await confirmWith('hi', [
+      ['somebody', 'hi'],
+      ['devownpvp', 'hi'],
+    ])
     expect(r.ok).toBe(true)
-    expect(r.ytUsername).toBe('somebody')
-    expect(r.ytSelf).toBeUndefined()
+    expect(r.ytSelf).toBe('devownpvp')
   })
-  test('a stranger posting the identical words before ours: not learned', async () => {
+  test('an emote-only stranger row (no text) never confirms a send', async () => {
+    const r = await confirmWith('hi', [['somebody', '']])
+    expect(r.ok).toBe(false)
+  }, 8000)
+  test('a stranger posting the identical words before ours: only ours is learned', async () => {
     const r = await confirmWith('gg', [
       ['somebody', 'gg'],
       ['devownpvp', 'gg'],
     ])
-    expect(r.ytSelf).toBeUndefined()
+    expect(r.ytSelf).toBe('devownpvp')
   })
   test('no chip on the page (signed out, no input chip): nothing learned', async () => {
     chip = null

@@ -2035,6 +2035,7 @@
             const lead = want.slice(0, Math.min(want.length, 12))
             if (
               want &&
+              txt &&
               (txt === want ||
                 txt.startsWith(want) ||
                 want.startsWith(txt) ||
@@ -2042,6 +2043,10 @@
             ) {
               const authorEl = node.querySelector?.('#author-name')
               const ytUsername = (authorEl?.textContent || '').trim()
+              // the box names the signed-in account: only a row that account wrote is our send landing. A stranger's
+              // "hi" or "Kappa" a second after ours is not proof ours posted (a short line is one anyone says), and
+              // calling it sent loses the line with no mark at all; unconfirmed is a yellow "?" the sender can retry
+              if (selfChip && norm(ytUsername) !== norm(selfChip)) continue
               // the account name is learned only from a row youtube itself shows as the signed-in
               // account's: the author named in the box's own chip, never a row that merely says our words
               seenResolve({ name: ytUsername, own: !!selfChip && norm(ytUsername) === norm(selfChip) })

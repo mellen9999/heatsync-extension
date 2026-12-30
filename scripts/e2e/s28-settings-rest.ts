@@ -72,7 +72,7 @@ const VOLATILE: Record<string, string> = {
   'local.hs_diag_page': "the page's own health note, rewritten with a timestamp on every page (background/08-diag-push.js)",
   'local.hs_health_at': 'timestamp of the last health write (background/01-core.js)',
   'local.hs_tab_seen_v1': 'last-seen time per tab, moves every visit (multichat/main-state.js)',
-  'local.hs_user_color_cache': 'name → colour cache that gains a chatter per row (multichat/input.js)',
+  'local.hs_user_color_cache2': 'name → colour cache that gains a chatter per row (multichat/input.js)',
   'local.hs_ws_debug': 'ring of the last socket connect lines (background/05-ws.js)',
   'local.hs_stream_events': 'the stream notice history, gains a line per event (multichat/main-settings.js STREAM_EVENTS_KEY)',
   'ui.activeTab': 'which tab the panel was on: state, rewritten as the page reopens its tab (registry noReset, section state)',

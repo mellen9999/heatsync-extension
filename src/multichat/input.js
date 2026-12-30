@@ -5281,6 +5281,7 @@ try {
     .then((d) => {
       const obj = d?.hs_user_color_cache2
       if (obj && typeof obj === 'object') {
+        _hsUserColorCacheSaved = JSON.stringify(obj)
         for (const k in obj) _hsUserColorCache.set(k, obj[k])
         while (_hsUserColorCache.size > 5000) _hsUserColorCache.delete(_hsUserColorCache.keys().next().value)
       }
@@ -5289,12 +5290,17 @@ try {
 } catch {}
 
 let _hsUserColorCacheSaveTimer = null
+// what storage holds now: a start that only learns names with no colour has nothing new to keep, so it writes nothing
+let _hsUserColorCacheSaved = '{}'
 function _hsPersistUserColorCache() {
   if (_hsUserColorCacheSaveTimer) return
   _hsUserColorCacheSaveTimer = setTimeout(() => {
     _hsUserColorCacheSaveTimer = null
     const obj = {}
     for (const [k, v] of _hsUserColorCache) if (v) obj[k] = v // skip nulls
+    const json = JSON.stringify(obj)
+    if (json === _hsUserColorCacheSaved) return
+    _hsUserColorCacheSaved = json
     try {
       ;(typeof api !== 'undefined' ? api : chrome).storage.local.set({ hs_user_color_cache2: obj })
     } catch {}

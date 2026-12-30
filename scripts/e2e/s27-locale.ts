@@ -153,6 +153,8 @@ const lookIn = ([roots, viewportRoots, rawSrc, phSrc, exempt, panelSel, cardEn, 
       // other people's words (chat rows, a chatter's logged lines, a name) are not ours to translate or fit
       if (e.closest('.hs-mc-msg') || e.closest('.hs-card-name') || e.closest('.hs-card-log-body')) continue
       if (['SCRIPT', 'STYLE', 'OPTION'].includes(e.tagName)) continue
+      // the letters kept beside a platform's logo for a copied line and a screen reader are 1px and clipped on purpose (platform-logos.js): not a label to fit
+      if (e.classList.contains('hs-plat-hide')) continue
       if (!shown(e)) continue
       // strings: own text nodes, placeholders
       cur = short(e)

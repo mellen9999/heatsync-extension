@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "felfedezés tab"
+  },
+  "mc_kick_follows_copy": {
+    "message": "kick-követéseim másolása"
+  },
+  "mc_kick_follows_copied": {
+    "message": "$COUNT$ kick-követés másolva — illeszd be a desktopba vagy a tui-ba",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "előbb jelentkezz be a kick.com-on"
+  },
+  "mc_kick_follows_none": {
+    "message": "nincs kick-követés"
   }
 }

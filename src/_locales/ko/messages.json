@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "탐색 탭"
+  },
+  "mc_kick_follows_copy": {
+    "message": "내 kick 팔로우 복사"
+  },
+  "mc_kick_follows_copied": {
+    "message": "kick 팔로우 $COUNT$개 복사됨 — desktop 또는 tui에 붙여넣기",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "먼저 kick.com에 로그인하세요"
+  },
+  "mc_kick_follows_none": {
+    "message": "kick 팔로우를 찾지 못했어요"
   }
 }

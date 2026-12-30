@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "keşfet sekmesi"
+  },
+  "mc_kick_follows_copy": {
+    "message": "kick takiplerimi kopyala"
+  },
+  "mc_kick_follows_copied": {
+    "message": "$COUNT$ kick takibi kopyalandı — desktop veya tui'ye yapıştır",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "önce kick.com'a giriş yap"
+  },
+  "mc_kick_follows_none": {
+    "message": "kick takibi bulunamadı"
   }
 }

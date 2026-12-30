@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "löydä-välilehti"
+  },
+  "mc_kick_follows_copy": {
+    "message": "kopioi kick-seurattuni"
+  },
+  "mc_kick_follows_copied": {
+    "message": "kopioitu $COUNT$ kick-seurattua — liitä desktopiin tai tuihin",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "kirjaudu ensin kick.comiin"
+  },
+  "mc_kick_follows_none": {
+    "message": "kick-seurattuja ei löytynyt"
   }
 }

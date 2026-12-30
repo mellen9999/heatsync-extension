@@ -8936,5 +8936,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "discover tab"
+  },
+  "mc_kick_follows_copy": {
+    "message": "copy my kick follows"
+  },
+  "mc_kick_follows_copied": {
+    "message": "copied $COUNT$ kick follows — paste into desktop or tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "sign in on kick.com first"
+  },
+  "mc_kick_follows_none": {
+    "message": "no kick follows found"
   }
 }

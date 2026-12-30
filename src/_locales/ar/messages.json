@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "تبويب اكتشف"
+  },
+  "mc_kick_follows_copy": {
+    "message": "انسخ متابعاتي في kick"
+  },
+  "mc_kick_follows_copied": {
+    "message": "تم نسخ $COUNT$ من متابعات kick — الصقها في تطبيق سطح المكتب أو tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "سجّل الدخول إلى kick.com أولاً"
+  },
+  "mc_kick_follows_none": {
+    "message": "لا توجد متابعات في kick"
   }
 }

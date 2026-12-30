@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "upptäck-flik"
+  },
+  "mc_kick_follows_copy": {
+    "message": "kopiera mina kick-följningar"
+  },
+  "mc_kick_follows_copied": {
+    "message": "kopierade $COUNT$ kick-följningar — klistra in i desktop eller tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "logga in på kick.com först"
+  },
+  "mc_kick_follows_none": {
+    "message": "inga kick-följningar hittades"
   }
 }

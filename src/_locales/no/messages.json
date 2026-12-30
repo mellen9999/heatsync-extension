@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "oppdag-fane"
+  },
+  "mc_kick_follows_copy": {
+    "message": "kopier mine kick-følginger"
+  },
+  "mc_kick_follows_copied": {
+    "message": "kopierte $COUNT$ kick-følginger — lim inn i desktop eller tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "logg inn på kick.com først"
+  },
+  "mc_kick_follows_none": {
+    "message": "fant ingen kick-følginger"
   }
 }

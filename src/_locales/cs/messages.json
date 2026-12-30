@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "tab objevit"
+  },
+  "mc_kick_follows_copy": {
+    "message": "zkopírovat moje sledované na kicku"
+  },
+  "mc_kick_follows_copied": {
+    "message": "zkopírováno $COUNT$ sledovaných na kicku — vlož do desktopu nebo tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "nejdřív se přihlas na kick.com"
+  },
+  "mc_kick_follows_none": {
+    "message": "žádné sledované na kicku"
   }
 }

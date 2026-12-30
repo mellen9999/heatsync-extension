@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "खोजें टैब"
+  },
+  "mc_kick_follows_copy": {
+    "message": "मेरे kick फ़ॉलो कॉपी करें"
+  },
+  "mc_kick_follows_copied": {
+    "message": "$COUNT$ kick फ़ॉलो कॉपी हुए — desktop या tui में पेस्ट करें",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "पहले kick.com पर साइन इन करें"
+  },
+  "mc_kick_follows_none": {
+    "message": "कोई kick फ़ॉलो नहीं मिला"
   }
 }

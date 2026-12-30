@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "לשונית גילוי"
+  },
+  "mc_kick_follows_copy": {
+    "message": "העתק את המעקבים שלי ב-kick"
+  },
+  "mc_kick_follows_copied": {
+    "message": "הועתקו $COUNT$ מעקבי kick — הדבק ב-desktop או ב-tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "התחבר קודם ל-kick.com"
+  },
+  "mc_kick_follows_none": {
+    "message": "לא נמצאו מעקבי kick"
   }
 }

@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "tab temui"
+  },
+  "mc_kick_follows_copy": {
+    "message": "salin ikutan kick saya"
+  },
+  "mc_kick_follows_copied": {
+    "message": "$COUNT$ ikutan kick disalin — tampal dalam desktop atau tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "log masuk kick.com dahulu"
+  },
+  "mc_kick_follows_none": {
+    "message": "tiada ikutan kick ditemui"
   }
 }

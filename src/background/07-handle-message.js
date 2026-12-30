@@ -613,7 +613,8 @@ async function handleMessage(message, sender, sendResponse) {
         const session = await browser.cookies.get({ url: 'https://kick.com', name: 'session_token' })
         const token = session?.value ? decodeURIComponent(session.value) : null
         if (!token) {
-          sendResponse({ channels: [] })
+          // "no kick login in this browser" and "follows nobody" read differently (copy my kick follows)
+          sendResponse({ channels: [], signedOut: true })
           return
         }
         const slugs = await kickFollowedSlugs(token)

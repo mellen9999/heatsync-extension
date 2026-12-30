@@ -164,6 +164,37 @@ function makeAddViewShell(msgsEl, titleText, descText) {
   return wrapper
 }
 
+// "copy my kick follows": kick has no public follow list, so the desktop and terminal apps learn them from the one
+// line this puts on the clipboard (`/kickfollows a b c`, taken on enter there). the names are the picker's own read of
+// this browser's kick login; they go nowhere but the clipboard
+const KICK_SLUG_RE = /^[a-z0-9_-]{1,25}$/
+const KICK_FOLLOWS_LINE_MAX = 2000
+function kickFollowsLine(logins) {
+  const seen = new Set()
+  for (const l of logins) {
+    const s = String(l).toLowerCase()
+    if (KICK_SLUG_RE.test(s)) seen.add(s)
+    if (seen.size >= KICK_FOLLOWS_LINE_MAX) break
+  }
+  return seen.size ? { line: `/kickfollows ${[...seen].join(' ')}`, count: seen.size } : null
+}
+// `known`: the list the picker already read. with none, kick is asked once more (a sign-in made since)
+async function copyMyKickFollows(known) {
+  let logins = known
+  if (!logins.length) {
+    let r = null
+    try {
+      r = await browser.runtime.sendMessage({ type: 'get_kick_followed_channels' })
+    } catch {}
+    if (r?.signedOut) return showToast(t('mc_kick_follows_signin'), 'error')
+    logins = Array.isArray(r?.channels) ? r.channels.map((c) => c.login) : []
+  }
+  const got = kickFollowsLine(logins)
+  if (!got) return showToast(t('mc_kick_follows_none'), 'info')
+  if (!(await window.HS.copyText(got.line))) return showToast(t('common_clipboard_blocked'), 'error')
+  showToast(t('mc_kick_follows_copied', [String(got.count)]), 'info')
+}
+
 /**
  * "import twitch follows" — pick from the channels you already follow on twitch,
  * instead of typing them in one at a time.
@@ -188,6 +219,11 @@ async function renderFollowImportPicker(msgsEl) {
   const manualLink = makeMcLink(t('mc_add_manually'))
   manualLink.addEventListener('click', () => renderAddChannelForm(msgsEl))
   backRow.appendChild(manualLink)
+  // the one place the kick follows are offered as a line to carry to the other apps
+  let kickFollows = []
+  const copyLink = makeMcLink(t('mc_kick_follows_copy'))
+  copyLink.addEventListener('click', () => copyMyKickFollows(kickFollows.map((f) => f.login)))
+  backRow.appendChild(copyLink)
   wrapper.appendChild(backRow)
 
   let resp
@@ -197,7 +233,6 @@ async function renderFollowImportPicker(msgsEl) {
     resp = { error: 'twitch_unavailable' }
   }
   // Kick follows ride along; none (signed out of kick, or kick down) is just an empty list.
-  let kickFollows = []
   try {
     const kr = await browser.runtime.sendMessage({ type: 'get_kick_followed_channels' })
     if (Array.isArray(kr?.channels)) kickFollows = kr.channels

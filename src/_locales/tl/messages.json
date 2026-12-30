@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "tuklasin tab"
+  },
+  "mc_kick_follows_copy": {
+    "message": "kopyahin ang mga sinusundan ko sa kick"
+  },
+  "mc_kick_follows_copied": {
+    "message": "nakopya ang $COUNT$ sinusundan sa kick — i-paste sa desktop o tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "mag-sign in muna sa kick.com"
+  },
+  "mc_kick_follows_none": {
+    "message": "walang nakitang sinusundan sa kick"
   }
 }

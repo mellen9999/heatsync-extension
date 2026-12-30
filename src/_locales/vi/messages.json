@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "tab khám phá"
+  },
+  "mc_kick_follows_copy": {
+    "message": "sao chép các kênh kick tôi theo dõi"
+  },
+  "mc_kick_follows_copied": {
+    "message": "đã sao chép $COUNT$ kênh kick theo dõi — dán vào desktop hoặc tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "đăng nhập kick.com trước"
+  },
+  "mc_kick_follows_none": {
+    "message": "không tìm thấy kênh kick nào đang theo dõi"
   }
 }

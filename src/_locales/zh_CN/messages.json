@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "发现标签页"
+  },
+  "mc_kick_follows_copy": {
+    "message": "复制我的 kick 关注"
+  },
+  "mc_kick_follows_copied": {
+    "message": "已复制 $COUNT$ 个 kick 关注 — 粘贴到 desktop 或 tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "请先登录 kick.com"
+  },
+  "mc_kick_follows_none": {
+    "message": "没有找到 kick 关注"
   }
 }

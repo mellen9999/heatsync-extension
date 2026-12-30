@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "pestaña descubrir"
+  },
+  "mc_kick_follows_copy": {
+    "message": "copiar mis seguidos de kick"
+  },
+  "mc_kick_follows_copied": {
+    "message": "$COUNT$ seguidos de kick copiados — pégalos en desktop o tui",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "inicia sesión en kick.com primero"
+  },
+  "mc_kick_follows_none": {
+    "message": "no se encontraron seguidos de kick"
   }
 }

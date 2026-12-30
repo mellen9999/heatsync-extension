@@ -8904,5 +8904,23 @@
   },
   "mc_settings_tab_row_discover": {
     "message": "探すタブ"
+  },
+  "mc_kick_follows_copy": {
+    "message": "kickのフォローをコピー"
+  },
+  "mc_kick_follows_copied": {
+    "message": "kickのフォロー$COUNT$件をコピーしました — desktopかtuiに貼り付けてください",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "mc_kick_follows_signin": {
+    "message": "先にkick.comにログインしてください"
+  },
+  "mc_kick_follows_none": {
+    "message": "kickのフォローが見つかりません"
   }
 }

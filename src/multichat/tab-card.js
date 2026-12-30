@@ -125,6 +125,7 @@ function tabCardFollowOf(leg) {
  */
 function tabCardBuild(legs, infoOf, words) {
   const now = words.now ?? Date.now()
+  /** @type {{live: {platform: string, name: string, title: string, game: string, meta: string, thumb: string}[], off: {platform: string, name: string}[], last: string, state: string}} */
   const card = { live: [], off: [], last: '', state: 'loading' }
   let asked = false
   let answered = false

@@ -14,7 +14,11 @@ const _onceGuardsTooltips = {}
 // chain re-enters this (each frame only ever reads/writes itself). Empty the
 // overwhelming rest of the time — the check below is a length read.
 const _cmdReceiptStack = []
-/** @param {{platform: string, channel: string}} [follow] a followers-only refusal: the toast carries the link to follow */
+/**
+ * @param {string} msg
+ * @param {string} [type]
+ * @param {{platform: string, channel: string}} [follow] a followers-only refusal: the toast carries the link to follow
+ */
 function showToast(msg, type, follow) {
   if (type === 'error' && _cmdReceiptStack.length) {
     const top = _cmdReceiptStack[_cmdReceiptStack.length - 1]

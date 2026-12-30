@@ -53,7 +53,7 @@ function followLinkYoutubeAddress(address) {
 function followLinksOf(profile, own) {
   const p = profile && !profile.error ? profile : {}
   const id = p.display_identity || {}
-  const opened = (platform) => (own?.platform === platform ? own.username : '')
+  const opened = (platform) => (own?.platform === platform ? own?.username || '' : '')
   const found = {
     twitch: followLinkUrl('twitch', id.twitch || p.twitch_username || opened('twitch')),
     kick: followLinkUrl('kick', id.kick || p.kick_username || opened('kick')),

@@ -9,6 +9,7 @@
 
 const HS_ORIGIN_CAP = 20000
 const hsOriginIds = new Map() // `${platform}:${id}` -> sendId ('' when none)
+const hsOriginChats = new Map() // `${platform}:${id}` -> the platforms the server NAMED for that send (`chats`)
 const hsOriginLegs = new Map() // `${platform}:${id}` -> the most chats the server said that send reached
 const hsOriginSeeded = {} // platform -> Map(channel -> time it may be asked again; Infinity once seeded or in flight)
 
@@ -28,7 +29,7 @@ function hsYtSupersedes(claimedBy, echoId) {
   return !hsYtRealId(claimedBy) && hsYtRealId(echoId)
 }
 
-function hsOriginNote(platform, id, sendId, legs) {
+function hsOriginNote(platform, id, sendId, legs, chats) {
   if (!id) return
   const key = `${hsOriginPlat(platform)}:${id}`
   const had = hsOriginIds.get(key)
@@ -36,6 +37,13 @@ function hsOriginNote(platform, id, sendId, legs) {
     const oldest = hsOriginIds.keys().next().value
     hsOriginIds.delete(oldest)
     hsOriginLegs.delete(oldest)
+    hsOriginChats.delete(oldest)
+  }
+  // the platforms the server names for the send (`chats`, each once): they only add, and an older server sends none
+  if (Array.isArray(chats)) {
+    const named = hsOriginChats.get(key) || new Set()
+    for (const c of chats) if (HS_MARK_ORDER.includes(c)) named.add(c)
+    if (named.size) hsOriginChats.set(key, named)
   }
   // the server's count of chats a send reached: a later announce may raise it, a late lower one never lowers it,
   // and a frame without the field (an older server) says nothing
@@ -94,10 +102,10 @@ function hsRowTag(m) {
 
 // The chats a line is in, as the marks before its name: one logo per chat, in the platforms' fixed order.
 //  - a line posted only on heatsync: none (no platform to name)
-//  - a line that stands for 2+ chats: a logo for each chat the client KNOWS it is in (the legs folded into the row,
-//    or the platforms your own send went to). The server's `legs` field says only HOW MANY chats a send reached, not
-//    which: another person's line the server counts as 2+ chats but whose legs this client has not seen draws NO logo
-//    (never a wrong one). Fewer than two known chats = none.
+//  - a line that stands for 2+ chats: a logo for each chat the client KNOWS it is in: the platforms the server names
+//    (`chats` on chat:origin and the seed), the legs folded into the row, the platforms your own send went to, and
+//    the platform the line was seen on. The server's `legs` is only a COUNT (two twitch rooms are legs 2, chats
+//    ['twitch']): a count with nothing named draws the one platform the row can see, never a guess and never [H]
 //  - else the one chat the line is in
 const HS_MARK_ORDER = ['twitch', 'kick', 'youtube']
 function hsRowMarks(m) {
@@ -105,10 +113,9 @@ function hsRowMarks(m) {
   if (m.platform === 'heatsync') return []
   const own = hsOriginPlat(m.platform)
   if (hsRowTag(m) !== 'heatsync') return [own]
-  const known = new Set([own, ...(m.hsLegs || [])])
+  const known = new Set([own, ...(m.hsLegs || []), ...(m.hsChats || [])])
   if (typeof foldedLegsOf === 'function') for (const l of foldedLegsOf(m)) known.add(hsOriginPlat(l.platform))
-  const list = HS_MARK_ORDER.filter((p) => known.has(p))
-  return list.length >= 2 ? list : []
+  return HS_MARK_ORDER.filter((p) => known.has(p))
 }
 
 // Take the send id the server named for a row's message id (m.hsSendId), the key the fold joins legs
@@ -121,6 +128,12 @@ function hsOriginStamp(m) {
   if (sid && !m.hsSendId) m.hsSendId = sid
   // the server says this message's send reached 2+ chats: [H] for anyone's line, in a single-chat tab too
   if (!m.hsMulti && (hsOriginLegs.get(`${plat}:${m.id}`) || 0) >= 2) m.hsMulti = true
+  // ...and which chats, when it names them: two platforms named is a send on several chats whatever the count says
+  const named = hsOriginChats.get(`${plat}:${m.id}`)
+  if (named) {
+    m.hsChats = [...named]
+    if (named.size >= 2) m.hsMulti = true
+  }
   // a youtube row's `channel` is a twitch/kick hint or a literal: its origins key rides on originKey
   const rawCh = plat === 'youtube' ? m.originKey : m.channel
   const ch = rawCh ? String(rawCh).toLowerCase().replace(/^@/, '') : ''
@@ -147,7 +160,8 @@ function hsOriginSeed(platform, channel) {
         hsOriginSeeded[platform].set(channel, Date.now() + 60_000) // failed: one retry a minute, on a row
         return
       }
-      for (const o of list) if (o?.origin === 'heatsync') hsOriginNote(platform, o.message_id, o.send_id, o.legs)
+      for (const o of list)
+        if (o?.origin === 'heatsync') hsOriginNote(platform, o.message_id, o.send_id, o.legs, o.chats)
       hsOriginRepaint()
     })
     .catch(() => hsOriginSeeded[platform].set(channel, Date.now() + 60_000))
@@ -393,7 +407,7 @@ function hsHeldRows() {
 
 // a live `chat:origin` (relayed by the background)
 function hsOriginLive(msg) {
-  hsOriginNote(msg.platform, msg.id, msg.sendId, msg.legs)
+  hsOriginNote(msg.platform, msg.id, msg.sendId, msg.legs, msg.chats)
   hsOriginRepaint()
 }
 

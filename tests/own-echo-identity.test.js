@@ -139,8 +139,12 @@ describe('own echo identity vs visible tag', () => {
     const m = { user: 'me', userId: SELF_ID, hsMulti: true, hsLegs: ['kick'] }
     stampSentHost(m, 'kick')
     expect(identity(m).platformBadge).toBe('[twitch][kick]')
-    // the chats unknown (the server counts, never names): no logo rather than a wrong one
-    expect(identity({ user: 'me', userId: SELF_ID, hsMulti: true }).platformBadge).toBe('')
+    // the chats unnamed (the server only counts): the one chat the line was seen on, never a guess
+    expect(identity({ user: 'me', userId: SELF_ID, hsMulti: true }).platformBadge).toBe('[twitch]')
+    // the server names them: each is drawn
+    expect(identity({ user: 'me', userId: SELF_ID, hsMulti: true, hsChats: ['kick'] }).platformBadge).toBe(
+      '[twitch][kick]',
+    )
     // a send id, an origin, a host the line was typed on: none of them makes [H]
     expect(identity({ user: 'me', userId: SELF_ID, hsSendId: 's1', sentHost: 'heatsync' }).platformBadge).toBe(
       '[twitch]',

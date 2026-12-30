@@ -143,9 +143,21 @@ describe('the logos a row draws (the [H] tag is gone)', () => {
     const m = { platform: 'youtube', user: 'me', text: 'hi', id: 'multi-2', hsMulti: true, hsLegs: ['kick', 'twitch'] }
     expect(drawn(d, m)).toEqual(['[T]', '[K]', '[Y]'])
   })
-  test("the server counts the chats but never names them: another person's line draws none, never a wrong one", () => {
+  test("the server counts the chats and names none: another person's line draws the one chat it was seen on", () => {
     const d = screen({ kind: 'viewer' })
-    expect(drawn(d, { platform: 'twitch', user: 'them', text: 'hi', id: 'multi-3', hsMulti: true })).toEqual([])
+    expect(drawn(d, { platform: 'twitch', user: 'them', text: 'hi', id: 'multi-3', hsMulti: true })).toEqual(['[T]'])
+  })
+  test('the platforms the server names join the legs seen, in the fixed order', () => {
+    const d = screen({ kind: 'viewer' })
+    const m = {
+      platform: 'kick',
+      user: 'them',
+      text: 'hi',
+      id: 'multi-4',
+      hsMulti: true,
+      hsChats: ['youtube', 'twitch'],
+    }
+    expect(drawn(d, m)).toEqual(['[T]', '[K]', '[Y]'])
   })
 })
 

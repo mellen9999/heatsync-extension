@@ -2646,6 +2646,7 @@ function handleWSMessage(msg) {
             id: msg.messageId,
             sendId: msg.sendId,
             legs: msg.legs, // how many chats the send reached (2+ = one send on several chats); absent on an older server
+            chats: msg.chats, // the platforms it reached, each once; absent on an older server
           })
         }
         break

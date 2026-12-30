@@ -120,11 +120,35 @@ test('a live origin gives the row on screen its send id, and no other row; the l
   expect(letters(pb)).toBe('[T]')
   expect(a._hsMsg.hsSendId).toBe('send_l')
   expect(b._hsMsg.hsSendId).toBeUndefined()
-  // the server says the send reached 2+ chats but not which: this line draws no logo rather than a wrong one
+  // the server says the send reached 2+ chats but names none: the one chat the line was seen on, never a guess
   a._hsMsg.hsMulti = true
   lib.hsOriginRepaint()
-  expect(a.querySelectorAll('.hs-mc-platform-badge')).toHaveLength(0)
+  expect([...a.querySelectorAll('.hs-mc-platform-badge')].map((p) => p.dataset.mark)).toEqual(['[T]'])
   expect(letters(b.querySelector('.hs-mc-platform-badge'))).toBe('[T]')
+  host.remove()
+})
+
+test('the chats the server names are the logos a row wears, twitch first; two rooms of one platform are one logo', () => {
+  const host = document.createElement('div')
+  host.id = 'hs-mc-messages'
+  document.body.append(host)
+  const mk = (id, plat) => {
+    const d = document.createElement('div')
+    d._hsMsg = { platform: plat, id, channel: 'chatsroom' }
+    d.innerHTML = platformMarkHtml(plat)
+    host.append(d)
+    return d
+  }
+  const kickRow = mk('chats-1', 'kick')
+  const twoRooms = mk('chats-2', 'twitch')
+  lib.hsOriginLive({ platform: 'kick', id: 'chats-1', sendId: 's_c1', legs: 2, chats: ['twitch', 'kick'] })
+  expect([...kickRow.querySelectorAll('.hs-mc-platform-badge')].map((p) => p.dataset.mark)).toEqual(['[T]', '[K]'])
+  // legs is the count (two twitch rooms = 2), chats the platforms: one twitch logo
+  lib.hsOriginLive({ platform: 'twitch', id: 'chats-2', sendId: 's_c2', legs: 2, chats: ['twitch'] })
+  expect([...twoRooms.querySelectorAll('.hs-mc-platform-badge')].map((p) => p.dataset.mark)).toEqual(['[T]'])
+  // an older server sends no chats: nothing changes, and a name that is no platform is ignored
+  lib.hsOriginLive({ platform: 'twitch', id: 'chats-2', sendId: 's_c2', chats: ['mixer', 7] })
+  expect([...twoRooms.querySelectorAll('.hs-mc-platform-badge')].map((p) => p.dataset.mark)).toEqual(['[T]'])
   host.remove()
 })
 

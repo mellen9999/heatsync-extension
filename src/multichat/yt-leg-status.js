@@ -109,6 +109,9 @@ function ytNotLiveShow(msgsEl, tabId, clipped = false) {
   const h = /(?:youtube\.com\/)?(@[\w.-]+)/i.exec(ytSlotUrl(ytSubscribedUrls.get(tabId)))?.[1]
   const words = t('mc_social_yt_not_live')
   const above = at ? null : ytLineKeyFrom(msgsEl.lastElementChild, true)
+  // first drawn here, at the end of the list: its time is when it lands, not when the answer first came in a pane that
+  // was not drawn (a stamp older than the lines above it)
+  if (!at) ytLegSince.set(tabId, Date.now())
   if (!ytNotLiveRow(msgsEl, tabId, h ? `${words} (${h})` : words, before)) return
   if (!at) ytNotLiveAt.set(tabId, { above, below: null })
   else ytNotLiveNote(msgsEl, tabId)

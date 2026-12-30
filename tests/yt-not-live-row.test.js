@@ -77,6 +77,7 @@ function rig(urls, status) {
   }
   const ytLegStatus = new Map(status)
   const ytNotLiveAt = new Map()
+  const since = new Map()
   const fn = new Function(
     'document',
     'escapeHtml',
@@ -102,12 +103,12 @@ function rig(urls, status) {
     true,
     'twitch',
     () => {},
-    () => '',
-    new Map(),
+    (ts) => `<i data-t="${ts}"></i>`,
+    since,
     ytNotLiveAt,
     ytSlotUrl,
   )
-  return Object.assign(fn, { ytNotLiveAt })
+  return Object.assign(fn, { ytNotLiveAt, since })
 }
 
 test("the words carry the tab's handle, from a url or a bare handle; none when it names none", () => {
@@ -298,4 +299,18 @@ test('a draw that holds only the newest lines leaves out a row that stood alone,
   const whole = paneOf('m1', 'm2')
   r.ytNotLiveShow(whole, 'a', false)
   expect(order(whole)).toBe('ROW m1 m2')
+})
+
+test('a row first drawn at the end of a list wears the time it lands, not an older time the answer came unseen', () => {
+  const r = rig([['a', '@x']], [['a', 'not-live']])
+  r.since.set('a', 1000)
+  const pane = doc.createElement('div')
+  const before = Date.now()
+  r.ytNotLiveShow(pane, 'a')
+  const stamp = Number(pane.querySelector('i').dataset.t)
+  expect(stamp).toBeGreaterThanOrEqual(before)
+  // drawn again with the answer standing: the same row, its time kept
+  r.since.set('a', 5)
+  r.ytNotLiveShow(pane, 'a')
+  expect(Number(pane.querySelector('i').dataset.t)).toBe(stamp)
 })

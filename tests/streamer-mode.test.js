@@ -168,12 +168,12 @@ describe('3 · the ● streamer mark', () => {
 
 describe('4 · the switch is this browser only and survives a reload', () => {
   const def = SETTINGS.find((d) => d.key === KEY)
-  test('the row is a local-scope bool, off by default, sitting in privacy, and /set streamer reaches it', () => {
+  test('the row is a local-scope bool, off by default, sitting in streamer mode, and /set streamer reaches it', () => {
     for (const d of [def]) {
       expect(d.scope).toBe('local')
       expect(d.type).toBe('bool')
       expect(d.default).toBe(false)
-      expect(d.section).toBe('privacy')
+      expect(d.section).toBe('streamer mode')
       expect(d.noReset).toBe(true) // a reset of preferences never un-holds a live stream
     }
     expect(def.alias).toBe('streamer') // runSetCommand matches key or alias exactly

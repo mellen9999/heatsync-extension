@@ -315,7 +315,7 @@
     "message": "säilytä välilehti"
   },
   "mc_tab_pinned": {
-    "message": "tallennetut"
+    "message": "kiinnitetyt"
   },
   "mc_tab_modlog": {
     "message": "mod-loki"
@@ -457,13 +457,13 @@
     "message": "inline-ilmoitukset"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] alkuperäiset viestit"
+    "message": "julkaisut"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP vastaa omassa ketjussaan"
+    "message": "ketjun aloittajan vastaukset"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] vastaukset"
+    "message": "vastaukset"
   },
   "mc_settings_notif_op_desc": {
     "message": "ilmoitus uudesta julkaisusta feedissä"
@@ -502,7 +502,7 @@
     "message": "banneri kanavapisteiden lunastuksille"
   },
   "mc_settings_prediction_banner": {
-    "message": "ennustukset"
+    "message": "ennustebanneri"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "live-ennustebanneri kertoimilla ja ajastimella"
@@ -922,7 +922,7 @@
     "message": "kirkasta himmeät nimivärit, jotta ne näkyvät mustalla taustalla"
   },
   "mc_settings_platform_badges": {
-    "message": "alustamerkit"
+    "message": "alustamerkinnät"
   },
   "mc_settings_platform_badges_desc": {
     "message": "[T] [K] [Y] -tunnisteet viesteissä. pois päältä ne jäävät alustoille, joilla et ole."
@@ -934,13 +934,13 @@
     "message": "näytä mod/vip/sub-badget tiiviinä tekstilaattoina kuvien sijaan"
   },
   "mc_settings_tab_counter": {
-    "message": "välilehden numero"
+    "message": "välilehtilaskuri"
   },
   "mc_settings_tab_counter_desc": {
     "message": "numero jokaisen chat-välilehden oikealla puolella. unread = näkemättömät viestit. heat = viestit viimeisen minuutin ajalta, joten vilkas kanava näyttää vilkkaalta vaikka olisit siinä itse"
   },
   "mc_settings_tab_position": {
-    "message": "välilehtipalkin paikka"
+    "message": "välilehtien paikka"
   },
   "mc_settings_tab_position_desc": {
     "message": "mihin reunaan multichatin välilehtipalkki kiinnittyy"
@@ -982,7 +982,7 @@
     "message": "name paintit ja 7tv-badget chatissaolijoilla"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino-badget"
+    "message": "kolmansien osapuolten badget"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino-badget chatissaolijoilla"
@@ -1015,7 +1015,7 @@
     "message": "ohut palkki nimen edessä, joka näyttää kuinka paljon lämpöä chattaaja on ansainnut"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "näytä heatsync-emotet, joita ihmiset lähettävät"
+    "message": "näytä heatsync-emotet"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "piirtää heatsync-emotet, joita ihmiset lähettävät — omasi ja muiden. pois päältä näyttää pelkän sanan. kanavan ja yleiset emotet eivät muutu"
@@ -1027,13 +1027,13 @@
     "message": "piirrä 7tv-tilaajien valitsemat henkilökohtaiset emotet heidän omilla riveillään. kysyy 7tv:ltä avoimien kanavien chattaajista; sinusta ei lähde mitään"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "ehdota tallennettuja emotejani"
+    "message": "ehdota heatsync-emotejasi"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "tarjoaa tallennetut emotesi tab-täydennyksessä ja kirjoittaessa. pois päältä jäävät vain kanavan ja yleiset emotet"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emotet kirjainkoosta riippumatta"
+    "message": "emotet isoista kirjaimista riippumatta"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "tunnistaa emotet isoista ja pienistä kirjaimista välittämättä — 'pogchamp' näkyy PogChampina. tab-täydennys ei koskaan välitä kirjainkoosta"
@@ -1129,13 +1129,13 @@
     "message": "banneri kun streamaaja vaihtaa peliä"
   },
   "mc_settings_browser_notification": {
-    "message": "selainilmoitus"
+    "message": "työpöytäilmoitukset"
   },
   "mc_settings_browser_notification_desc": {
     "message": "näytä työpöytäilmoitus kun joku @mainitsee sinut"
   },
   "mc_settings_tab_title_flash": {
-    "message": "välilehden otsikon vilkutus"
+    "message": "vilkuta poissaollessa"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "sykytä selaimen välilehden otsikkoa mainitsijan nimellä kunnes palaat välilehdelle"
@@ -1198,25 +1198,25 @@
     "message": "yksi per rivi — näytetään valittavina laattoina bannidialogissa; valinta lähtee bannin mukana"
   },
   "mc_settings_show_sexual": {
-    "message": "näytä seksuaaliset emotet"
+    "message": "näytä nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "seksuaalisesta sisällöstä liputetut emotet (≥ 70 %) piilotetaan oletuksena. näytetään katkoviivareunalla kun päällä."
   },
   "mc_settings_show_gore": {
-    "message": "näytä gore-emotet"
+    "message": "näytä väkivalta"
   },
   "mc_settings_show_gore_desc": {
     "message": "väkivallasta/gorest liputetut emotet (≥ 70 %) piilotetaan oletuksena. näytetään katkoviivareunalla kun päällä."
   },
   "mc_settings_show_drug": {
-    "message": "näytä huumeemotet"
+    "message": "näytä huumeet"
   },
   "mc_settings_show_drug_desc": {
     "message": "huumeaiheisesta kuvastosta liputetut emotet. oletuksena pois."
   },
   "mc_settings_show_hate": {
-    "message": "näytä vihaemotet"
+    "message": "näytä vihapuhe"
   },
   "mc_settings_show_hate_desc": {
     "message": "vihakuvastosta liputetut emotet. oletuksena pois."
@@ -1267,7 +1267,7 @@
     "message": "näkyvät välilehdet"
   },
   "mc_settings_ui_locale": {
-    "message": "käyttöliittymän kieli"
+    "message": "kieli"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichatin käyttöliittymän kieli — päivittyy kokonaan latauksen jälkeen"
@@ -8485,7 +8485,7 @@
     "message": "ryhmä"
   },
   "mc_settings_read_line": {
-    "message": "lukuviiva"
+    "message": "viimeksi luettu rivi"
   },
   "mc_settings_read_line_desc": {
     "message": "punainen viiva viimeisen lukemasi rivin alla; se asetetaan, kun jätät välilehden sen uusimmalle riville. alt l hyppää siihen"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter tai klikkaus avaa rivin sen kanavalla"
+  },
+  "lib_sec_away": {
+    "message": "kun ikkuna on poissa"
+  },
+  "lib_sec_streamer": {
+    "message": "streamaajatila"
+  },
+  "lib_sec_people": {
+    "message": "ihmiset"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "feed-välilehti"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whisper-välilehti"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "mainintavälilehti"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "kiinnitetyt-välilehti"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod-lokivälilehti"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "löydä-välilehti"
   }
 }

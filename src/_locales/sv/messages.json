@@ -315,7 +315,7 @@
     "message": "behåll fliken"
   },
   "mc_tab_pinned": {
-    "message": "sparade"
+    "message": "fästa"
   },
   "mc_tab_modlog": {
     "message": "mod-logg"
@@ -457,13 +457,13 @@
     "message": "inline-notiser"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] originalinlägg"
+    "message": "inlägg"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP svarar i egen tråd"
+    "message": "svar från trådens startare"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] svar"
+    "message": "svar"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping vid nytt inlägg i flödet"
@@ -502,7 +502,7 @@
     "message": "banner för inlösning av kanalpoäng"
   },
   "mc_settings_prediction_banner": {
-    "message": "predictions"
+    "message": "prediction-banner"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "live prediktionsbanner med odds och timer"
@@ -934,13 +934,13 @@
     "message": "visa mod/vip/sub-märken som korta textchips istället för bilder"
   },
   "mc_settings_tab_counter": {
-    "message": "fliknummer"
+    "message": "flikräknare"
   },
   "mc_settings_tab_counter_desc": {
     "message": "siffra till höger på varje chattflik. unread = meddelanden du inte sett. heat = meddelanden senaste minuten, så en livlig kanal syns som livlig även när du är i den"
   },
   "mc_settings_tab_position": {
-    "message": "flikradens position"
+    "message": "flikposition"
   },
   "mc_settings_tab_position_desc": {
     "message": "vilken kant multichats flikrad dockar mot"
@@ -982,7 +982,7 @@
     "message": "name paints och 7tv-märken på chattare"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino-märken"
+    "message": "märken från tredje part"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino-märken på chattare"
@@ -1015,7 +1015,7 @@
     "message": "ett tunt streck före namnet som visar hur mycket värme en chattare har tjänat"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "visa heatsync-emotes som folk skickar"
+    "message": "visa heatsync-emotes"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "ritar de heatsync-emotes som folk skickar — dina och andras. av visar det vanliga ordet. kanal- och globala emotes påverkas inte"
@@ -1027,13 +1027,13 @@
     "message": "rita de personliga emotes 7tv-prenumeranter valt, i deras egna rader. frågar 7tv om chattare i dina öppna kanaler; inget om dig skickas med"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "föreslå mina sparade emotes"
+    "message": "föreslå dina heatsync-emotes"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "erbjuder dina sparade emotes vid tab-komplettering och medan du skriver. av lämnar bara kanal- och globala emotes"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emotes utan versalkänslighet"
+    "message": "emotes utan skillnad på stora och små"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "matcha emotes oavsett stora/små bokstäver — 'pogchamp' visar PogChamp. tab-komplettering är alltid okänslig"
@@ -1129,13 +1129,13 @@
     "message": "banner när en streamer byter spel"
   },
   "mc_settings_browser_notification": {
-    "message": "webbläsarnotis"
+    "message": "skrivbordsnotiser"
   },
   "mc_settings_browser_notification_desc": {
     "message": "visa en skrivbordsnotis när någon @:ar dig"
   },
   "mc_settings_tab_title_flash": {
-    "message": "blinkande fliktitel"
+    "message": "blinka när du är borta"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "blinka webbläsarens fliktitel med omnämnarens namn tills du fokuserar fliken"
@@ -1198,25 +1198,25 @@
     "message": "ett per rad — visas som valbara chips i ban-rutan; valet skickas med bannen"
   },
   "mc_settings_show_sexual": {
-    "message": "visa sexuella emotes"
+    "message": "visa nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes flaggade för sexuellt innehåll (≥ 70%) är dolda som standard. visas med streckad ram när på."
   },
   "mc_settings_show_gore": {
-    "message": "visa gore-emotes"
+    "message": "visa våld"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes flaggade för våld/gore (≥ 70%) är dolda som standard. visas med streckad ram när på."
   },
   "mc_settings_show_drug": {
-    "message": "visa drog-emotes"
+    "message": "visa droger"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes flaggade för drogbilder. av som standard."
   },
   "mc_settings_show_hate": {
-    "message": "visa hat-emotes"
+    "message": "visa hatprat"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes flaggade för hatbilder. av som standard."
@@ -1267,7 +1267,7 @@
     "message": "synliga flikar"
   },
   "mc_settings_ui_locale": {
-    "message": "gränssnittsspråk"
+    "message": "språk"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichats språk — byter helt vid omladdning"
@@ -8485,7 +8485,7 @@
     "message": "grupp"
   },
   "mc_settings_read_line": {
-    "message": "läslinje"
+    "message": "senast lästa rad"
   },
   "mc_settings_read_line_desc": {
     "message": "en röd linje under den sista raden du läste; den sätts när du lämnar en flik vid dess nyaste rad. alt l hoppar till den"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter eller ett klick öppnar raden i sin kanal"
+  },
+  "lib_sec_away": {
+    "message": "när fönstret är borta"
+  },
+  "lib_sec_streamer": {
+    "message": "streamerläge"
+  },
+  "lib_sec_people": {
+    "message": "personer"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "flödesflik"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "viskningsflik"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "omnämnandeflik"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "fästa-flik"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "modloggflik"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "upptäck-flik"
   }
 }

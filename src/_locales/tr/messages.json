@@ -315,7 +315,7 @@
     "message": "tabı tut"
   },
   "mc_tab_pinned": {
-    "message": "kayıtlı"
+    "message": "sabitli"
   },
   "mc_tab_modlog": {
     "message": "mod günlüğü"
@@ -457,13 +457,13 @@
     "message": "satır içi bildirimler"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] orijinal gönderiler"
+    "message": "gönderiler"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP kendi thread'inde yanıtlıyor"
+    "message": "konuyu açanın yanıtları"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] yanıtlar"
+    "message": "yanıtlar"
   },
   "mc_settings_notif_op_desc": {
     "message": "akışta yeni gönderi gelince ping"
@@ -922,7 +922,7 @@
     "message": "soluk kullanıcı adı renklerini siyah arka planda okunacak kadar parlatır"
   },
   "mc_settings_platform_badges": {
-    "message": "platform rozetleri"
+    "message": "platform etiketleri"
   },
   "mc_settings_platform_badges_desc": {
     "message": "mesajlarda [T] [K] [Y] etiketleri. kapalıyken, olmadığın platformlar için tutulur."
@@ -934,13 +934,13 @@
     "message": "mod/vip/sub rozetlerini resim yerine kısa metin çipleri olarak göster"
   },
   "mc_settings_tab_counter": {
-    "message": "sekme sayısı"
+    "message": "sekme sayacı"
   },
   "mc_settings_tab_counter_desc": {
     "message": "her sohbet sekmesinin sağındaki sayı. unread = görmediğin mesajlar. heat = son dakikadaki mesajlar, böylece yoğun kanal içindeyken bile yoğun görünür"
   },
   "mc_settings_tab_position": {
-    "message": "sekme çubuğu konumu"
+    "message": "sekme konumu"
   },
   "mc_settings_tab_position_desc": {
     "message": "multichat sekme çubuğunun yaslandığı kenar"
@@ -982,7 +982,7 @@
     "message": "sohbetçilerde name paints ve 7tv rozetleri"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino rozetleri"
+    "message": "üçüncü taraf rozetleri"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "sohbetçilerde bttv/ffz/chatterino rozetleri"
@@ -1015,7 +1015,7 @@
     "message": "adın önünde, sohbet edenin ne kadar ısı kazandığını gösteren ince bir çubuk"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "insanların gönderdiği heatsync emote'larını göster"
+    "message": "heatsync emote'larını göster"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "insanların gönderdiği heatsync emote'larını çizer — seninkileri ve başkalarınınkini. kapalıyken düz sözcük görünür. kanal ve genel emote'lar etkilenmez"
@@ -1027,13 +1027,13 @@
     "message": "7tv abonelerinin seçtiği kişisel emote'ları kendi satırlarında çiz. açık kanallarındaki sohbetçileri 7tv'ye sorar; senin hakkında hiçbir şey gitmez"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "kaydettiğim emote'ları öner"
+    "message": "heatsync emote'larını öner"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "kaydettiğin emote'ları tab ile tamamlarken ve yazarken önerir. kapalıyken yalnızca kanal ve genel emote'lar kalır"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "büyük/küçük harf fark etmesin"
+    "message": "büyük küçük harf ayırmayan emote'lar"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "emote'lar harf boyutundan bağımsız eşleşir — 'pogchamp' yazarsan PogChamp çıkar. tab tamamlama her zaman böyle"
@@ -1129,13 +1129,13 @@
     "message": "yayıncı oyunu değiştirince banner"
   },
   "mc_settings_browser_notification": {
-    "message": "tarayıcı bildirimi"
+    "message": "masaüstü bildirimleri"
   },
   "mc_settings_browser_notification_desc": {
     "message": "biri seni @'leyince masaüstü bildirimi göster"
   },
   "mc_settings_tab_title_flash": {
-    "message": "sekme başlığı yanıp sönsün"
+    "message": "uzaktayken yanıp sön"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "sekmeye dönene kadar tarayıcı sekme başlığını bahseden kişinin adıyla yanıp söndür"
@@ -1198,25 +1198,25 @@
     "message": "satır başına bir tane — ban penceresinde seçilebilir çipler olarak görünür; seçim banla birlikte gider"
   },
   "mc_settings_show_sexual": {
-    "message": "cinsel emotes'ları göster"
+    "message": "nsfw göster"
   },
   "mc_settings_show_sexual_desc": {
     "message": "cinsel içerik işaretli (≥ 70%) emotes varsayılan olarak gizlidir. açıkken kesikli çerçeveyle gösterilir."
   },
   "mc_settings_show_gore": {
-    "message": "gore emotes'ları göster"
+    "message": "şiddeti göster"
   },
   "mc_settings_show_gore_desc": {
     "message": "şiddet/gore işaretli (≥ 70%) emotes varsayılan olarak gizlidir. açıkken kesikli çerçeveyle gösterilir."
   },
   "mc_settings_show_drug": {
-    "message": "uyuşturucu emotes'larını göster"
+    "message": "uyuşturucuyu göster"
   },
   "mc_settings_show_drug_desc": {
     "message": "uyuşturucu görseli işaretli emotes. varsayılan kapalı."
   },
   "mc_settings_show_hate": {
-    "message": "nefret emotes'larını göster"
+    "message": "nefret söylemini göster"
   },
   "mc_settings_show_hate_desc": {
     "message": "nefret görseli işaretli emotes. varsayılan kapalı."
@@ -1267,7 +1267,7 @@
     "message": "görünür sekmeler"
   },
   "mc_settings_ui_locale": {
-    "message": "arayüz dili"
+    "message": "dil"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat arayüz dili — yeniden yüklenince tamamen değişir"
@@ -8485,7 +8485,7 @@
     "message": "grup"
   },
   "mc_settings_read_line": {
-    "message": "okuma çizgisi"
+    "message": "son okunan satır"
   },
   "mc_settings_read_line_desc": {
     "message": "en son okuduğun satırın altında kırmızı bir çizgi; bir sekmeyi en yeni satırında bıraktığında konur. alt l oraya atlar"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter veya tıklama satırı kendi kanalında açar"
+  },
+  "lib_sec_away": {
+    "message": "pencere uzaktayken"
+  },
+  "lib_sec_streamer": {
+    "message": "yayıncı modu"
+  },
+  "lib_sec_people": {
+    "message": "kişiler"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "akış sekmesi"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "fısıltılar sekmesi"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "bahsetmeler sekmesi"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "sabitli sekmesi"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod günlüğü sekmesi"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "keşfet sekmesi"
   }
 }

@@ -315,7 +315,7 @@
     "message": "保留分頁"
   },
   "mc_tab_pinned": {
-    "message": "已儲存"
+    "message": "置頂"
   },
   "mc_tab_modlog": {
     "message": "mod 日誌"
@@ -457,13 +457,13 @@
     "message": "內嵌通知"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] 原創貼文"
+    "message": "貼文"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP 在自己討論串回覆"
+    "message": "樓主的回覆"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] 回覆"
+    "message": "回覆"
   },
   "mc_settings_notif_op_desc": {
     "message": "動態有新貼文時提醒"
@@ -502,7 +502,7 @@
     "message": "頻道積分兌換橫幅"
   },
   "mc_settings_prediction_banner": {
-    "message": "預測"
+    "message": "預測橫幅"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "即時預測橫幅，含賠率和計時器"
@@ -922,7 +922,7 @@
     "message": "提亮暗淡的使用者名稱顏色，使其在黑色背景上清晰可讀"
   },
   "mc_settings_platform_badges": {
-    "message": "平台徽章"
+    "message": "平台標籤"
   },
   "mc_settings_platform_badges_desc": {
     "message": "訊息上的 [T] [K] [Y] 標籤。關閉後仍會為你目前不在的平台保留。"
@@ -934,13 +934,13 @@
     "message": "把 mod/vip/sub 徽章顯示為簡短文字標籤，而不是圖片"
   },
   "mc_settings_tab_counter": {
-    "message": "分頁數字"
+    "message": "分頁計數器"
   },
   "mc_settings_tab_counter_desc": {
     "message": "每個聊天分頁右側的數字。未讀 = 你沒看過的訊息。heat = 最近一分鐘的訊息，所以即使你就在其中，熱鬧的頻道也看得出熱鬧"
   },
   "mc_settings_tab_position": {
-    "message": "分頁列位置"
+    "message": "分頁位置"
   },
   "mc_settings_tab_position_desc": {
     "message": "multichat 分頁列停靠在哪一邊"
@@ -982,7 +982,7 @@
     "message": "使用者的 7tv 名字塗裝和徽章"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino 徽章"
+    "message": "第三方徽章"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "使用者的 bttv/ffz/chatterino 徽章"
@@ -1015,7 +1015,7 @@
     "message": "名稱前的細條，顯示聊天者獲得的熱度"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "顯示別人傳送的 heatsync 表情"
+    "message": "顯示 heatsync 表情"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "繪製別人傳送的 heatsync 表情，你的和其他聊天者的都算。關閉則顯示為一般文字。頻道表情和全域表情不受影響"
@@ -1027,7 +1027,7 @@
     "message": "在其自己的行中繪製 7tv 訂閱者選的個人表情。會向 7tv 查詢你已開啟頻道中的聊天者；不會附帶任何關於你的資料"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "推薦我儲存的表情"
+    "message": "建議你的 heatsync 表情"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "在 tab 補全和輸入建議裡提供你儲存的表情。關閉後只剩頻道表情和全域表情"
@@ -1129,13 +1129,13 @@
     "message": "實況主切換遊戲時顯示橫幅"
   },
   "mc_settings_browser_notification": {
-    "message": "瀏覽器通知"
+    "message": "桌面通知"
   },
   "mc_settings_browser_notification_desc": {
     "message": "有人 @ 你時顯示桌面通知"
   },
   "mc_settings_tab_title_flash": {
-    "message": "分頁標題閃爍"
+    "message": "離開時閃爍"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "用提及你的人的名字讓分頁標題閃爍，直到你回到該分頁"
@@ -1198,25 +1198,25 @@
     "message": "每行一個 — 在封鎖對話框中顯示為可選標籤；所選原因會隨封鎖一併送出"
   },
   "mc_settings_show_sexual": {
-    "message": "顯示色情 emote"
+    "message": "顯示 nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "被標記為色情內容的 emote（≥ 70%）預設隱藏。開啟後以虛線邊框顯示。"
   },
   "mc_settings_show_gore": {
-    "message": "顯示血腥 emote"
+    "message": "顯示暴力"
   },
   "mc_settings_show_gore_desc": {
     "message": "被標記為暴力/血腥的 emote（≥ 70%）預設隱藏。開啟後以虛線邊框顯示。"
   },
   "mc_settings_show_drug": {
-    "message": "顯示毒品 emote"
+    "message": "顯示毒品"
   },
   "mc_settings_show_drug_desc": {
     "message": "被標記為毒品圖像的 emote。預設關閉。"
   },
   "mc_settings_show_hate": {
-    "message": "顯示仇恨 emote"
+    "message": "顯示仇恨言論"
   },
   "mc_settings_show_hate_desc": {
     "message": "被標記為仇恨圖像的 emote。預設關閉。"
@@ -1267,7 +1267,7 @@
     "message": "可見分頁"
   },
   "mc_settings_ui_locale": {
-    "message": "介面語言"
+    "message": "語言"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat 介面語言 — 重新載入後完全生效"
@@ -8485,7 +8485,7 @@
     "message": "群組"
   },
   "mc_settings_read_line": {
-    "message": "已讀線"
+    "message": "最後已讀行"
   },
   "mc_settings_read_line_desc": {
     "message": "最後讀到的那一行下方的紅線；在最新一行離開分頁時設定。按 alt l 跳到它"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "按 enter 或點擊，在其頻道中開啟該行"
+  },
+  "lib_sec_away": {
+    "message": "視窗在背景時"
+  },
+  "lib_sec_streamer": {
+    "message": "實況主模式"
+  },
+  "lib_sec_people": {
+    "message": "人員"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "動態分頁"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "私語分頁"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "提及分頁"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "置頂分頁"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod 日誌分頁"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "探索分頁"
   }
 }

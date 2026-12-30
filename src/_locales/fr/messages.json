@@ -315,7 +315,7 @@
     "message": "garder l'onglet"
   },
   "mc_tab_pinned": {
-    "message": "enregistrés"
+    "message": "épinglés"
   },
   "mc_tab_modlog": {
     "message": "journal de mod"
@@ -457,13 +457,13 @@
     "message": "notifications inline"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] posts originaux"
+    "message": "publications"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP répond dans son propre fil"
+    "message": "réponses de l'auteur du fil"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] réponses"
+    "message": "réponses"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping à chaque nouvelle publication dans le feed"
@@ -922,7 +922,7 @@
     "message": "éclaircit les couleurs de pseudo trop sombres pour qu'elles se lisent sur le fond noir"
   },
   "mc_settings_platform_badges": {
-    "message": "badges de plateforme"
+    "message": "tags de plateforme"
   },
   "mc_settings_platform_badges_desc": {
     "message": "étiquettes [T] [K] [Y] sur les messages. désactivé, elles restent pour les plateformes où tu n'es pas."
@@ -940,7 +940,7 @@
     "message": "nombre à droite de chaque onglet de chat. unread = messages non vus. heat = messages de la dernière minute, pour qu'une chaîne active se voie même quand tu y es"
   },
   "mc_settings_tab_position": {
-    "message": "position de la barre d'onglets"
+    "message": "position des onglets"
   },
   "mc_settings_tab_position_desc": {
     "message": "le bord où se fixe la barre d'onglets multichat"
@@ -982,7 +982,7 @@
     "message": "name paints et badges 7tv sur les chatteurs"
   },
   "mc_settings_third_party_badges": {
-    "message": "badges bttv · ffz · chatterino"
+    "message": "badges tiers"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "badges bttv/ffz/chatterino sur les chatteurs"
@@ -1015,7 +1015,7 @@
     "message": "une fine barre avant le nom montrant la chaleur gagnée par un chatteur"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "afficher les emotes heatsync que les gens envoient"
+    "message": "afficher les emotes heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "dessine les emotes heatsync que les gens envoient, les tiennes et celles des autres. désactivé affiche le mot tel quel. les emotes de chaîne et globales ne changent pas"
@@ -1027,13 +1027,13 @@
     "message": "affiche les emotes perso choisies par les abonnés 7tv, dans leurs propres lignes. interroge 7tv sur les chatteurs de tes chaînes ouvertes ; rien sur toi n'est envoyé"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "suggérer mes emotes enregistrées"
+    "message": "suggérer tes emotes heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "propose tes emotes enregistrées à l'autocomplétion par tab et pendant la frappe. désactivé ne laisse que les emotes de chaîne et globales"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emotes sans casse"
+    "message": "emotes sans tenir compte des majuscules"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "reconnaît les emotes quelle que soit la casse — 'pogchamp' affiche PogChamp. la complétion par tab ignore toujours la casse"
@@ -1129,13 +1129,13 @@
     "message": "bannière quand un streamer change de jeu"
   },
   "mc_settings_browser_notification": {
-    "message": "notification du navigateur"
+    "message": "notifications du bureau"
   },
   "mc_settings_browser_notification_desc": {
     "message": "affiche une notification de bureau quand quelqu'un te @mentionne"
   },
   "mc_settings_tab_title_flash": {
-    "message": "titre d'onglet clignotant"
+    "message": "clignoter en votre absence"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "fait clignoter le titre de l'onglet avec le nom de la personne qui t'a mentionné jusqu'à ce que tu y reviennes"
@@ -1198,25 +1198,25 @@
     "message": "une par ligne — affichées en puces à choisir dans la boîte de ban ; le choix part avec le ban"
   },
   "mc_settings_show_sexual": {
-    "message": "afficher les emotes sexuels"
+    "message": "afficher le nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "les emotes signalés pour contenu sexuel (≥ 70 %) sont masqués par défaut. affichés avec une bordure en pointillés si activé."
   },
   "mc_settings_show_gore": {
-    "message": "afficher les emotes gore"
+    "message": "afficher la violence"
   },
   "mc_settings_show_gore_desc": {
     "message": "les emotes signalés pour violence/gore (≥ 70 %) sont masqués par défaut. affichés avec une bordure en pointillés si activé."
   },
   "mc_settings_show_drug": {
-    "message": "afficher les emotes de drogues"
+    "message": "afficher les drogues"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes signalés pour imagerie de drogues. désactivé par défaut."
   },
   "mc_settings_show_hate": {
-    "message": "afficher les emotes haineux"
+    "message": "afficher les discours haineux"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes signalés pour imagerie haineuse. désactivé par défaut."
@@ -1267,7 +1267,7 @@
     "message": "onglets visibles"
   },
   "mc_settings_ui_locale": {
-    "message": "langue de l'interface"
+    "message": "langue"
   },
   "mc_settings_ui_locale_desc": {
     "message": "langue de l'interface multichat — tout se met à jour au rechargement"
@@ -8485,7 +8485,7 @@
     "message": "groupe"
   },
   "mc_settings_read_line": {
-    "message": "ligne de lecture"
+    "message": "dernière ligne lue"
   },
   "mc_settings_read_line_desc": {
     "message": "une ligne rouge sous la dernière ligne que tu as lue ; elle se pose quand tu quittes un onglet sur sa ligne la plus récente. alt l y saute"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "entrée ou un clic ouvre la ligne dans sa chaîne"
+  },
+  "lib_sec_away": {
+    "message": "quand la fenêtre est en arrière-plan"
+  },
+  "lib_sec_streamer": {
+    "message": "mode streamer"
+  },
+  "lib_sec_people": {
+    "message": "personnes"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "onglet feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "onglet chuchotements"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "onglet mentions"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "onglet épinglés"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "onglet journal de mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "onglet découvrir"
   }
 }

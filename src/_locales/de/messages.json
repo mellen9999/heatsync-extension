@@ -315,7 +315,7 @@
     "message": "tab behalten"
   },
   "mc_tab_pinned": {
-    "message": "gespeichert"
+    "message": "angeheftet"
   },
   "mc_tab_modlog": {
     "message": "mod-Log"
@@ -457,13 +457,13 @@
     "message": "inline-benachrichtigungen"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] originalbeiträge"
+    "message": "Beiträge"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP antwortet im eigenen Thread"
+    "message": "Antworten des Thread-Starters"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] antworten"
+    "message": "Antworten"
   },
   "mc_settings_notif_op_desc": {
     "message": "Benachrichtigung bei neuem Beitrag im Feed"
@@ -922,7 +922,7 @@
     "message": "hellt blasse Namensfarben auf, damit sie auf schwarzem Hintergrund lesbar sind"
   },
   "mc_settings_platform_badges": {
-    "message": "plattform-Badges"
+    "message": "plattform-Tags"
   },
   "mc_settings_platform_badges_desc": {
     "message": "[T] [K] [Y]-Labels an Nachrichten. aus behält sie für Plattformen, auf denen du nicht bist."
@@ -934,13 +934,13 @@
     "message": "mod/vip/sub-Badges als knappe Text-Chips statt als Bilder zeigen"
   },
   "mc_settings_tab_counter": {
-    "message": "tab-Zahl"
+    "message": "tab-Zähler"
   },
   "mc_settings_tab_counter_desc": {
     "message": "zahl rechts an jedem Chat-Tab. ungelesen = Nachrichten, die du noch nicht gesehen hast. heat = Nachrichten der letzten Minute, damit ein voller Kanal auch voll wirkt, selbst wenn du drin bist"
   },
   "mc_settings_tab_position": {
-    "message": "position der Tab-Leiste"
+    "message": "tab-Position"
   },
   "mc_settings_tab_position_desc": {
     "message": "an welchem Rand die multichat-Tab-Leiste andockt"
@@ -982,7 +982,7 @@
     "message": "name-Paints und 7tv-Badges bei Chattern"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino-Badges"
+    "message": "drittanbieter-Badges"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino-Badges bei Chattern"
@@ -1015,7 +1015,7 @@
     "message": "ein dünner Balken vor dem Namen, der zeigt, wie viel Hitze ein Chatter verdient hat"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "heatsync-Emotes zeigen, die Leute senden"
+    "message": "heatsync-Emotes zeigen"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "zeichnet die heatsync-Emotes, die Leute senden — deine und die anderer Chatter. aus zeigt stattdessen das nackte Wort. Kanal- und globale Emotes bleiben unberührt"
@@ -1027,13 +1027,13 @@
     "message": "die persönlichen Emotes zeichnen, die 7tv-Abonnenten gewählt haben, in ihren eigenen Zeilen. fragt 7tv nach Chattern in deinen offenen Kanälen; nichts über dich wird mitgeschickt"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "meine gespeicherten Emotes vorschlagen"
+    "message": "deine heatsync-Emotes vorschlagen"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "bietet deine gespeicherten Emotes bei der Tab-Vervollständigung und beim Tippen an. aus lässt nur Kanal- und globale Emotes"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "Emotes ohne Groß-/Kleinschreibung"
+    "message": "emotes ohne groß-/kleinschreibung"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "erkennt Emotes unabhängig von der Schreibweise — 'pogchamp' zeigt PogChamp. Tab-Vervollständigung ignoriert sie immer"
@@ -1129,13 +1129,13 @@
     "message": "banner, wenn ein Streamer das Spiel wechselt"
   },
   "mc_settings_browser_notification": {
-    "message": "browser-Benachrichtigung"
+    "message": "desktop-Benachrichtigungen"
   },
   "mc_settings_browser_notification_desc": {
     "message": "desktop-Benachrichtigung, wenn dich jemand @t"
   },
   "mc_settings_tab_title_flash": {
-    "message": "tab-Titel blinken"
+    "message": "blinken bei abwesenheit"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "lässt den Tab-Titel mit dem Namen des Erwähnenden pulsieren, bis du den Tab fokussierst"
@@ -1198,25 +1198,25 @@
     "message": "einer pro Zeile — als wählbare Chips im Ban-Dialog angezeigt; die Auswahl wird mit dem Ban gesendet"
   },
   "mc_settings_show_sexual": {
-    "message": "sexuelle Emotes zeigen"
+    "message": "nsfw zeigen"
   },
   "mc_settings_show_sexual_desc": {
     "message": "als sexuell markierte Emotes (≥ 70%) sind standardmäßig ausgeblendet. bei an mit gestricheltem Rahmen sichtbar."
   },
   "mc_settings_show_gore": {
-    "message": "gore-Emotes zeigen"
+    "message": "gewalt zeigen"
   },
   "mc_settings_show_gore_desc": {
     "message": "als Gewalt/Gore markierte Emotes (≥ 70%) sind standardmäßig ausgeblendet. bei an mit gestricheltem Rahmen sichtbar."
   },
   "mc_settings_show_drug": {
-    "message": "drogen-Emotes zeigen"
+    "message": "drogen zeigen"
   },
   "mc_settings_show_drug_desc": {
     "message": "als Drogenbilder markierte Emotes. standardmäßig aus."
   },
   "mc_settings_show_hate": {
-    "message": "hass-Emotes zeigen"
+    "message": "hassrede zeigen"
   },
   "mc_settings_show_hate_desc": {
     "message": "als Hassbilder markierte Emotes. standardmäßig aus."
@@ -1267,7 +1267,7 @@
     "message": "sichtbare Tabs"
   },
   "mc_settings_ui_locale": {
-    "message": "oberflächensprache"
+    "message": "sprache"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat-UI-Sprache — nach Neuladen komplett umbenannt"
@@ -8485,7 +8485,7 @@
     "message": "Gruppe"
   },
   "mc_settings_read_line": {
-    "message": "leselinie"
+    "message": "zuletzt-gelesen-Zeile"
   },
   "mc_settings_read_line_desc": {
     "message": "eine rote linie unter der letzten zeile, die du gelesen hast; sie wird gesetzt, wenn du einen tab an seiner neuesten zeile verlässt. alt l springt dorthin"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter oder ein Klick öffnet die Zeile in ihrem Kanal"
+  },
+  "lib_sec_away": {
+    "message": "wenn das Fenster weg ist"
+  },
+  "lib_sec_streamer": {
+    "message": "streamer-Modus"
+  },
+  "lib_sec_people": {
+    "message": "leute"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "feed-Tab"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "flüstern-Tab"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "erwähnungen-Tab"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "angeheftet-Tab"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod-log-Tab"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "entdecken-Tab"
   }
 }

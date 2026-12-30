@@ -1,6 +1,6 @@
 // Said your name — the lines heatsync read in chat (twitch, kick, youtube) that said your name while you were away.
 // GET /api/own-name → { state, on, unread, seen, hits[] }; POST /api/own-name/seen is "I looked". The switch is
-// the account setting ownNameAlerts (settings › filters › privacy). A cell of the mentions tab (tab-registry's
+// the account setting ownNameAlerts (settings › system › privacy). A cell of the mentions tab (tab-registry's
 // `dyn` hook asks ownNameCells), drawn as a pane (MC_SUB_PANES.name, main-overlay.js). No import/export: concatenated into the
 // multichat bundle (build.js MULTICHAT_MODULES) after mention-rules.js.
 //

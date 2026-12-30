@@ -315,7 +315,7 @@
     "message": "탭 유지"
   },
   "mc_tab_pinned": {
-    "message": "저장됨"
+    "message": "고정됨"
   },
   "mc_tab_modlog": {
     "message": "mod 로그"
@@ -457,13 +457,13 @@
     "message": "인라인 알림"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] 오리지널 포스트"
+    "message": "게시물"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] 자신의 스레드에 OP 답글"
+    "message": "글쓴이의 답글"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] 답글"
+    "message": "답글"
   },
   "mc_settings_notif_op_desc": {
     "message": "피드에 새 게시물 시 알림"
@@ -922,7 +922,7 @@
     "message": "어두운 닉네임 색을 밝게 해서 검은 배경에서도 읽히게"
   },
   "mc_settings_platform_badges": {
-    "message": "플랫폼 배지"
+    "message": "플랫폼 태그"
   },
   "mc_settings_platform_badges_desc": {
     "message": "메시지의 [T] [K] [Y] 라벨. 끄면 지금 보고 있지 않은 플랫폼 것만 남아."
@@ -934,13 +934,13 @@
     "message": "mod/vip/sub 배지를 이미지 대신 간단한 텍스트 칩으로 표시"
   },
   "mc_settings_tab_counter": {
-    "message": "탭 번호"
+    "message": "탭 카운터"
   },
   "mc_settings_tab_counter_desc": {
     "message": "각 채팅 탭 오른쪽의 숫자. unread = 아직 안 본 메시지. heat = 최근 1분간 메시지라서, 안에 있어도 바쁜 채널은 바빠 보여"
   },
   "mc_settings_tab_position": {
-    "message": "탭 바 위치"
+    "message": "탭 위치"
   },
   "mc_settings_tab_position_desc": {
     "message": "multichat 탭 바를 붙일 가장자리"
@@ -982,7 +982,7 @@
     "message": "채터의 이름 페인트와 7tv 배지"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino 배지"
+    "message": "서드파티 배지"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "채터의 bttv/ffz/chatterino 배지"
@@ -1015,7 +1015,7 @@
     "message": "이름 앞의 얇은 막대로 채터가 얻은 히트를 표시"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "다른 사람이 보낸 heatsync emote 표시"
+    "message": "heatsync 이모트 표시"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "사람들이 보낸 heatsync emote를 그려요 — 내 것도 다른 채터의 것도. 끄면 일반 글자로 보여요. 채널 emote와 글로벌 emote는 영향 없어요"
@@ -1027,13 +1027,13 @@
     "message": "7tv 구독자가 고른 개인 이모트를 각자의 줄에 표시. 열린 채널의 채팅러를 7tv에 물어봄; 내 정보는 전달되지 않음"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "저장한 emote 추천"
+    "message": "내 heatsync 이모트 제안"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "tab 자동완성과 입력 중 추천에 저장한 emote를 보여줘요. 끄면 채널 emote와 글로벌 emote만 남아요"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "이모티콘 대소문자 무시"
+    "message": "대소문자 구분 없는 이모트"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "대소문자 상관없이 이모티콘을 찾아요 — 'pogchamp'도 PogChamp로 보여요. 탭 자동완성은 항상 대소문자를 무시해요"
@@ -1129,13 +1129,13 @@
     "message": "스트리머가 게임을 바꾸면 배너"
   },
   "mc_settings_browser_notification": {
-    "message": "브라우저 알림"
+    "message": "데스크톱 알림"
   },
   "mc_settings_browser_notification_desc": {
     "message": "누가 @로 부르면 데스크톱 알림 표시"
   },
   "mc_settings_tab_title_flash": {
-    "message": "탭 제목 깜빡임"
+    "message": "자리 비움 시 깜빡임"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "탭에 포커스할 때까지 브라우저 탭 제목이 멘션한 사람 이름으로 깜빡여"
@@ -1198,25 +1198,25 @@
     "message": "한 줄에 하나 — ban 창에서 선택 가능한 칩으로 표시; 고른 내용이 ban과 함께 전송돼"
   },
   "mc_settings_show_sexual": {
-    "message": "선정적 emote 표시"
+    "message": "nsfw 표시"
   },
   "mc_settings_show_sexual_desc": {
     "message": "선정적 내용으로 분류된 emote(≥ 70%)는 기본으로 숨겨져. 켜면 점선 테두리로 표시."
   },
   "mc_settings_show_gore": {
-    "message": "고어 emote 표시"
+    "message": "폭력 표시"
   },
   "mc_settings_show_gore_desc": {
     "message": "폭력/고어로 분류된 emote(≥ 70%)는 기본으로 숨겨져. 켜면 점선 테두리로 표시."
   },
   "mc_settings_show_drug": {
-    "message": "약물 emote 표시"
+    "message": "약물 표시"
   },
   "mc_settings_show_drug_desc": {
     "message": "약물 이미지로 분류된 emote. 기본 꺼짐."
   },
   "mc_settings_show_hate": {
-    "message": "혐오 emote 표시"
+    "message": "혐오 표현 표시"
   },
   "mc_settings_show_hate_desc": {
     "message": "혐오 이미지로 분류된 emote. 기본 꺼짐."
@@ -1267,7 +1267,7 @@
     "message": "표시할 탭"
   },
   "mc_settings_ui_locale": {
-    "message": "인터페이스 언어"
+    "message": "언어"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat ui 언어 — 새로고침하면 라벨이 전부 바뀜"
@@ -8485,7 +8485,7 @@
     "message": "그룹"
   },
   "mc_settings_read_line": {
-    "message": "읽음선"
+    "message": "마지막 읽은 줄"
   },
   "mc_settings_read_line_desc": {
     "message": "마지막으로 읽은 줄 아래의 빨간 선. 탭을 가장 최신 줄에서 떠날 때 생깁니다. alt l 로 그 위치로 이동합니다"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter 또는 클릭하면 해당 채널에서 그 줄을 엶"
+  },
+  "lib_sec_away": {
+    "message": "창이 비활성일 때"
+  },
+  "lib_sec_streamer": {
+    "message": "스트리머 모드"
+  },
+  "lib_sec_people": {
+    "message": "사람"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "피드 탭"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whisper 탭"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "멘션 탭"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "고정 탭"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod 로그 탭"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "탐색 탭"
   }
 }

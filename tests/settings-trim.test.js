@@ -308,7 +308,6 @@ describe('the subsystems row (popup keeps the three site buttons)', () => {
   test('no row in the settings tab, but the key, default and the three overlay values stay', () => {
     expect(def.noRow).toBe(true)
     expect(Object.keys(def.default)).toEqual(['overlay-twitch', 'overlay-kick', 'overlay-youtube'])
-    expect(src('src/multichat/settings-ui.js')).toContain("_regSections(cat, ['tabs', 'language', 'privacy'])")
     expect(src('src/multichat/settings-ui.js')).not.toContain("'subsystems'")
   })
   test('the popup still writes it and boot still reads it', () => {

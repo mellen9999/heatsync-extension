@@ -55,10 +55,8 @@ describe('the row', () => {
 })
 
 describe('wired', () => {
-  test('under the paint switches: the cosmetics section of display, nowhere else', () => {
-    expect(UI).toMatch(
-      /for \(const s of sections\) if \(cat === 'display' && s\.id === 'cosmetics'\) s\.rows\.push\(_paintBuilderRow\(\)\)/,
-    )
+  test('under the name paint switch: the cosmetics section of display, nowhere else', () => {
+    expect(UI).toMatch(/if \(def\.key === 'showNamePaints'\) s\.rows\.push\(_paintBuilderRow\(\)\)/)
   })
   test('a search for it finds it and jumps to the cosmetics section', () => {
     expect(UI).toMatch(

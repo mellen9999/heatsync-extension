@@ -315,7 +315,7 @@
     "message": "เก็บแท็บไว้"
   },
   "mc_tab_pinned": {
-    "message": "บันทึก"
+    "message": "ปักหมุด"
   },
   "mc_tab_modlog": {
     "message": "บันทึก mod"
@@ -457,13 +457,13 @@
     "message": "แจ้งเตือนแบบอินไลน์"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] โพสต์ต้นฉบับ"
+    "message": "โพสต์"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP ตอบในเธรดของตัวเอง"
+    "message": "คำตอบของคนเปิดเธรด"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] การตอบกลับ"
+    "message": "คำตอบ"
   },
   "mc_settings_notif_op_desc": {
     "message": "แจ้งเตือนเมื่อมีโพสต์ใหม่ในฟีด"
@@ -502,7 +502,7 @@
     "message": "แบนเนอร์สำหรับการแลกคะแนนช่อง"
   },
   "mc_settings_prediction_banner": {
-    "message": "พรีดิกชัน"
+    "message": "แบนเนอร์พรีดิกชัน"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "แบนเนอร์พยากรณ์แบบสดพร้อมอัตราต่อรองและตัวนับเวลา"
@@ -934,13 +934,13 @@
     "message": "แสดงป้าย mod/vip/sub เป็นชิปข้อความสั้นๆ แทนรูป"
   },
   "mc_settings_tab_counter": {
-    "message": "เลขบนแท็บ"
+    "message": "ตัวนับแท็บ"
   },
   "mc_settings_tab_counter_desc": {
     "message": "ตัวเลขด้านขวาของแต่ละแท็บแชท unread = ข้อความที่ยังไม่ได้เห็น heat = ข้อความในนาทีล่าสุด ช่องที่คึกคักจะดูคึกคักแม้คุณอยู่ในนั้น"
   },
   "mc_settings_tab_position": {
-    "message": "ตำแหน่งแถบแท็บ"
+    "message": "ตำแหน่งแท็บ"
   },
   "mc_settings_tab_position_desc": {
     "message": "แถบแท็บ multichat ยึดติดขอบด้านไหน"
@@ -982,7 +982,7 @@
     "message": "name paints และป้าย 7tv บนคนแชท"
   },
   "mc_settings_third_party_badges": {
-    "message": "ป้าย bttv · ffz · chatterino"
+    "message": "แบดจ์บุคคลที่สาม"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "ป้าย bttv/ffz/chatterino บนคนแชท"
@@ -1015,7 +1015,7 @@
     "message": "แถบบางก่อนชื่อที่แสดงว่าผู้แชทได้รับความร้อนเท่าไร"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "แสดงอิโมท heatsync ที่คนอื่นส่ง"
+    "message": "แสดงอีโมต heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "วาดอิโมท heatsync ที่ผู้คนส่ง ทั้งของคุณและของคนอื่น ปิดแล้วจะแสดงเป็นคำธรรมดา อิโมทของช่องและอิโมททั่วไปไม่ได้รับผลกระทบ"
@@ -1027,13 +1027,13 @@
     "message": "แสดงอีโมตส่วนตัวที่ผู้ซับ 7tv เลือกไว้ ในข้อความของเขาเอง ถาม 7tv เรื่องผู้แชทในช่องที่เปิดอยู่ ไม่ส่งข้อมูลของคุณไปด้วย"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "แนะนำอิโมทที่ฉันบันทึกไว้"
+    "message": "แนะนำอีโมต heatsync ของคุณ"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "แนะนำอิโมทที่คุณบันทึกไว้ตอนกด tab เติมคำและตอนพิมพ์ ปิดแล้วจะเหลือเฉพาะอิโมทของช่องและอิโมททั่วไป"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "จับอิโมตไม่สนตัวพิมพ์ใหญ่เล็ก"
+    "message": "อีโมตไม่สนตัวพิมพ์ใหญ่เล็ก"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "จับอิโมตโดยไม่สนตัวพิมพ์ใหญ่เล็ก — 'pogchamp' ขึ้นเป็น PogChamp ส่วน tab-complete ไม่สนอยู่แล้ว"
@@ -1129,13 +1129,13 @@
     "message": "แบนเนอร์เมื่อสตรีมเมอร์เปลี่ยนเกม"
   },
   "mc_settings_browser_notification": {
-    "message": "แจ้งเตือนเบราว์เซอร์"
+    "message": "การแจ้งเตือนบนเดสก์ท็อป"
   },
   "mc_settings_browser_notification_desc": {
     "message": "แสดงแจ้งเตือนบนเดสก์ท็อปเมื่อมีคน @ หาคุณ"
   },
   "mc_settings_tab_title_flash": {
-    "message": "ชื่อแท็บกะพริบ"
+    "message": "กะพริบเมื่อไม่อยู่"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "ชื่อแท็บเบราว์เซอร์กะพริบเป็นชื่อคนที่แท็ก จนกว่าคุณจะกลับมาที่แท็บ"
@@ -1198,25 +1198,25 @@
     "message": "บรรทัดละหนึ่งข้อ — แสดงเป็นชิปให้เลือกในกล่องแบน ตัวเลือกจะส่งไปพร้อมการแบน"
   },
   "mc_settings_show_sexual": {
-    "message": "แสดง emotes ทางเพศ"
+    "message": "แสดง nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes ที่ถูกติดแฟลกว่าเป็นเนื้อหาทางเพศ (≥ 70%) ซ่อนเป็นค่าเริ่มต้น เมื่อเปิดจะแสดงพร้อมกรอบเส้นประ"
   },
   "mc_settings_show_gore": {
-    "message": "แสดง emotes ความรุนแรง"
+    "message": "แสดงความรุนแรง"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes ที่ถูกติดแฟลกว่ารุนแรง/gore (≥ 70%) ซ่อนเป็นค่าเริ่มต้น เมื่อเปิดจะแสดงพร้อมกรอบเส้นประ"
   },
   "mc_settings_show_drug": {
-    "message": "แสดง emotes ยาเสพติด"
+    "message": "แสดงยาเสพติด"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes ที่ถูกติดแฟลกว่ามีภาพยาเสพติด ปิดเป็นค่าเริ่มต้น"
   },
   "mc_settings_show_hate": {
-    "message": "แสดง emotes เกลียดชัง"
+    "message": "แสดงคำพูดแสดงความเกลียดชัง"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes ที่ถูกติดแฟลกว่ามีภาพเกลียดชัง ปิดเป็นค่าเริ่มต้น"
@@ -1267,7 +1267,7 @@
     "message": "แท็บที่แสดง"
   },
   "mc_settings_ui_locale": {
-    "message": "ภาษาอินเทอร์เฟซ"
+    "message": "ภาษา"
   },
   "mc_settings_ui_locale_desc": {
     "message": "ภาษา UI ของ multichat — เปลี่ยนครบเมื่อโหลดใหม่"
@@ -8485,7 +8485,7 @@
     "message": "กลุ่ม"
   },
   "mc_settings_read_line": {
-    "message": "เส้นที่อ่านถึง"
+    "message": "เส้นอ่านล่าสุด"
   },
   "mc_settings_read_line_desc": {
     "message": "เส้นสีแดงใต้บรรทัดสุดท้ายที่คุณอ่าน จะถูกวางเมื่อคุณออกจากแท็บตอนอยู่ที่บรรทัดล่าสุด alt l จะข้ามไปที่เส้นนั้น"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter หรือคลิกเพื่อเปิดข้อความในช่องของมัน"
+  },
+  "lib_sec_away": {
+    "message": "เมื่อหน้าต่างอยู่เบื้องหลัง"
+  },
+  "lib_sec_streamer": {
+    "message": "โหมดสตรีมเมอร์"
+  },
+  "lib_sec_people": {
+    "message": "ผู้คน"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "แท็บฟีด"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "แท็บกระซิบ"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "แท็บการกล่าวถึง"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "แท็บปักหมุด"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "แท็บบันทึก mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "แท็บค้นพบ"
   }
 }

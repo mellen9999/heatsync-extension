@@ -315,7 +315,7 @@
     "message": "manter aba"
   },
   "mc_tab_pinned": {
-    "message": "salvos"
+    "message": "fixados"
   },
   "mc_tab_modlog": {
     "message": "log de mod"
@@ -457,13 +457,13 @@
     "message": "notificações inline"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] posts originais"
+    "message": "publicações"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP responde no próprio tópico"
+    "message": "respostas de quem abriu o tópico"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] respostas"
+    "message": "respostas"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping em nova publicação no feed"
@@ -922,7 +922,7 @@
     "message": "clareia as cores de nome apagadas para ficarem legíveis no fundo preto"
   },
   "mc_settings_platform_badges": {
-    "message": "badges de plataforma"
+    "message": "tags de plataforma"
   },
   "mc_settings_platform_badges_desc": {
     "message": "rótulos [T] [K] [Y] nas mensagens. desligado, mantém para as plataformas em que você não está."
@@ -934,13 +934,13 @@
     "message": "mostra os badges de mod/vip/sub como chips de texto curtos em vez de imagens"
   },
   "mc_settings_tab_counter": {
-    "message": "número da aba"
+    "message": "contador da aba"
   },
   "mc_settings_tab_counter_desc": {
     "message": "número à direita de cada aba de chat. não lidas = mensagens que você não viu. heat = mensagens do último minuto, assim um canal movimentado aparece como movimentado mesmo com você dentro"
   },
   "mc_settings_tab_position": {
-    "message": "posição da barra de abas"
+    "message": "posição das abas"
   },
   "mc_settings_tab_position_desc": {
     "message": "em qual borda a barra de abas do multichat fica acoplada"
@@ -982,7 +982,7 @@
     "message": "name paints e badges do 7tv nos chatters"
   },
   "mc_settings_third_party_badges": {
-    "message": "badges do bttv · ffz · chatterino"
+    "message": "badges de terceiros"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "badges do bttv/ffz/chatterino nos chatters"
@@ -1015,7 +1015,7 @@
     "message": "uma barra fina antes do nome mostrando quanto calor um chatter ganhou"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "mostrar os emotes heatsync que as pessoas enviam"
+    "message": "mostrar emotes do heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "desenha os emotes heatsync que as pessoas enviam, os seus e os de outros. desligado mostra a palavra normal. emotes de canal e globais não mudam"
@@ -1027,7 +1027,7 @@
     "message": "desenha os emotes pessoais que inscritos do 7tv escolheram, nas linhas deles. pergunta ao 7tv sobre chatters dos seus canais abertos; nada sobre você vai junto"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "sugerir meus emotes salvos"
+    "message": "sugerir seus emotes do heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "oferece seus emotes salvos no autocompletar com tab e enquanto você digita. desligado deixa só os emotes de canal e globais"
@@ -1129,13 +1129,13 @@
     "message": "banner quando um streamer troca de jogo"
   },
   "mc_settings_browser_notification": {
-    "message": "notificação do navegador"
+    "message": "notificações do desktop"
   },
   "mc_settings_browser_notification_desc": {
     "message": "mostra uma notificação de desktop quando alguém te dá @"
   },
   "mc_settings_tab_title_flash": {
-    "message": "piscar título da aba"
+    "message": "piscar quando estiver ausente"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "faz o título da aba piscar com o nome de quem te mencionou até você voltar para a aba"
@@ -1198,25 +1198,25 @@
     "message": "um por linha — aparecem como chips selecionáveis no diálogo de banimento; a escolha vai junto com o banimento"
   },
   "mc_settings_show_sexual": {
-    "message": "mostrar emotes sexuais"
+    "message": "mostrar nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes marcados por conteúdo sexual (≥ 70%) ficam ocultos por padrão. ligado, aparecem com borda tracejada."
   },
   "mc_settings_show_gore": {
-    "message": "mostrar emotes gore"
+    "message": "mostrar violência"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes marcados por violência/gore (≥ 70%) ficam ocultos por padrão. ligado, aparecem com borda tracejada."
   },
   "mc_settings_show_drug": {
-    "message": "mostrar emotes de drogas"
+    "message": "mostrar drogas"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes marcados por imagens de drogas. desligado por padrão."
   },
   "mc_settings_show_hate": {
-    "message": "mostrar emotes de ódio"
+    "message": "mostrar discurso de ódio"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes marcados por imagens de ódio. desligado por padrão."
@@ -1267,7 +1267,7 @@
     "message": "abas visíveis"
   },
   "mc_settings_ui_locale": {
-    "message": "idioma da interface"
+    "message": "idioma"
   },
   "mc_settings_ui_locale_desc": {
     "message": "idioma da ui do multichat — os rótulos mudam por completo ao recarregar"
@@ -8485,7 +8485,7 @@
     "message": "grupo"
   },
   "mc_settings_read_line": {
-    "message": "linha de leitura"
+    "message": "linha da última leitura"
   },
   "mc_settings_read_line_desc": {
     "message": "uma linha vermelha sob a última linha que você leu; ela é posta quando você sai de uma aba na linha mais recente dela. alt l pula até ela"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter ou um clique abre a linha no canal dela"
+  },
+  "lib_sec_away": {
+    "message": "quando a janela está em segundo plano"
+  },
+  "lib_sec_streamer": {
+    "message": "modo streamer"
+  },
+  "lib_sec_people": {
+    "message": "pessoas"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "aba feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "aba sussurros"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "aba menções"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "aba fixados"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "aba log de mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "aba descobrir"
   }
 }

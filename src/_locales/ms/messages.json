@@ -315,7 +315,7 @@
     "message": "simpan tab"
   },
   "mc_tab_pinned": {
-    "message": "disimpan"
+    "message": "disemat"
   },
   "mc_tab_modlog": {
     "message": "log mod"
@@ -457,13 +457,13 @@
     "message": "notifikasi inline"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] siaran asal"
+    "message": "siaran"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP balas dalam thread sendiri"
+    "message": "balasan pemula thread"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] balasan"
+    "message": "balasan"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping apabila ada catatan baharu dalam suapan"
@@ -502,7 +502,7 @@
     "message": "sepanduk untuk penebusan mata saluran"
   },
   "mc_settings_prediction_banner": {
-    "message": "ramalan"
+    "message": "sepanduk ramalan"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "sepanduk ramalan langsung dengan peluang dan pemasa"
@@ -922,7 +922,7 @@
     "message": "cerahkan warna nama pengguna yang malap supaya boleh dibaca pada latar hitam"
   },
   "mc_settings_platform_badges": {
-    "message": "lencana platform"
+    "message": "tag platform"
   },
   "mc_settings_platform_badges_desc": {
     "message": "label [T] [K] [Y] pada mesej. mati kekalkannya untuk platform yang kau tak berada di sana."
@@ -934,13 +934,13 @@
     "message": "paparkan lencana mod/vip/sub sebagai cip teks ringkas, bukan imej"
   },
   "mc_settings_tab_counter": {
-    "message": "nombor tab"
+    "message": "kaunter tab"
   },
   "mc_settings_tab_counter_desc": {
     "message": "nombor di sebelah kanan setiap tab sembang. unread = mesej yang belum kau lihat. heat = mesej dalam seminit lepas, supaya saluran sibuk nampak sibuk walaupun kau berada di dalamnya"
   },
   "mc_settings_tab_position": {
-    "message": "kedudukan bar tab"
+    "message": "kedudukan tab"
   },
   "mc_settings_tab_position_desc": {
     "message": "tepi mana bar tab multichat dilekatkan"
@@ -982,7 +982,7 @@
     "message": "warna nama dan lencana 7tv pada pengsembang"
   },
   "mc_settings_third_party_badges": {
-    "message": "lencana bttv · ffz · chatterino"
+    "message": "lencana pihak ketiga"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "lencana bttv/ffz/chatterino pada pengsembang"
@@ -1015,7 +1015,7 @@
     "message": "bar nipis sebelum nama yang menunjukkan jumlah haba yang diperoleh chatter"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "papar emote heatsync yang dihantar orang"
+    "message": "papar emote heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "melukis emote heatsync yang dihantar orang — milik anda dan penyembang lain. mati menunjukkan perkataan biasa. emote saluran dan global tidak terjejas"
@@ -1027,13 +1027,13 @@
     "message": "lukis emote peribadi yang dipilih pelanggan 7tv, dalam baris mereka sendiri. bertanya 7tv tentang pensembang di saluran terbuka anda; tiada apa tentang anda dihantar bersama"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "cadangkan emote saya yang disimpan"
+    "message": "cadangkan emote heatsync anda"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "menawarkan emote anda yang disimpan semasa tab-complete dan menaip. mati meninggalkan emote saluran dan global sahaja"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "padanan emote tak peka huruf"
+    "message": "emote tanpa kira huruf besar"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "padankan emote tanpa kira huruf besar/kecil — 'pogchamp' dipaparkan sebagai PogChamp. tab-complete sentiasa tak peka huruf"
@@ -1129,13 +1129,13 @@
     "message": "sepanduk bila streamer menukar permainan"
   },
   "mc_settings_browser_notification": {
-    "message": "notifikasi pelayar"
+    "message": "notifikasi desktop"
   },
   "mc_settings_browser_notification_desc": {
     "message": "tunjuk notifikasi desktop bila seseorang @ kau"
   },
   "mc_settings_tab_title_flash": {
-    "message": "tajuk tab berkelip"
+    "message": "kelip semasa tiada"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "denyutkan tajuk tab pelayar dengan nama penyebut sehingga kau fokus pada tab"
@@ -1198,25 +1198,25 @@
     "message": "satu setiap baris — dipaparkan sebagai cip boleh pilih dalam dialog ban; pilihan dihantar bersama ban"
   },
   "mc_settings_show_sexual": {
-    "message": "tunjuk emote seksual"
+    "message": "papar nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emote yang ditanda kandungan seksual (≥ 70%) disorok secara lalai. dipaparkan dengan sempadan putus-putus bila hidup."
   },
   "mc_settings_show_gore": {
-    "message": "tunjuk emote gore"
+    "message": "papar keganasan"
   },
   "mc_settings_show_gore_desc": {
     "message": "emote yang ditanda keganasan/gore (≥ 70%) disorok secara lalai. dipaparkan dengan sempadan putus-putus bila hidup."
   },
   "mc_settings_show_drug": {
-    "message": "tunjuk emote dadah"
+    "message": "papar dadah"
   },
   "mc_settings_show_drug_desc": {
     "message": "emote yang ditanda imejan dadah. mati secara lalai."
   },
   "mc_settings_show_hate": {
-    "message": "tunjuk emote kebencian"
+    "message": "papar ucapan kebencian"
   },
   "mc_settings_show_hate_desc": {
     "message": "emote yang ditanda imejan kebencian. mati secara lalai."
@@ -1267,7 +1267,7 @@
     "message": "tab kelihatan"
   },
   "mc_settings_ui_locale": {
-    "message": "bahasa antara muka"
+    "message": "bahasa"
   },
   "mc_settings_ui_locale_desc": {
     "message": "bahasa ui multichat — label bertukar sepenuhnya selepas muat semula"
@@ -8485,7 +8485,7 @@
     "message": "kumpulan"
   },
   "mc_settings_read_line": {
-    "message": "garis bacaan"
+    "message": "baris dibaca terakhir"
   },
   "mc_settings_read_line_desc": {
     "message": "garis merah di bawah baris terakhir yang kamu baca; dipasang apabila kamu tinggalkan tab pada baris terbarunya. alt l melompat ke situ"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter atau klik membuka baris itu dalam salurannya"
+  },
+  "lib_sec_away": {
+    "message": "bila tetingkap tiada"
+  },
+  "lib_sec_streamer": {
+    "message": "mod penstrim"
+  },
+  "lib_sec_people": {
+    "message": "orang"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "tab suapan"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "tab whisper"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "tab sebutan"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "tab disemat"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "tab log mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "tab temui"
   }
 }

@@ -315,7 +315,7 @@
     "message": "κράτα την καρτέλα"
   },
   "mc_tab_pinned": {
-    "message": "αποθηκευμένα"
+    "message": "καρφιτσωμένα"
   },
   "mc_tab_modlog": {
     "message": "αρχείο mod"
@@ -457,13 +457,13 @@
     "message": "ενσωματωμένες ειδοποιήσεις"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] αρχικές αναρτήσεις"
+    "message": "αναρτήσεις"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP απαντά στο νήμα του"
+    "message": "απαντήσεις του δημιουργού του νήματος"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] απαντήσεις"
+    "message": "απαντήσεις"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping σε νέα ανάρτηση στο feed"
@@ -502,7 +502,7 @@
     "message": "banner για εξαργυρώσεις πόντων καναλιού"
   },
   "mc_settings_prediction_banner": {
-    "message": "προβλέψεις"
+    "message": "banner πρόβλεψης"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "live banner πρόβλεψης με αποδόσεις και χρονόμετρο"
@@ -922,7 +922,7 @@
     "message": "φωτίζει τα θαμπά χρώματα ονομάτων ώστε να διαβάζονται στο μαύρο φόντο"
   },
   "mc_settings_platform_badges": {
-    "message": "badges πλατφόρμας"
+    "message": "ετικέτες πλατφόρμας"
   },
   "mc_settings_platform_badges_desc": {
     "message": "ετικέτες [T] [K] [Y] στα μηνύματα. όταν είναι off, μένουν για τις πλατφόρμες που δεν είσαι."
@@ -934,13 +934,13 @@
     "message": "δείξε τα badges mod/vip/sub ως σύντομα chips κειμένου αντί για εικόνες"
   },
   "mc_settings_tab_counter": {
-    "message": "αριθμός καρτέλας"
+    "message": "μετρητής καρτέλας"
   },
   "mc_settings_tab_counter_desc": {
     "message": "αριθμός δεξιά από κάθε καρτέλα chat. unread = μηνύματα που δεν έχεις δει. heat = μηνύματα του τελευταίου λεπτού, ώστε ένα κινητικό κανάλι να φαίνεται κινητικό ακόμα κι όταν είσαι μέσα"
   },
   "mc_settings_tab_position": {
-    "message": "θέση μπάρας καρτελών"
+    "message": "θέση καρτελών"
   },
   "mc_settings_tab_position_desc": {
     "message": "σε ποια άκρη δένεται η μπάρα καρτελών του multichat"
@@ -982,7 +982,7 @@
     "message": "name paints και badges 7tv στους χρήστες"
   },
   "mc_settings_third_party_badges": {
-    "message": "badges bttv · ffz · chatterino"
+    "message": "badges τρίτων"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "badges bttv/ffz/chatterino στους χρήστες"
@@ -1015,7 +1015,7 @@
     "message": "μια λεπτή μπάρα πριν από το όνομα που δείχνει πόση θερμότητα έχει κερδίσει ένας χρήστης"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "εμφάνιση των emote heatsync που στέλνουν οι άλλοι"
+    "message": "εμφάνιση emotes heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "σχεδιάζει τα emote heatsync που στέλνουν οι άνθρωποι — δικά σου και άλλων. απενεργοποιημένο δείχνει την απλή λέξη. τα emote καναλιού και τα καθολικά δεν επηρεάζονται"
@@ -1027,13 +1027,13 @@
     "message": "σχεδιάζει τα προσωπικά emotes που διάλεξαν οι subscribers του 7tv, στις δικές τους γραμμές. ρωτά το 7tv για chatters στα ανοιχτά κανάλια σου· τίποτα για σένα δεν στέλνεται"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "πρότεινε τα αποθηκευμένα emote μου"
+    "message": "πρόταση emotes heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "προσφέρει τα αποθηκευμένα emote σου στη συμπλήρωση με tab και ενώ πληκτρολογείς. απενεργοποιημένο αφήνει μόνο τα emote καναλιού και τα καθολικά"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emotes χωρίς διάκριση κεφαλαίων"
+    "message": "emotes χωρίς διάκριση πεζών-κεφαλαίων"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "ταιριάζει τα emotes ανεξάρτητα από κεφαλαία/πεζά — το 'pogchamp' δείχνει PogChamp. το tab-complete δεν κάνει ποτέ διάκριση"
@@ -1129,13 +1129,13 @@
     "message": "banner όταν ένας streamer αλλάζει παιχνίδι"
   },
   "mc_settings_browser_notification": {
-    "message": "ειδοποίηση browser"
+    "message": "ειδοποιήσεις επιφάνειας εργασίας"
   },
   "mc_settings_browser_notification_desc": {
     "message": "δείξε ειδοποίηση επιφάνειας εργασίας όταν κάποιος σε @αναφέρει"
   },
   "mc_settings_tab_title_flash": {
-    "message": "αναβόσβημα τίτλου καρτέλας"
+    "message": "αναβόσβημα όταν λείπεις"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "παλμός στον τίτλο της καρτέλας με το όνομα του ατόμου που σε ανέφερε μέχρι να γυρίσεις στην καρτέλα"
@@ -1198,25 +1198,25 @@
     "message": "ένας ανά γραμμή — εμφανίζονται ως chips επιλογής στο παράθυρο ban· η επιλογή στέλνεται με το ban"
   },
   "mc_settings_show_sexual": {
-    "message": "εμφάνιση σεξουαλικών emotes"
+    "message": "εμφάνιση nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "τα emotes με σήμανση σεξουαλικού περιεχομένου (≥ 70%) κρύβονται από προεπιλογή. εμφανίζονται με διακεκομμένο περίγραμμα όταν είναι on."
   },
   "mc_settings_show_gore": {
-    "message": "εμφάνιση gore emotes"
+    "message": "εμφάνιση βίας"
   },
   "mc_settings_show_gore_desc": {
     "message": "τα emotes με σήμανση βίας/gore (≥ 70%) κρύβονται από προεπιλογή. εμφανίζονται με διακεκομμένο περίγραμμα όταν είναι on."
   },
   "mc_settings_show_drug": {
-    "message": "εμφάνιση emotes ναρκωτικών"
+    "message": "εμφάνιση ναρκωτικών"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes με σήμανση εικόνων ναρκωτικών. off από προεπιλογή."
   },
   "mc_settings_show_hate": {
-    "message": "εμφάνιση emotes μίσους"
+    "message": "εμφάνιση ρητορικής μίσους"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes με σήμανση εικόνων μίσους. off από προεπιλογή."
@@ -1267,7 +1267,7 @@
     "message": "ορατές καρτέλες"
   },
   "mc_settings_ui_locale": {
-    "message": "γλώσσα διεπαφής"
+    "message": "γλώσσα"
   },
   "mc_settings_ui_locale_desc": {
     "message": "γλώσσα διεπαφής του multichat — αλλάζει πλήρως με επαναφόρτωση"
@@ -8485,7 +8485,7 @@
     "message": "ομάδα"
   },
   "mc_settings_read_line": {
-    "message": "γραμμή ανάγνωσης"
+    "message": "τελευταία διαβασμένη γραμμή"
   },
   "mc_settings_read_line_desc": {
     "message": "μια κόκκινη γραμμή κάτω από την τελευταία γραμμή που διάβασες· μπαίνει όταν αφήνεις μια καρτέλα στην πιο πρόσφατη γραμμή της. το alt l πηγαίνει εκεί"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter ή κλικ ανοίγει τη γραμμή στο κανάλι της"
+  },
+  "lib_sec_away": {
+    "message": "όταν το παράθυρο είναι μακριά"
+  },
+  "lib_sec_streamer": {
+    "message": "λειτουργία streamer"
+  },
+  "lib_sec_people": {
+    "message": "άτομα"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "καρτέλα feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "καρτέλα whispers"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "καρτέλα mentions"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "καρτέλα καρφιτσωμένων"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "καρτέλα mod log"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "καρτέλα ανακάλυψη"
   }
 }

@@ -315,7 +315,7 @@
     "message": "zachowaj kartę"
   },
   "mc_tab_pinned": {
-    "message": "zapisane"
+    "message": "przypięte"
   },
   "mc_tab_modlog": {
     "message": "log moda"
@@ -457,13 +457,13 @@
     "message": "powiadomienia inline"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] oryginalne posty"
+    "message": "posty"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP odpowiada w swoim wątku"
+    "message": "odpowiedzi autora wątku"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] odpowiedzi"
+    "message": "odpowiedzi"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping przy nowym poście w kanale"
@@ -502,7 +502,7 @@
     "message": "baner dla wymian punktów kanału"
   },
   "mc_settings_prediction_banner": {
-    "message": "predykcje"
+    "message": "baner predykcji"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "banner predykcji na żywo z kursami i timerem"
@@ -922,7 +922,7 @@
     "message": "rozjaśnij ciemne kolory nicków, żeby były czytelne na czarnym tle"
   },
   "mc_settings_platform_badges": {
-    "message": "odznaki platform"
+    "message": "znaczniki platform"
   },
   "mc_settings_platform_badges_desc": {
     "message": "etykiety [T] [K] [Y] przy wiadomościach. wyłączone zostawia je dla platform, na których cię nie ma."
@@ -934,13 +934,13 @@
     "message": "pokazuj odznaki mod/vip/sub jako krótkie tekstowe chipy zamiast obrazków"
   },
   "mc_settings_tab_counter": {
-    "message": "numer karty"
+    "message": "licznik karty"
   },
   "mc_settings_tab_counter_desc": {
     "message": "liczba po prawej stronie każdej karty czatu. unread = wiadomości, których nie widziałeś. heat = wiadomości z ostatniej minuty, więc ruchliwy kanał wygląda na ruchliwy nawet gdy w nim jesteś"
   },
   "mc_settings_tab_position": {
-    "message": "pozycja paska kart"
+    "message": "pozycja kart"
   },
   "mc_settings_tab_position_desc": {
     "message": "do której krawędzi dokuje pasek kart multichatu"
@@ -982,7 +982,7 @@
     "message": "kolory nicków i odznaki 7tv przy czatujących"
   },
   "mc_settings_third_party_badges": {
-    "message": "odznaki bttv · ffz · chatterino"
+    "message": "odznaki zewnętrzne"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "odznaki bttv/ffz/chatterino przy czatujących"
@@ -1015,7 +1015,7 @@
     "message": "cienki pasek przed nazwą pokazujący, ile żaru zdobył czatujący"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "pokazuj emotki heatsync, które wysyłają ludzie"
+    "message": "pokaż emotki heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "rysuje emotki heatsync, które wysyłają ludzie — twoje i innych. wyłączone pokazuje zwykłe słowo. emotki kanału i globalne bez zmian"
@@ -1027,7 +1027,7 @@
     "message": "rysuj osobiste emotki wybrane przez subskrybentów 7tv, w ich własnych liniach. pyta 7tv o czatujących w twoich otwartych kanałach; nic o tobie nie jest wysyłane"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "podpowiadaj moje zapisane emotki"
+    "message": "podpowiadaj twoje emotki heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "podpowiada twoje zapisane emotki przy uzupełnianiu tabem i w trakcie pisania. wyłączone zostawia tylko emotki kanału i globalne"
@@ -1129,13 +1129,13 @@
     "message": "baner, gdy streamer zmienia grę"
   },
   "mc_settings_browser_notification": {
-    "message": "powiadomienie przeglądarki"
+    "message": "powiadomienia pulpitu"
   },
   "mc_settings_browser_notification_desc": {
     "message": "pokaż powiadomienie na pulpicie, gdy ktoś cię oznaczy @"
   },
   "mc_settings_tab_title_flash": {
-    "message": "miganie tytułu karty"
+    "message": "miganie, gdy cię nie ma"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "pulsuj tytuł karty przeglądarki nickiem osoby, która cię wspomniała, aż wrócisz na kartę"
@@ -1198,25 +1198,25 @@
     "message": "po jednym w wierszu — pokazywane jako wybieralne chipy w oknie bana; wybór leci razem z banem"
   },
   "mc_settings_show_sexual": {
-    "message": "pokazuj seksualne emotki"
+    "message": "pokaż nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotki oznaczone jako seksualne (≥ 70%) są domyślnie ukryte. po włączeniu widać je z przerywaną ramką."
   },
   "mc_settings_show_gore": {
-    "message": "pokazuj emotki gore"
+    "message": "pokaż przemoc"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotki oznaczone jako przemoc/gore (≥ 70%) są domyślnie ukryte. po włączeniu widać je z przerywaną ramką."
   },
   "mc_settings_show_drug": {
-    "message": "pokazuj emotki z narkotykami"
+    "message": "pokaż narkotyki"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotki oznaczone jako przedstawiające narkotyki. domyślnie wyłączone."
   },
   "mc_settings_show_hate": {
-    "message": "pokazuj emotki z nienawiścią"
+    "message": "pokaż mowę nienawiści"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotki oznaczone jako przedstawiające nienawiść. domyślnie wyłączone."
@@ -1267,7 +1267,7 @@
     "message": "widoczne karty"
   },
   "mc_settings_ui_locale": {
-    "message": "język interfejsu"
+    "message": "język"
   },
   "mc_settings_ui_locale_desc": {
     "message": "język multichatu — po przeładowaniu zmienia wszystkie etykiety"
@@ -8485,7 +8485,7 @@
     "message": "grupa"
   },
   "mc_settings_read_line": {
-    "message": "linia czytania"
+    "message": "ostatnio czytana linia"
   },
   "mc_settings_read_line_desc": {
     "message": "czerwona linia pod ostatnim przeczytanym wierszem; ustawia się, gdy opuszczasz kartę na jej najnowszym wierszu. alt l skacze do niej"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter lub klik otwiera linię w jej kanale"
+  },
+  "lib_sec_away": {
+    "message": "gdy okno jest w tle"
+  },
+  "lib_sec_streamer": {
+    "message": "tryb streamera"
+  },
+  "lib_sec_people": {
+    "message": "osoby"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "karta feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "karta whisperów"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "karta wzmianek"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "karta przypiętych"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "karta logu moda"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "karta odkrywaj"
   }
 }

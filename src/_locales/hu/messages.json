@@ -315,7 +315,7 @@
     "message": "lap megtartása"
   },
   "mc_tab_pinned": {
-    "message": "mentve"
+    "message": "kitűzött"
   },
   "mc_tab_modlog": {
     "message": "mod napló"
@@ -457,13 +457,13 @@
     "message": "inline értesítések"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] eredeti posztok"
+    "message": "posztok"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP válaszol saját szálban"
+    "message": "a szál indítójának válaszai"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] válaszok"
+    "message": "válaszok"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping új bejegyzésnél a feedben"
@@ -502,7 +502,7 @@
     "message": "banner csatornapontbeváltásokhoz"
   },
   "mc_settings_prediction_banner": {
-    "message": "predikciók"
+    "message": "predikció szalag"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "élő előrejelzésbanner esélyekkel és időzítővel"
@@ -922,7 +922,7 @@
     "message": "felélénkíti a halvány névszíneket, hogy olvashatók legyenek a fekete háttéren"
   },
   "mc_settings_platform_badges": {
-    "message": "platform jelvények"
+    "message": "platformcímkék"
   },
   "mc_settings_platform_badges_desc": {
     "message": "[T] [K] [Y] címkék az üzeneteken. kikapcsolva azokon a platformokon marad meg, ahol nem vagy."
@@ -934,13 +934,13 @@
     "message": "a mod/vip/sub jelvényeket tömör szöveges chipekként mutatja képek helyett"
   },
   "mc_settings_tab_counter": {
-    "message": "lapszám"
+    "message": "tab számláló"
   },
   "mc_settings_tab_counter_desc": {
     "message": "szám minden chatlap jobb oldalán. olvasatlan = még nem látott üzenetek. heat = az utolsó percben érkezett üzenetek, így egy pörgős csatorna akkor is pörgősnek látszik, ha épp benne vagy"
   },
   "mc_settings_tab_position": {
-    "message": "lapsáv helye"
+    "message": "tabok helye"
   },
   "mc_settings_tab_position_desc": {
     "message": "melyik szélre dokkoljon a multichat lapsáv"
@@ -982,7 +982,7 @@
     "message": "névfestékek és 7tv jelvények a chattereken"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino jelvények"
+    "message": "harmadik feles jelvények"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino jelvények a chattereken"
@@ -1015,7 +1015,7 @@
     "message": "vékony sáv a név előtt, amely mutatja, mennyi hőt szerzett a csevegő"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "az emberek által küldött heatsync emote-ok megjelenítése"
+    "message": "heatsync emote-ok mutatása"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "kirajzolja az emberek által küldött heatsync emote-okat — a tieidet és másokét is. kikapcsolva a sima szót mutatja. a csatorna és a globális emote-okat nem érinti"
@@ -1027,13 +1027,13 @@
     "message": "a 7tv subscriberek által választott személyes emote-ok megjelenítése a soraikban. a megnyitott csatornáid csevegőiről kérdez a 7tv-nél; rólad semmi sem megy vele"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "mentett emote-jaim javaslata"
+    "message": "heatsync emote-ok javaslása"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "felkínálja a mentett emote-jaidat tabos kiegészítésnél és gépelés közben. kikapcsolva csak a csatorna és a globális emote-ok maradnak"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "kis- és nagybetűre nem érzékeny emote-ok"
+    "message": "emote kis- és nagybetű nélkül"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "az emote-ot betűméret nélkül is felismeri — a 'pogchamp' PogChamp-ként jelenik meg. a tab-kiegészítés mindig ilyen"
@@ -1129,13 +1129,13 @@
     "message": "sáv, amikor a streamer játékot vált"
   },
   "mc_settings_browser_notification": {
-    "message": "böngésző értesítés"
+    "message": "asztali értesítések"
   },
   "mc_settings_browser_notification_desc": {
     "message": "asztali értesítés, ha valaki @-ol téged"
   },
   "mc_settings_tab_title_flash": {
-    "message": "lapcím villogtatás"
+    "message": "villogás, ha távol vagy"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "a böngészőlap címe az említő nevével pulzál, amíg rá nem fókuszálsz"
@@ -1198,25 +1198,25 @@
     "message": "soronként egy — kiválasztható chipként jelennek meg a ban ablakban; a választás a bannal együtt megy"
   },
   "mc_settings_show_sexual": {
-    "message": "szexuális emote-ok mutatása"
+    "message": "nsfw mutatása"
   },
   "mc_settings_show_sexual_desc": {
     "message": "a szexuális tartalomra jelölt emote-ok (≥ 70%) alapból rejtve vannak. bekapcsolva szaggatott kerettel látszanak."
   },
   "mc_settings_show_gore": {
-    "message": "gore emote-ok mutatása"
+    "message": "erőszak mutatása"
   },
   "mc_settings_show_gore_desc": {
     "message": "az erőszak/gore jelölésű emote-ok (≥ 70%) alapból rejtve vannak. bekapcsolva szaggatott kerettel látszanak."
   },
   "mc_settings_show_drug": {
-    "message": "drogos emote-ok mutatása"
+    "message": "drogok mutatása"
   },
   "mc_settings_show_drug_desc": {
     "message": "a drogábrázolásra jelölt emote-ok. alapból ki."
   },
   "mc_settings_show_hate": {
-    "message": "gyűlöletkeltő emote-ok mutatása"
+    "message": "gyűlöletbeszéd mutatása"
   },
   "mc_settings_show_hate_desc": {
     "message": "a gyűlöletkeltő ábrázolásra jelölt emote-ok. alapból ki."
@@ -1267,7 +1267,7 @@
     "message": "látható lapok"
   },
   "mc_settings_ui_locale": {
-    "message": "felület nyelve"
+    "message": "nyelv"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat felület nyelve — újratöltéskor frissül teljesen"
@@ -8485,7 +8485,7 @@
     "message": "csoport"
   },
   "mc_settings_read_line": {
-    "message": "olvasóvonal"
+    "message": "utoljára olvasott sor"
   },
   "mc_settings_read_line_desc": {
     "message": "piros vonal az utolsó elolvasott sor alatt; akkor kerül fel, amikor egy lapot a legújabb soránál hagysz el. az alt l odaugrik"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter vagy kattintás megnyitja a sort a csatornájában"
+  },
+  "lib_sec_away": {
+    "message": "ha az ablak háttérben van"
+  },
+  "lib_sec_streamer": {
+    "message": "streamer mód"
+  },
+  "lib_sec_people": {
+    "message": "emberek"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "feed tab"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whisperek tab"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "említések tab"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "kitűzött tab"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "modnapló tab"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "felfedezés tab"
   }
 }

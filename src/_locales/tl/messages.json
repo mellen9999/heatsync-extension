@@ -315,7 +315,7 @@
     "message": "panatilihin ang tab"
   },
   "mc_tab_pinned": {
-    "message": "naka-save"
+    "message": "naka-pin"
   },
   "mc_tab_modlog": {
     "message": "mod log"
@@ -457,13 +457,13 @@
     "message": "mga notification sa chat"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] orihinal posts"
+    "message": "mga post"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP nagre-reply sa sariling thread"
+    "message": "mga sagot ng nagsimula ng thread"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] mga reply"
+    "message": "mga sagot"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping sa bagong post sa feed"
@@ -502,7 +502,7 @@
     "message": "banner para sa mga pagtubos ng channel points"
   },
   "mc_settings_prediction_banner": {
-    "message": "mga prediction"
+    "message": "banner ng prediction"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "live na banner ng hula kasama ang odds at timer"
@@ -922,7 +922,7 @@
     "message": "pinaliliwanag ang malabong kulay ng username para mabasa sa itim na background"
   },
   "mc_settings_platform_badges": {
-    "message": "mga badge ng platform"
+    "message": "mga tag ng platform"
   },
   "mc_settings_platform_badges_desc": {
     "message": "mga label na [T] [K] [Y] sa mga mensahe. kapag off, nananatili ang mga ito para sa mga platform na wala ka."
@@ -934,13 +934,13 @@
     "message": "ipakita ang mga mod/vip/sub badge bilang maiikling text chip imbes na larawan"
   },
   "mc_settings_tab_counter": {
-    "message": "numero sa tab"
+    "message": "bilang sa tab"
   },
   "mc_settings_tab_counter_desc": {
     "message": "numero sa kanan ng bawat chat tab. unread = mga mensaheng hindi mo pa nakikita. heat = mga mensahe sa nakaraang minuto, kaya mukhang abala ang abalang channel kahit nasa loob ka"
   },
   "mc_settings_tab_position": {
-    "message": "posisyon ng tab bar"
+    "message": "posisyon ng tab"
   },
   "mc_settings_tab_position_desc": {
     "message": "saang gilid dumidikit ang tab bar ng multichat"
@@ -982,7 +982,7 @@
     "message": "name paints at 7tv badge sa mga chatter"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino badge"
+    "message": "mga third-party badge"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino badge sa mga chatter"
@@ -1015,7 +1015,7 @@
     "message": "manipis na bar bago ang pangalan na nagpapakita kung gaano karaming init ang nakuha ng chatter"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "ipakita ang mga heatsync emote na ipinapadala ng iba"
+    "message": "ipakita ang heatsync emotes"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "iginuguhit ang mga heatsync emote na ipinapadala ng mga tao — sa iyo at sa ibang chatter. kapag naka-off, payak na salita ang ipinapakita. hindi apektado ang emote ng channel at global"
@@ -1027,13 +1027,13 @@
     "message": "iguhit ang mga personal emote na pinili ng mga 7tv subscriber, sa sarili nilang linya. nagtatanong sa 7tv tungkol sa mga chatter sa mga bukas mong channel; walang impormasyon tungkol sa iyo ang kasama"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "imungkahi ang mga naka-save kong emote"
+    "message": "imungkahi ang heatsync emotes mo"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "iniaalok ang mga naka-save mong emote sa tab-complete at habang nagta-type. kapag naka-off, emote na lang ng channel at global ang natitira"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emotes kahit mali ang laki ng letra"
+    "message": "emotes na hindi tinitingnan ang laki ng titik"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "tugma ang emotes kahit ano ang capitalization — ang 'pogchamp' ay lalabas na PogChamp. laging ganito ang tab-complete"
@@ -1129,13 +1129,13 @@
     "message": "banner kapag nagpalit ng laro ang streamer"
   },
   "mc_settings_browser_notification": {
-    "message": "notification ng browser"
+    "message": "mga notification sa desktop"
   },
   "mc_settings_browser_notification_desc": {
     "message": "magpakita ng desktop notification kapag may nag-@ sa iyo"
   },
   "mc_settings_tab_title_flash": {
-    "message": "kumukurap na pamagat ng tab"
+    "message": "kumurap kapag wala ka"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "kukurap-kurap ang pamagat ng tab ng browser gamit ang pangalan ng nag-mention hanggang ma-focus mo ang tab"
@@ -1198,25 +1198,25 @@
     "message": "isa kada linya — lalabas bilang mapipiling chip sa ban dialog; kasama ng ban ang napili"
   },
   "mc_settings_show_sexual": {
-    "message": "ipakita ang sexual emotes"
+    "message": "ipakita ang nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "ang mga emote na may flag ng sexual content (≥ 70%) ay nakatago bilang default. ipapakita na may putol-putol na border kapag on."
   },
   "mc_settings_show_gore": {
-    "message": "ipakita ang gore emotes"
+    "message": "ipakita ang karahasan"
   },
   "mc_settings_show_gore_desc": {
     "message": "ang mga emote na may flag ng karahasan/gore (≥ 70%) ay nakatago bilang default. ipapakita na may putol-putol na border kapag on."
   },
   "mc_settings_show_drug": {
-    "message": "ipakita ang drug emotes"
+    "message": "ipakita ang droga"
   },
   "mc_settings_show_drug_desc": {
     "message": "mga emote na may flag ng larawan ng droga. off bilang default."
   },
   "mc_settings_show_hate": {
-    "message": "ipakita ang hate emotes"
+    "message": "ipakita ang hate speech"
   },
   "mc_settings_show_hate_desc": {
     "message": "mga emote na may flag ng larawan ng galit/poot. off bilang default."
@@ -1267,7 +1267,7 @@
     "message": "mga nakikitang tab"
   },
   "mc_settings_ui_locale": {
-    "message": "wika ng interface"
+    "message": "wika"
   },
   "mc_settings_ui_locale_desc": {
     "message": "wika ng UI ng multichat — ganap na magbabago pagkatapos mag-reload"
@@ -8485,7 +8485,7 @@
     "message": "grupo"
   },
   "mc_settings_read_line": {
-    "message": "linya ng pagbasa"
+    "message": "huling nabasang linya"
   },
   "mc_settings_read_line_desc": {
     "message": "pulang linya sa ilalim ng huling hilera na nabasa mo; nalalagay kapag iniwan mo ang isang tab sa pinakabago nitong hilera. nilulundag ito ng alt l"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter o click para buksan ang linya sa channel nito"
+  },
+  "lib_sec_away": {
+    "message": "kapag wala ang window"
+  },
+  "lib_sec_streamer": {
+    "message": "streamer mode"
+  },
+  "lib_sec_people": {
+    "message": "mga tao"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "feed tab"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whispers tab"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "mentions tab"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "naka-pin tab"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod log tab"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "tuklasin tab"
   }
 }

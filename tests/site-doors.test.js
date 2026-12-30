@@ -67,19 +67,19 @@ describe('the rows', () => {
 })
 
 describe('wired', () => {
-  test('in the privacy section of the filters pane, made if no privacy switch is in the view', () => {
-    expect(UI).toMatch(/if \(cat === 'filters' && \(!only \|\| only\.indexOf\('privacy'\) !== -1\)\) \{/)
+  test('in the privacy section of the system pane, made if no privacy switch is in the view', () => {
+    expect(UI).toMatch(/if \(cat === 'system' && \(!only \|\| only\.indexOf\('privacy'\) !== -1\)\) \{/)
     expect(UI).toContain("priv = { title: t('lib_sec_privacy'), id: 'privacy', rows: [] }")
     expect(UI).toContain('priv.rows.push.apply(priv.rows, _siteDoorRows())')
   })
 
-  test('the filters pane draws the privacy section at all (it was left off the pane list, so nothing in it ever showed)', () => {
-    expect(UI).toMatch(/_regSections\(cat, \['content', 'messages', 'privacy'\]\)/)
+  test('the system pane draws the privacy section, with the rest of its sections', () => {
+    expect(UI).toContain('_renderResetAllGroup() + _regSections(cat) + _renderBackupGroup()')
   })
 
   test('a search for them finds them and jumps to the privacy section', () => {
     expect(UI).toMatch(
-      /_rowMatches\(d\.hay, tokens\)[\s\S]{1,400}data-set-jump="filters\|' \+\s*escapeHtml\(t\('lib_sec_privacy'\)\)/,
+      /_rowMatches\(d\.hay, tokens\)[\s\S]{1,400}data-set-jump="system\|' \+\s*escapeHtml\(t\('lib_sec_privacy'\)\)/,
     )
   })
 

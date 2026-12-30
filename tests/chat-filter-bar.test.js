@@ -136,7 +136,7 @@ describe('hidden by default', () => {
       default: false,
       scope: 'sync',
       category: 'display',
-      section: 'layout',
+      section: 'chat messages',
       apply: 'chatFilterBar',
     })
     for (const l of readdirSync(join(ROOT, 'src', '_locales'))) {

@@ -888,13 +888,15 @@
       color: var(--hs-muted);
       text-transform: none;
       letter-spacing: 0.5px;
-      padding: 10px 14px 4px;
+      padding: 6px 8px 2px;
     }
+    /* one setting = one line: the label on the left, its switch or choice on the right (the desktop app's row) */
     .hs-mc-setting-row {
       display: flex !important;
       align-items: center !important;
-      gap: 8px !important;
-      padding: 6px 14px !important;
+      gap: 6px !important;
+      padding: 2px 8px !important;
+      line-height: 18px;
       font-size: 13px !important;
       color: var(--hs-fg) !important;
       visibility: visible !important;
@@ -915,6 +917,13 @@
       font-size: 13px !important;
       cursor: help;
       border-bottom: 1px dotted var(--hs-border);
+      /* the words keep their own width (the dotted line stops at the last letter); the free room is after them */
+      flex: 0 1 auto;
+      min-width: 0;
+      margin-inline-end: auto;
+    }
+    .hs-mc-set-note-inline {
+      color: var(--hs-muted);
     }
     /* a tapped label's tip: plain text in the flow, inside its row, under the setting (lib/label-tip.js) */
     .hs-mc-setting-row:has(> .hs-label-tip) {
@@ -973,9 +982,11 @@
       border: 1px solid var(--hs-border);
       font-family: inherit;
       font-size: 13px;
-      padding: 3px 6px;
+      line-height: 16px;
+      padding: 0 4px;
       cursor: pointer;
-      flex-shrink: 0;
+      flex: 0 1 auto;
+      min-width: 0;
       max-width: 60%;
     }
     .hs-mc-setting-row .hs-mc-toggle-pill,
@@ -985,18 +996,20 @@
     .hs-mc-size-btns {
       display: flex;
       flex-wrap: wrap;
+      justify-content: flex-end;
       max-width: 100%;
       box-sizing: border-box;
       gap: 2px;
       background: var(--hs-bg);
-      padding: 2px;
+      padding: 0;
     }
     .hs-mc-size-btn {
       font-family: inherit;
       white-space: normal !important;
       max-width: 100%;
       box-sizing: border-box;
-      padding: 4px 10px !important;
+      padding: 0 6px !important;
+      line-height: 16px;
       background: var(--hs-bg) !important;
       color: var(--hs-fg) !important;
       border: 1px solid var(--hs-fg) !important;
@@ -1095,6 +1108,22 @@
     .hs-mc-setting-row.hs-mc-set-row-focus * {
       color: var(--hs-bg) !important;
     }
+    /* …and a mouse over a row does the same (a finger has no hover: it would stay lit after a tap) */
+    @media (hover: hover) {
+      .hs-mc-setting-row[data-set-row]:not(.hs-mc-setting-row-block):hover {
+        background: var(--hs-fg) !important;
+      }
+      .hs-mc-setting-row[data-set-row]:not(.hs-mc-setting-row-block):hover * {
+        color: var(--hs-bg) !important;
+      }
+      .hs-mc-setting-row[data-set-row]:hover .hs-mc-size-btn {
+        color: var(--hs-fg) !important;
+      }
+      .hs-mc-setting-row[data-set-row]:hover .hs-mc-size-btn.active,
+      .hs-mc-setting-row[data-set-row]:hover .hs-mc-size-btn:hover {
+        color: var(--hs-bg) !important;
+      }
+    }
     /* Size buttons sit on their own black strip — when the row inverts
        (hover OR focus), keep inactive labels gray-on-black and the active
        chip white-with-black-text, instead of the row's forced black text
@@ -1107,7 +1136,7 @@
       color: var(--hs-bg) !important;
     }
     .hs-mc-set-child {
-      padding-inline-start: 28px !important;
+      padding-inline-start: 20px !important;
     }
     .hs-mc-set-child-glyph {
       color: var(--hs-muted);
@@ -1211,6 +1240,11 @@
       letter-spacing: 0.5px;
       padding: 6px 0 2px;
     }
+    /* a finger needs a bigger row than a mouse: the tight look is for a pointer */
+    @media (pointer: coarse) {
+      .hs-mc-setting-row { min-height: 32px; }
+      .hs-mc-size-btn { min-height: 28px; }
+    }
     .hs-mc-set-keyhint {
       color: var(--hs-muted);
       font-size: 13px;
@@ -1219,7 +1253,7 @@
     .hs-mc-set-range {
       -webkit-appearance: none;
       appearance: none;
-      width: 120px;
+      width: 96px;
       height: 6px;
       background: var(--hs-dim); /* was var(--hs-bg) on the var(--hs-bg) panel: the track was invisible */
       outline: none;
@@ -1314,7 +1348,8 @@
       border: 1px solid var(--hs-border);
       font-family: inherit;
       font-size: 13px;
-      padding: 3px 6px;
+      line-height: 16px;
+      padding: 0 4px;
       flex-shrink: 0;
     }
     .hs-mc-set-text-input:focus {

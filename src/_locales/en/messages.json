@@ -315,7 +315,7 @@
     "message": "keep tab"
   },
   "mc_tab_pinned": {
-    "message": "saved"
+    "message": "pinned"
   },
   "mc_tab_modlog": {
     "message": "mod log"
@@ -458,13 +458,13 @@
     "message": "inline notifications"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] original posts"
+    "message": "posts"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP replies in own thread"
+    "message": "thread starter replies"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] replies"
+    "message": "replies"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping when a new post hits the feed"
@@ -503,7 +503,7 @@
     "message": "banner for channel point redeems"
   },
   "mc_settings_prediction_banner": {
-    "message": "predictions"
+    "message": "prediction banner"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "live prediction banner with odds and timer"
@@ -924,7 +924,7 @@
     "message": "brighten dim username colors so they're readable on the black bg"
   },
   "mc_settings_platform_badges": {
-    "message": "platform badges"
+    "message": "platform tags"
   },
   "mc_settings_platform_badges_desc": {
     "message": "[T] [K] [Y] labels on messages. off keeps them for the platforms you are not on."
@@ -936,13 +936,13 @@
     "message": "render mod/vip/sub badges as terse text chips instead of images"
   },
   "mc_settings_tab_counter": {
-    "message": "tab number"
+    "message": "tab counter"
   },
   "mc_settings_tab_counter_desc": {
     "message": "number on the right of each chat tab. unread = messages you have not seen. heat = messages in the last minute, so a busy channel reads as busy even while you are in it"
   },
   "mc_settings_tab_position": {
-    "message": "tab bar position"
+    "message": "tab position"
   },
   "mc_settings_tab_position_desc": {
     "message": "which edge the multichat tab bar docks to"
@@ -984,7 +984,7 @@
     "message": "name paints and 7tv badges on chatters"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino badges"
+    "message": "third-party badges"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino badges on chatters"
@@ -1017,7 +1017,7 @@
     "message": "a thin bar before the name showing how much heat a chatter has earned"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "show heatsync emotes people send"
+    "message": "show heatsync emotes"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "draw the heatsync emotes people send, yours and other chatters'. off shows the plain word instead. channel and global emotes are unaffected"
@@ -1029,13 +1029,13 @@
     "message": "draw the personal emotes 7tv subscribers picked, in their own lines. asks 7tv about chatters in your open channels; nothing about you goes with it"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "suggest my saved emotes"
+    "message": "suggest your heatsync emotes"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "offer your saved emotes in tab-complete and typing suggestions. off leaves only channel and global emotes"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "case-insensitive emote matching"
+    "message": "case-insensitive emotes"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "match emotes regardless of capitalization — 'pogchamp' renders PogChamp. tab-complete is always CI"
@@ -1131,13 +1131,13 @@
     "message": "banner when a streamer changes the game"
   },
   "mc_settings_browser_notification": {
-    "message": "browser notification"
+    "message": "desktop notifications"
   },
   "mc_settings_browser_notification_desc": {
     "message": "show a desktop notification when someone @s you"
   },
   "mc_settings_tab_title_flash": {
-    "message": "tab title flash"
+    "message": "flash when away"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "pulse the browser tab title with the mentioner's name until you focus the tab"
@@ -1200,25 +1200,25 @@
     "message": "one per line — shown as selectable chips in the ban dialog; the choice is sent with the ban"
   },
   "mc_settings_show_sexual": {
-    "message": "show sexual emotes"
+    "message": "show nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes flagged for sexual content (≥ 70%) are hidden by default. shown with a dashed border when on."
   },
   "mc_settings_show_gore": {
-    "message": "show gore emotes"
+    "message": "show violence"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes flagged for violence/gore (≥ 70%) are hidden by default. shown with a dashed border when on."
   },
   "mc_settings_show_drug": {
-    "message": "show drugs emotes"
+    "message": "show drugs"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes flagged for drug imagery. off by default."
   },
   "mc_settings_show_hate": {
-    "message": "show hate emotes"
+    "message": "show hate speech"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes flagged for hate imagery. off by default."
@@ -1269,7 +1269,7 @@
     "message": "visible tabs"
   },
   "mc_settings_ui_locale": {
-    "message": "interface language"
+    "message": "language"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat ui language — relabels fully on reload"
@@ -8517,7 +8517,7 @@
     "message": "group"
   },
   "mc_settings_read_line": {
-    "message": "read line"
+    "message": "last-read line"
   },
   "mc_settings_read_line_desc": {
     "message": "a red line under the last row you read, set when you leave a tab at its newest row. alt l jumps to it"
@@ -8909,5 +8909,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter or click opens its channel"
+  },
+  "lib_sec_away": {
+    "message": "when the window is away"
+  },
+  "lib_sec_streamer": {
+    "message": "streamer mode"
+  },
+  "lib_sec_people": {
+    "message": "people"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "feed tab"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whispers tab"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "mentions tab"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "pinned tab"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod log tab"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "discover tab"
   }
 }

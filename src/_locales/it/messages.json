@@ -315,7 +315,7 @@
     "message": "tieni il tab"
   },
   "mc_tab_pinned": {
-    "message": "salvati"
+    "message": "fissati"
   },
   "mc_tab_modlog": {
     "message": "log mod"
@@ -457,13 +457,13 @@
     "message": "notifiche inline"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] post originali"
+    "message": "post"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP risponde nel proprio thread"
+    "message": "risposte di chi ha aperto il thread"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] risposte"
+    "message": "risposte"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping quando arriva un nuovo post nel feed"
@@ -502,7 +502,7 @@
     "message": "banner per riscatti con punti canale"
   },
   "mc_settings_prediction_banner": {
-    "message": "predizioni"
+    "message": "banner predizione"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "banner previsione live con quote e timer"
@@ -922,7 +922,7 @@
     "message": "schiarisce i colori dei nomi troppo scuri così si leggono sullo sfondo nero"
   },
   "mc_settings_platform_badges": {
-    "message": "badge piattaforma"
+    "message": "tag piattaforma"
   },
   "mc_settings_platform_badges_desc": {
     "message": "etichette [T] [K] [Y] sui messaggi. se off, restano per le piattaforme su cui non sei."
@@ -934,13 +934,13 @@
     "message": "mostra i badge mod/vip/sub come chip di testo compatti invece che immagini"
   },
   "mc_settings_tab_counter": {
-    "message": "numero scheda"
+    "message": "contatore tab"
   },
   "mc_settings_tab_counter_desc": {
     "message": "numero a destra di ogni scheda chat. unread = messaggi che non hai visto. heat = messaggi dell'ultimo minuto, così un canale vivace sembra vivace anche mentre ci sei dentro"
   },
   "mc_settings_tab_position": {
-    "message": "posizione barra schede"
+    "message": "posizione tab"
   },
   "mc_settings_tab_position_desc": {
     "message": "su quale lato si aggancia la barra schede di multichat"
@@ -982,7 +982,7 @@
     "message": "colori nome e badge 7tv sui chatter"
   },
   "mc_settings_third_party_badges": {
-    "message": "badge bttv · ffz · chatterino"
+    "message": "badge di terze parti"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "badge bttv/ffz/chatterino sui chatter"
@@ -1015,7 +1015,7 @@
     "message": "una barra sottile prima del nome che mostra quanto calore ha guadagnato un chatter"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "mostra gli emote heatsync che la gente invia"
+    "message": "mostra emote heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "disegna gli emote heatsync che la gente invia, tuoi e di altri. spento mostra la parola semplice. gli emote di canale e globali non cambiano"
@@ -1027,13 +1027,13 @@
     "message": "mostra le emote personali scelte dagli iscritti 7tv, nelle loro righe. chiede a 7tv dei chatter nei tuoi canali aperti; niente di te viene inviato"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "suggerisci i miei emote salvati"
+    "message": "suggerisci le tue emote heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "propone i tuoi emote salvati nel completamento con tab e mentre scrivi. spento lascia solo gli emote di canale e globali"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emote senza maiuscole/minuscole"
+    "message": "emote senza maiuscole"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "riconosci le emote a prescindere dalle maiuscole — 'pogchamp' diventa PogChamp. il completamento con tab ignora sempre le maiuscole"
@@ -1129,13 +1129,13 @@
     "message": "banner quando uno streamer cambia gioco"
   },
   "mc_settings_browser_notification": {
-    "message": "notifica del browser"
+    "message": "notifiche desktop"
   },
   "mc_settings_browser_notification_desc": {
     "message": "mostra una notifica desktop quando qualcuno ti @-menziona"
   },
   "mc_settings_tab_title_flash": {
-    "message": "titolo scheda lampeggiante"
+    "message": "lampeggia quando sei via"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "fa pulsare il titolo della scheda del browser con il nome di chi ti menziona finché non la attivi"
@@ -1198,25 +1198,25 @@
     "message": "uno per riga — mostrati come chip selezionabili nella finestra del ban; la scelta parte insieme al ban"
   },
   "mc_settings_show_sexual": {
-    "message": "mostra emote sessuali"
+    "message": "mostra nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "le emote segnalate per contenuto sessuale (≥ 70%) sono nascoste di default. se on, appaiono con bordo tratteggiato."
   },
   "mc_settings_show_gore": {
-    "message": "mostra emote gore"
+    "message": "mostra violenza"
   },
   "mc_settings_show_gore_desc": {
     "message": "le emote segnalate per violenza/gore (≥ 70%) sono nascoste di default. se on, appaiono con bordo tratteggiato."
   },
   "mc_settings_show_drug": {
-    "message": "mostra emote di droghe"
+    "message": "mostra droghe"
   },
   "mc_settings_show_drug_desc": {
     "message": "emote segnalate per immagini di droghe. off di default."
   },
   "mc_settings_show_hate": {
-    "message": "mostra emote d'odio"
+    "message": "mostra discorsi d'odio"
   },
   "mc_settings_show_hate_desc": {
     "message": "emote segnalate per immagini d'odio. off di default."
@@ -1267,7 +1267,7 @@
     "message": "schede visibili"
   },
   "mc_settings_ui_locale": {
-    "message": "lingua dell'interfaccia"
+    "message": "lingua"
   },
   "mc_settings_ui_locale_desc": {
     "message": "lingua dell'interfaccia di multichat — cambia tutte le etichette al ricaricamento"
@@ -8485,7 +8485,7 @@
     "message": "gruppo"
   },
   "mc_settings_read_line": {
-    "message": "linea di lettura"
+    "message": "ultima riga letta"
   },
   "mc_settings_read_line_desc": {
     "message": "una linea rossa sotto l'ultima riga che hai letto; si mette quando lasci un tab sulla sua riga più recente. alt l ci salta"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "invio o un clic apre la riga nel suo canale"
+  },
+  "lib_sec_away": {
+    "message": "quando la finestra è in secondo piano"
+  },
+  "lib_sec_streamer": {
+    "message": "modalità streamer"
+  },
+  "lib_sec_people": {
+    "message": "persone"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "tab feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "tab whisper"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "tab menzioni"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "tab fissati"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "tab log mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "tab scopri"
   }
 }

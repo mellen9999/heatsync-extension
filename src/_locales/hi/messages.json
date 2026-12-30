@@ -315,7 +315,7 @@
     "message": "टैब रखो"
   },
   "mc_tab_pinned": {
-    "message": "सहेजे"
+    "message": "पिन किए"
   },
   "mc_tab_modlog": {
     "message": "mod लॉग"
@@ -457,13 +457,13 @@
     "message": "इनलाइन सूचनाएं"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] मूल पोस्ट"
+    "message": "पोस्ट"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP अपने थ्रेड में जवाब देता है"
+    "message": "थ्रेड शुरू करने वाले के जवाब"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] उत्तर"
+    "message": "जवाब"
   },
   "mc_settings_notif_op_desc": {
     "message": "फ़ीड में नई पोस्ट पर पिंग"
@@ -502,7 +502,7 @@
     "message": "चैनल पॉइंट रिडीम के लिए बैनर"
   },
   "mc_settings_prediction_banner": {
-    "message": "भविष्यवाणियाँ"
+    "message": "प्रेडिक्शन बैनर"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "ऑड्स और टाइमर के साथ लाइव प्रेडिक्शन बैनर"
@@ -922,7 +922,7 @@
     "message": "फीके यूज़रनेम रंग चमकाओ ताकि काले बैकग्राउंड पर पढ़े जा सकें"
   },
   "mc_settings_platform_badges": {
-    "message": "प्लेटफ़ॉर्म बैज"
+    "message": "प्लेटफ़ॉर्म टैग"
   },
   "mc_settings_platform_badges_desc": {
     "message": "मैसेज पर [T] [K] [Y] लेबल। बंद करने पर वे उन प्लेटफ़ॉर्म के लिए रहते हैं जिन पर तुम नहीं हो।"
@@ -934,13 +934,13 @@
     "message": "mod/vip/sub बैज इमेज की जगह छोटे टेक्स्ट चिप में दिखाओ"
   },
   "mc_settings_tab_counter": {
-    "message": "टैब नंबर"
+    "message": "टैब काउंटर"
   },
   "mc_settings_tab_counter_desc": {
     "message": "हर चैट टैब के दाईं ओर नंबर। unread = जो मैसेज तुमने नहीं देखे। heat = पिछले एक मिनट के मैसेज, ताकि व्यस्त चैनल तब भी व्यस्त दिखे जब तुम उसमें हो"
   },
   "mc_settings_tab_position": {
-    "message": "टैब बार की जगह"
+    "message": "टैब की जगह"
   },
   "mc_settings_tab_position_desc": {
     "message": "multichat टैब बार किस किनारे पर लगे"
@@ -982,7 +982,7 @@
     "message": "चैटर पर name paints और 7tv बैज"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino बैज"
+    "message": "थर्ड-पार्टी बैज"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "चैटर पर bttv/ffz/chatterino बैज"
@@ -1015,7 +1015,7 @@
     "message": "नाम से पहले एक पतली पट्टी जो दिखाती है कि चैटर ने कितनी हीट कमाई है"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "लोगों के भेजे heatsync इमोट दिखाओ"
+    "message": "heatsync इमोट दिखाओ"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "लोगों के भेजे heatsync इमोट बनाकर दिखाता है — आपके और दूसरों के। बंद करने पर सादा शब्द दिखता है। चैनल और ग्लोबल इमोट पर असर नहीं"
@@ -1027,13 +1027,13 @@
     "message": "7tv सब्सक्राइबरों के चुने निजी इमोट उनकी अपनी लाइनों में दिखाओ। तुम्हारे खुले चैनलों के चैटरों के बारे में 7tv से पूछता है; तुम्हारे बारे में कुछ नहीं जाता"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "मेरे सेव किए इमोट सुझाओ"
+    "message": "तुम्हारे heatsync इमोट सुझाओ"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "tab से पूरा करते समय और टाइप करते समय आपके सेव किए इमोट सुझाता है। बंद करने पर सिर्फ़ चैनल और ग्लोबल इमोट बचते हैं"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "इमोट मैच में केस इग्नोर"
+    "message": "बड़े-छोटे अक्षर की परवाह किए बिना emotes"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "बड़े-छोटे अक्षर से फ़र्क़ नहीं — 'pogchamp' से PogChamp दिखेगा। टैब-कंप्लीट हमेशा केस-इनसेंसिटिव है"
@@ -1129,13 +1129,13 @@
     "message": "स्ट्रीमर के गेम बदलने पर बैनर"
   },
   "mc_settings_browser_notification": {
-    "message": "ब्राउज़र नोटिफ़िकेशन"
+    "message": "डेस्कटॉप नोटिफ़िकेशन"
   },
   "mc_settings_browser_notification_desc": {
     "message": "कोई @ करे तो डेस्कटॉप नोटिफ़िकेशन दिखाओ"
   },
   "mc_settings_tab_title_flash": {
-    "message": "टैब टाइटल झपकाना"
+    "message": "दूर होने पर चमकाएँ"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "जब तक तुम टैब पर नहीं आते, ब्राउज़र टैब का टाइटल मेंशन करने वाले के नाम से धड़कता रहे"
@@ -1198,25 +1198,25 @@
     "message": "हर पंक्ति में एक — बैन डायलॉग में चुनने लायक चिप की तरह दिखते हैं; चुना हुआ कारण बैन के साथ जाता है"
   },
   "mc_settings_show_sexual": {
-    "message": "यौन emotes दिखाओ"
+    "message": "nsfw दिखाओ"
   },
   "mc_settings_show_sexual_desc": {
     "message": "यौन सामग्री के लिए फ़्लैग किए emotes (≥ 70%) डिफ़ॉल्ट रूप से छिपे रहते हैं। चालू होने पर डैश वाले बॉर्डर के साथ दिखते हैं।"
   },
   "mc_settings_show_gore": {
-    "message": "गोर emotes दिखाओ"
+    "message": "हिंसा दिखाओ"
   },
   "mc_settings_show_gore_desc": {
     "message": "हिंसा/गोर के लिए फ़्लैग किए emotes (≥ 70%) डिफ़ॉल्ट रूप से छिपे रहते हैं। चालू होने पर डैश वाले बॉर्डर के साथ दिखते हैं।"
   },
   "mc_settings_show_drug": {
-    "message": "ड्रग्स वाले emotes दिखाओ"
+    "message": "ड्रग्स दिखाओ"
   },
   "mc_settings_show_drug_desc": {
     "message": "ड्रग्स की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट बंद।"
   },
   "mc_settings_show_hate": {
-    "message": "नफ़रत वाले emotes दिखाओ"
+    "message": "नफ़रत वाली बातें दिखाओ"
   },
   "mc_settings_show_hate_desc": {
     "message": "नफ़रत की छवि के लिए फ़्लैग किए emotes। डिफ़ॉल्ट बंद।"
@@ -1267,7 +1267,7 @@
     "message": "दिखने वाले टैब"
   },
   "mc_settings_ui_locale": {
-    "message": "इंटरफ़ेस भाषा"
+    "message": "भाषा"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat UI की भाषा — रीलोड पर पूरी तरह बदलती है"
@@ -8485,7 +8485,7 @@
     "message": "ग्रुप"
   },
   "mc_settings_read_line": {
-    "message": "पढ़ने की रेखा"
+    "message": "आख़िरी पढ़ी लाइन"
   },
   "mc_settings_read_line_desc": {
     "message": "आख़िरी पढ़ी गई लाइन के नीचे एक लाल रेखा; जब आप किसी टैब को उसकी सबसे नई लाइन पर छोड़ते हैं तब लगती है। alt l उस पर कूदता है"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter या क्लिक से लाइन अपने चैनल में खुलती है"
+  },
+  "lib_sec_away": {
+    "message": "जब विंडो दूर हो"
+  },
+  "lib_sec_streamer": {
+    "message": "स्ट्रीमर मोड"
+  },
+  "lib_sec_people": {
+    "message": "लोग"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "फ़ीड टैब"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whispers टैब"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "मेंशन टैब"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "पिन टैब"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "मॉड लॉग टैब"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "खोजें टैब"
   }
 }

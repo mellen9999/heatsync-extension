@@ -128,6 +128,8 @@ declare const SENT_HISTORY_KEY: typeof import('../../src/multichat/sent-history.
 declare const SENT_PICKS_KEY: typeof import('../../src/multichat/sent-history.js').SENT_PICKS_KEY
 declare const SENT_REMEMBER_KEY: typeof import('../../src/multichat/sent-history.js').SENT_REMEMBER_KEY
 declare const SETTINGS: typeof import('../../src/lib/settings-schema.js').SETTINGS
+declare const SETTINGS_ORDER: typeof import('../../src/lib/settings-schema.js').SETTINGS_ORDER
+declare const SETTINGS_SHOWN: typeof import('../../src/lib/settings-schema.js').SETTINGS_SHOWN
 declare const SET_WORDS: typeof import('../../src/multichat/slash-registry.js').SET_WORDS
 declare const SFX_CUSTOM: typeof import('../../src/multichat/sounds.js').SFX_CUSTOM
 declare const SFX_KEY_PREFIX: typeof import('../../src/multichat/sounds.js').SFX_KEY_PREFIX

@@ -315,7 +315,7 @@
     "message": "păstrează tabul"
   },
   "mc_tab_pinned": {
-    "message": "salvate"
+    "message": "fixate"
   },
   "mc_tab_modlog": {
     "message": "log mod"
@@ -457,13 +457,13 @@
     "message": "notificări inline"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] postări originale"
+    "message": "postări"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP răspunde în propriul thread"
+    "message": "răspunsurile inițiatorului firului"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] răspunsuri"
+    "message": "răspunsuri"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping la o postare nouă în feed"
@@ -502,7 +502,7 @@
     "message": "banner pentru răscumpărări de puncte canal"
   },
   "mc_settings_prediction_banner": {
-    "message": "predicții"
+    "message": "banner de predicție"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "banner predicție live cu cote și cronometru"
@@ -922,7 +922,7 @@
     "message": "luminează culorile șterse ale numelor ca să se citească pe fundalul negru"
   },
   "mc_settings_platform_badges": {
-    "message": "insigne de platformă"
+    "message": "etichete de platformă"
   },
   "mc_settings_platform_badges_desc": {
     "message": "etichete [T] [K] [Y] pe mesaje. oprit le păstrează pentru platformele pe care nu ești."
@@ -934,13 +934,13 @@
     "message": "afișează insignele mod/vip/sub ca mici chip-uri text, nu imagini"
   },
   "mc_settings_tab_counter": {
-    "message": "număr tab"
+    "message": "contor tab"
   },
   "mc_settings_tab_counter_desc": {
     "message": "număr în dreapta fiecărui tab de chat. unread = mesaje pe care nu le-ai văzut. heat = mesaje din ultimul minut, ca un canal aglomerat să pară aglomerat chiar și când ești în el"
   },
   "mc_settings_tab_position": {
-    "message": "poziția barei de taburi"
+    "message": "poziția taburilor"
   },
   "mc_settings_tab_position_desc": {
     "message": "pe ce margine se fixează bara de taburi multichat"
@@ -982,7 +982,7 @@
     "message": "culori de nume și insigne 7tv la chatteri"
   },
   "mc_settings_third_party_badges": {
-    "message": "insigne bttv · ffz · chatterino"
+    "message": "insigne ale terților"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "insigne bttv/ffz/chatterino la chatteri"
@@ -1015,7 +1015,7 @@
     "message": "o bară subțire înaintea numelui care arată câtă căldură a câștigat un chatter"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "arată emote-urile heatsync trimise de oameni"
+    "message": "arată emote-urile heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "desenează emote-urile heatsync trimise de oameni — ale tale și ale altora. oprit arată cuvântul simplu. emote-urile de canal și cele globale nu se schimbă"
@@ -1027,13 +1027,13 @@
     "message": "desenează emote-urile personale alese de abonații 7tv, în liniile lor. întreabă 7tv despre chatterii din canalele tale deschise; nimic despre tine nu merge cu asta"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "sugerează emote-urile mele salvate"
+    "message": "sugerează emote-urile tale heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "oferă emote-urile tale salvate la completarea cu tab și în timp ce scrii. oprit lasă doar emote-urile de canal și cele globale"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emote-uri fără distincție mari/mici"
+    "message": "emote fără deosebire între litere mari și mici"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "potrivește emote-urile indiferent de majuscule — 'pogchamp' devine PogChamp. completarea cu tab ignoră mereu majusculele"
@@ -1129,13 +1129,13 @@
     "message": "banner când un streamer schimbă jocul"
   },
   "mc_settings_browser_notification": {
-    "message": "notificare browser"
+    "message": "notificări desktop"
   },
   "mc_settings_browser_notification_desc": {
     "message": "arată o notificare pe desktop când te @-ează cineva"
   },
   "mc_settings_tab_title_flash": {
-    "message": "titlu tab care clipește"
+    "message": "clipește când ești plecat"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "pulsează titlul tabului din browser cu numele celui care te-a menționat până revii pe tab"
@@ -1198,25 +1198,25 @@
     "message": "câte unul pe rând — apar ca chip-uri alese în dialogul de ban; alegerea pleacă odată cu ban-ul"
   },
   "mc_settings_show_sexual": {
-    "message": "arată emote-uri sexuale"
+    "message": "arată nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emote-urile marcate ca având conținut sexual (≥ 70%) sunt ascunse implicit. pornit, apar cu bordură întreruptă."
   },
   "mc_settings_show_gore": {
-    "message": "arată emote-uri gore"
+    "message": "arată violență"
   },
   "mc_settings_show_gore_desc": {
     "message": "emote-urile marcate ca violență/gore (≥ 70%) sunt ascunse implicit. pornit, apar cu bordură întreruptă."
   },
   "mc_settings_show_drug": {
-    "message": "arată emote-uri cu droguri"
+    "message": "arată droguri"
   },
   "mc_settings_show_drug_desc": {
     "message": "emote-uri marcate cu imagini de droguri. oprit implicit."
   },
   "mc_settings_show_hate": {
-    "message": "arată emote-uri de ură"
+    "message": "arată discurs al urii"
   },
   "mc_settings_show_hate_desc": {
     "message": "emote-uri marcate cu imagini de ură. oprit implicit."
@@ -1267,7 +1267,7 @@
     "message": "taburi vizibile"
   },
   "mc_settings_ui_locale": {
-    "message": "limba interfeței"
+    "message": "limbă"
   },
   "mc_settings_ui_locale_desc": {
     "message": "limba ui multichat — se reetichetează complet după reîncărcare"
@@ -8485,7 +8485,7 @@
     "message": "grup"
   },
   "mc_settings_read_line": {
-    "message": "linia de citire"
+    "message": "ultima linie citită"
   },
   "mc_settings_read_line_desc": {
     "message": "o linie roșie sub ultimul rând citit; se pune când părăsești un tab la cel mai nou rând al lui. alt l sare la ea"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter sau un click deschide linia în canalul ei"
+  },
+  "lib_sec_away": {
+    "message": "când fereastra e în fundal"
+  },
+  "lib_sec_streamer": {
+    "message": "mod streamer"
+  },
+  "lib_sec_people": {
+    "message": "oameni"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "tab flux"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "tab whisper-uri"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "tab mențiuni"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "tab fixate"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "tab log mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "tab descoperă"
   }
 }

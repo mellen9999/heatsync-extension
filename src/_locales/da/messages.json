@@ -315,7 +315,7 @@
     "message": "behold fane"
   },
   "mc_tab_pinned": {
-    "message": "gemt"
+    "message": "fastgjorte"
   },
   "mc_tab_modlog": {
     "message": "mod-log"
@@ -457,13 +457,13 @@
     "message": "inline-notifikationer"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] originale opslag"
+    "message": "opslag"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP svarer i egen tråd"
+    "message": "svar fra trådens starter"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] svar"
+    "message": "svar"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping ved nyt opslag i feedet"
@@ -502,7 +502,7 @@
     "message": "banner for kanalpoint-indløsninger"
   },
   "mc_settings_prediction_banner": {
-    "message": "predictions"
+    "message": "prediction-banner"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "live forudsigelsebanner med odds og timer"
@@ -922,7 +922,7 @@
     "message": "lysner dunkle navnefarver op, så de kan læses på den sorte baggrund"
   },
   "mc_settings_platform_badges": {
-    "message": "platformsbadges"
+    "message": "platformsmærker"
   },
   "mc_settings_platform_badges_desc": {
     "message": "[T] [K] [Y]-mærker på beskeder. fra beholder dem for de platforme, du ikke er på."
@@ -934,13 +934,13 @@
     "message": "vis mod/vip/sub-badges som korte tekstchips i stedet for billeder"
   },
   "mc_settings_tab_counter": {
-    "message": "fanetal"
+    "message": "fanetæller"
   },
   "mc_settings_tab_counter_desc": {
     "message": "tal til højre på hver chatfane. unread = beskeder du ikke har set. heat = beskeder inden for det seneste minut, så en travl kanal ser travl ud, selv når du er i den"
   },
   "mc_settings_tab_position": {
-    "message": "fanelinjens placering"
+    "message": "fanens position"
   },
   "mc_settings_tab_position_desc": {
     "message": "hvilken kant multichat-fanelinjen docker til"
@@ -982,7 +982,7 @@
     "message": "navnemaling og 7tv-badges på chattere"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino-badges"
+    "message": "tredjepartsbadges"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino-badges på chattere"
@@ -1015,7 +1015,7 @@
     "message": "en tynd bjælke før navnet, der viser hvor meget varme en chatter har optjent"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "vis heatsync-emotes, folk sender"
+    "message": "vis heatsync-emotes"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "tegner de heatsync-emotes, folk sender — dine og andres. slået fra viser det almindelige ord. kanal- og globale emotes er upåvirkede"
@@ -1027,13 +1027,13 @@
     "message": "tegn de personlige emotes 7tv-subscribers valgte, i deres egne linjer. spørger 7tv om chattere i dine åbne kanaler; intet om dig følger med"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "foreslå mine gemte emotes"
+    "message": "foreslå dine heatsync-emotes"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "tilbyder dine gemte emotes ved tab-fuldførelse og mens du skriver. slået fra efterlader kun kanal- og globale emotes"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emotes uden store/små bogstaver"
+    "message": "emotes uden forskel på store og små"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "match emotes uanset store/små bogstaver — 'pogchamp' bliver til PogChamp. tab-udfyldning ignorerer altid store/små"
@@ -1129,13 +1129,13 @@
     "message": "banner når en streamer skifter spil"
   },
   "mc_settings_browser_notification": {
-    "message": "browsernotifikation"
+    "message": "skrivebordsnotifikationer"
   },
   "mc_settings_browser_notification_desc": {
     "message": "vis en skrivebordsnotifikation når nogen @'er dig"
   },
   "mc_settings_tab_title_flash": {
-    "message": "blink i fanetitel"
+    "message": "blink når du er væk"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "puls browserfanens titel med omtalerens navn, til du fokuserer fanen"
@@ -1198,25 +1198,25 @@
     "message": "én pr. linje — vises som valgbare chips i ban-dialogen; valget sendes med banet"
   },
   "mc_settings_show_sexual": {
-    "message": "vis seksuelle emotes"
+    "message": "vis nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes markeret som seksuelt indhold (≥ 70%) er skjult som standard. vises med stiplet kant når til."
   },
   "mc_settings_show_gore": {
-    "message": "vis gore-emotes"
+    "message": "vis vold"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes markeret som vold/gore (≥ 70%) er skjult som standard. vises med stiplet kant når til."
   },
   "mc_settings_show_drug": {
-    "message": "vis stof-emotes"
+    "message": "vis stoffer"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes markeret som stofbilleder. fra som standard."
   },
   "mc_settings_show_hate": {
-    "message": "vis had-emotes"
+    "message": "vis hadtale"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes markeret som hadbilleder. fra som standard."
@@ -1267,7 +1267,7 @@
     "message": "synlige faner"
   },
   "mc_settings_ui_locale": {
-    "message": "grænsefladesprog"
+    "message": "sprog"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat-ui-sprog — omdøbes helt ved genindlæsning"
@@ -8485,7 +8485,7 @@
     "message": "gruppe"
   },
   "mc_settings_read_line": {
-    "message": "læselinje"
+    "message": "sidst læste linje"
   },
   "mc_settings_read_line_desc": {
     "message": "en rød linje under den sidste række, du læste; sættes når du forlader en fane ved dens nyeste række. alt l hopper til den"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter eller et klik åbner linjen i sin kanal"
+  },
+  "lib_sec_away": {
+    "message": "når vinduet er væk"
+  },
+  "lib_sec_streamer": {
+    "message": "streamer-tilstand"
+  },
+  "lib_sec_people": {
+    "message": "personer"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "feed-fane"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whispers-fane"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "omtaler-fane"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "fastgjort-fane"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod-log-fane"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "opdag-fane"
   }
 }

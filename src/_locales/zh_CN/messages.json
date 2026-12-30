@@ -315,7 +315,7 @@
     "message": "保留标签页"
   },
   "mc_tab_pinned": {
-    "message": "已保存"
+    "message": "置顶"
   },
   "mc_tab_modlog": {
     "message": "mod 日志"
@@ -457,13 +457,13 @@
     "message": "内联通知"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] 原创帖子"
+    "message": "帖子"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP 在自己的帖子中回复"
+    "message": "楼主的回复"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] 回复"
+    "message": "回复"
   },
   "mc_settings_notif_op_desc": {
     "message": "动态有新帖时提醒"
@@ -922,7 +922,7 @@
     "message": "提亮暗淡的用户名颜色，使其在黑色背景上清晰可读"
   },
   "mc_settings_platform_badges": {
-    "message": "平台徽章"
+    "message": "平台标签"
   },
   "mc_settings_platform_badges_desc": {
     "message": "消息上的 [T] [K] [Y] 标签。关闭后仍会为你当前不在的平台保留。"
@@ -934,7 +934,7 @@
     "message": "把 mod/vip/sub 徽章显示为简短文字标签，而不是图片"
   },
   "mc_settings_tab_counter": {
-    "message": "标签页数字"
+    "message": "标签页计数"
   },
   "mc_settings_tab_counter_desc": {
     "message": "每个聊天标签页右侧的数字。未读 = 你没看过的消息。heat = 最近一分钟的消息，所以即使你就在其中，热闹的频道也看得出热闹"
@@ -982,7 +982,7 @@
     "message": "用户的 7tv 名字涂装和徽章"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino 徽章"
+    "message": "第三方徽章"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "用户的 bttv/ffz/chatterino 徽章"
@@ -1015,7 +1015,7 @@
     "message": "名字前的细条，显示聊天者获得的热度"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "显示别人发送的 heatsync 表情"
+    "message": "显示 heatsync 表情"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "绘制别人发送的 heatsync 表情，你的和其他聊天者的都算。关闭则显示为普通文字。频道表情和全局表情不受影响"
@@ -1027,13 +1027,13 @@
     "message": "在 7tv 订阅者的消息中显示其选择的个人表情。会向 7tv 查询你已打开频道中的聊天者；不会带上你的任何信息"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "推荐我保存的表情"
+    "message": "建议你的 heatsync 表情"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "在 tab 补全和输入联想里提供你保存的表情。关闭后只剩频道表情和全局表情"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "表情匹配忽略大小写"
+    "message": "表情不区分大小写"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "不管大小写都匹配表情 — 'pogchamp' 会显示 PogChamp。tab 补全始终忽略大小写"
@@ -1129,13 +1129,13 @@
     "message": "主播切换游戏时显示横幅"
   },
   "mc_settings_browser_notification": {
-    "message": "浏览器通知"
+    "message": "桌面通知"
   },
   "mc_settings_browser_notification_desc": {
     "message": "有人 @ 你时显示桌面通知"
   },
   "mc_settings_tab_title_flash": {
-    "message": "标签页标题闪烁"
+    "message": "离开时闪烁"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "用提及你的人的名字让标签页标题闪烁，直到你回到该标签页"
@@ -1198,25 +1198,25 @@
     "message": "每行一个 — 在封禁对话框中显示为可选标签；所选原因会随封禁一并发送"
   },
   "mc_settings_show_sexual": {
-    "message": "显示色情 emote"
+    "message": "显示 nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "被标记为色情内容的 emote（≥ 70%）默认隐藏。开启后以虚线边框显示。"
   },
   "mc_settings_show_gore": {
-    "message": "显示血腥 emote"
+    "message": "显示暴力"
   },
   "mc_settings_show_gore_desc": {
     "message": "被标记为暴力/血腥的 emote（≥ 70%）默认隐藏。开启后以虚线边框显示。"
   },
   "mc_settings_show_drug": {
-    "message": "显示毒品 emote"
+    "message": "显示毒品"
   },
   "mc_settings_show_drug_desc": {
     "message": "被标记为毒品图像的 emote。默认关闭。"
   },
   "mc_settings_show_hate": {
-    "message": "显示仇恨 emote"
+    "message": "显示仇恨言论"
   },
   "mc_settings_show_hate_desc": {
     "message": "被标记为仇恨图像的 emote。默认关闭。"
@@ -1267,7 +1267,7 @@
     "message": "可见标签页"
   },
   "mc_settings_ui_locale": {
-    "message": "界面语言"
+    "message": "语言"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat 界面语言 — 重新加载后完全生效"
@@ -8485,7 +8485,7 @@
     "message": "群组"
   },
   "mc_settings_read_line": {
-    "message": "已读线"
+    "message": "上次已读线"
   },
   "mc_settings_read_line_desc": {
     "message": "最后读到的那一行下面的红线；在最新一行离开标签页时设置。按 alt l 跳到它"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "按 enter 或点击，在其频道中打开该消息"
+  },
+  "lib_sec_away": {
+    "message": "窗口离开时"
+  },
+  "lib_sec_streamer": {
+    "message": "主播模式"
+  },
+  "lib_sec_people": {
+    "message": "人员"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "动态标签页"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "悄悄话标签页"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "提及标签页"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "置顶标签页"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "管理日志标签页"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "发现标签页"
   }
 }

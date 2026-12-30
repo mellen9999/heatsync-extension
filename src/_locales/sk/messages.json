@@ -315,7 +315,7 @@
     "message": "ponechať kartu"
   },
   "mc_tab_pinned": {
-    "message": "uložené"
+    "message": "pripnuté"
   },
   "mc_tab_modlog": {
     "message": "záznam modov"
@@ -457,13 +457,13 @@
     "message": "inline notifikácie"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] originálne príspevky"
+    "message": "príspevky"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP odpovedá vo vlastnom vlákne"
+    "message": "odpovede zakladateľa vlákna"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] odpovede"
+    "message": "odpovede"
   },
   "mc_settings_notif_op_desc": {
     "message": "upozornenie pri novom príspevku v kanáli"
@@ -502,7 +502,7 @@
     "message": "banner pre výmeny bodov kanála"
   },
   "mc_settings_prediction_banner": {
-    "message": "predikcie"
+    "message": "banner predikcie"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "živý banner predpovede s kurzami a časovačom"
@@ -922,7 +922,7 @@
     "message": "zjasní tmavé farby mien, aby boli čitateľné na čiernom pozadí"
   },
   "mc_settings_platform_badges": {
-    "message": "štítky platforiem"
+    "message": "značky platforiem"
   },
   "mc_settings_platform_badges_desc": {
     "message": "značky [T] [K] [Y] pri správach. vypnuté ich ponechá pre platformy, na ktorých nie si."
@@ -934,13 +934,13 @@
     "message": "zobraz odznaky mod/vip/sub ako stručné textové čipy namiesto obrázkov"
   },
   "mc_settings_tab_counter": {
-    "message": "číslo na karte"
+    "message": "počítadlo kariet"
   },
   "mc_settings_tab_counter_desc": {
     "message": "číslo vpravo pri každej karte chatu. unread = správy, ktoré si nevidel. heat = správy za poslednú minútu, takže rušný kanál vyzerá rušne, aj keď v ňom si"
   },
   "mc_settings_tab_position": {
-    "message": "poloha lišty kariet"
+    "message": "pozícia kariet"
   },
   "mc_settings_tab_position_desc": {
     "message": "ku ktorému okraju sa pripne lišta kariet multichatu"
@@ -982,7 +982,7 @@
     "message": "name paints a odznaky 7tv pri chatteroch"
   },
   "mc_settings_third_party_badges": {
-    "message": "odznaky bttv · ffz · chatterino"
+    "message": "odznaky tretích strán"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "odznaky bttv/ffz/chatterino pri chatteroch"
@@ -1015,7 +1015,7 @@
     "message": "tenký pruh pred menom, ktorý ukazuje, koľko žiaru chatér získal"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "zobrazovať emoty heatsync, ktoré ľudia posielajú"
+    "message": "zobraziť heatsync emotky"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "vykreslí emoty heatsync, ktoré ľudia posielajú — tvoje aj ostatných. vypnuté ukáže obyčajné slovo. emoty kanála a globálne sa nemenia"
@@ -1027,13 +1027,13 @@
     "message": "kresliť osobné emotky, ktoré si vybrali 7tv subscriberi, v ich vlastných riadkoch. pýta sa 7tv na chatterov vo tvojich otvorených kanáloch; nič o tebe sa neodosiela"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "navrhovať moje uložené emoty"
+    "message": "navrhovať tvoje heatsync emotky"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "ponúka tvoje uložené emoty pri dopĺňaní tabom a pri písaní. vypnuté nechá len emoty kanála a globálne"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emoty bez ohľadu na veľkosť písmen"
+    "message": "emotky bez ohľadu na veľkosť písmen"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "páruje emoty bez ohľadu na veľké/malé písmená — 'pogchamp' zobrazí PogChamp. tab-doplňanie to robí vždy"
@@ -1129,13 +1129,13 @@
     "message": "banner, keď streamer zmení hru"
   },
   "mc_settings_browser_notification": {
-    "message": "upozornenie prehliadača"
+    "message": "desktop notifikácie"
   },
   "mc_settings_browser_notification_desc": {
     "message": "zobraz upozornenie na ploche, keď ťa niekto @spomenie"
   },
   "mc_settings_tab_title_flash": {
-    "message": "blikanie názvu karty"
+    "message": "blikať, keď si preč"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "názov karty prehliadača bliká menom toho, kto ťa spomenul, kým sa naň nepresunieš"
@@ -1198,25 +1198,25 @@
     "message": "jeden na riadok — zobrazia sa ako voliteľné čipy v okne banu; výber sa pošle s banom"
   },
   "mc_settings_show_sexual": {
-    "message": "zobrazovať sexuálne emotes"
+    "message": "zobraziť nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes označené ako sexuálny obsah (≥ 70%) sú predvolene skryté. keď je zapnuté, majú prerušovaný rámik."
   },
   "mc_settings_show_gore": {
-    "message": "zobrazovať gore emotes"
+    "message": "zobraziť násilie"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes označené ako násilie/gore (≥ 70%) sú predvolene skryté. keď je zapnuté, majú prerušovaný rámik."
   },
   "mc_settings_show_drug": {
-    "message": "zobrazovať emotes s drogami"
+    "message": "zobraziť drogy"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes označené ako drogy. predvolene vypnuté."
   },
   "mc_settings_show_hate": {
-    "message": "zobrazovať emotes s nenávisťou"
+    "message": "zobraziť nenávistné prejavy"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes označené ako nenávisť. predvolene vypnuté."
@@ -1267,7 +1267,7 @@
     "message": "viditeľné karty"
   },
   "mc_settings_ui_locale": {
-    "message": "jazyk rozhrania"
+    "message": "jazyk"
   },
   "mc_settings_ui_locale_desc": {
     "message": "jazyk rozhrania multichatu — plne sa prepíše po načítaní"
@@ -8485,7 +8485,7 @@
     "message": "skupina"
   },
   "mc_settings_read_line": {
-    "message": "čiara čítania"
+    "message": "naposledy prečítaný riadok"
   },
   "mc_settings_read_line_desc": {
     "message": "červená čiara pod posledným riadkom, ktorý si čítal; nastaví sa, keď opustíš kartu pri jej najnovšom riadku. alt l na ňu skočí"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter alebo klik otvorí riadok v jeho kanáli"
+  },
+  "lib_sec_away": {
+    "message": "keď je okno na pozadí"
+  },
+  "lib_sec_streamer": {
+    "message": "režim streamera"
+  },
+  "lib_sec_people": {
+    "message": "ľudia"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "karta feedu"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "karta šepotov"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "karta zmienok"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "karta pripnutých"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "karta záznamu modov"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "karta objavovať"
   }
 }

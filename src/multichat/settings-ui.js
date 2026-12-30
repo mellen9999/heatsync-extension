@@ -158,6 +158,24 @@ function _depSatisfied(def) {
   return 'equals' in def.dependsOn ? v === def.dependsOn.equals : !!v
 }
 
+// A switch map's or a list's options in the order the page draws them (def.rowOrder, then the rest as stored)
+function _rowOptions(def) {
+  const order = def.rowOrder
+  if (!order) return def.options
+  const at = (o) => {
+    const i = order.indexOf(o.value)
+    return i < 0 ? order.length : i
+  }
+  return def.options
+    .map((o, i) => ({ o, i }))
+    .sort((a, b) => at(a.o) - at(b.o) || a.i - b.i)
+    .map((x) => x.o)
+}
+
+// A choice with this many answers or fewer shows every answer on the row as a strip of buttons (one tap picks it); more
+// than that is one list on the right of the row, so a row stays one line tall whatever the number of answers
+const _SET_STRIP_MAX = 4
+
 // One renderable row = {id, html, hay}. boolmap/multiselect entries
 // expand to one row per option so search and keyboard nav see each.
 // Boot-time values for entries that need a reload to apply (reloadApply
@@ -223,12 +241,12 @@ function _mergedRowOf(id, def) {
   var inner
   if (m.type === 'bool') {
     inner =
+      labelSpan +
       '<button class="hs-mc-toggle-pill' +
       (val ? ' active' : '') +
       '" data-set-merged="' +
       id +
-      '"><span class="hs-mc-toggle-knob"></span></button>' +
-      labelSpan
+      '"><span class="hs-mc-toggle-knob"></span></button>'
   } else {
     inner =
       labelSpan +
@@ -294,7 +312,7 @@ function _rowsForDef(def) {
   var glyph = def.dependsOn ? '<span class="hs-mc-set-child-glyph">└ </span>' : ''
 
   if (def.type === 'boolmap') {
-    for (const o of def.options) {
+    for (const o of _rowOptions(def)) {
       if (o.noRow) continue // its switch is another row's (a merged row writes it)
       if (o.merged) {
         rows.push(_mergedRowOf(o.merged, def))
@@ -323,13 +341,6 @@ function _rowsForDef(def) {
           o.value +
           '">' +
           glyph +
-          '<button class="hs-mc-toggle-pill' +
-          (on ? ' active' : '') +
-          '" data-set-key="' +
-          def.key +
-          '" data-set-sub="' +
-          o.value +
-          '"><span class="hs-mc-toggle-knob"></span></button>' +
           '<span class="hs-mc-setting-label"' +
           (oTip ? ` data-tip="${escapeHtml(oTip)}"` : '') +
           '>' +
@@ -337,6 +348,13 @@ function _rowsForDef(def) {
           escapeHtml(lbl) +
           '</span>' +
           oChip +
+          '<button class="hs-mc-toggle-pill' +
+          (on ? ' active' : '') +
+          '" data-set-key="' +
+          def.key +
+          '" data-set-sub="' +
+          o.value +
+          '"><span class="hs-mc-toggle-knob"></span></button>' +
           '</div>',
       })
     }
@@ -344,7 +362,7 @@ function _rowsForDef(def) {
   }
 
   if (def.type === 'multiselect') {
-    for (const o of def.options) {
+    for (const o of _rowOptions(def)) {
       var member = getSetting(def.key).includes(o.value)
       var active = def.invertDisplay ? !member : member
       var mMod = _rowModified(def, o)
@@ -369,6 +387,10 @@ function _rowsForDef(def) {
           o.value +
           '">' +
           glyph +
+          '<span class="hs-mc-setting-label">' +
+          mTag +
+          escapeHtml(_optLabel(o)) +
+          '</span>' +
           '<button class="hs-mc-toggle-pill' +
           (active ? ' active' : '') +
           '" data-set-key="' +
@@ -376,10 +398,6 @@ function _rowsForDef(def) {
           '" data-set-value="' +
           escapeHtml(String(o.value)) +
           '"><span class="hs-mc-toggle-knob"></span></button>' +
-          '<span class="hs-mc-setting-label">' +
-          mTag +
-          escapeHtml(_optLabel(o)) +
-          '</span>' +
           '</div>',
       })
     }
@@ -400,16 +418,16 @@ function _rowsForDef(def) {
     // line that says why sits on the switch above them)
     var kindShut = def.apply === 'pushPref' && signedOut
     inner =
+      _setLabelSpan(def) +
+      (lapsed ? '<span class="hs-mc-set-note-inline">' + escapeHtml(t('mc_set_push_signin')) + '</span>' : '') +
       '<button class="hs-mc-toggle-pill' +
       (val ? ' active' : '') +
       '" data-set-key="' +
       def.key +
       '"' +
       (lapsed || kindShut ? ' disabled' : '') +
-      '><span class="hs-mc-toggle-knob"></span></button>' +
-      _setLabelSpan(def) +
-      (lapsed ? '<span> ' + escapeHtml(t('mc_set_push_signin')) + '</span>' : '')
-  } else if (def.type === 'enum' && (def.control === 'sizebtns' || resolveOptions(def, getSetting).length <= 3)) {
+      '><span class="hs-mc-toggle-knob"></span></button>'
+  } else if (def.type === 'enum' && resolveOptions(def, getSetting).length <= _SET_STRIP_MAX) {
     var sizeOpts = resolveOptions(def, getSetting)
     inner =
       _setLabelSpan(def) +
@@ -434,8 +452,8 @@ function _rowsForDef(def) {
       _setLabelSpan(def) +
       '<select class="hs-mc-locale-select" data-set-key="' +
       def.key +
-      '" style="max-width:55%">' +
-      def.options
+      '">' +
+      resolveOptions(def, getSetting)
         .map(
           (o) =>
             '<option value="' +
@@ -537,7 +555,7 @@ function _rowMatches(hay, tokens) {
 function _regSections(cat, only) {
   var sections = []
   var byTitle = new Map()
-  for (const def of SETTINGS) {
+  for (const def of SETTINGS_SHOWN) {
     if (def.category !== cat || !_rowApplies(def)) continue
     // Basic view: only the day-one rows. Search always searches EVERYTHING
     // (_renderSearchResults has its own path) — hiding a setting from a
@@ -552,21 +570,22 @@ function _regSections(cat, only) {
       sections.push(s)
     }
     s.rows.push.apply(s.rows, _rowsForDef(def))
+    // the clear button lives under the switch that decides whether anything is kept
+    if (def.key === 'hs_remember_sent') s.rows.push(_sentClearRow())
+    // the paint builder is a page of the site, not a setting: one line under the paint switches points there
+    if (def.key === 'showNamePaints') s.rows.push(_paintBuilderRow())
   }
-  // the clear button lives under the switch that decides whether anything is kept
-  for (const s of sections) if (cat === 'chat' && s.id === 'input') s.rows.push(_sentClearRow())
-  // the paint builder is a page of the site, not a setting: one line under the paint switches points there
-  for (const s of sections) if (cat === 'display' && s.id === 'cosmetics') s.rows.push(_paintBuilderRow())
   // …and the pages that hold your data: in the privacy section, there even when no privacy switch is in this view
-  if (cat === 'filters' && (!only || only.indexOf('privacy') !== -1)) {
+  if (cat === 'system' && (!only || only.indexOf('privacy') !== -1)) {
     var priv = sections.find((s) => s.id === 'privacy')
     if (!priv) {
       priv = { title: t('lib_sec_privacy'), id: 'privacy', rows: [] }
-      sections.push(priv)
+      sections.unshift(priv)
     }
     priv.rows.push.apply(priv.rows, _siteDoorRows())
   }
   return sections
+    .filter((s) => s.rows.length) // a section with no row (state, the hand-drawn ones) has no title to show
     .map((s) => {
       var fold = _setCollapsed.has(`${_settingsSubtab}|${s.title}`)
       var modCount = s.rows.filter((r) => r.mod).length
@@ -605,7 +624,7 @@ function _renderSearchResults() {
   var byKey = new Map()
   var total = 0
   var count = 0
-  for (const def of SETTINGS) {
+  for (const def of SETTINGS_SHOWN) {
     if (!_rowApplies(def)) continue
     var rows = _rowsForDef(def)
     total += rows.length
@@ -700,10 +719,10 @@ function _renderSearchResults() {
     count += doorHits.length
     html +=
       '<div class="hs-mc-settings-group">' +
-      '<div class="hs-mc-set-search-hdr" data-set-jump="filters|' +
+      '<div class="hs-mc-set-search-hdr" data-set-jump="system|' +
       escapeHtml(t('lib_sec_privacy')) +
       '">' +
-      escapeHtml(`${_setCatLabel('filters')} · ${t('lib_sec_privacy')}`) +
+      escapeHtml(`${_setCatLabel('system')} · ${t('lib_sec_privacy')}`) +
       '</div>' +
       doorHits.map((d) => d.html).join('') +
       '</div>'
@@ -825,9 +844,9 @@ function focusBlockedList() {
   return true
 }
 
-// /blocks: settings › system, and the list under the keyboard (a pane drawn a frame later is asked once more)
+// /blocks: settings › filters, and the list under the keyboard (a pane drawn a frame later is asked once more)
 function openBlockedList() {
-  switchTab('settings', 'system')
+  switchTab('settings', 'filters')
   if (!focusBlockedList()) requestAnimationFrame(focusBlockedList)
 }
 
@@ -1072,25 +1091,33 @@ function _renderCategoryPaneInner(cat) {
   if (cat === 'help') return _renderHelpPane()
   if (cat === 'mod') return _renderPageDefaultsRow(cat) + _regSections(cat)
   if (cat === 'filters') {
-    // 'rules' section is custom-rendered; exclude it from auto-sections. privacy is the account's four switches (or
-    // the one line that says they need an account) and the doors to the site's data pages: it was left off this list
-    // when those rows came in, so none of it ever drew
+    // messages, rules, people, content: the rules form and the lists of people are hand-drawn, so each sits where
+    // its section would
     return (
-      _renderPageDefaultsRow(cat) + _regSections(cat, ['content', 'messages', 'privacy']) + _renderFilterRulesGroup()
-    )
-  }
-  if (cat === 'notifs') {
-    return _renderPageDefaultsRow(cat) + _regSections(cat) + feGroupHtml() + mrGroupHtml()
-  }
-  if (cat === 'system') {
-    return (
-      _renderResetAllGroup() +
-      _regSections(cat, ['tabs', 'language', 'privacy']) +
+      _renderPageDefaultsRow(cat) +
+      _regSections(cat, ['messages']) +
+      _renderFilterRulesGroup() +
+      _regSections(cat, ['people']) +
       _renderMutedGroup() +
       _renderBlockedGroup() +
       _renderPingIgnoreGroup() +
-      _renderBackupGroup()
+      _regSections(cat, ['content'])
     )
+  }
+  if (cat === 'notifs') {
+    // the rules of what pings you sit with the sound that pings you, the followed channels with the stream events
+    return (
+      _renderPageDefaultsRow(cat) +
+      _regSections(cat, ['when you get @mentioned']) +
+      mrGroupHtml() +
+      _regSections(cat, ['when the window is away', 'streamer mode']) +
+      _regSections(cat, ['stream events']) +
+      feGroupHtml() +
+      _regSections(cat, ['inline notifications', 'alerts', 'cross-platform follow'])
+    )
+  }
+  if (cat === 'system') {
+    return _renderResetAllGroup() + _regSections(cat) + _renderBackupGroup()
   }
   return _renderPageDefaultsRow(cat) + _regSections(cat)
 }
@@ -1397,8 +1424,11 @@ function _setRowAdjust(row, dir) {
   const def = _setRowDef(row)
   if (!def) return
   if (def.type === 'enum') {
-    const i = def.options.findIndex((o) => o.value === (def.merged ? getMerged(def.key) : getSetting(def.key)))
-    const o = def.options[(i + dir + def.options.length) % def.options.length]
+    // what the row shows, not the static union: a bitmap face has only some sizes
+    const opts = (def.merged ? def.options : resolveOptions(/** @type {SettingDef} */ (def), getSetting)) || []
+    if (!opts.length) return
+    const i = opts.findIndex((o) => o.value === (def.merged ? getMerged(def.key) : getSetting(def.key)))
+    const o = opts[(i + dir + opts.length) % opts.length]
     if (def.merged) setMerged(def.key, o.value)
     else setSetting(def.key, o.value)
     renderSettingsTab()

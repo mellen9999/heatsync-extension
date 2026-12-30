@@ -315,7 +315,7 @@
     "message": "タブを残す"
   },
   "mc_tab_pinned": {
-    "message": "保存済み"
+    "message": "固定"
   },
   "mc_tab_modlog": {
     "message": "mod ログ"
@@ -457,13 +457,13 @@
     "message": "インライン通知"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] オリジナルポスト"
+    "message": "投稿"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] 自分のスレッドへのOP返信"
+    "message": "スレ主の返信"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] 返信"
+    "message": "返信"
   },
   "mc_settings_notif_op_desc": {
     "message": "フィードに新投稿があるとping"
@@ -922,7 +922,7 @@
     "message": "暗いユーザー名の色を明るくして、黒背景でも読めるようにする"
   },
   "mc_settings_platform_badges": {
-    "message": "プラットフォームバッジ"
+    "message": "プラットフォームタグ"
   },
   "mc_settings_platform_badges_desc": {
     "message": "メッセージの [T] [K] [Y] ラベル。オフでも、今いないプラットフォームの分は残る。"
@@ -934,13 +934,13 @@
     "message": "mod/vip/sub バッジを画像ではなく簡素なテキストチップで表示"
   },
   "mc_settings_tab_counter": {
-    "message": "タブ番号"
+    "message": "タブカウンター"
   },
   "mc_settings_tab_counter_desc": {
     "message": "各チャットタブの右の数字。unread = 未読メッセージ数。heat = 直近1分のメッセージ数で、自分がいても盛り上がっている配信は盛り上がって見える"
   },
   "mc_settings_tab_position": {
-    "message": "タブバーの位置"
+    "message": "タブの位置"
   },
   "mc_settings_tab_position_desc": {
     "message": "multichat のタブバーを固定する辺"
@@ -982,7 +982,7 @@
     "message": "チャッターのネームペイントと 7tv バッジ"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino バッジ"
+    "message": "サードパーティバッジ"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "チャッターの bttv/ffz/chatterino バッジ"
@@ -1015,7 +1015,7 @@
     "message": "名前の前に細いバーで、チャッターが獲得したヒートを表示"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "ほかの人が送る heatsync emote を表示"
+    "message": "heatsync エモートを表示"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "ほかの人が送る heatsync の emote を描画 — 自分のも他のチャッターのも。オフだと単なる文字で表示。チャンネル emote とグローバル emote は影響なし"
@@ -1027,13 +1027,13 @@
     "message": "7tv サブスクライバーが選んだパーソナルエモートをその人の行に表示。開いているチャンネルのチャッターを 7tv に問い合わせるが、あなたの情報は送らない"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "保存した emote を候補に出す"
+    "message": "heatsync エモートを提案"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "tab 補完や入力中の候補に、保存した emote を出します。オフだとチャンネル emote とグローバル emote だけになります"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "大文字小文字を区別しない"
+    "message": "大文字小文字を区別しないエモート"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "大文字小文字に関係なくエモートを判定 — 'pogchamp' も PogChamp になります。タブ補完は常に区別なし"
@@ -1129,13 +1129,13 @@
     "message": "配信者がゲームを変えたときのバナー"
   },
   "mc_settings_browser_notification": {
-    "message": "ブラウザ通知"
+    "message": "デスクトップ通知"
   },
   "mc_settings_browser_notification_desc": {
     "message": "誰かに @ されたらデスクトップ通知を表示"
   },
   "mc_settings_tab_title_flash": {
-    "message": "タブタイトル点滅"
+    "message": "離席中は点滅"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "タブにフォーカスするまで、ブラウザのタブタイトルをメンションした人の名前で点滅"
@@ -1198,25 +1198,25 @@
     "message": "1行に1つ — ban ダイアログで選べるチップとして表示。選んだ内容は ban と一緒に送られる"
   },
   "mc_settings_show_sexual": {
-    "message": "性的 emote を表示"
+    "message": "nsfw を表示"
   },
   "mc_settings_show_sexual_desc": {
     "message": "性的内容と判定された emote (≥ 70%) は既定で非表示。オンだと破線の枠つきで表示。"
   },
   "mc_settings_show_gore": {
-    "message": "グロ emote を表示"
+    "message": "暴力を表示"
   },
   "mc_settings_show_gore_desc": {
     "message": "暴力/グロと判定された emote (≥ 70%) は既定で非表示。オンだと破線の枠つきで表示。"
   },
   "mc_settings_show_drug": {
-    "message": "薬物 emote を表示"
+    "message": "薬物を表示"
   },
   "mc_settings_show_drug_desc": {
     "message": "薬物の描写と判定された emote。既定でオフ。"
   },
   "mc_settings_show_hate": {
-    "message": "ヘイト emote を表示"
+    "message": "ヘイトスピーチを表示"
   },
   "mc_settings_show_hate_desc": {
     "message": "ヘイトの描写と判定された emote。既定でオフ。"
@@ -1267,7 +1267,7 @@
     "message": "表示するタブ"
   },
   "mc_settings_ui_locale": {
-    "message": "表示言語"
+    "message": "言語"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat の ui 言語 — リロードで完全に切り替わる"
@@ -8485,7 +8485,7 @@
     "message": "グループ"
   },
   "mc_settings_read_line": {
-    "message": "既読ライン"
+    "message": "最後に読んだ行"
   },
   "mc_settings_read_line_desc": {
     "message": "最後に読んだ行の下に出る赤い線。タブを最新の行で離れたときに付きます。alt l でその位置へ移動します"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter かクリックでその行をチャンネルで開く"
+  },
+  "lib_sec_away": {
+    "message": "ウィンドウが非アクティブな時"
+  },
+  "lib_sec_streamer": {
+    "message": "配信者モード"
+  },
+  "lib_sec_people": {
+    "message": "人"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "フィードタブ"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whisper タブ"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "メンションタブ"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "固定タブ"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "mod ログタブ"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "探すタブ"
   }
 }

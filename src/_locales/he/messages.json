@@ -315,7 +315,7 @@
     "message": "שמור לשונית"
   },
   "mc_tab_pinned": {
-    "message": "שמור"
+    "message": "מוצמדים"
   },
   "mc_tab_modlog": {
     "message": "לוג mod"
@@ -457,13 +457,13 @@
     "message": "התראות inline"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] פוסטים מקוריים"
+    "message": "פוסטים"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP עונה בשרשור משלו"
+    "message": "תגובות של פותח השרשור"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] תגובות"
+    "message": "תגובות"
   },
   "mc_settings_notif_op_desc": {
     "message": "התראה על פוסט חדש בפיד"
@@ -502,7 +502,7 @@
     "message": "באנר לפדיון נקודות ערוץ"
   },
   "mc_settings_prediction_banner": {
-    "message": "תחזיות"
+    "message": "באנר תחזית"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "באנר תחזית חי עם סיכויים וטיימר"
@@ -934,13 +934,13 @@
     "message": "הצג תגי mod/vip/sub כצ'יפים קצרים של טקסט במקום תמונות"
   },
   "mc_settings_tab_counter": {
-    "message": "מספר בלשונית"
+    "message": "מונה לשונית"
   },
   "mc_settings_tab_counter_desc": {
     "message": "מספר מימין לכל לשונית צ'אט. unread = הודעות שלא ראית. heat = הודעות בדקה האחרונה, כך שערוץ סוער נראה סוער גם כשאתה בתוכו"
   },
   "mc_settings_tab_position": {
-    "message": "מיקום סרגל הלשוניות"
+    "message": "מיקום לשוניות"
   },
   "mc_settings_tab_position_desc": {
     "message": "לאיזה קצה סרגל הלשוניות של multichat נצמד"
@@ -982,7 +982,7 @@
     "message": "name paints ותגי 7tv אצל צ'אטרים"
   },
   "mc_settings_third_party_badges": {
-    "message": "תגי bttv · ffz · chatterino"
+    "message": "תגי צד שלישי"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "תגי bttv/ffz/chatterino אצל צ'אטרים"
@@ -1015,7 +1015,7 @@
     "message": "פס דק לפני השם שמראה כמה חום צבר צ'אטר"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "הצג אימוטים של heatsync שאנשים שולחים"
+    "message": "הצג אימוג'ים של heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "מצייר את האימוטים של heatsync שאנשים שולחים — שלך ושל אחרים. כבוי מציג את המילה הרגילה. אימוטים של ערוץ וגלובליים לא מושפעים"
@@ -1027,13 +1027,13 @@
     "message": "הצג את האימוג'ים האישיים שמנויי 7tv בחרו, בשורות שלהם. שואל את 7tv על צ'אטרים בערוצים הפתוחים שלך; שום דבר עליך לא נשלח"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "הצע את האימוטים השמורים שלי"
+    "message": "הצע את האימוג'ים שלך מ-heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "מציע את האימוטים השמורים שלך בהשלמת tab ובזמן הקלדה. כבוי משאיר רק אימוטים של ערוץ וגלובליים"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "התאמת אימוטים בלי רגישות לאותיות"
+    "message": "אימוטים בלי הבדל בין גדולות לקטנות"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "מתאים אימוטים בלי קשר לאותיות גדולות — 'pogchamp' יוצג כ-PogChamp. השלמה עם tab תמיד לא רגישה"
@@ -1129,13 +1129,13 @@
     "message": "באנר כשסטרימר מחליף משחק"
   },
   "mc_settings_browser_notification": {
-    "message": "התראת דפדפן"
+    "message": "התראות שולחן עבודה"
   },
   "mc_settings_browser_notification_desc": {
     "message": "הצג התראת שולחן עבודה כשמישהו מתייג אותך עם @"
   },
   "mc_settings_tab_title_flash": {
-    "message": "הבהוב כותרת לשונית"
+    "message": "הבהוב כשאתה לא בחלון"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "פעימה בכותרת לשונית הדפדפן עם שם המתייג עד שתחזור ללשונית"
@@ -1198,25 +1198,25 @@
     "message": "אחת בכל שורה — מוצגות כצ'יפים לבחירה בחלון הבאן; הבחירה נשלחת עם הבאן"
   },
   "mc_settings_show_sexual": {
-    "message": "הצג אימוטים מיניים"
+    "message": "הצג nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "אימוטים שסומנו כתוכן מיני (≥ 70%) מוסתרים כברירת מחדל. מוצגים עם מסגרת מקווקוות כשפעיל."
   },
   "mc_settings_show_gore": {
-    "message": "הצג אימוטי gore"
+    "message": "הצג אלימות"
   },
   "mc_settings_show_gore_desc": {
     "message": "אימוטים שסומנו כאלימות/gore (≥ 70%) מוסתרים כברירת מחדל. מוצגים עם מסגרת מקווקוות כשפעיל."
   },
   "mc_settings_show_drug": {
-    "message": "הצג אימוטים של סמים"
+    "message": "הצג סמים"
   },
   "mc_settings_show_drug_desc": {
     "message": "אימוטים שסומנו כדימויי סמים. כבוי כברירת מחדל."
   },
   "mc_settings_show_hate": {
-    "message": "הצג אימוטים של שנאה"
+    "message": "הצג דברי שנאה"
   },
   "mc_settings_show_hate_desc": {
     "message": "אימוטים שסומנו כדימויי שנאה. כבוי כברירת מחדל."
@@ -1267,7 +1267,7 @@
     "message": "לשוניות גלויות"
   },
   "mc_settings_ui_locale": {
-    "message": "שפת הממשק"
+    "message": "שפה"
   },
   "mc_settings_ui_locale_desc": {
     "message": "שפת הממשק של multichat — מתעדכן במלואו אחרי טעינה מחדש"
@@ -8485,7 +8485,7 @@
     "message": "קבוצה"
   },
   "mc_settings_read_line": {
-    "message": "קו קריאה"
+    "message": "שורה אחרונה שנקראה"
   },
   "mc_settings_read_line_desc": {
     "message": "קו אדום מתחת לשורה האחרונה שקראת; הוא נקבע כשאתה עוזב לשונית בשורה החדשה ביותר שלה. alt l קופץ אליו"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter או קליק פותחים את השורה בערוץ שלה"
+  },
+  "lib_sec_away": {
+    "message": "כשהחלון ברקע"
+  },
+  "lib_sec_streamer": {
+    "message": "מצב סטרימר"
+  },
+  "lib_sec_people": {
+    "message": "אנשים"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "לשונית פיד"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "לשונית לחישות"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "לשונית אזכורים"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "לשונית מוצמדים"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "לשונית לוג mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "לשונית גילוי"
   }
 }

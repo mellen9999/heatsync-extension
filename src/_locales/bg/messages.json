@@ -315,7 +315,7 @@
     "message": "запази таба"
   },
   "mc_tab_pinned": {
-    "message": "запазени"
+    "message": "закачени"
   },
   "mc_tab_modlog": {
     "message": "mod лог"
@@ -457,13 +457,13 @@
     "message": "вградени известия"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] оригинални публикации"
+    "message": "публикации"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP отговаря в собствена тема"
+    "message": "отговори на автора на темата"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] отговори"
+    "message": "отговори"
   },
   "mc_settings_notif_op_desc": {
     "message": "известие при нова публикация в потока"
@@ -502,7 +502,7 @@
     "message": "банер за осребрявания с точки на канала"
   },
   "mc_settings_prediction_banner": {
-    "message": "предсказания"
+    "message": "банер на предсказание"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "банер за прогноза на живо с коефициенти и таймер"
@@ -922,7 +922,7 @@
     "message": "изсветлява тъмните цветове на имената, за да се четат на черния фон"
   },
   "mc_settings_platform_badges": {
-    "message": "значки на платформи"
+    "message": "етикети на платформи"
   },
   "mc_settings_platform_badges_desc": {
     "message": "етикети [T] [K] [Y] на съобщенията. изключено ги пази за платформите, на които не си."
@@ -934,13 +934,13 @@
     "message": "показва mod/vip/sub значките като кратки текстови чипове вместо картинки"
   },
   "mc_settings_tab_counter": {
-    "message": "число на таба"
+    "message": "брояч на таб"
   },
   "mc_settings_tab_counter_desc": {
     "message": "число отдясно на всеки чат таб. unread = съобщения, които не си виждал. heat = съобщения за последната минута, така че натоварен канал изглежда натоварен, дори когато си в него"
   },
   "mc_settings_tab_position": {
-    "message": "позиция на лентата с табове"
+    "message": "позиция на табовете"
   },
   "mc_settings_tab_position_desc": {
     "message": "към кой край се закача лентата с табове на multichat"
@@ -982,7 +982,7 @@
     "message": "цветове на имена и 7tv значки на чатъри"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino значки"
+    "message": "значки от трети страни"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino значки на чатъри"
@@ -1015,7 +1015,7 @@
     "message": "тънка лента пред името, показваща колко топлина е натрупал чатър"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "показвай емотиконите на heatsync, които хората пращат"
+    "message": "покажи heatsync emotes"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "рисува емотиконите на heatsync, които хората пращат — твоите и на другите. изключено показва обикновената дума. емотиконите на канала и глобалните не се променят"
@@ -1027,13 +1027,13 @@
     "message": "рисува личните emotes, избрани от 7tv абонатите, в техните редове. пита 7tv за чатъри в отворените ти канали; нищо за теб не отива с това"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "предлагай моите запазени емотикони"
+    "message": "предлагай твоите heatsync emotes"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "предлага запазените ти емотикони при допълване с tab и докато пишеш. изключено оставя само емотиконите на канала и глобалните"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "емоути без значение на регистъра"
+    "message": "емотикони без значение на главните"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "разпознава емоути независимо от главните букви — 'pogchamp' става PogChamp. tab-допълването винаги е без значение на регистъра"
@@ -1129,13 +1129,13 @@
     "message": "банер, когато стриймър смени играта"
   },
   "mc_settings_browser_notification": {
-    "message": "известие на браузъра"
+    "message": "известия на desktop"
   },
   "mc_settings_browser_notification_desc": {
     "message": "показва известие на десктопа, когато някой те @спомене"
   },
   "mc_settings_tab_title_flash": {
-    "message": "мигане на заглавието на таба"
+    "message": "мигане при отсъствие"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "пулсира заглавието на таба с името на споменалия, докато не фокусираш таба"
@@ -1198,25 +1198,25 @@
     "message": "по една на ред — показват се като избираеми чипове в диалога за бан; изборът се изпраща с бана"
   },
   "mc_settings_show_sexual": {
-    "message": "показвай сексуални emotes"
+    "message": "покажи nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes, маркирани за сексуално съдържание (≥ 70%), са скрити по подразбиране. при включено се показват с прекъсната рамка."
   },
   "mc_settings_show_gore": {
-    "message": "показвай gore emotes"
+    "message": "покажи насилие"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes, маркирани за насилие/gore (≥ 70%), са скрити по подразбиране. при включено се показват с прекъсната рамка."
   },
   "mc_settings_show_drug": {
-    "message": "показвай emotes с наркотици"
+    "message": "покажи наркотици"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes, маркирани за изображения на наркотици. изключено по подразбиране."
   },
   "mc_settings_show_hate": {
-    "message": "показвай emotes с омраза"
+    "message": "покажи реч на омразата"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes, маркирани за изображения на омраза. изключено по подразбиране."
@@ -1267,7 +1267,7 @@
     "message": "видими табове"
   },
   "mc_settings_ui_locale": {
-    "message": "език на интерфейса"
+    "message": "език"
   },
   "mc_settings_ui_locale_desc": {
     "message": "език на ui на multichat — преименува всичко след презареждане"
@@ -8485,7 +8485,7 @@
     "message": "група"
   },
   "mc_settings_read_line": {
-    "message": "линия за четене"
+    "message": "ред на последно прочетено"
   },
   "mc_settings_read_line_desc": {
     "message": "червена линия под последния ред, който си прочел; слага се, когато напуснеш таб при най-новия му ред. alt l те води до нея"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter или клик отваря реда в неговия канал"
+  },
+  "lib_sec_away": {
+    "message": "когато прозорецът е настрана"
+  },
+  "lib_sec_streamer": {
+    "message": "режим стриймър"
+  },
+  "lib_sec_people": {
+    "message": "хора"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "таб feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "таб whispers"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "таб mentions"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "таб закачени"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "таб mod лог"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "таб открий"
   }
 }

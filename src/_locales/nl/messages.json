@@ -315,7 +315,7 @@
     "message": "tab houden"
   },
   "mc_tab_pinned": {
-    "message": "opgeslagen"
+    "message": "vastgezet"
   },
   "mc_tab_modlog": {
     "message": "mod-log"
@@ -457,13 +457,13 @@
     "message": "inline-meldingen"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] originele berichten"
+    "message": "berichten"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP reageert in eigen thread"
+    "message": "antwoorden van de starter van de thread"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] reacties"
+    "message": "antwoorden"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping bij nieuw bericht in feed"
@@ -502,7 +502,7 @@
     "message": "banner voor kanaaluntenpunten-inwisseling"
   },
   "mc_settings_prediction_banner": {
-    "message": "voorspellingen"
+    "message": "voorspellingsbanner"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "live voorspellingsbanner met kansen en timer"
@@ -922,7 +922,7 @@
     "message": "maak doffe naamkleuren helderder zodat ze leesbaar zijn op de zwarte achtergrond"
   },
   "mc_settings_platform_badges": {
-    "message": "platformbadges"
+    "message": "platformlabels"
   },
   "mc_settings_platform_badges_desc": {
     "message": "[T] [K] [Y] labels bij berichten. uit houdt ze aan voor de platforms waar je niet op zit."
@@ -934,13 +934,13 @@
     "message": "toon mod/vip/sub-badges als korte tekstchips in plaats van plaatjes"
   },
   "mc_settings_tab_counter": {
-    "message": "tabnummer"
+    "message": "tabteller"
   },
   "mc_settings_tab_counter_desc": {
     "message": "nummer rechts van elke chattab. ongelezen = berichten die je nog niet zag. heat = berichten van de laatste minuut, zodat een druk kanaal druk blijft ogen, ook als je erin zit"
   },
   "mc_settings_tab_position": {
-    "message": "positie tabbalk"
+    "message": "tabpositie"
   },
   "mc_settings_tab_position_desc": {
     "message": "aan welke rand de multichat-tabbalk vastzit"
@@ -982,7 +982,7 @@
     "message": "naamkleuren en 7tv-badges bij chatters"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino-badges"
+    "message": "badges van derden"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino-badges bij chatters"
@@ -1015,7 +1015,7 @@
     "message": "een dunne balk voor de naam die toont hoeveel hitte een chatter heeft verdiend"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "heatsync-emotes tonen die mensen sturen"
+    "message": "toon heatsync-emotes"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "tekent de heatsync-emotes die mensen sturen — de jouwe en die van anderen. uit toont het gewone woord. kanaal- en globale emotes blijven zoals ze zijn"
@@ -1027,13 +1027,13 @@
     "message": "toon de persoonlijke emotes die 7tv-abonnees kozen, in hun eigen regels. vraagt 7tv naar chatters in je geopende kanalen; er gaat niets over jou mee"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "mijn opgeslagen emotes voorstellen"
+    "message": "stel je heatsync-emotes voor"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "biedt je opgeslagen emotes aan bij tab-aanvullen en tijdens het typen. uit laat alleen kanaal- en globale emotes over"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emotes hoofdletterongevoelig"
+    "message": "emotes zonder hoofdlettergevoeligheid"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "emotes matchen ongeacht hoofdletters — 'pogchamp' wordt PogChamp. tab-aanvullen is altijd hoofdletterongevoelig"
@@ -1129,13 +1129,13 @@
     "message": "banner als een streamer van game wisselt"
   },
   "mc_settings_browser_notification": {
-    "message": "browsermelding"
+    "message": "desktopmeldingen"
   },
   "mc_settings_browser_notification_desc": {
     "message": "toon een desktopmelding als iemand je @t"
   },
   "mc_settings_tab_title_flash": {
-    "message": "tabtitel knippert"
+    "message": "knipperen als je weg bent"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "laat de tabtitel pulseren met de naam van de tagger tot je het tabblad focust"
@@ -1198,25 +1198,25 @@
     "message": "één per regel — getoond als kiesbare chips in het ban-venster; de keuze gaat mee met de ban"
   },
   "mc_settings_show_sexual": {
-    "message": "toon seksuele emotes"
+    "message": "toon nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes gemarkeerd voor seksuele inhoud (≥ 70%) zijn standaard verborgen. aan toont ze met een streepjesrand."
   },
   "mc_settings_show_gore": {
-    "message": "toon gore-emotes"
+    "message": "toon geweld"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes gemarkeerd voor geweld/gore (≥ 70%) zijn standaard verborgen. aan toont ze met een streepjesrand."
   },
   "mc_settings_show_drug": {
-    "message": "toon drugs-emotes"
+    "message": "toon drugs"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes gemarkeerd voor drugsbeelden. standaard uit."
   },
   "mc_settings_show_hate": {
-    "message": "toon haat-emotes"
+    "message": "toon haatzaaiende taal"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes gemarkeerd voor haatbeelden. standaard uit."
@@ -1267,7 +1267,7 @@
     "message": "zichtbare tabs"
   },
   "mc_settings_ui_locale": {
-    "message": "interfacetaal"
+    "message": "taal"
   },
   "mc_settings_ui_locale_desc": {
     "message": "multichat-taal — alles krijgt na herladen nieuwe labels"
@@ -8485,7 +8485,7 @@
     "message": "groep"
   },
   "mc_settings_read_line": {
-    "message": "leeslijn"
+    "message": "laatst-gelezen-regel"
   },
   "mc_settings_read_line_desc": {
     "message": "een rode lijn onder de laatste regel die je las; hij komt te staan als je een tab verlaat bij de nieuwste regel. alt l springt ernaartoe"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter of een klik opent de regel in zijn kanaal"
+  },
+  "lib_sec_away": {
+    "message": "als het venster weg is"
+  },
+  "lib_sec_streamer": {
+    "message": "streamermodus"
+  },
+  "lib_sec_people": {
+    "message": "mensen"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "feedtab"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "whispers-tab"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "vermeldingentab"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "vastgezet-tab"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "modlog-tab"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "ontdektab"
   }
 }

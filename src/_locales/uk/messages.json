@@ -315,7 +315,7 @@
     "message": "залишити вкладку"
   },
   "mc_tab_pinned": {
-    "message": "збережене"
+    "message": "закріплені"
   },
   "mc_tab_modlog": {
     "message": "журнал mod"
@@ -457,13 +457,13 @@
     "message": "вбудовані сповіщення"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] оригінальні пости"
+    "message": "пости"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP відповідає у власній темі"
+    "message": "відповіді автора теми"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] відповіді"
+    "message": "відповіді"
   },
   "mc_settings_notif_op_desc": {
     "message": "сповіщення при новому пості в стрічці"
@@ -502,7 +502,7 @@
     "message": "банер для обмінів балів каналу"
   },
   "mc_settings_prediction_banner": {
-    "message": "передбачення"
+    "message": "банер передбачення"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "живий банер прогнозу з коефіцієнтами та таймером"
@@ -922,7 +922,7 @@
     "message": "освітлює тьмяні кольори імен, щоб їх було видно на чорному тлі"
   },
   "mc_settings_platform_badges": {
-    "message": "бейджі платформ"
+    "message": "теги платформ"
   },
   "mc_settings_platform_badges_desc": {
     "message": "мітки [T] [K] [Y] на повідомленнях. вимкнено — лишаються для платформ, на яких тебе немає."
@@ -934,13 +934,13 @@
     "message": "показує бейджі mod/vip/sub як короткі текстові чипи замість зображень"
   },
   "mc_settings_tab_counter": {
-    "message": "число на вкладці"
+    "message": "лічильник вкладки"
   },
   "mc_settings_tab_counter_desc": {
     "message": "число праворуч від кожної вкладки чату. непрочитані = повідомлення, яких ти не бачив. heat = повідомлення за останню хвилину, тож жвавий канал виглядає жвавим, навіть коли ти в ньому"
   },
   "mc_settings_tab_position": {
-    "message": "позиція панелі вкладок"
+    "message": "позиція вкладок"
   },
   "mc_settings_tab_position_desc": {
     "message": "до якого краю прикріплюється панель вкладок multichat"
@@ -982,7 +982,7 @@
     "message": "name paints і бейджі 7tv у чатерів"
   },
   "mc_settings_third_party_badges": {
-    "message": "бейджі bttv · ffz · chatterino"
+    "message": "значки сторонніх"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "бейджі bttv/ffz/chatterino у чатерів"
@@ -1015,7 +1015,7 @@
     "message": "тонка смуга перед іменем, що показує, скільки жару заробив чатер"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "показувати emote heatsync, які шлють люди"
+    "message": "показувати emotes heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "малює emote heatsync, які шлють люди — твої й чужі. вимкнено показує звичайне слово. emote каналу й глобальні не змінюються"
@@ -1027,7 +1027,7 @@
     "message": "малювати особисті emotes, які обрали підписники 7tv, у їхніх рядках. питає 7tv про чатерів у твоїх відкритих каналах; нічого про тебе не передається"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "пропонувати мої збережені emote"
+    "message": "пропонувати твої emotes heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "пропонує твої збережені emote при доповненні tab і поки друкуєш. вимкнено лишає тільки emote каналу й глобальні"
@@ -1129,13 +1129,13 @@
     "message": "банер, коли стример змінює гру"
   },
   "mc_settings_browser_notification": {
-    "message": "сповіщення браузера"
+    "message": "сповіщення на робочому столі"
   },
   "mc_settings_browser_notification_desc": {
     "message": "показує сповіщення на робочому столі, коли хтось тегає тебе через @"
   },
   "mc_settings_tab_title_flash": {
-    "message": "блимання назви вкладки"
+    "message": "блимати, коли вас немає"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "пульсує назвою вкладки з іменем того, хто згадав тебе, доки не повернешся на вкладку"
@@ -1198,25 +1198,25 @@
     "message": "по одній на рядок — показуються як чипи для вибору в діалозі бану; вибір надсилається разом з баном"
   },
   "mc_settings_show_sexual": {
-    "message": "показувати сексуальні emotes"
+    "message": "показувати nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes із позначкою сексуального контенту (≥ 70%) за замовчуванням приховані. коли ввімкнено — показуються з пунктирною рамкою."
   },
   "mc_settings_show_gore": {
-    "message": "показувати gore emotes"
+    "message": "показувати насильство"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes із позначкою насильства/gore (≥ 70%) за замовчуванням приховані. коли ввімкнено — показуються з пунктирною рамкою."
   },
   "mc_settings_show_drug": {
-    "message": "показувати emotes з наркотиками"
+    "message": "показувати наркотики"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes із позначкою зображень наркотиків. вимкнено за замовчуванням."
   },
   "mc_settings_show_hate": {
-    "message": "показувати emotes ненависті"
+    "message": "показувати ненависть"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes із позначкою зображень ненависті. вимкнено за замовчуванням."
@@ -1267,7 +1267,7 @@
     "message": "видимі вкладки"
   },
   "mc_settings_ui_locale": {
-    "message": "мова інтерфейсу"
+    "message": "мова"
   },
   "mc_settings_ui_locale_desc": {
     "message": "мова інтерфейсу multichat — повністю оновлюється після перезавантаження"
@@ -8485,7 +8485,7 @@
     "message": "група"
   },
   "mc_settings_read_line": {
-    "message": "лінія прочитаного"
+    "message": "останній прочитаний рядок"
   },
   "mc_settings_read_line_desc": {
     "message": "червона лінія під останнім прочитаним рядком; ставиться, коли ти залишаєш вкладку на її найновішому рядку. alt l переходить до неї"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter або клік відкриває рядок у його каналі"
+  },
+  "lib_sec_away": {
+    "message": "коли вікно у фоні"
+  },
+  "lib_sec_streamer": {
+    "message": "режим стрімера"
+  },
+  "lib_sec_people": {
+    "message": "люди"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "вкладка feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "вкладка шепоту"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "вкладка згадок"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "вкладка закріплених"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "вкладка журналу mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "вкладка огляду"
   }
 }

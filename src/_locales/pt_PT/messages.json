@@ -315,7 +315,7 @@
     "message": "manter separador"
   },
   "mc_tab_pinned": {
-    "message": "guardados"
+    "message": "afixados"
   },
   "mc_tab_modlog": {
     "message": "log de mod"
@@ -457,13 +457,13 @@
     "message": "notificações inline"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] posts originais"
+    "message": "publicações"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP responde no próprio tópico"
+    "message": "respostas de quem abriu o tópico"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] respostas"
+    "message": "respostas"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping em nova publicação no feed"
@@ -502,7 +502,7 @@
     "message": "faixa para resgates de pontos do canal"
   },
   "mc_settings_prediction_banner": {
-    "message": "previsões"
+    "message": "banner de previsão"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "faixa de previsão em direto com probabilidades e temporizador"
@@ -922,7 +922,7 @@
     "message": "clareia cores de nomes apagadas para ficarem legíveis no fundo preto"
   },
   "mc_settings_platform_badges": {
-    "message": "badges de plataforma"
+    "message": "etiquetas de plataforma"
   },
   "mc_settings_platform_badges_desc": {
     "message": "etiquetas [T] [K] [Y] nas mensagens. desligado mantém-nas nas plataformas em que não estás."
@@ -934,13 +934,13 @@
     "message": "mostrar badges de mod/vip/sub como chips de texto curtos em vez de imagens"
   },
   "mc_settings_tab_counter": {
-    "message": "número do separador"
+    "message": "contador do separador"
   },
   "mc_settings_tab_counter_desc": {
     "message": "número à direita de cada separador de chat. unread = mensagens que ainda não viste. heat = mensagens no último minuto, para um canal movimentado parecer movimentado mesmo quando estás nele"
   },
   "mc_settings_tab_position": {
-    "message": "posição da barra de separadores"
+    "message": "posição dos separadores"
   },
   "mc_settings_tab_position_desc": {
     "message": "a que margem fica ancorada a barra de separadores do multichat"
@@ -982,7 +982,7 @@
     "message": "cores de nome e badges 7tv nos chatters"
   },
   "mc_settings_third_party_badges": {
-    "message": "badges bttv · ffz · chatterino"
+    "message": "badges de terceiros"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "badges bttv/ffz/chatterino nos chatters"
@@ -1015,7 +1015,7 @@
     "message": "uma barra fina antes do nome a mostrar quanto calor um chatter ganhou"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "mostrar os emotes heatsync que as pessoas enviam"
+    "message": "mostrar emotes heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "desenha os emotes heatsync que as pessoas enviam, os teus e os de outros. desligado mostra a palavra normal. os emotes de canal e globais não mudam"
@@ -1027,7 +1027,7 @@
     "message": "desenha os emotes pessoais que subscritores do 7tv escolheram, nas linhas deles. pergunta ao 7tv sobre chatters dos teus canais abertos; nada sobre ti vai junto"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "sugerir os meus emotes guardados"
+    "message": "sugerir os teus emotes heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "oferece os teus emotes guardados no autocompletar com tab e enquanto escreves. desligado deixa só os emotes de canal e globais"
@@ -1129,13 +1129,13 @@
     "message": "banner quando um streamer muda de jogo"
   },
   "mc_settings_browser_notification": {
-    "message": "notificação do browser"
+    "message": "notificações do ambiente de trabalho"
   },
   "mc_settings_browser_notification_desc": {
     "message": "mostrar uma notificação no ambiente de trabalho quando alguém te faz @"
   },
   "mc_settings_tab_title_flash": {
-    "message": "título do separador a piscar"
+    "message": "piscar quando estiver ausente"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "faz pulsar o título do separador do browser com o nome de quem te mencionou até voltares ao separador"
@@ -1198,25 +1198,25 @@
     "message": "um por linha — aparecem como chips selecionáveis no diálogo de ban; a escolha segue com o ban"
   },
   "mc_settings_show_sexual": {
-    "message": "mostrar emotes sexuais"
+    "message": "mostrar nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes sinalizadas como conteúdo sexual (≥ 70%) ficam ocultas por defeito. ligado, aparecem com borda tracejada."
   },
   "mc_settings_show_gore": {
-    "message": "mostrar emotes gore"
+    "message": "mostrar violência"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes sinalizadas como violência/gore (≥ 70%) ficam ocultas por defeito. ligado, aparecem com borda tracejada."
   },
   "mc_settings_show_drug": {
-    "message": "mostrar emotes de drogas"
+    "message": "mostrar drogas"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes sinalizadas com imagens de drogas. desligado por defeito."
   },
   "mc_settings_show_hate": {
-    "message": "mostrar emotes de ódio"
+    "message": "mostrar discurso de ódio"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes sinalizadas com imagens de ódio. desligado por defeito."
@@ -1267,7 +1267,7 @@
     "message": "separadores visíveis"
   },
   "mc_settings_ui_locale": {
-    "message": "idioma da interface"
+    "message": "idioma"
   },
   "mc_settings_ui_locale_desc": {
     "message": "idioma do multichat — muda todas as etiquetas ao recarregar"
@@ -8485,7 +8485,7 @@
     "message": "grupo"
   },
   "mc_settings_read_line": {
-    "message": "linha de leitura"
+    "message": "linha da última leitura"
   },
   "mc_settings_read_line_desc": {
     "message": "uma linha vermelha por baixo da última linha que leste; fica posta quando deixas um separador na linha mais recente dele. alt l salta para lá"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter ou um clique abre a linha no seu canal"
+  },
+  "lib_sec_away": {
+    "message": "quando a janela está ausente"
+  },
+  "lib_sec_streamer": {
+    "message": "modo streamer"
+  },
+  "lib_sec_people": {
+    "message": "pessoas"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "separador feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "separador de sussurros"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "separador de menções"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "separador afixados"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "separador log de mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "separador descobrir"
   }
 }

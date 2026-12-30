@@ -315,7 +315,7 @@
     "message": "оставить вкладку"
   },
   "mc_tab_pinned": {
-    "message": "сохранённые"
+    "message": "закреплённые"
   },
   "mc_tab_modlog": {
     "message": "лог mod"
@@ -457,13 +457,13 @@
     "message": "встроенные уведомления"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] оригинальные посты"
+    "message": "посты"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP отвечает в своём треде"
+    "message": "ответы автора темы"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] ответы"
+    "message": "ответы"
   },
   "mc_settings_notif_op_desc": {
     "message": "уведомление при новом посте в ленте"
@@ -502,7 +502,7 @@
     "message": "баннер для обменов баллов канала"
   },
   "mc_settings_prediction_banner": {
-    "message": "предсказания"
+    "message": "баннер предсказания"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "живой баннер прогноза с коэффициентами и таймером"
@@ -922,7 +922,7 @@
     "message": "делает тусклые цвета ников ярче, чтобы читались на чёрном фоне"
   },
   "mc_settings_platform_badges": {
-    "message": "значки платформ"
+    "message": "метки платформ"
   },
   "mc_settings_platform_badges_desc": {
     "message": "метки [T] [K] [Y] у сообщений. если выкл, остаются для платформ, на которых ты не сидишь."
@@ -934,13 +934,13 @@
     "message": "показывать значки mod/vip/sub короткими текстовыми плашками вместо картинок"
   },
   "mc_settings_tab_counter": {
-    "message": "число на вкладке"
+    "message": "счётчик вкладок"
   },
   "mc_settings_tab_counter_desc": {
     "message": "число справа от каждой вкладки чата. unread = сообщения, которые ты не видел. heat = сообщения за последнюю минуту, так что оживлённый канал виден, даже когда ты в нём"
   },
   "mc_settings_tab_position": {
-    "message": "положение панели вкладок"
+    "message": "позиция вкладок"
   },
   "mc_settings_tab_position_desc": {
     "message": "к какому краю крепится панель вкладок multichat"
@@ -982,7 +982,7 @@
     "message": "name paints и значки 7tv у чаттеров"
   },
   "mc_settings_third_party_badges": {
-    "message": "значки bttv · ffz · chatterino"
+    "message": "сторонние значки"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "значки bttv/ffz/chatterino у чаттеров"
@@ -1015,7 +1015,7 @@
     "message": "тонкая полоса перед именем, показывающая, сколько жара заработал чаттер"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "показывать emote heatsync, которые шлют люди"
+    "message": "показывать эмоуты heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "рисует emote heatsync, которые шлют люди — твои и чужие. выкл показывает обычное слово. emote канала и глобальные не меняются"
@@ -1027,7 +1027,7 @@
     "message": "рисовать личные эмоуты, выбранные подписчиками 7tv, в их строках. спрашивает 7tv о чаттерах в ваших открытых каналах; ничего о вас не отправляется"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "предлагать мои сохранённые emote"
+    "message": "подсказывать ваши эмоуты heatsync"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "предлагает твои сохранённые emote при дополнении tab и пока печатаешь. выкл оставляет только emote канала и глобальные"
@@ -1129,13 +1129,13 @@
     "message": "баннер, когда стример меняет игру"
   },
   "mc_settings_browser_notification": {
-    "message": "уведомление браузера"
+    "message": "уведомления рабочего стола"
   },
   "mc_settings_browser_notification_desc": {
     "message": "показывать уведомление на рабочем столе, когда тебя @упоминают"
   },
   "mc_settings_tab_title_flash": {
-    "message": "мигание заголовка вкладки"
+    "message": "мигать, когда вас нет"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "заголовок вкладки мигает именем упомянувшего, пока не вернёшься на неё"
@@ -1198,25 +1198,25 @@
     "message": "по одной на строку — показываются выбираемыми плашками в окне бана; выбор уходит вместе с баном"
   },
   "mc_settings_show_sexual": {
-    "message": "показывать сексуальные emotes"
+    "message": "показывать nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes с пометкой сексуального контента (≥ 70%) по умолчанию скрыты. при вкл показываются с пунктирной рамкой."
   },
   "mc_settings_show_gore": {
-    "message": "показывать жёсткие emotes"
+    "message": "показывать насилие"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes с пометкой насилия/жести (≥ 70%) по умолчанию скрыты. при вкл показываются с пунктирной рамкой."
   },
   "mc_settings_show_drug": {
-    "message": "показывать emotes с наркотиками"
+    "message": "показывать наркотики"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes с пометкой изображений наркотиков. по умолчанию выкл."
   },
   "mc_settings_show_hate": {
-    "message": "показывать emotes с ненавистью"
+    "message": "показывать язык вражды"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes с пометкой изображений ненависти. по умолчанию выкл."
@@ -1267,7 +1267,7 @@
     "message": "видимые вкладки"
   },
   "mc_settings_ui_locale": {
-    "message": "язык интерфейса"
+    "message": "язык"
   },
   "mc_settings_ui_locale_desc": {
     "message": "язык интерфейса multichat — полностью обновится после перезагрузки"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter или клик откроет строку в её канале"
+  },
+  "lib_sec_away": {
+    "message": "когда окно в фоне"
+  },
+  "lib_sec_streamer": {
+    "message": "режим стримера"
+  },
+  "lib_sec_people": {
+    "message": "люди"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "вкладка ленты"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "вкладка шёпотов"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "вкладка упоминаний"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "вкладка закреплённых"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "вкладка лога mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "вкладка обзора"
   }
 }

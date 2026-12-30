@@ -58,14 +58,14 @@ export async function settingsDoorsCheck() {
       await p.waitForTimeout(500)
     }
 
-    // ── 1. the doors, in the basic view of the filters pane ──────────────────
-    await p.click('.hs-mc-set-subtab[data-set-subtab="filters"]')
+    // ── 1. the doors, in the basic view of the system pane ──────────────────
+    await p.click('.hs-mc-set-subtab[data-set-subtab="system"]')
     await p.waitForTimeout(600)
     const folds = await p.evaluate(() => ({
       active: document.querySelector('.hs-mc-set-subtab.active')?.getAttribute('data-set-subtab'),
       groups: [...document.querySelectorAll('.hs-mc-settings-group-title')].map((g) => g.textContent),
     }))
-    if (!folds.groups.some((g) => /privacy/i.test(g || ''))) fail(`filters pane shows ${JSON.stringify(folds)}`)
+    if (!folds.groups.some((g) => /privacy/i.test(g || ''))) fail(`system pane shows ${JSON.stringify(folds)}`)
     await p.waitForSelector('[data-set-row="door_erase"]', { timeout: 10_000 })
     const doors = await p.evaluate(() =>
       [...document.querySelectorAll('[data-set-row^="door_"] a')].map((a) => ({
@@ -77,7 +77,7 @@ export async function settingsDoorsCheck() {
         size: parseFloat(getComputedStyle(a).fontSize),
       })),
     )
-    if (doors.length !== 2) fail(`two doors expected in the filters pane: ${JSON.stringify(doors)}`)
+    if (doors.length !== 2) fail(`two doors expected in the system pane: ${JSON.stringify(doors)}`)
     const [erase, account] = doors
     if (erase.href !== 'https://heatsync.org/erase' || account.href !== 'https://heatsync.org/settings')
       fail(`the doors point at ${erase.href} and ${account.href}`)
@@ -88,7 +88,7 @@ export async function settingsDoorsCheck() {
     }
     if (!erase.text.startsWith('remove your chat lines from the public logs on heatsync.org')) fail(`erase says ${erase.text}`)
     if (!account.text.startsWith('export your data or delete your account on heatsync.org')) fail(`account says ${account.text}`)
-    ok(`filters › privacy: two plain lines, ${JSON.stringify(erase.text.slice(0, 40))} and ${JSON.stringify(account.text.slice(0, 40))}`)
+    ok(`system › privacy: two plain lines, ${JSON.stringify(erase.text.slice(0, 40))} and ${JSON.stringify(account.text.slice(0, 40))}`)
 
     // the full view, signed out: the account's privacy page needs an account, so no third door and no note
     await p.click('.hs-mc-set-scope-btn')
@@ -118,7 +118,7 @@ export async function settingsDoorsCheck() {
     ok('a click on the erase line opened heatsync.org/erase in a new tab')
 
     await search('export my data')
-    await p.waitForSelector('.hs-mc-set-search-hdr[data-set-jump^="filters|"]', { timeout: 10_000 })
+    await p.waitForSelector('.hs-mc-set-search-hdr[data-set-jump^="system|"]', { timeout: 10_000 })
     if (!(await p.locator('[data-set-row="door_account"]').count())) fail('a search for "export my data" did not find the account line')
     if (await p.locator('[data-set-row="door_erase"]').count()) fail('"export my data" showed the erase line')
     ok('search "export my data" finds the account line and jumps to privacy')

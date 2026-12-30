@@ -315,7 +315,7 @@
     "message": "ponechat tab"
   },
   "mc_tab_pinned": {
-    "message": "uložené"
+    "message": "připnuté"
   },
   "mc_tab_modlog": {
     "message": "mod záznamy"
@@ -457,13 +457,13 @@
     "message": "inline notifikace"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] originální posty"
+    "message": "příspěvky"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP odpovídá ve vlastním vlákně"
+    "message": "odpovědi zakladatele vlákna"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] odpovědi"
+    "message": "odpovědi"
   },
   "mc_settings_notif_op_desc": {
     "message": "upozornění při novém příspěvku v kanálu"
@@ -502,7 +502,7 @@
     "message": "banner pro uplatnění bodů kanálu"
   },
   "mc_settings_prediction_banner": {
-    "message": "predikce"
+    "message": "banner predikce"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "živý banner předpovědi s kurzy a časovačem"
@@ -922,7 +922,7 @@
     "message": "zesvětlí tmavé barvy jmen, aby byly čitelné na černém pozadí"
   },
   "mc_settings_platform_badges": {
-    "message": "odznaky platforem"
+    "message": "značky platforem"
   },
   "mc_settings_platform_badges_desc": {
     "message": "štítky [T] [K] [Y] u zpráv. vypnuto je ponechá u platforem, na kterých nejsi."
@@ -934,13 +934,13 @@
     "message": "zobrazí mod/vip/sub odznaky jako stručné textové čipy místo obrázků"
   },
   "mc_settings_tab_counter": {
-    "message": "číslo tabu"
+    "message": "počítadlo tabu"
   },
   "mc_settings_tab_counter_desc": {
     "message": "číslo vpravo u každého tabu chatu. unread = zprávy, které jsi neviděl. heat = zprávy za poslední minutu, takže rušný kanál vypadá rušně, i když v něm jsi"
   },
   "mc_settings_tab_position": {
-    "message": "pozice lišty tabů"
+    "message": "pozice tabů"
   },
   "mc_settings_tab_position_desc": {
     "message": "ke které straně se lišta tabů multichatu přichytí"
@@ -982,7 +982,7 @@
     "message": "barvy jmen a 7tv odznaky u chatterů"
   },
   "mc_settings_third_party_badges": {
-    "message": "bttv · ffz · chatterino odznaky"
+    "message": "odznaky třetích stran"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "bttv/ffz/chatterino odznaky u chatterů"
@@ -1015,7 +1015,7 @@
     "message": "tenký pruh před jménem ukazující, kolik žáru chatař získal"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "zobrazovat emoty heatsync, které lidé posílají"
+    "message": "zobrazovat heatsync emotky"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "vykreslí emoty heatsync, které lidé posílají — tvoje i ostatních. vypnuto ukáže prosté slovo. emoty kanálu a globální se nemění"
@@ -1027,13 +1027,13 @@
     "message": "vykreslit osobní emotky, které vybrali 7tv subscribeři, v jejich řádcích. ptá se 7tv na chattery v tvých otevřených kanálech; nic o tobě se neodesílá"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "navrhovat moje uložené emoty"
+    "message": "navrhovat tvé heatsync emotky"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "nabízí tvoje uložené emoty při doplňování tabem a při psaní. vypnuto nechá jen emoty kanálu a globální"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "emoty bez ohledu na velikost písmen"
+    "message": "emotky bez ohledu na velikost písmen"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "páruje emoty bez ohledu na velká/malá písmena — 'pogchamp' zobrazí PogChamp. tab-doplňování je vždy bez rozlišení"
@@ -1129,13 +1129,13 @@
     "message": "banner, když streamer změní hru"
   },
   "mc_settings_browser_notification": {
-    "message": "oznámení prohlížeče"
+    "message": "desktopové notifikace"
   },
   "mc_settings_browser_notification_desc": {
     "message": "zobrazí oznámení na ploše, když tě někdo @zmíní"
   },
   "mc_settings_tab_title_flash": {
-    "message": "blikání názvu tabu"
+    "message": "blikat, když jsi pryč"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "pulzuje název tabu prohlížeče se jménem zmiňujícího, dokud tab nezaměříš"
@@ -1198,25 +1198,25 @@
     "message": "jeden na řádek — zobrazí se jako volitelné čipy v dialogu banu; volba se odešle s banem"
   },
   "mc_settings_show_sexual": {
-    "message": "zobrazit sexuální emotes"
+    "message": "zobrazit nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes označené jako sexuální obsah (≥ 70%) jsou ve výchozím stavu skryté. po zapnutí se ukážou s čárkovaným okrajem."
   },
   "mc_settings_show_gore": {
-    "message": "zobrazit gore emotes"
+    "message": "zobrazit násilí"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes označené jako násilí/gore (≥ 70%) jsou ve výchozím stavu skryté. po zapnutí se ukážou s čárkovaným okrajem."
   },
   "mc_settings_show_drug": {
-    "message": "zobrazit emotes s drogami"
+    "message": "zobrazit drogy"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes označené jako drogy. ve výchozím stavu vypnuto."
   },
   "mc_settings_show_hate": {
-    "message": "zobrazit emotes s nenávistí"
+    "message": "zobrazit nenávistné projevy"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes označené jako nenávist. ve výchozím stavu vypnuto."
@@ -1267,7 +1267,7 @@
     "message": "viditelné taby"
   },
   "mc_settings_ui_locale": {
-    "message": "jazyk rozhraní"
+    "message": "jazyk"
   },
   "mc_settings_ui_locale_desc": {
     "message": "jazyk ui multichatu — po načtení se přepíše celé"
@@ -8485,7 +8485,7 @@
     "message": "skupina"
   },
   "mc_settings_read_line": {
-    "message": "čára čtení"
+    "message": "poslední přečtený řádek"
   },
   "mc_settings_read_line_desc": {
     "message": "červená čára pod posledním řádkem, který jsi četl; nastaví se, když opustíš tab u jeho nejnovějšího řádku. alt l na ni skočí"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter nebo klik otevře řádek v jeho kanálu"
+  },
+  "lib_sec_away": {
+    "message": "když je okno na pozadí"
+  },
+  "lib_sec_streamer": {
+    "message": "režim streamera"
+  },
+  "lib_sec_people": {
+    "message": "lidé"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "tab feedu"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "tab whisperů"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "tab zmínek"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "tab připnutých"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "tab mod záznamů"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "tab objevit"
   }
 }

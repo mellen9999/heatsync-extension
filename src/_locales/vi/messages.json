@@ -315,7 +315,7 @@
     "message": "giữ tab"
   },
   "mc_tab_pinned": {
-    "message": "đã lưu"
+    "message": "đã ghim"
   },
   "mc_tab_modlog": {
     "message": "nhật ký mod"
@@ -457,13 +457,13 @@
     "message": "thông báo nội tuyến"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] bài gốc"
+    "message": "bài đăng"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP trả lời trong thread của mình"
+    "message": "trả lời của người mở chủ đề"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] phản hồi"
+    "message": "trả lời"
   },
   "mc_settings_notif_op_desc": {
     "message": "ping khi có bài đăng mới trên feed"
@@ -502,7 +502,7 @@
     "message": "banner cho đổi điểm kênh"
   },
   "mc_settings_prediction_banner": {
-    "message": "dự đoán"
+    "message": "biểu ngữ dự đoán"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "banner dự đoán trực tiếp với tỷ lệ và bộ đếm"
@@ -922,7 +922,7 @@
     "message": "làm sáng màu tên bị mờ để đọc được trên nền đen"
   },
   "mc_settings_platform_badges": {
-    "message": "huy hiệu nền tảng"
+    "message": "nhãn nền tảng"
   },
   "mc_settings_platform_badges_desc": {
     "message": "nhãn [T] [K] [Y] trên tin nhắn. tắt thì vẫn giữ cho các nền tảng bạn không đang dùng."
@@ -934,13 +934,13 @@
     "message": "hiện huy hiệu mod/vip/sub dưới dạng chip chữ gọn thay vì hình ảnh"
   },
   "mc_settings_tab_counter": {
-    "message": "số trên tab"
+    "message": "bộ đếm tab"
   },
   "mc_settings_tab_counter_desc": {
     "message": "số ở bên phải mỗi tab chat. chưa đọc = tin nhắn bạn chưa xem. heat = tin nhắn trong phút vừa qua, nên kênh sôi động vẫn trông sôi động kể cả khi bạn đang ở trong đó"
   },
   "mc_settings_tab_position": {
-    "message": "vị trí thanh tab"
+    "message": "vị trí tab"
   },
   "mc_settings_tab_position_desc": {
     "message": "thanh tab của multichat gắn vào cạnh nào"
@@ -982,7 +982,7 @@
     "message": "name paint và huy hiệu 7tv trên người chat"
   },
   "mc_settings_third_party_badges": {
-    "message": "huy hiệu bttv · ffz · chatterino"
+    "message": "huy hiệu bên thứ ba"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "huy hiệu bttv/ffz/chatterino trên người chat"
@@ -1015,7 +1015,7 @@
     "message": "thanh mỏng trước tên cho biết người chat đã kiếm được bao nhiêu nhiệt"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "hiện emote heatsync mà mọi người gửi"
+    "message": "hiện emote heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "vẽ các emote heatsync mà mọi người gửi — của bạn và của người khác. tắt thì hiện chữ thường. emote kênh và emote chung không bị ảnh hưởng"
@@ -1027,7 +1027,7 @@
     "message": "vẽ emote cá nhân mà người đăng ký 7tv đã chọn, trong chính dòng của họ. hỏi 7tv về người chat trong các kênh bạn đang mở; không gửi gì về bạn"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "gợi ý emote tôi đã lưu"
+    "message": "gợi ý emote heatsync của bạn"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "gợi ý emote bạn đã lưu khi bấm tab hoàn thành và khi gõ. tắt thì chỉ còn emote kênh và emote chung"
@@ -1129,13 +1129,13 @@
     "message": "banner khi streamer đổi game"
   },
   "mc_settings_browser_notification": {
-    "message": "thông báo trình duyệt"
+    "message": "thông báo máy tính"
   },
   "mc_settings_browser_notification_desc": {
     "message": "hiện thông báo trên máy tính khi ai đó @ bạn"
   },
   "mc_settings_tab_title_flash": {
-    "message": "nhấp nháy tiêu đề tab"
+    "message": "nhấp nháy khi vắng mặt"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "làm tiêu đề tab nhấp nháy tên người nhắc bạn cho đến khi bạn quay lại tab"
@@ -1198,25 +1198,25 @@
     "message": "mỗi dòng một lý do — hiện thành chip chọn được trong hộp thoại cấm; lựa chọn được gửi cùng lệnh cấm"
   },
   "mc_settings_show_sexual": {
-    "message": "hiện emote nhạy cảm tình dục"
+    "message": "hiện nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emote bị gắn cờ nội dung tình dục (≥ 70%) mặc định bị ẩn. khi bật sẽ hiện với viền nét đứt."
   },
   "mc_settings_show_gore": {
-    "message": "hiện emote máu me"
+    "message": "hiện bạo lực"
   },
   "mc_settings_show_gore_desc": {
     "message": "emote bị gắn cờ bạo lực/máu me (≥ 70%) mặc định bị ẩn. khi bật sẽ hiện với viền nét đứt."
   },
   "mc_settings_show_drug": {
-    "message": "hiện emote ma túy"
+    "message": "hiện ma túy"
   },
   "mc_settings_show_drug_desc": {
     "message": "emote bị gắn cờ hình ảnh ma túy. mặc định tắt."
   },
   "mc_settings_show_hate": {
-    "message": "hiện emote thù ghét"
+    "message": "hiện ngôn từ thù ghét"
   },
   "mc_settings_show_hate_desc": {
     "message": "emote bị gắn cờ hình ảnh thù ghét. mặc định tắt."
@@ -1267,7 +1267,7 @@
     "message": "tab hiển thị"
   },
   "mc_settings_ui_locale": {
-    "message": "ngôn ngữ giao diện"
+    "message": "ngôn ngữ"
   },
   "mc_settings_ui_locale_desc": {
     "message": "ngôn ngữ ui của multichat — đổi hết nhãn sau khi tải lại"
@@ -8485,7 +8485,7 @@
     "message": "nhóm"
   },
   "mc_settings_read_line": {
-    "message": "đường đọc"
+    "message": "dòng đọc cuối"
   },
   "mc_settings_read_line_desc": {
     "message": "một đường đỏ dưới dòng cuối bạn đã đọc; được đặt khi bạn rời một tab ở dòng mới nhất của nó. alt l nhảy tới đó"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter hoặc bấm để mở dòng trong kênh của nó"
+  },
+  "lib_sec_away": {
+    "message": "khi cửa sổ ở nền"
+  },
+  "lib_sec_streamer": {
+    "message": "chế độ streamer"
+  },
+  "lib_sec_people": {
+    "message": "người"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "tab bảng tin"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "tab whisper"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "tab nhắc tên"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "tab đã ghim"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "tab nhật ký mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "tab khám phá"
   }
 }

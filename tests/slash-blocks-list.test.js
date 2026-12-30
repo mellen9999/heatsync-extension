@@ -82,11 +82,11 @@ const land = (group) => {
   return { ...open, calls, frames }
 }
 
-test('/blocks opens settings › system, scrolls the list to the top and focuses its first unblock button', () => {
+test('/blocks opens settings › filters, scrolls the list to the top and focuses its first unblock button', () => {
   const { group, calls: g } = fakeGroup({ buttons: true })
   const r = land(group)
   r.openBlockedList()
-  expect(r.calls).toEqual([['switchTab', 'settings', 'system']])
+  expect(r.calls).toEqual([['switchTab', 'settings', 'filters']])
   expect(g).toEqual([
     ['scroll', { block: 'start' }],
     ['focus', 'button', { preventScroll: true }],

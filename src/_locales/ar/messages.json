@@ -315,7 +315,7 @@
     "message": "الاحتفاظ بالتبويب"
   },
   "mc_tab_pinned": {
-    "message": "محفوظ"
+    "message": "مثبّتة"
   },
   "mc_tab_modlog": {
     "message": "سجل mod"
@@ -457,13 +457,13 @@
     "message": "إشعارات داخل النص"
   },
   "mc_settings_notif_op": {
-    "message": "[OP] منشورات أصلية"
+    "message": "المنشورات"
   },
   "mc_settings_notif_op_reply": {
-    "message": "[OP] OP يردّ في موضوعه"
+    "message": "ردود صاحب الموضوع"
   },
   "mc_settings_notif_re": {
-    "message": "[RE] ردود"
+    "message": "الردود"
   },
   "mc_settings_notif_op_desc": {
     "message": "تنبيه عند نشر منشور جديد في الخلاصة"
@@ -502,7 +502,7 @@
     "message": "لافتة لاستبدالات نقاط القناة"
   },
   "mc_settings_prediction_banner": {
-    "message": "التوقعات"
+    "message": "لافتة التوقع"
   },
   "mc_settings_prediction_banner_desc": {
     "message": "لافتة تنبؤ حية مع الاحتمالات والمؤقت"
@@ -922,7 +922,7 @@
     "message": "يفتّح ألوان الأسماء الباهتة لتُقرأ على الخلفية السوداء"
   },
   "mc_settings_platform_badges": {
-    "message": "شارات المنصات"
+    "message": "وسوم المنصات"
   },
   "mc_settings_platform_badges_desc": {
     "message": "وسوم [T] [K] [Y] على الرسائل. الإيقاف يُبقيها للمنصات التي لست عليها."
@@ -934,13 +934,13 @@
     "message": "عرض شارات mod/vip/sub كرقاقات نصية موجزة بدل الصور"
   },
   "mc_settings_tab_counter": {
-    "message": "رقم التبويب"
+    "message": "عدّاد التبويب"
   },
   "mc_settings_tab_counter_desc": {
     "message": "رقم على يمين كل تبويب دردشة. unread = رسائل لم تشاهدها. heat = رسائل آخر دقيقة، فتبدو القناة المزدحمة مزدحمة حتى وأنت فيها"
   },
   "mc_settings_tab_position": {
-    "message": "موضع شريط التبويبات"
+    "message": "موضع التبويبات"
   },
   "mc_settings_tab_position_desc": {
     "message": "أي حافة يلتصق بها شريط تبويبات multichat"
@@ -982,7 +982,7 @@
     "message": "ألوان الأسماء وشارات 7tv عند المستخدمين"
   },
   "mc_settings_third_party_badges": {
-    "message": "شارات bttv · ffz · chatterino"
+    "message": "شارات الأطراف الثالثة"
   },
   "mc_settings_third_party_badges_desc": {
     "message": "شارات bttv/ffz/chatterino عند المستخدمين"
@@ -1015,7 +1015,7 @@
     "message": "شريط رفيع قبل الاسم يعرض مقدار الحرارة التي جمعها المتحدث"
   },
   "mc_settings_render_inventory_emotes": {
-    "message": "إظهار إيموتات heatsync التي يرسلها الناس"
+    "message": "عرض إيموتات heatsync"
   },
   "mc_settings_render_inventory_emotes_desc": {
     "message": "يرسم إيموتات heatsync التي يرسلها الناس، إيموتاتك وإيموتات غيرك. الإيقاف يعرض الكلمة العادية بدلًا منها. إيموتات القناة والعامة لا تتأثر"
@@ -1027,13 +1027,13 @@
     "message": "رسم الإيموتات الشخصية التي اختارها مشتركو 7tv، في أسطرهم. يسأل 7tv عن المتحدثين في قنواتك المفتوحة؛ ولا يُرسل عنك شيء"
   },
   "mc_settings_suggest_inventory_emotes": {
-    "message": "اقتراح إيموتاتي المحفوظة"
+    "message": "اقتراح إيموتات heatsync الخاصة بك"
   },
   "mc_settings_suggest_inventory_emotes_desc": {
     "message": "يقترح إيموتاتك المحفوظة عند الإكمال بزر tab وأثناء الكتابة. الإيقاف يترك إيموتات القناة والعامة فقط"
   },
   "mc_settings_case_insensitive_emotes": {
-    "message": "مطابقة الإيموت بلا حساسية للحروف"
+    "message": "إيموجي غير حساسة لحالة الأحرف"
   },
   "mc_settings_case_insensitive_emotes_desc": {
     "message": "مطابقة الإيموتات بغض النظر عن حالة الأحرف — 'pogchamp' تظهر PogChamp. الإكمال بـ tab دائمًا بلا حساسية"
@@ -1129,13 +1129,13 @@
     "message": "شريط عندما يغيّر البثّاث اللعبة"
   },
   "mc_settings_browser_notification": {
-    "message": "إشعار المتصفح"
+    "message": "إشعارات سطح المكتب"
   },
   "mc_settings_browser_notification_desc": {
     "message": "عرض إشعار سطح المكتب عندما يشير إليك أحد بـ @"
   },
   "mc_settings_tab_title_flash": {
-    "message": "وميض عنوان التبويب"
+    "message": "وميض عند الغياب"
   },
   "mc_settings_tab_title_flash_desc": {
     "message": "نبّض عنوان تبويب المتصفح باسم من أشار إليك حتى تركّز على التبويب"
@@ -1198,25 +1198,25 @@
     "message": "سبب في كل سطر — تظهر كرقاقات قابلة للاختيار في نافذة الحظر؛ والاختيار يُرسل مع الحظر"
   },
   "mc_settings_show_sexual": {
-    "message": "عرض emotes جنسية"
+    "message": "عرض nsfw"
   },
   "mc_settings_show_sexual_desc": {
     "message": "emotes الموسومة بمحتوى جنسي (≥ 70%) مخفية افتراضيًا. تظهر بحدّ متقطع عند التفعيل."
   },
   "mc_settings_show_gore": {
-    "message": "عرض emotes دموية"
+    "message": "عرض العنف"
   },
   "mc_settings_show_gore_desc": {
     "message": "emotes الموسومة بعنف/دموية (≥ 70%) مخفية افتراضيًا. تظهر بحدّ متقطع عند التفعيل."
   },
   "mc_settings_show_drug": {
-    "message": "عرض emotes المخدرات"
+    "message": "عرض المخدرات"
   },
   "mc_settings_show_drug_desc": {
     "message": "emotes الموسومة بصور مخدرات. متوقف افتراضيًا."
   },
   "mc_settings_show_hate": {
-    "message": "عرض emotes الكراهية"
+    "message": "عرض خطاب الكراهية"
   },
   "mc_settings_show_hate_desc": {
     "message": "emotes الموسومة بصور كراهية. متوقف افتراضيًا."
@@ -1267,7 +1267,7 @@
     "message": "التبويبات الظاهرة"
   },
   "mc_settings_ui_locale": {
-    "message": "لغة الواجهة"
+    "message": "اللغة"
   },
   "mc_settings_ui_locale_desc": {
     "message": "لغة واجهة multichat — تتبدّل بالكامل بعد إعادة التحميل"
@@ -8485,7 +8485,7 @@
     "message": "مجموعة"
   },
   "mc_settings_read_line": {
-    "message": "خط القراءة"
+    "message": "آخر سطر مقروء"
   },
   "mc_settings_read_line_desc": {
     "message": "خط أحمر تحت آخر سطر قرأته، يوضع عندما تغادر تبويبًا وأنت عند أحدث سطر. alt l ينتقل إليه"
@@ -8877,5 +8877,32 @@
   },
   "mc_ph_mentions": {
     "message": "enter أو نقرة تفتح السطر في قناته"
+  },
+  "lib_sec_away": {
+    "message": "عندما تكون النافذة في الخلفية"
+  },
+  "lib_sec_streamer": {
+    "message": "وضع الستريمر"
+  },
+  "lib_sec_people": {
+    "message": "الأشخاص"
+  },
+  "mc_settings_tab_row_feed": {
+    "message": "تبويب feed"
+  },
+  "mc_settings_tab_row_whispers": {
+    "message": "تبويب الهمسات"
+  },
+  "mc_settings_tab_row_mentions": {
+    "message": "تبويب الإشارات"
+  },
+  "mc_settings_tab_row_pinned": {
+    "message": "تبويب المثبّتة"
+  },
+  "mc_settings_tab_row_modlog": {
+    "message": "تبويب سجل mod"
+  },
+  "mc_settings_tab_row_discover": {
+    "message": "تبويب اكتشف"
   }
 }

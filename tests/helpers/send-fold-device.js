@@ -215,7 +215,7 @@ export async function settle(d, seeded) {
 const HANDLERS = {
   twitch: new Function('scope', `with (scope) { return (msg) => { ${TWITCH_OWN}\n return true } }`),
   kick: new Function('scope', `with (scope) { return (msg) => { ${KICK_OWN}\n return true } }`),
-  youtube: new Function('scope', `with (scope) { return (ytMsg) => { ${YT_OWN}\n return true } }`),
+  youtube: new Function('scope', `with (scope) { return (ytMsg, msg = {}) => { ${YT_OWN}\n return true } }`),
 }
 
 export function wire(d) {

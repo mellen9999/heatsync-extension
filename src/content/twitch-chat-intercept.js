@@ -104,8 +104,30 @@
         if (typeof rawBadges[k] === 'string' || typeof rawBadges[k] === 'number') badges[k] = String(rawBadges[k])
       }
     }
+    // the parent of a reply, plain strings only (the overlay's _tapToMsg reads these names, old and new): left out,
+    // a reply relayed here had no bar, no red and no mentions entry until the reader's own copy came
+    const rp = m.reply || m.replyParent
+    let reply
+    if (rp && typeof rp === 'object') {
+      reply = {}
+      for (const k of [
+        'parentDisplayName',
+        'parentUserLogin',
+        'parentMsgId',
+        'parentMessageBody',
+        'parentMsgBody',
+        'parentUid',
+        'parentUserID',
+        'parentUserId',
+        'threadParentMsgId',
+      ]) {
+        const v = rp[k]
+        if (typeof v === 'string' || typeof v === 'number') reply[k] = String(v)
+      }
+    }
     return {
       id: String(m.id),
+      reply,
       timestamp: typeof m.timestamp === 'number' ? m.timestamp : undefined,
       messageType: m.messageType,
       isAction: !!m.isAction,

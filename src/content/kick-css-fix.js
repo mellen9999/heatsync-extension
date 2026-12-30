@@ -177,38 +177,163 @@
     return topLevelChunks(chunk.slice(open + 1, -1)).flatMap((c) => leaves(c, [...wrap, head]))
   }
 
+  /** a selector list cut at the commas outside brackets, parens and quotes */
+  function commaParts(sel) {
+    const parts = []
+    let depth = 0
+    let from = 0
+    for (let j = 0; j < sel.length; j++) {
+      const c = sel[j]
+      if (c === '\\') j++
+      else if (c === '"' || c === "'") {
+        j = sel.indexOf(c, j + 1)
+        if (j === -1) break
+      } else if (c === '(' || c === '[') depth++
+      else if (c === ')' || c === ']') depth--
+      else if (depth === 0 && c === ',') {
+        parts.push(sel.slice(from, j))
+        from = j + 1
+      }
+    }
+    parts.push(sel.slice(from))
+    return parts
+  }
+
+  /** one selector cut at the combinators outside brackets, parens and quotes: its compounds, in order */
+  function compoundsOf(sel) {
+    const out = []
+    let depth = 0
+    let start = 0
+    const cut = (j) => {
+      if (j > start) out.push(sel.slice(start, j))
+      start = j + 1
+    }
+    for (let j = 0; j < sel.length; j++) {
+      const c = sel[j]
+      if (c === '\\') j++
+      else if (c === '"' || c === "'") {
+        j = sel.indexOf(c, j + 1)
+        if (j === -1) break
+      } else if (c === '(' || c === '[') depth++
+      else if (c === ')' || c === ']') depth--
+      else if (depth === 0 && (c === '>' || c === '+' || c === '~' || /\s/.test(c))) cut(j)
+    }
+    if (start < sel.length) out.push(sel.slice(start))
+    return out
+  }
+
+  /** what the engine can look a compound up by, outside every argument: a class or id, an attribute */
+  function keyOf(compound) {
+    let flat = ''
+    let depth = 0
+    for (let j = 0; j < compound.length; j++) {
+      const c = compound[j]
+      if (c === '\\') {
+        if (depth === 0) flat += 'e'
+        j++
+      } else if (c === '(') depth++
+      else if (c === ')') depth--
+      else if (c === '[') {
+        if (depth === 0) flat += '['
+        depth++
+      } else if (c === ']') depth--
+      else if (depth === 0) flat += c
+    }
+    return { cls: /[.#][\w-]/.test(flat), attr: flat.includes('['), root: /^(:root|html|body)(?![\w-])/.test(flat) }
+  }
+
+  /** an `:is(..)` / `:where(..)` argument that ends in ` *` and holds a :has(): "below anything under the anchor" */
+  const starWrap = (compound) => {
+    for (let i = compound.indexOf(':is('); i !== -1; i = compound.indexOf(':is(', i + 1)) {
+      const close = closeOf(compound, i + 3)
+      if (close === -1) continue
+      const inner = compound.slice(i + 4, close)
+      if (inner.endsWith(' *') && inner.includes(':has(')) return true
+    }
+    return false
+  }
+
+  /**
+   * A `:has()` rule the engine cannot narrow, so it is asked of every element added to the page. Measured on
+   * kick's own sheets (12-30, 500 chat rows, 25 rows a second: 457,000 elements re-styled in 5s, 5,000 without
+   * them), the costly ones are three shapes: a :has() ahead of a combinator whose subject has no class, id or
+   * attribute (`:has(>B)>:not(B)`, `..:not(:has(..))>*`, `..:has(..) :is(a,button)`), and the tailwind
+   * group-has wrap `:is(G:has(..) .x *)[attr]`, which is below anything under the anchor. Not costly, measured:
+   * the :has() on a keyed subject itself (`[data-slot=x]:has(..)`, `.x:has(..)`), and a lone `:is(G:has(..) .x)`.
+   * By shape alone, never by name or position, so a deploy that renames or reorders its sheets is covered.
+   */
+  function costlyHas(sel) {
+    if (!sel.includes(':has(')) return false
+    const cs = compoundsOf(sel.trim())
+    if (!cs.length) return false
+    const subject = keyOf(cs[cs.length - 1])
+    if (subject.root || subject.cls) return false
+    if (starWrap(cs[cs.length - 1])) return subject.attr || cs.length > 1
+    return cs.length > 1 && !subject.attr
+  }
+
+  /** a rule's costly selectors split from the rest: `{ keep, cut }`, the same body on both */
+  function splitCostly(rule) {
+    const open = rule.indexOf('{')
+    if (open === -1 || rule[0] === '@' || rule.indexOf('{', open + 1) !== -1) return { keep: rule, cut: '' }
+    const sels = commaParts(rule.slice(0, open))
+    const costly = sels.filter(costlyHas)
+    if (!costly.length) return { keep: rule, cut: '' }
+    const body = rule.slice(open)
+    const rest = sels.filter((s) => !costlyHas(s))
+    return { keep: rest.length ? `${rest.join(',')}${body}` : '', cut: `${costly.join(',')}${body}` }
+  }
+
   /** the rewritten sheet as runs of css, in the original order; `heavy` runs hold the one costly rule */
   function plan(css) {
     const runs = []
     const push = (text, heavy) => {
       const last = runs[runs.length - 1]
-      if (last && last.heavy === heavy) last.css += text
+      if (last && last.heavy === heavy && !last.cut) last.css += text
       else runs.push({ css: text, heavy })
     }
     for (const chunk of topLevelChunks(css)) {
       const whole = rewriteChunk(chunk)
-      if (!whole.heavy) {
+      if (!whole.heavy && !whole.text.includes(':has(')) {
         push(whole.text, false)
         continue
       }
-      // kick's utilities are one big `@layer utilities{...}`: cut the costly rule out of it
-      let group = null
-      const flush = () => group && push(wrapped(group.wrap, group.parts.join('')), group.heavy)
-      for (const leaf of leaves(chunk)) {
+      // kick's utilities are one big `@layer utilities{...}`: cut the costly rules out of it. The rules the
+      // engine cannot look up (costlyHas) leave in one run per wrap, after the chunk: `cut`, switched off
+      // while our chat is on the page (see gate below), where they cost every row we draw.
+      const pieces = leaves(chunk).map((leaf) => {
         const { text, heavy } = rewriteChunk(leaf.css)
+        return { leaf, heavy, ...(heavy ? { keep: text, cut: '' } : splitCostly(text)) }
+      })
+      // nothing to cut out: the chunk goes as it is, in one piece
+      if (!pieces.some((d) => d.heavy || d.cut)) {
+        push(whole.text, false)
+        continue
+      }
+      let group = null
+      const cuts = new Map()
+      const flush = () => group?.parts.length && push(wrapped(group.wrap, group.parts.join('')), group.heavy)
+      for (const { leaf, heavy, keep, cut } of pieces) {
         const key = leaf.wrap.join('\u0000')
+        if (cut) {
+          if (!cuts.has(key)) cuts.set(key, { wrap: leaf.wrap, parts: [] })
+          cuts.get(key).parts.push(cut)
+        }
+        if (!keep) continue
         if (!group || group.key !== key || group.heavy !== heavy) {
           flush()
           group = { key, wrap: leaf.wrap, heavy, parts: [] }
         }
-        group.parts.push(text)
+        group.parts.push(keep)
       }
       flush()
+      for (const { wrap, parts } of cuts.values())
+        runs.push({ css: wrapped(wrap, parts.join('')), heavy: false, cut: true })
     }
     return runs
   }
 
-  globalThis.__hsKickCssFix = { rewrite, plan }
+  globalThis.__hsKickCssFix = { rewrite, plan, costlyHas, splitCostly }
   // a test loads this for rewrite/plan alone; the page work needs both a page and its address
   if (typeof document === 'undefined' || typeof location === 'undefined' || !/(^|\.)kick\.com$/.test(location.hostname))
     return
@@ -311,9 +436,31 @@
   }
 
   const cards = new Set()
+  // the rules cut for being unfindable by the engine (costlyHas): off only while our chat covers kick's on a
+  // channel page, which is when each row we draw would make the engine ask them of everything; back on the
+  // moment the panel unmounts or the page leaves, so kick's own look is whole everywhere else
+  const cuts = new Set()
+  const ours = () => !!document.body?.classList.contains('hs-kick-native-hidden')
   const gate = () => {
     const off = onChannel()
     for (const style of cards) style.disabled = off
+    const cut = off && ours()
+    for (const style of cuts) style.disabled = cut
+  }
+  // the panel toggles one body class when it takes kick's chat place (main-tabs.js setNativeChatHidden)
+  let bodyWatched = false
+  const watchBody = () => {
+    if (bodyWatched) return
+    const go = () => {
+      if (!document.body) return false
+      bodyWatched = true
+      new MutationObserver(gate).observe(document.body, { attributes: true, attributeFilter: ['class'] })
+      gate()
+      return true
+    }
+    if (go()) return
+    const wait = new MutationObserver(() => go() && wait.disconnect())
+    wait.observe(document.documentElement || document, { childList: true })
   }
   // kick-nav-watcher.js (page world) posts this on every pushState/replaceState
   window.addEventListener('message', (e) => {
@@ -335,6 +482,10 @@
         if (run.heavy) {
           style.disabled = onChannel()
           cards.add(style)
+        } else if (run.cut) {
+          style.disabled = onChannel() && ours()
+          cuts.add(style)
+          watchBody()
         }
       }
       link.disabled = true

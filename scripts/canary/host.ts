@@ -18,6 +18,7 @@ import { join } from 'node:path'
 import { launch, liveChannels, liveKickCalmer, liveYtVideo, OUT, panel, rowsFlow, sleep, waitPanel } from '../e2e/lib'
 import { collect, format, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
 import { blankChat, chatIsBlank } from './blank'
+import { costSentence, ELEMENT_LIMIT, measureCost } from './cost'
 import { plain } from './plain'
 import { sentBy, watchSent } from './sent'
 import { decide, type Outcome, sentence } from './verdict'
@@ -78,6 +79,14 @@ export async function look(env: Awaited<ReturnType<typeof launch>>, host: Host, 
         await p.keyboard.press('Backspace')
       } catch {
         problems.push({ check: 'composer', text: 'composer takes no click' })
+      }
+    }
+    // kick only: drawing 25 rows a second into a 500-row list must not re-style the page (see cost.ts)
+    if (mounted && host === 'kick') {
+      const cost = await measureCost(p).catch(() => null)
+      if (cost) {
+        console.log(`${host}: ${cost.elements} elements re-styled in 5s at 25 rows/s (${cost.recalcs} recalcs, limit ${ELEMENT_LIMIT})`)
+        if (cost.elements > ELEMENT_LIMIT) problems.push({ check: 'style cost', text: costSentence(cost) })
       }
     }
     // never an install: a check-in with an id from this browser would be counted as a person

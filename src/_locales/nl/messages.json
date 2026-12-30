@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 kijken"
   },
+  "mc_tabcard_offline": {
+    "message": "offline"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "geen preview"
+  },
+  "mc_tabcard_untitled": {
+    "message": "stream zonder titel"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync gaf geen antwoord"
+  },
   "mc_omni_active": {
     "message": "actief $1"
   },

@@ -1780,6 +1780,10 @@ mc_tab_temp_title	1a4d85b5	cde7e0c7
 mc_tab_vod	90217402	1e75c4ad
 mc_tab_vod_title	377fb7fb	a4394481
 mc_tab_whispers	2e6639ba	349c4e4d
+mc_tabcard_no_answer	e7bb76c0	66e95c7b
+mc_tabcard_no_preview	353be9c2	ded6580f
+mc_tabcard_offline	ec8b9928	919d1974
+mc_tabcard_untitled	ca24ff78	e283b4c6
 mc_tabmode_fixed	d6753107	fc54b365
 mc_tabmode_hint	ebe1ee39	805b0c39
 mc_tabmode_no_close	e99fb349	099c6d2d

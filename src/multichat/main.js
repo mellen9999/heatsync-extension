@@ -304,6 +304,7 @@ async function init() {
   setupEmoteTooltipHandlers()
   setupUserTooltipHandlers()
   setupTagCardHandlers()
+  setupTabCardHandlers()
   setupLinkTooltipHandlers()
   // The restored mentions/YT buffers need only the config just loaded, and are three storage round
   // trips in a row — start them now so they run under the settings hydration instead of after it.

@@ -271,3 +271,29 @@ describe('wired in', () => {
     expect(b.indexOf("'stream-title-emotes.js'")).toBeGreaterThan(b.indexOf("'emote-rooms.js'"))
   })
 })
+
+// the stopwatch (HS_BENCH=1 bun test tests/stream-title-emotes.test.js): what drawing one title costs, the room's set held
+// (its emotes found, each a picture) against the plain words
+describe.skipIf(!process.env.HS_BENCH)('what a title costs to draw', () => {
+  test('microseconds per title', () => {
+    build(
+      'cyr',
+      [stv('PogU', 'AAA'), stv('KEKW', 'BBB'), ...Array.from({ length: 990 }, (_, i) => stv(`Po${i}Room`, `R${i}`))],
+      'twitch',
+    )
+    const title = 'hello PogU big stream today KEKW come say hi PogU'
+    const time = (f) => {
+      const us = Array.from({ length: 3000 }, () => {
+        const t0 = performance.now()
+        f()
+        return (performance.now() - t0) * 1000
+      }).sort((a, b) => a - b)
+      return `median ${us[1500].toFixed(1)}  p95 ${us[2850].toFixed(1)} us`
+    }
+    console.log(`title, plain words (escape only)  ${time(() => escapeHtml(title))}`)
+    console.log(`title, room held (emotes drawn)   ${time(() => mod.streamTitleHtml(title, 'cyr', 'twitch', false))}`)
+    console.log(
+      `title, no set yet (words)         ${time(() => mod.streamTitleHtml(title, 'nobody', 'twitch', false))}`,
+    )
+  })
+})

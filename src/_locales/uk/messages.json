@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "дивляться: $1"
   },
+  "mc_tabcard_offline": {
+    "message": "офлайн"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "нема превʼю"
+  },
+  "mc_tabcard_untitled": {
+    "message": "стрім без назви"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync не відповів"
+  },
   "mc_omni_active": {
     "message": "активність $1"
   },

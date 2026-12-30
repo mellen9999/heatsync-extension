@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 izliyor"
   },
+  "mc_tabcard_offline": {
+    "message": "çevrimdışı"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "önizleme yok"
+  },
+  "mc_tabcard_untitled": {
+    "message": "başlıksız yayın"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync yanıt vermedi"
+  },
   "mc_omni_active": {
     "message": "$1 aktif"
   },

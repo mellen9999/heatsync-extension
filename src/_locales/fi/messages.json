@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 katsoo"
   },
+  "mc_tabcard_offline": {
+    "message": "offline"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "ei esikatselua"
+  },
+  "mc_tabcard_untitled": {
+    "message": "nimetön stream"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync ei vastannut"
+  },
   "mc_omni_active": {
     "message": "aktiivinen $1"
   },

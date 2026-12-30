@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 spettatori"
   },
+  "mc_tabcard_offline": {
+    "message": "offline"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "nessuna anteprima"
+  },
+  "mc_tabcard_untitled": {
+    "message": "stream senza titolo"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync non ha risposto"
+  },
   "mc_omni_active": {
     "message": "attivo $1"
   },

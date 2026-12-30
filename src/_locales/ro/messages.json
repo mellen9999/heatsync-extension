@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 se uită"
   },
+  "mc_tabcard_offline": {
+    "message": "offline"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "fără previzualizare"
+  },
+  "mc_tabcard_untitled": {
+    "message": "stream fără titlu"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync nu a răspuns"
+  },
   "mc_omni_active": {
     "message": "activ $1"
   },

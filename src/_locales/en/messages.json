@@ -8788,6 +8788,18 @@
   "mc_omni_watching": {
     "message": "$1 watching"
   },
+  "mc_tabcard_offline": {
+    "message": "offline"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "no preview"
+  },
+  "mc_tabcard_untitled": {
+    "message": "untitled stream"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync didn't answer"
+  },
   "mc_omni_active": {
     "message": "active $1"
   },

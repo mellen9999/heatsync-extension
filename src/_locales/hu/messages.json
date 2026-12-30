@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 néz"
   },
+  "mc_tabcard_offline": {
+    "message": "offline"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "nincs előnézet"
+  },
+  "mc_tabcard_untitled": {
+    "message": "cím nélküli stream"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "a heatsync nem válaszolt"
+  },
   "mc_omni_active": {
     "message": "aktív $1"
   },

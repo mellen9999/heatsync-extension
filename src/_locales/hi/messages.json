@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 देख रहे"
   },
+  "mc_tabcard_offline": {
+    "message": "ऑफ़लाइन"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "प्रीव्यू नहीं"
+  },
+  "mc_tabcard_untitled": {
+    "message": "बिना शीर्षक की स्ट्रीम"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync ने जवाब नहीं दिया"
+  },
   "mc_omni_active": {
     "message": "$1 सक्रिय"
   },

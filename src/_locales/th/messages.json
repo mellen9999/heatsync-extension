@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 กำลังดู"
   },
+  "mc_tabcard_offline": {
+    "message": "ออฟไลน์"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "ไม่มีตัวอย่าง"
+  },
+  "mc_tabcard_untitled": {
+    "message": "สตรีมไม่มีชื่อ"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync ไม่ตอบ"
+  },
   "mc_omni_active": {
     "message": "ใช้งาน $1"
   },

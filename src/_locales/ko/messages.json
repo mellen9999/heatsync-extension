@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 시청 중"
   },
+  "mc_tabcard_offline": {
+    "message": "오프라인"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "미리보기 없음"
+  },
+  "mc_tabcard_untitled": {
+    "message": "제목 없는 방송"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync 응답 없음"
+  },
   "mc_omni_active": {
     "message": "$1 활동"
   },

@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 παρακολουθούν"
   },
+  "mc_tabcard_offline": {
+    "message": "εκτός σύνδεσης"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "χωρίς προεπισκόπηση"
+  },
+  "mc_tabcard_untitled": {
+    "message": "stream χωρίς τίτλο"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "το heatsync δεν απάντησε"
+  },
   "mc_omni_active": {
     "message": "ενεργό $1"
   },

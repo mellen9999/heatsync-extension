@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 人观看"
   },
+  "mc_tabcard_offline": {
+    "message": "离线"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "无预览"
+  },
+  "mc_tabcard_untitled": {
+    "message": "无标题直播"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync 没有响应"
+  },
   "mc_omni_active": {
     "message": "活跃于 $1"
   },

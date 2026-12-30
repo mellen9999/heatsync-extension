@@ -9,7 +9,7 @@
 // No import/export: concatenated into the multichat bundle (build.js).
 
 const FOLLOWS_MAX = 500
-let followsSnap = [] // [{ platform, username, name, viewers, game, startedAt }]
+let followsSnap = [] // [{ platform, username, name, viewers, game, title, startedAt }]
 let followsRefresh = null // set while the panel is open: repaint on a new snapshot
 
 function followsAbbrev(n) {
@@ -41,6 +41,7 @@ function followsNormalize(snapshot) {
       name: String(s.displayName || username).slice(0, 40),
       viewers: Number(s.viewers ?? st.viewerCount ?? 0) || 0,
       game: String(st.category || st.game || '').slice(0, 60),
+      title: String(st.title || s.title || '').slice(0, 140),
       startedAt: String(st.startedAt || st.started_at || ''),
     })
     if (out.length >= FOLLOWS_MAX) break

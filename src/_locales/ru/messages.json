@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "смотрят: $1"
   },
+  "mc_tabcard_offline": {
+    "message": "не в эфире"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "нет превью"
+  },
+  "mc_tabcard_untitled": {
+    "message": "стрим без названия"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync не ответил"
+  },
   "mc_omni_active": {
     "message": "активен $1"
   },

@@ -8756,6 +8756,18 @@
   "mc_omni_watching": {
     "message": "$1 viendo"
   },
+  "mc_tabcard_offline": {
+    "message": "desconectado"
+  },
+  "mc_tabcard_no_preview": {
+    "message": "sin vista previa"
+  },
+  "mc_tabcard_untitled": {
+    "message": "stream sin título"
+  },
+  "mc_tabcard_no_answer": {
+    "message": "heatsync no respondió"
+  },
   "mc_omni_active": {
     "message": "activo $1"
   },

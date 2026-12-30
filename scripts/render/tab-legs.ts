@@ -13,7 +13,7 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from '.
  *     edge on its own line, each wearing the tile of its rows ([T1] [T2]) and no name, the first on and the second dim.
  *  2. A ROW WEARS ITS CHANNEL'S TILE: a line from each channel reads [T1] / [T2].
  *  3. THE DEFAULT TARGET IS THE PRIMARY ALONE: a line typed goes to the first channel only, and the box says so.
- *  4. A CHIP SWITCHES A CHANNEL ON: the second chip lights, the box says "send to 2: a, b", one line goes to each.
+ *  4. A CHIP SENDS TO THAT CHAT ALONE, shift + click ADDS ONE: the second chip lights alone, then both, the box says "send to 2: a, b", one line goes to each.
  *  5. A REPLY GOES TO THE CHANNEL OF THE LINE IT ANSWERS, alone: the box says "reply to @bob in side", every chip is
  *     held, and exactly one line leaves, on that channel.
  *
@@ -150,13 +150,19 @@ export async function tabLegsCheck() {
     if (sent1.join() !== `PRIVMSG #${A} :one line`) fail(`the default send goes to the primary alone: ${JSON.stringify(sent1)}`)
     ok(`a plain line goes to ${A} only: ${JSON.stringify(sent1[0])}`)
 
-    // ── 4. a chip switches the second channel on ───────────────────────────
+    // ── 4. a chip sends to that chat alone; shift + click adds the other ────
     await p.click(`#hs-mc-send-strip .hs-mc-send-chip:nth-of-type(2)`)
     await until(p, async () => (await strip()).chips[1]?.on === true)
     s = await strip()
+    if (s.chips.map((x) => x.on).join() !== 'false,true') fail(`a plain click sends to that chat alone: ${JSON.stringify(s.chips)}`)
+    if (!/sideroom/.test(s.placeholder) || /mainroom/.test(s.placeholder)) fail(`the box should say "send to ${B}" alone: ${JSON.stringify(s.placeholder)}`)
+    ok(`a plain click on a chip sends to that chat alone: the box reads ${JSON.stringify(s.placeholder)}`)
+    await p.click(`#hs-mc-send-strip .hs-mc-send-chip:nth-of-type(1)`, { modifiers: ['Shift'] })
+    await until(p, async () => (await strip()).chips[0]?.on === true)
+    s = await strip()
     if (s.chips.map((x) => x.on).join() !== 'true,true') fail(`two on: both chips lit: ${JSON.stringify(s.chips)}`)
     if (!/2: mainroom, sideroom/.test(s.placeholder)) fail(`the box names both: ${JSON.stringify(s.placeholder)}`)
-    ok(`a chip turns a channel on: both lit, the box reads ${JSON.stringify(s.placeholder)}`)
+    ok(`shift + click adds a channel: both lit, the box reads ${JSON.stringify(s.placeholder)}`)
     await p.screenshot({ path: `${OUT}/legs-2-two-on.png` }).catch(() => {})
     const before2 = privmsgs().length
     await p.click('#hs-mc-input')

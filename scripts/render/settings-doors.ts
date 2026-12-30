@@ -102,9 +102,9 @@ export async function settingsDoorsCheck() {
         rows: [...(g?.querySelectorAll('[data-set-row]') || [])].map((n) => n.getAttribute('data-set-row')),
       }
     })
-    if (full.notes.length !== 0 || full.rows.join() !== 'door_erase,door_account')
+    if (full.notes.length !== 0 || full.rows.join() !== 'anonChat,hs_checkin,door_erase,door_account')
       fail(`the full privacy group signed out is ${JSON.stringify(full)}`)
-    ok('full view, signed out: the two doors, no account switch and no line about one')
+    ok('full view, signed out: anonymous presence (chat, check-in) then the two doors, no account switch and no line about one')
     await p.click('.hs-mc-set-scope-btn')
     await p.waitForTimeout(300)
 

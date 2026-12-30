@@ -57,6 +57,7 @@ export function rig({
     sendTargets: { twitch: true, kick: true, youtube: true },
   },
   self = [],
+  ytViaApi = false,
 } = {}) {
   const wire = { twitch: [], kick: [], youtube: [] }
   const to = [] // [platform, channel] of every send, in order
@@ -128,8 +129,9 @@ export function rig({
       to.push(['kick', slug])
       return Promise.resolve(results.by?.[slug] ?? results.kick ?? true)
     },
-    sendYoutubeMessage: (text) => {
+    sendYoutubeMessage: (text, _vid, note) => {
       wire.youtube.push(text)
+      if (note && ytViaApi) note.viaApi = true // heatsync's own route: no tab on the stream to watch
       return Promise.resolve(results.youtube ?? true)
     },
     updateInputPlaceholder: () => {},
@@ -139,6 +141,12 @@ export function rig({
     irc: null,
     kickChat: null,
     selfNamesFor: (p) => (self[p] ? self[p] : []),
+    isSelf: (m, p) =>
+      (self[p] || []).includes(
+        String(m?.user || '')
+          .toLowerCase()
+          .replace(/^@/, ''),
+      ),
     recycleAuthIrc: () => {},
     retireSendMark: () => {},
     injectSendMark: () => '',
@@ -156,7 +164,7 @@ export function rig({
   }
   const api = new Function(
     'scope',
-    `with (scope) { ${QUIET}\n${WORDS}\n${TRACKER}\n${MARK_LEG}\n${SEND}\nreturn { sendMessage, retryPendingSend, confirmPending, findPendingByEchoText, markPendingFailed, pendingSends, legsSkipFor } }`,
+    `with (scope) { ${QUIET}\n${WORDS}\n${TRACKER}\n${MARK_LEG}\n${SEND}\nreturn { sendMessage, retryPendingSend, confirmPending, confirmYtEcho, findPendingByEchoText, markPendingFailed, pendingSends, legsSkipFor } }`,
   )(scope)
   const submit = (text) => {
     input.value = text

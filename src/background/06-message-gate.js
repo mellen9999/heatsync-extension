@@ -102,7 +102,7 @@ async function sendYoutubeViaApi(videoId, text) {
       const live = await tokenAfterRejection(token)
       if (live) resp = await post(live)
     }
-    if (resp.ok) return { ok: true }
+    if (resp.ok) return { ok: true, via: 'heatsync' }
     if (resp.status === 401) return null
     const body = await resp.json().catch(() => null)
     const code = typeof body?.error_code === 'string' ? body.error_code : ''

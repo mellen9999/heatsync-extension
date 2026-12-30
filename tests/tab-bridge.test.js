@@ -174,7 +174,7 @@ describe('a youtube send never opens a window or a tab', () => {
 describe("heatsync's own youtube route (no tab on the stream)", () => {
   test('a send goes to /api/youtube/chat/send with the video id and the text, as the account', async () => {
     const w = world()
-    expect(await w.sendYoutubeViaApi(VID, 'gm chat')).toEqual({ ok: true })
+    expect(await w.sendYoutubeViaApi(VID, 'gm chat')).toEqual({ ok: true, via: 'heatsync' })
     expect(w.posts).toEqual([
       {
         url: 'https://heatsync.org/api/youtube/chat/send',
@@ -279,7 +279,7 @@ describe("heatsync's own youtube route (no tab on the stream)", () => {
 
   test('a 401 retries once under the live cookie', async () => {
     const w = world({ replies: [401, 200], live: 'tok2' })
-    expect(await w.sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: true })
+    expect(await w.sendYoutubeViaApi(VID, 'hi')).toEqual({ ok: true, via: 'heatsync' })
     expect(w.posts.map((p) => p.auth)).toEqual(['Bearer tok', 'Bearer tok2'])
   })
 

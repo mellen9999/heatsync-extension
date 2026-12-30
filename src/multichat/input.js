@@ -601,6 +601,18 @@ function confirmPending(synthId, platform) {
   return true
 }
 
+// A youtube row in the room. When it is the account's own words, it is the echo of a send that went through
+// heatsync's route (no tab on the stream to watch) and confirms that send; someone else's identical words
+// confirm nothing. With no known youtube name of ours the words alone stand, as twitch's fallback does.
+function confirmYtEcho(msg) {
+  if (!msg?.text || (selfNamesFor('youtube').length && !isSelf(msg, 'youtube'))) return false
+  for (const [id, e] of pendingSends) {
+    if (!e.awaiting.has('yt') || !_echoTextMatches({ text: e.text, reply: !!e.replyParentId }, msg.text)) continue
+    return confirmPending(id, 'yt')
+  }
+  return false
+}
+
 // Find a pending entry matching this echo text. Called from main.js's
 // own-echo handlers. Tries exact match first; falls back to whitespace-
 // normalized match (collapses NBSP/tabs/runs of spaces) which catches cases
@@ -9279,15 +9291,17 @@ async function sendMessage(retry) {
   // --- YouTube-only send path (no Twitch, no Kick) ---
   if (sendToYoutube && !sendToKick && !sendToTwitch) {
     showYtSendingRow(_synthId, restText)
-    sendYoutubeMessage(ytWire, ytVideoId)
+    const _ytNote = {}
+    sendYoutubeMessage(ytWire, ytVideoId, _ytNote)
       .then((result) => {
         if (result !== true) clearYtSendingRow(_synthId)
         if (result === true) {
           keepTempTabAfterSend()
-          // YT echoes don't loop back through our IRC handlers, so the timer
-          // would always fire "no_echo" for pure-YT sends. Confirm here, with
-          // explicit 'yt' platform so the per-platform awaiting set drains.
-          confirmPending(_synthId, 'yt')
+          // Sent through the stream's own tab: that tab watched the line land, so it is confirmed here, with
+          // explicit 'yt' platform so the per-platform awaiting set drains. Sent through heatsync's route there
+          // is nothing watching: the account's own row coming back (confirmYtEcho) confirms it, else the wait
+          // ends in no_echo, the yellow "?" with its retry.
+          if (!_ytNote.viaApi) confirmPending(_synthId, 'yt')
         } else {
           // Pass the rich code through (chat_restricted:<yt's reason>, no_input,
           // chat_disabled…) — the persistent retry notif is what users actually
@@ -9460,12 +9474,13 @@ function currentYoutubeVideoId(ytUrl) {
 // hidden, pinned live_chat bridge tab if the user has no youtube.com tab open —
 // the tab inherits their YouTube login cookies, so send "just works" whenever
 // they're signed into YouTube in Chrome. Returns true, or an error code string.
-async function sendYoutubeMessage(text, videoId) {
+async function sendYoutubeMessage(text, videoId, note) {
   try {
     forgetYtNameIfSignedOut()
     const resp = await safeSendMessage({ type: 'youtube_send_message', text, videoId: videoId || undefined })
     if (resp?.ok) {
       if (resp.ytSelf) setSelfYtName(resp.ytSelf) // only a row youtube shows as the signed-in account's
+      if (note && resp.via === 'heatsync') note.viaApi = true // the route's ok is no proof the line is in chat
       return true
     }
     log('YouTube send failed:', resp?.error, resp?.reason || '')

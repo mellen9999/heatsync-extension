@@ -1359,6 +1359,7 @@ function handleYoutubeChatMsg(msg) {
     hsOriginNote('youtube', ytMsg.id, ytMsg._sendId)
     hsOriginRepaint()
   }
+  if (!msg.replay && typeof confirmYtEcho === 'function') confirmYtEcho(ytMsg)
   if (isSelf(ytMsg, 'youtube'))
     hsWitnessOwnEcho(
       'youtube',

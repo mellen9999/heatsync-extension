@@ -155,6 +155,13 @@ function buildMessageDiv(m, tabId) {
     // reads exactly as in chat, whatever its colour or paint
     const nameBlock = evFill ? `<span class="hs-name-cut">${userLink}</span>` : userLink
     div.innerHTML = `${tsSpan}${platBadge}${nameBlock} ${actionHtml}`
+    // a #tag in the title is the magenta tag link every line has (the same DOM builder as the archive rows)
+    const rawTitle = look?.title || ''
+    const evtTitle = rawTitle.includes('#') ? div.querySelector('.hs-evt-title') : null
+    if (evtTitle) {
+      evtTitle.textContent = ''
+      appendTextWithHashtags(evtTitle, rawTitle)
+    }
     // The whole row is a shortcut to that channel's page. Clicks that land on
     // the username (or any link/emote) are left alone so the existing
     // profile-card / context-menu behaviour still wins there — only the empty
@@ -376,12 +383,15 @@ function buildMessageDiv(m, tabId) {
   if (m.type === 'moment') {
     const div = document.createElement('div')
     div.className = 'hs-mc-feed-inline hs-mc-moment-inline'
-    div.style.borderLeftColor = m.inlineNotifBorderColor || 'var(--hs-fg)'
     const tsVal = timestampsEnabled ? formatTimeFromTs(m.time) : ''
     const tsSpan = tsVal ? `<span class="hs-mc-ts">${tsVal}</span>` : ''
-    const label = `<span style="color:${escapeHtml(m.inlineNotifColor || 'var(--hs-fg)')};font-size:13px;font-weight:700;margin-right:3px">[🔥]</span>`
+    // like any chat line: time, then the platform tag; the words are yellow on the plain background, no bar
+    const platBadge = platformMarkHtml(m.momentPlatform || 'twitch', {
+      enabled: platformBadgesEnabled,
+      host: hostPlatform,
+    })
     // no permalink (the site's row has none either): the row itself opens that chat
-    div.innerHTML = `${tsSpan}${label}<span style="color:var(--hs-fg)">${escapeHtml(m.text || '')}</span>`
+    div.innerHTML = `${tsSpan}${platBadge}\u{1F30B} ${escapeHtml(m.text || '')}`
     // Same deal as the inline DM row: clickable, so it opts into the universal hover via the attribute, not role.
     div.dataset.hsClickable = ''
     div.style.cursor = 'pointer'

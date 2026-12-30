@@ -95,7 +95,9 @@ test('the card draws its labels and meta in the palette dim gray, its values and
 // ── rows ────────────────────────────────────────────────────────────────────
 test('rows run edge to edge: 6px at the left (2px edge + 4px), 4px at the right', () => {
   const slots = css('21-site-slots.css')
-  expect(slots).toMatch(/#hs-mc-container \.hs-mc-msg,\s*#hs-mc-container \.hs-filled\s*\{\s*padding-inline:\s*6px 4px/)
+  expect(slots).toMatch(
+    /#hs-mc-container \.hs-mc-msg,\s*#hs-mc-container \.hs-filled,[^{]*\{\s*padding-inline:\s*6px 4px/,
+  )
   // the yellow session-first bar is gone: no rule draws it
   expect(css('21-brand-rows.css')).not.toContain('hs-row-seen')
 })

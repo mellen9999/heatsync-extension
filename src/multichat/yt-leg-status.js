@@ -105,7 +105,8 @@ function ytNotLiveShow(msgsEl, tabId, clipped = false) {
   const at = ytNotLiveAt.get(tabId)
   const before = at ? ytNotLiveBefore(msgsEl, at, clipped) : null
   if (before === undefined) return
-  const h = /(?:youtube\.com\/)?(@[\w.-]+)/i.exec(ytSubscribedUrls.get(tabId) || '')?.[1]
+  // a tab keeps its youtube slot as saved: a url, `@handle`, a bare handle or a channel id. ytSlotUrl reads all four the one way
+  const h = /(?:youtube\.com\/)?(@[\w.-]+)/i.exec(ytSlotUrl(ytSubscribedUrls.get(tabId)))?.[1]
   const words = t('mc_social_yt_not_live')
   const above = at ? null : ytLineKeyFrom(msgsEl.lastElementChild, true)
   if (!ytNotLiveRow(msgsEl, tabId, h ? `${words} (${h})` : words, before)) return

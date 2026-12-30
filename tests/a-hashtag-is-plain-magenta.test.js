@@ -78,6 +78,8 @@ describe('how a #tag looks', () => {
   test('no rule gives a tag an underline, a bold or a fill (the pointer on it reverses it)', () => {
     for (const r of rules) {
       if (!/hs-hashtag/.test(r.sel.replaceAll(':not(.hs-hashtag)', '')) || /:hover/.test(r.sel)) continue
+      // the one fill a tag may have: the black cutout on a filled row, as a name has (a went-live title's tag)
+      if (r.sel === '.hs-mc-stream-event.hs-filled .hs-evt-title .hs-hashtag') continue
       expect(r.body).not.toMatch(/text-decoration:\s*underline|font-weight:\s*(bold|[6-9]00)|background/)
     }
   })

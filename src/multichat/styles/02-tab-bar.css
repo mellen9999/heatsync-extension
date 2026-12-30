@@ -370,8 +370,9 @@
       line-height: 1;
       margin: 0 3px;
     }
+    /* "you" is the whisper's cyan, as the terminal and the desktop app draw it */
     .hs-whisper-you {
-      color: var(--hs-fg);
+      color: var(--hs-reply);
       font-weight: 700;
     }
     .hs-dm-group {
@@ -506,6 +507,8 @@
     .hs-mc-stream-event.hs-evt-switch .hs-evt-what { color: var(--hs-cyan); }
     .hs-mc-stream-event.hs-evt-look .hs-evt-sep { color: var(--hs-dim); }
     .hs-mc-stream-event.hs-evt-look .hs-evt-title { color: var(--hs-fg); }
+    /* a #tag in the title is magenta as in every line (16-social-feed.css); the olive row gets it on a black cutout, as a name */
+    .hs-mc-stream-event.hs-filled .hs-evt-title .hs-hashtag { background: var(--hs-bg); padding: 0 var(--brand-cut-pad-x); }
     /* YouTube event banners — superchat/sticker default to the amount-tier gold;
        m.scColor (inline style, set in main.js) overrides with the real per-message
        tier color from YouTube's own renderer when present. */
@@ -523,6 +526,8 @@
       color: var(--hs-fg);
     }
     .hs-mc-feed-inline .hs-mc-ts { margin-right: 4px; }
+    /* the chat-is-exploding row: a plain chat line in yellow (time, platform tag, 🌋, the words), no bar */
+    .hs-mc-feed-inline.hs-mc-moment-inline { border-left: 0; color: var(--hs-yellow); }
     .hs-mc-feed-inline .hs-feed-body { color: var(--hs-fg); }
     .hs-mc-feed-inline .hs-feed-thread-link {
       color: var(--hs-mention); text-decoration: none; font-size: 13px; margin-right: 4px;

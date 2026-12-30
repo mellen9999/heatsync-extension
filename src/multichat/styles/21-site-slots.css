@@ -34,6 +34,9 @@
        4px of padding, so the words start 6px in, not the site's 10px (--brand-row-pad-x stays the site's). Every
        row kind: plain, filled, notice. */
     #hs-mc-container .hs-mc-msg,
-    #hs-mc-container .hs-filled {
+    #hs-mc-container .hs-filled,
+    #hs-mc-container .hs-mc-empty[data-hs-yt-status],
+    #hs-mc-container .hs-mc-feed-inline.hs-mc-moment-inline,
+    #hs-mc-container .hs-mc-feed-inline.hs-mc-dm-inline {
       padding-inline: 6px 4px;
     }

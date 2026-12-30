@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
 import { platformMarkHtml } from '../src/lib/palette.js'
+import { ytSlotUrl } from '../src/lib/utils.js'
 
 const SOCIAL = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'social.js'), 'utf8')
 const LEG = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'yt-leg-status.js'), 'utf8')
@@ -89,6 +90,7 @@ function rig(urls, status) {
     'noticeStampHtml',
     'ytLegSince',
     'ytNotLiveAt',
+    'ytSlotUrl',
     `const YT_NOT_LIVE_ROW = '.hs-mc-empty[data-hs-yt-state="not-live"]'; ${grab('ytLineKeyFrom')}${grab('ytNotLiveNote')}${grab('ytNotLiveBefore')}${grab('ytNotLiveRow')}${grab('ytNotLiveShow')}; return { ytNotLiveShow, ytNotLiveNote }`,
   )(
     doc,
@@ -103,6 +105,7 @@ function rig(urls, status) {
     () => '',
     new Map(),
     ytNotLiveAt,
+    ytSlotUrl,
   )
   return Object.assign(fn, { ytNotLiveAt })
 }
@@ -113,8 +116,10 @@ test("the words carry the tab's handle, from a url or a bare handle; none when i
       ['a', 'https://www.youtube.com/@kripparrian/live'],
       ['b', '@Other.Chan'],
       ['c', 'https://www.youtube.com/watch?v=abcdefghijk'],
+      ['d', 'kripparrian'],
+      ['e', 'UCabcdefghijklmnopqrstuv'],
     ],
-    ['a', 'b', 'c', 'nope'].map((id) => [id, 'not-live']),
+    ['a', 'b', 'c', 'd', 'e', 'nope'].map((id) => [id, 'not-live']),
   )
   const said = (id) => {
     const pane = doc.createElement('div')
@@ -124,6 +129,9 @@ test("the words carry the tab's handle, from a url or a bare handle; none when i
   expect(said('a')).toBe('[Y]youtube: not live right now (@kripparrian)')
   expect(said('b')).toBe('[Y]youtube: not live right now (@Other.Chan)')
   expect(said('c')).toBe('[Y]youtube: not live right now')
+  // a saved slot with no @ (what the edit panel keeps) names its handle too: desktop + tui say it for every tab
+  expect(said('d')).toBe('[Y]youtube: not live right now (@kripparrian)')
+  expect(said('e')).toBe('[Y]youtube: not live right now')
   expect(said('nope')).toBe('[Y]youtube: not live right now')
 })
 

@@ -1773,6 +1773,11 @@ async function fetchDeviceLiveStreams(follows) {
   return streams
 }
 
+/** the category a live-list card names, '' when it names none (the device list reads no games) */
+function streamGameOf(stream) {
+  return String(stream?.game || stream?.gameName || stream?.game_name || stream?.category || '')
+}
+
 // quiet: adopt who is live now without announcing anyone (the device list just changed: following a
 // channel that is already live, or importing fifty, is not news)
 async function pollFollowedLive({ quiet = false } = {}) {
@@ -1797,6 +1802,10 @@ async function pollFollowedLive({ quiet = false } = {}) {
     if (!streams) return
     const { transitions, seen } = liveTransitions(streams, _liveStatusState, Date.now(), wasFirstPoll)
     const snapshot = []
+    // the game each live follow was on at the last answer: a frame the server never sent (kick tells followers of a
+    // switch only from a webhook it holds for the channel) is still heard from the list, as the terminal and the
+    // desktop app hear it
+    const games = new Map(_liveFollowedSnapshot.map((e) => [e.key, streamGameOf(e.stream)]))
 
     for (const s of streams) {
       const username = String(s?.username || '').toLowerCase()
@@ -1847,6 +1856,14 @@ async function pollFollowedLive({ quiet = false } = {}) {
     // server pushes Twitch only), so it owes the same inline "went live" line
     // the Twitch push gives — not just a desktop toast.
     for (const t of transitions) announceWentLive(t.username, t.platform, t.stream)
+    // a channel live at both answers on another game is a switch; the first answer, a quiet one and a card that names
+    // no game (the device list) never are. handleFollowStreamEvent keeps it to one row when the server's frame came too
+    if (!wasFirstPoll)
+      for (const e of snapshot) {
+        const was = games.get(e.key)
+        const game = streamGameOf(e.stream)
+        if (was && game && was !== game) announceSwitched(e.username, e.platform, e.stream, was)
+      }
 
     // the one gate at delivery: only the channels it lets through get a toast
     const toasts = []
@@ -1877,7 +1894,7 @@ function streamFrameWho(m) {
 // this is a vetted off->on transition (the cold-start and throttle gates ran).
 function announceWentLive(username, platform, stream) {
   const who = streamFrameWho(stream)
-  const game = String(stream?.game || stream?.gameName || stream?.game_name || stream?.category || '')
+  const game = streamGameOf(stream)
   const title = String(stream?.title || '')
   if (!cachedFollowHistory) cachedFollowHistory = []
   cachedFollowHistory.push({
@@ -1905,6 +1922,22 @@ function announceWentLive(username, platform, stream) {
     color: who.color,
     userId: who.userId,
     fresh: true,
+  })
+}
+
+// A "switched to" row for a switch the poll found: the server's follow:stream:update frame, made here, so it takes the
+// frame's own path (the 60s dedup, the history, the page's filters and its one row per game).
+function announceSwitched(username, platform, stream, prevGame) {
+  handleFollowStreamEvent({
+    type: 'follow:stream:update',
+    platform,
+    channel: username,
+    game: streamGameOf(stream),
+    title: String(stream?.title || ''),
+    prevGame,
+    prevTitle: '',
+    userId: stream?.userId,
+    color: stream?.color,
   })
 }
 

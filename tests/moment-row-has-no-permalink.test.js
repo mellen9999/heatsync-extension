@@ -13,7 +13,10 @@ const block = SRC.slice(start, SRC.indexOf('\n  }\n', start))
 describe('the heat spike row', () => {
   test('draws its label and words, and no link to the moment page', () => {
     expect(start).toBeGreaterThan(0)
-    expect(block).toContain('[🔥]')
+    expect(block).toContain('\\u{1F30B}')
+    expect(block).not.toContain('[🔥]')
+    expect(block).not.toContain('borderLeftColor')
+    expect(block).toContain('platformMarkHtml(')
     expect(block).not.toContain('<a ')
     expect(block).not.toContain('heatsync.org/moment')
     expect(block).not.toContain('¶')

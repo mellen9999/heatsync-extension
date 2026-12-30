@@ -71,6 +71,19 @@ describe('the row wears it', () => {
   })
 })
 
+describe('a #tag in a went-live title', () => {
+  test('is rebuilt by the one DOM hashtag builder, so it is the magenta link every line has', () => {
+    expect(MAIN).toContain('appendTextWithHashtags(evtTitle, rawTitle)')
+    expect(MAIN).toContain('<span class="hs-evt-title">${escapeHtml(look.title)}</span>')
+  })
+  test('sits on a black cutout on the olive row, and nowhere else changes colour', () => {
+    expect(CSS).toMatch(
+      /\.hs-mc-stream-event\.hs-filled\s+\.hs-evt-title\s+\.hs-hashtag\s*\{[^}]*background:\s*var\(--hs-bg\)[^}]*padding:\s*0\s+var\(--brand-cut-pad-x\)/,
+    )
+    expect(CSS).not.toMatch(/\.hs-evt-title\s+\.hs-hashtag\s*\{[^}]*color:/)
+  })
+})
+
 describe('both rows wear the olive fill', () => {
   test('went live, switched to, and their followed-channel twins are olive', () => {
     for (const c of ['event-online', 'event-update', 'event-follow event-online', 'event-follow event-update'])

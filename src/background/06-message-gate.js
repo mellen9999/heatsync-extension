@@ -719,7 +719,10 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
         )
         const bare = html.match(/"videoId":"([A-Za-z0-9_-]{11})"/)
         const videoId = isLive ? canon?.[1] || bare?.[1] || null : null
-        const v = { ok: true, isLive, videoId }
+        // a scheduled broadcast is not live yet but has a waiting-room chat: the relay says `upcoming` for it, so
+        // the page must not call it "not live" first
+        const upcoming = !isLive && html.includes('"isUpcoming":true')
+        const v = { ok: true, isLive, upcoming, videoId }
         _ytLiveResolveCache.set(url, { v, ts: Date.now() })
         if (_ytLiveResolveCache.size > 50) _ytLiveResolveCache.delete(_ytLiveResolveCache.keys().next().value)
         sendResponse(v)

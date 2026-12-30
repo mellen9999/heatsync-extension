@@ -68,6 +68,22 @@ function feedCachedCopies(id) {
 // `emoteChannel` is the bucket the channel's 7TV/BTTV youtube emotes load
 // under. Omit it where the caller never fetched them.
 const _ytHistoryAsked = new Set()
+/** the frame handler below, once the panel listens: what a status the page worked out itself goes through */
+let ytLocalFrame = null
+/**
+ * The browser's own read of a channel's /live page, told as the status frame the relay would send. The relay
+ * asks youtube from a datacenter, behind its own pace (one ask a leg, a few at once, then one every 13s), and
+ * its "not live" can come 10s late; this browser has already fetched the page. Only a first answer: a leg the
+ * relay has spoken for keeps its word, and a page that may be an upcoming broadcast waits for the relay, which
+ * says `upcoming`.
+ * @param {string} channelId
+ * @param {{ ok?: boolean, isLive?: boolean, upcoming?: boolean } | null | undefined} r the background's read
+ */
+function ytLocalNotLive(channelId, r) {
+  if (!r?.ok || r.isLive || r.upcoming || !channelId || channelId === 'global') return
+  if (ytLegStatus.has(channelId)) return
+  ytLocalFrame?.({ type: 'youtube_status', channelId, status: 'not-live', videoId: '' })
+}
 function ytSubscribe(channelId, slot, emoteChannel) {
   const url = ytSlotUrl(slot)
   if (!url || gateAtBoot('chat-youtube') === false) return false
@@ -111,6 +127,7 @@ function ytSubscribe(channelId, slot, emoteChannel) {
       chrome.runtime
         .sendMessage({ type: 'yt_resolve_live_video', url })
         .then((r) => {
+          if (r?.ok && !r.isLive) return ytLocalNotLive(channelId, r)
           if (!r?.ok || !r.isLive || !r.videoId) return
           // Open the __live_yt_auto__ videoId gate NOW — the youtube:status
           // 'connected' echo is missed whenever the server poller already
@@ -1463,7 +1480,7 @@ function listenForSocialEvents() {
     })
     .catch(() => {})
 
-  cleanup.addListener(chrome.runtime?.onMessage, (msg) => {
+  const onSocialFrame = (msg) => {
     if (msg?.type === 'followed_users_updated') {
       setFeedFollowedNames(msg.users)
       return
@@ -1883,7 +1900,9 @@ function listenForSocialEvents() {
         Object.assign(activeThread.op, msg.data)
       }
     }
-  })
+  }
+  cleanup.addListener(chrome.runtime?.onMessage, onSocialFrame)
+  ytLocalFrame = onSocialFrame
 }
 
 // ---- FEED ----

@@ -24,7 +24,10 @@ const ALLOW_LINES = {
     'the tour arrow is drawn in Cozette (tour-arrow.test.js pins the four glyphs it has), so the text form is the only one on offer',
   ],
 }
-const ALLOW_CHARS = { '🔥': 'the heat flame: the product mark, it has no text form' }
+const ALLOW_CHARS = {
+  '🔥': 'the heat flame: the product mark, it has no text form',
+  '🌋': "the chat-is-exploding row leads with the one volcano every heatsync app draws (the owner's call)",
+}
 
 // a line that spells out the emoji property is a regex that READS a person's typed emoji (the picker's "is this only
 // emoji" test, the space after one), not a mark we draw; its \uFE0F is part of the pattern

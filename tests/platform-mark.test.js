@@ -46,7 +46,11 @@ describe('platformMarkHtml', () => {
     ])
       expect(platformMarkHtml(plat, { enabled: false, host })).toBe('')
     // twitch, kick and youtube draw as logos (their letters ride on data-mark); heatsync draws no mark at all
-    expect(platformMarkHtml('youtube', { enabled: false, host: 'kick' })).toContain('data-mark="[Y]"')
+    expect(platformMarkHtml('youtube', { enabled: false, host: 'kick', ref: { videoId: 'dQw4w9WgXcQ' } })).toContain(
+      'data-mark="[Y]"',
+    )
+    // youtube's icon is a link: with no video id to link to the row keeps its letter
+    expect(platformMarkHtml('youtube', { enabled: false, host: 'kick' })).toContain('>[Y]<')
     expect(platformMarkHtml('heatsync', { enabled: false, host: 'twitch' })).toBe('')
     expect(platformMarkHtml('kick', { enabled: true, host: 'kick' })).toContain('data-mark="[K]"')
   })

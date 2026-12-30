@@ -1,4 +1,4 @@
-import { hasPlatformLogo, platformLogoName, platformLogoSvg } from './platform-logos.js'
+import { canDrawLogo, hasPlatformLogo, PLATFORM_LOGOS, platformLogoHtml } from './platform-logos.js'
 import { escapeHtml } from './utils.js'
 
 // Palette — the ONE source of the brand hexes in JS (and, with 00-palette.css's
@@ -51,14 +51,32 @@ export function platformMark(platform) {
   return { key: 'unknown', ...MARK_UNKNOWN, label: '[?]', logo: false }
 }
 
-/** The mark's inside: the platform's logo (twitch, kick, youtube) or its letters, `[T]` / `[H]` / `[?]`. `num` is a leg's number, `title` the hover. */
-export function platformMarkInner(mk, { num = '', title = '' } = {}) {
-  if (!mk.logo) return escapeHtml(`[${mk.letter}${num}]`)
-  const n = num ? `<span class="hs-plat-leg">${escapeHtml(num)}</span>` : ''
-  return `${platformLogoSvg(mk.key, { title })}${n}`
+/**
+ * The mark's inside: the platform's logo (twitch, kick, youtube) between its hidden text tag, or the letters `[T]` /
+ * `[H]` / `[?]` where no logo is drawn (youtube with no video or channel id to link to). `num` is a leg's number,
+ * `title` the hover, `ref` the line's youtube ids.
+ */
+export function platformMarkInner(mk, { num = '', title = '', ref = null } = {}) {
+  if (!mk.logo || !canDrawLogo(mk.key, ref)) return escapeHtml(`[${mk.letter}${num}]`)
+  // the letters stay in the row, visually hidden, so a copied line and a screen reader say what they always said
+  return `<span class="hs-plat-hide">[${escapeHtml(mk.letter)}</span>${platformLogoHtml(mk.key, { title, ref })}${escapeHtml(num)}<span class="hs-plat-hide">]</span>`
 }
 
-// the badge spacing (.hs-mc-badge-img's 2px) is the only thing outside the box
+/** a feed post's platform tag: the platform's logo, or its letters in its colour */
+export function platformFeedTagHtml(mk) {
+  const inner = platformMarkInner(mk)
+  return mk.logo && canDrawLogo(mk.key, null)
+    ? `<span class="hs-feed-tag hs-feed-tag-logo">${inner}</span>`
+    : `<span class="hs-feed-tag" style="color:${escapeHtml(mk.color)}">${escapeHtml(mk.label)}</span>`
+}
+
+/** a discover row's platform tag, written into `el`: the logo, or the platform's letter */
+export function platformTagInto(el, mk) {
+  if (mk.logo && canDrawLogo(mk.key, null)) el.innerHTML = platformMarkInner(mk)
+  else el.textContent = mk.letter
+}
+
+// the badge spacing (.hs-mc-badge-img's 2px) is the only thing outside the logo: nothing before it
 const LOGO_STYLE = 'display:inline-flex;align-items:center;vertical-align:middle;margin-right:2px'
 const LETTER_STYLE = 'font-size:13px;margin-right:3px;font-weight:700;vertical-align:middle'
 
@@ -67,19 +85,17 @@ const LETTER_STYLE = 'font-size:13px;margin-right:3px;font-weight:700;vertical-a
 // OWN platform's mark is hidden (documented rule, same for every platform).
 // `leg` is the channel's number in a tab that reads two or more channels of this platform ([T2]); it always shows,
 // whatever the platform-badges setting says (the number is what tells the channels apart), and `title` is its hover text.
-export function platformMarkHtml(platform, { enabled = true, host = '', leg = '', title = '' } = {}) {
+// `ref` ({videoId}) is the youtube line's id: its logo is a link, drawn only with a valid one, else the letter.
+export function platformMarkHtml(platform, { enabled = true, host = '', leg = '', title = '', ref = null } = {}) {
   const mk = platformMark(platform)
   // a line that lives only on heatsync has no platform to name: no mark (the [H] tag is gone)
   if (mk.key === 'heatsync') return ''
   if (!enabled && !leg && mk.key === platformMark(host).key) return ''
-  const tip = title ? ` title="${escapeHtml(title)}"` : ''
-  if (mk.logo) {
-    // the hover is the platform's name unless the caller says more (a leg's channel)
-    const hover = ` title="${escapeHtml(title || platformLogoName(mk.key))}"`
-    // a logo: its own colours, full badge height, its own width
-    return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)} hs-mc-plat-logo" data-mark="${escapeHtml(`[${mk.letter}${leg}]`)}"${hover} style="${LOGO_STYLE}">${platformMarkInner(mk, { num: leg, title })}</span>`
-  }
-  return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)}"${tip} style="${LETTER_STYLE};color:${escapeHtml(mk.color)}">${platformMarkInner(mk, { num: leg })}</span>`
+  const logo = mk.logo && canDrawLogo(mk.key, ref)
+  const tip = title || (logo ? PLATFORM_LOGOS[mk.key].name : '')
+  const attrs = `${logo ? ` data-mark="${escapeHtml(`[${mk.letter}${leg}]`)}"` : ''}${tip ? ` title="${escapeHtml(tip)}"` : ''}`
+  const style = logo ? LOGO_STYLE : `${LETTER_STYLE};color:${escapeHtml(mk.color)}`
+  return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)}"${attrs} style="${style}">${platformMarkInner(mk, { num: leg, title, ref })}</span>`
 }
 
 /**
@@ -87,7 +103,9 @@ export function platformMarkHtml(platform, { enabled = true, host = '', leg = ''
  * is the list of platforms (hs-origins.js hsRowMarks); an empty list draws nothing. The `leg` number only goes on a
  * single mark.
  */
-export function platformMarksHtml(keys, { enabled = true, host = '', leg = '', title = '' } = {}) {
+export function platformMarksHtml(keys, { enabled = true, host = '', leg = '', title = '', ref = null } = {}) {
   const one = keys.length === 1
-  return keys.map((k) => platformMarkHtml(k, one ? { enabled, host, leg, title } : { enabled, host })).join('')
+  return keys
+    .map((k) => platformMarkHtml(k, one ? { enabled, host, leg, title, ref } : { enabled, host, ref }))
+    .join('')
 }

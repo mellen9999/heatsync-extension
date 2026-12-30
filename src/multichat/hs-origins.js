@@ -323,7 +323,7 @@ function hsOriginRepaint() {
     const drawn = [...div.querySelectorAll('.hs-mc-platform-badge')].map((pb) => pb.dataset.mark || '')
     const want = keys.map((k) => platformMark(k).label)
     if (drawn.length && drawn.join() !== want.join())
-      hsMarksSet(div, keys, { enabled: platformBadgesEnabled, host: hostPlatform })
+      hsMarksSet(div, keys, { enabled: platformBadgesEnabled, host: hostPlatform, ref: { videoId: m.videoId } })
     if (m.hsSendId) {
       if (sends.has(m.hsSendId)) twice = true
       sends.add(m.hsSendId)

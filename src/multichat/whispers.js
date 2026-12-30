@@ -1042,7 +1042,6 @@ function renderWhispersTab() {
 
     const ts = formatTimeFromTs(m.time)
     const tsHtml = ts ? `<span class="hs-mc-ts">${ts}</span>` : ''
-    const wmark = platformMark(m.platform)
 
     // Show sender -> recipient for both directions (the links below swap by
     // m.self, so the separator itself is direction-free on purpose)
@@ -1125,13 +1124,7 @@ function renderWhispersTab() {
     const replyBtn = `<button class="hs-mc-reply-btn hs-whisper-reply" data-wkey="${escapeHtml(m.key)}" title="${escapeHtml(t('mc_misc_reply_to', [them]))}">↩︎</button>`
     const dirColor = m.self ? 'var(--hs-brand)' : 'var(--hs-reply)'
     const arrow = `<span class="hs-whisper-arrow" style="color:${dirColor}">\u25BA</span>`
-    div.innerHTML = `${tsHtml}${
-      wmark.logo
-        ? `<span class="hs-mc-plat-logo" style="display:inline-flex;vertical-align:middle;margin-right:2px">${platformMarkInner(wmark)}</span>`
-        : wmark.key === 'heatsync'
-          ? '' // a line on heatsync alone has no platform to name
-          : `<span style="color:${wmark.color};font-size:13px;font-weight:700">${wmark.label}</span> `
-    }${senderLink}${arrow}${recipientLink}: <span class="hs-whisper-words">${whisperBody}</span>${statusHtml}${replyBtn}`
+    div.innerHTML = `${tsHtml}${platformMarkHtml(m.platform)}${senderLink}${arrow}${recipientLink}: <span class="hs-whisper-words">${whisperBody}</span>${statusHtml}${replyBtn}`
     frag.appendChild(div)
   }
 

@@ -310,7 +310,8 @@
       "resources": [
         "icon-16.png",
         "icon-48.png",
-        "icon-48-black.png"
+        "icon-48-black.png",
+        "logos/*.svg"
       ],
       "matches": [
         "https://*.twitch.tv/*",

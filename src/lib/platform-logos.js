@@ -1,64 +1,68 @@
 // @ts-check
 /**
- * platform-logos.js — the three platform logos that stand where [T] [K] [Y] stood, drawn as inline svg.
+ * platform-logos.js — the three platform logos that stand where [T] [K] [Y] stood, as `<img>` of the files in
+ * chrome/logos (the site's own files, public/img/platform: twitch's glitch in flat purple, the K of kick's wordmark,
+ * youtube's official 18px small-use icon; shapes and colours the platforms' own, never recoloured, cropped or
+ * stretched). The same sizes as the site (docs/planning/platform-logo-badges.md there): every logo the full badge
+ * height, its own width, the leftmost badge, the badges' own 2px after it, nothing before it.
  *
- * The art is each platform's own, unmodified: twitch's glitch (brand kit, purple), the K of kick's logo
- * (path data byte-identical to static.kick.com/kick-logo.svg, viewBox cut to the K) and youtube's official
- * red icon from its small-use pack (the 18px file, used as provided). No recolour, no crop, no stretch: the
- * width always follows the file's own ratio. The same bytes are agreed with the site and the other apps in
- * ~/.local/state/heatsync/logo-badges-1230.md (art, size, gap, each brand's rules).
+ * Youtube's rules say its icon must link to youtube content, so it is drawn only where a video or channel id that
+ * passes its shape is known (the link is built from nothing else); with none the row keeps the letter [Y].
  *
- * LOGO_PX is the one number: the mark's height in css px, the badge height. Every logo, youtube's wider icon
- * included, is drawn at that full height at its own natural width (never shrunk to match the others, never
- * stretched). The mark is the leftmost badge and the next badge follows at the badge spacing: no gap is added.
- * Youtube's api rules set the floor (12px); a test pins it.
- *
- * Inline svg (no file to fetch, nothing for a host page's csp to refuse, nothing the host can fingerprint).
+ * The files are bundled and served from the extension itself (web_accessible_resources): no third party, no
+ * svg markup in script.
  */
+import { escapeHtml } from './utils.js'
 
 /** the mark's height in css px: the badge height. Change it here and nowhere else. */
 export const LOGO_PX = 18
 
-/** @type {Record<string, {name: string, vb: [number, number], body: string, href?: string}>} */
+/** @type {Record<string, {name: string, file: string, w: number}>} w = the file's own width at LOGO_PX */
 export const PLATFORM_LOGOS = {
-  twitch: {
-    name: 'Twitch',
-    vb: [2400, 2800],
-    body: '<polygon fill="#FFFFFF" points="2200,1300 1800,1700 1400,1700 1050,2050 1050,1700 600,1700 600,200 2200,200"/><path fill="#9146FF" d="M500,0L0,500v1800h600v500l500-500h400l900-900V0H500z M2200,1300l-400,400h-400l-350,350v-350H600V200h1600V1300z"/><rect fill="#9146FF" x="1700" y="550" width="200" height="600"/><rect fill="#9146FF" x="1150" y="550" width="200" height="600"/>',
-  },
-  kick: {
-    name: 'Kick',
-    vb: [484.72, 545.32],
-    body: '<path fill="#53fc18" fill-rule="evenodd" d="M0,0h181.77v121.18h60.59v-60.59h60.59V0h181.77v181.77h-60.59v60.59h-60.59v60.59h60.59v60.59h60.59v181.77h-181.77v-60.59h-60.59v-60.59h-60.59v121.18H0V0Z"/>',
-  },
-  youtube: {
-    name: 'YouTube',
-    vb: [25.7, 18],
-    // youtube's rule: a logo in an app is a link to youtube content or a youtube part of the app
-    href: 'https://www.youtube.com/',
-    body: '<path fill="#f03" d="M2.82,17.46c-1.11-.3-1.97-1.18-2.29-2.27-.53-2.01-.53-6.19-.53-6.19,0,0,0-4.19.53-6.18C.84,1.71,1.71.84,2.82.54c1.99-.54,10.02-.54,10.02-.54,0,0,8.05,0,10.04.54,1.13.3,1.97,1.16,2.27,2.27.54,1.99.54,6.18.54,6.18,0,0,0,4.19-.54,6.19-.3,1.09-1.14,1.97-2.27,2.27-1.99.54-10.04.54-10.04.54,0,0-8.03,0-10.02-.54ZM10.29,12.86l6.66-3.87-6.66-3.85v7.71Z"/><polygon fill="#fff" points="10.29 12.86 16.95 8.99 10.29 5.14 10.29 12.86"/>',
-  },
+  twitch: { name: 'Twitch', file: 'logos/twitch.svg', w: 15.43 },
+  kick: { name: 'Kick', file: 'logos/kick.svg', w: 16 },
+  youtube: { name: 'YouTube', file: 'logos/youtube-18.svg', w: 25.7 },
 }
 
-/** the platform's name as its mark's hover says it */
-export const platformLogoName = (key) => PLATFORM_LOGOS[key]?.name ?? ''
+const YT_VIDEO = /^[\w-]{11}$/
 
-/** the platforms that have a logo; any other mark (heatsync, unknown) stays its letter */
+/** the platforms that have a logo; any other mark (heatsync, unknown) is not drawn as one */
 export const hasPlatformLogo = (key) => Object.hasOwn(PLATFORM_LOGOS, key)
 
 /**
- * The logo as svg markup, `px` tall. `title` is its name for a screen reader and the hover of youtube's link (the platform's name
- * by default; a mark's own hover is its span's title). Youtube's is wrapped in the link its rules ask for.
- * @param {string} key twitch | kick | youtube
- * @param {{title?: string, px?: number}} [o]
+ * Where a youtube mark links: the line's own video, '' (no link, so no icon) when it has none that passes its shape.
+ * Built only from that id, never from a raw string. (The site also falls back to the tab's channel page; a row here
+ * carries no channel id, so there is nothing to fall back to.)
+ * @param {{videoId?: unknown}|null|undefined} ref
  */
-export function platformLogoSvg(key, { title = '', px = LOGO_PX } = {}) {
+export function youtubeHref(ref) {
+  const v = ref?.videoId
+  return typeof v === 'string' && YT_VIDEO.test(v) ? `https://www.youtube.com/watch?v=${v}` : ''
+}
+
+/** the bundled file's address: the extension's own, a plain relative path where there is no extension (tests) */
+function logoSrc(file) {
+  const g = /** @type {any} */ (globalThis)
+  return g.chrome?.runtime?.getURL?.(file) || g.browser?.runtime?.getURL?.(file) || file
+}
+
+/** whether this platform's logo can be drawn for this line: twitch and kick always, youtube only with a link */
+export const canDrawLogo = (key, ref) => hasPlatformLogo(key) && (key !== 'youtube' || youtubeHref(ref) !== '')
+
+/**
+ * The logo as markup: an `<img>` of the platform's file at the badge height and its own width, empty alt (the text
+ * tag beside it says the name), the name as hover. Youtube's is wrapped in the link its rules ask for.
+ * @param {string} key twitch | kick | youtube
+ * @param {{title?: string, ref?: {videoId?: unknown}|null}} [o]
+ */
+export function platformLogoHtml(key, { title = '', ref = null } = {}) {
   const l = PLATFORM_LOGOS[key]
   if (!l) return ''
-  const name = String(title || l.name).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
-  const w = +((px * l.vb[0]) / l.vb[1]).toFixed(2)
-  const svg = `<svg class="hs-plat-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${l.vb[0]} ${l.vb[1]}" width="${w}" height="${px}" role="img" aria-label="${name}">${l.body}</svg>`
-  return l.href
-    ? `<a class="hs-plat-link" href="${l.href}" target="_blank" rel="noopener noreferrer" title="${name}">${svg}</a>`
-    : svg
+  const name = escapeHtml(String(title || l.name))
+  const img = `<img class="hs-plat-logo" src="${escapeHtml(logoSrc(l.file))}" alt="" width="${l.w}" height="${LOGO_PX}" title="${name}" draggable="false">`
+  if (key !== 'youtube') return img
+  const href = youtubeHref(ref)
+  return href
+    ? `<a class="hs-plat-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${img}</a>`
+    : ''
 }

@@ -1521,6 +1521,8 @@ function build(browser) {
     cpSync(srcPath, join(outDir, file))
   }
   console.log(`  Copied ${ASSETS.length} assets`)
+  // the platform logos (lib/platform-logos.js): the site's own files, served from the extension itself
+  cpSync(join(chromeDir, 'logos'), join(outDir, 'logos'), { recursive: true })
 
   // Copy manifest
   cpSync(manifestSrc, join(outDir, 'manifest.json'))

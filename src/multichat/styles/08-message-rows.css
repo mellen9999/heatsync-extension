@@ -744,7 +744,10 @@
        and the 8px after it are the clear space youtube's rules ask around its icon, kept the same for all three */
     .hs-plat-logo { display: block; flex: none; }
     .hs-plat-link { display: inline-flex; line-height: 0; text-decoration: none; }
-    .hs-plat-leg { font-family: var(--hs-mc-font, monospace); font-size: 13px; font-weight: 700; margin-left: 2px; color: var(--hs-fg); }
+    /* the text tag stays in the row for a copied line and a screen reader, out of sight */
+    .hs-plat-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    /* a filled row: the logo sits on a black square exactly its size, as the name does */
+    .hs-filled .hs-plat-logo { background: var(--hs-bg); }
     .hs-mc-badge {
       display: inline-block;
       /* Single font setting drives family + size (see .hs-mc-platform-badge). */

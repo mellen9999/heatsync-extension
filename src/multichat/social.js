@@ -1326,6 +1326,7 @@ function handleYoutubeChatMsg(msg) {
     emoteChannel: ytEmoteKey || undefined,
     ...(ytLeg?.leg ? { _leg: ytLeg.leg } : null),
     originKey: hsYtOriginKeyOf(targetChannelId),
+    videoId: msg.videoId || undefined, // the logo's link (platform-logos.js)
     time: msg.time,
     platform: 'youtube',
     emotes: msg.emotes || [],
@@ -2563,11 +2564,7 @@ function buildFeedMessageDiv(m, opUsername) {
 
   // Platform badge via platformMark; native heatsync posts carry no platform, so no badge
   const feedMark = m.platform ? platformMark(m.platform) : null
-  const platBadge = feedMark
-    ? feedMark.logo
-      ? `<span class="hs-feed-tag hs-feed-tag-logo">${platformMarkInner(feedMark)}</span>`
-      : `<span class="hs-feed-tag" style="color:${feedMark.color}">${feedMark.label}</span>`
-    : ''
+  const platBadge = feedMark ? platformFeedTagHtml(feedMark) : ''
 
   const timeHtml = window._hsTimestampsEnabled !== false ? `<span class="hs-feed-time">${escapeHtml(time)}</span>` : ''
 
@@ -3679,8 +3676,7 @@ function renderDiscoverPostRow(m) {
     const pm = platformMark(m.platform)
     const code = { twitch: 't', kick: 'k', yt: 'yt', heatsync: 'h' }[pm.cls] || pm.cls
     plat.className = `hs-plat hs-plat-${code} hs-discover-post-plat`
-    if (pm.logo) plat.innerHTML = platformMarkInner(pm)
-    else plat.textContent = pm.letter
+    platformTagInto(plat, pm)
     meta.appendChild(plat)
   }
 

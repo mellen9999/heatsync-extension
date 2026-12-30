@@ -692,6 +692,8 @@ function buildMessageDiv(m, tabId) {
   // the tag: the chat the line is in, or [H] for one send on 2+ chats / a heatsync-only line (hs-origins.js)
   hsOriginStamp(m)
   const markPlats = hsRowMarks(m)
+  // a youtube logo links to the line's own video (platform-logos.js): drawn only with a valid id, else the letter
+  const markRef = { videoId: m.videoId }
   const plat = mark.cls
   // after the chatterino badge, before the name: sub flair, sub badge, heat bar. twitch rows; kick and youtube rows wear
   // the sub badge only. your own line on any chat (the first echo of a multi-chat send is the one kept, often the kick or youtube copy)
@@ -705,8 +707,8 @@ function buildMessageDiv(m, tabId) {
   const legTab = tabId && m.type !== 'stream-event' ? getChannelById(tabId) : null
   const legNum = legTab?.more?.length ? tabLegNumber(legTab, m) : ''
   const platformBadge = legNum
-    ? platformMarksHtml(markPlats, { host: hostPlatform, leg: legNum, title: tabLegTitle(legTab, m) })
-    : platformMarksHtml(markPlats, { enabled: platformBadgesEnabled, host: hostPlatform })
+    ? platformMarksHtml(markPlats, { host: hostPlatform, leg: legNum, title: tabLegTitle(legTab, m), ref: markRef })
+    : platformMarksHtml(markPlats, { enabled: platformBadgesEnabled, host: hostPlatform, ref: markRef })
   const safeScColor = sanitizeColor(m.scColor || '#ffff00')
   const scBadge =
     isSuperChat && m.amount

@@ -1,0 +1,23 @@
+{
+ "note": "nl_kripp 2026-12-30 17:59Z: ennortix drew the 7tv personal emote ouhh (7tv 01M6CGE9WFXJS33NK924RB5AAD, 31x32 static webp, flags PERSONAL) small; the next line carried the same emote by its 7tv ref",
+ "channel": "nl_kripp",
+ "messages": [
+  "@id=29af4e21-b9da-4694-b8c3-dc14db43eb5c;tmi-sent-ts=1798653569532;display-name=ennortix;color=#FF0000;badges=subscriber/48,golden-iguana/1;user-id=37005319;historical=1;rm-received-ts=1798653569532 :ennortix!ennortix@ennortix.tmi.twitch.tv PRIVMSG #nl_kripp :you also need water to make beer ouhh",
+  "@id=8fe608b0-2a13-4a1f-aece-d623d1fdb506;tmi-sent-ts=1798653585498;display-name=mellen;color=#FF8700;badges=moderator/1,subscriber/108;user-id=73266147;historical=1;rm-received-ts=1798653585498 :mellen!mellen@mellen.tmi.twitch.tv PRIVMSG #nl_kripp :ouhh"
+ ],
+ "emote_refs": {
+  "29af4e21-b9da-4694-b8c3-dc14db43eb5c": {
+   "ouhh": {
+    "p": "hs",
+    "id": "8c0e63293e3e147c3a64fce6e103c9225a65d1366a54ce3891bc9fe4dad88931",
+    "url": "https://cdn.7tv.app/emote/01M6CGE9WFXJS33NK924RB5AAD/1x.webp"
+   }
+  },
+  "8fe608b0-2a13-4a1f-aece-d623d1fdb506": {
+   "ouhh": {
+    "p": "7tv",
+    "id": "01M6CGE9WFXJS33NK924RB5AAD"
+   }
+  }
+ }
+}

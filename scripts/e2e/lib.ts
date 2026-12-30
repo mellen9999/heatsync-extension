@@ -195,8 +195,13 @@ export async function launch(
         .then((c: any) => c.send('Emulation.setCPUThrottlingRate', { rate: slow }))
         .catch(() => {})
     })
-  // youtube's consent wall would otherwise sit over every page
-  await ctx.addCookies([{ name: 'SOCS', value: 'CAI', domain: '.youtube.com', path: '/' }])
+  // youtube's consent wall would otherwise sit over every page; kick's onetrust banner and its
+  // dark filter took every kick click for ten minutes of the 12-28 nightly (s27, s28) — closed
+  // the way a visitor's own click leaves it
+  await ctx.addCookies([
+    { name: 'SOCS', value: 'CAI', domain: '.youtube.com', path: '/' },
+    { name: 'OptanonAlertBoxClosed', value: new Date().toISOString(), domain: '.kick.com', path: '/' },
+  ])
   const sw = ctx.serviceWorkers()[0] || (await ctx.waitForEvent('serviceworker', { timeout: 20_000 }))
   const extId = sw.url().match(/chrome-extension:\/\/([a-p]+)\//)?.[1] as string
   // the install tab (welcome page) is not part of any scenario

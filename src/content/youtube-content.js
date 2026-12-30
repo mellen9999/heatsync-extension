@@ -2049,7 +2049,7 @@
               if (selfChip && norm(ytUsername) !== norm(selfChip)) continue
               // the account name is learned only from a row youtube itself shows as the signed-in
               // account's: the author named in the box's own chip, never a row that merely says our words
-              seenResolve({ name: ytUsername, own: !!selfChip && norm(ytUsername) === norm(selfChip) })
+              seenResolve({ name: ytUsername, own: !!selfChip })
               return
             }
           }

@@ -320,7 +320,9 @@ function hsOriginRepaint() {
     if (!m) continue
     hsOriginStamp(m)
     const keys = hsRowMarks(m)
-    const drawn = [...div.querySelectorAll('.hs-mc-platform-badge')].map((pb) => pb.dataset.mark || '')
+    const drawn = [...div.querySelectorAll('.hs-mc-platform-badge')].map(
+      (pb) => /** @type {HTMLElement} */ (pb).dataset.mark || '',
+    )
     const want = keys.map((k) => platformMark(k).label)
     if (drawn.length && drawn.join() !== want.join())
       hsMarksSet(div, keys, { enabled: platformBadgesEnabled, host: hostPlatform, ref: { videoId: m.videoId } })

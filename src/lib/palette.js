@@ -55,6 +55,8 @@ export function platformMark(platform) {
  * The mark's inside: the platform's logo (twitch, kick, youtube) between its hidden text tag, or the letters `[T]` /
  * `[H]` / `[?]` where no logo is drawn (youtube with no video or channel id to link to). `num` is a leg's number,
  * `title` the hover, `ref` the line's youtube ids.
+ * @param {any} mk
+ * @param {{num?: string, title?: string, ref?: {videoId?: unknown}|null}} [o]
  */
 export function platformMarkInner(mk, { num = '', title = '', ref = null } = {}) {
   if (!mk.logo || !canDrawLogo(mk.key, ref)) return escapeHtml(`[${mk.letter}${num}]`)
@@ -86,6 +88,10 @@ const LETTER_STYLE = 'font-size:13px;margin-right:3px;font-weight:700;vertical-a
 // `leg` is the channel's number in a tab that reads two or more channels of this platform ([T2]); it always shows,
 // whatever the platform-badges setting says (the number is what tells the channels apart), and `title` is its hover text.
 // `ref` ({videoId}) is the youtube line's id: its logo is a link, drawn only with a valid one, else the letter.
+/**
+ * @param {string} platform
+ * @param {{enabled?: boolean, host?: string, leg?: string, title?: string, ref?: {videoId?: unknown}|null}} [o]
+ */
 export function platformMarkHtml(platform, { enabled = true, host = '', leg = '', title = '', ref = null } = {}) {
   const mk = platformMark(platform)
   // a line that lives only on heatsync has no platform to name: no mark (the [H] tag is gone)
@@ -102,6 +108,8 @@ export function platformMarkHtml(platform, { enabled = true, host = '', leg = ''
  * One mark per chat a line is in, side by side, leftmost: a send that reached twitch and kick wears both logos. `keys`
  * is the list of platforms (hs-origins.js hsRowMarks); an empty list draws nothing. The `leg` number only goes on a
  * single mark.
+ * @param {string[]} keys
+ * @param {{enabled?: boolean, host?: string, leg?: string, title?: string, ref?: {videoId?: unknown}|null}} [o]
  */
 export function platformMarksHtml(keys, { enabled = true, host = '', leg = '', title = '', ref = null } = {}) {
   const one = keys.length === 1

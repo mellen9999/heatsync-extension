@@ -448,7 +448,10 @@ function _renderMessagesImpl(id, opts) {
       _indexMessageDiv(div, key)
       _snapCompleteEmotes(div)
     }
-    if (msgsEl.children.length > toRender.length) trimMessagesEl(msgsEl, toRender.length)
+    // the children that are not lines (the youtube not-live row, the docked player) are not the rows to trim down to:
+    // counted as lines they cut the oldest line off the top on every switch back
+    const notLines = msgsEl.querySelectorAll(':scope > .hs-mc-empty, :scope > #hs-mc-embed-player').length
+    if (msgsEl.children.length > toRender.length + notLines) trimMessagesEl(msgsEl, toRender.length + notLines)
     const _rp1 = performance.now()
     applyMcMutes()
     const _rp2 = performance.now()

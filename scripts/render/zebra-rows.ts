@@ -116,11 +116,17 @@ export async function zebraRowChecks(d: ZebraDriver) {
   await alternates('b. and plain lines after those', 3)
 
   // c: a full draw of the tab
+  const keysOf = () =>
+    d.evaluate(() => [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')].map((e) => `${(e as HTMLElement).dataset.msgKey || '?'} | ${(e.textContent || '').replace(/\s+/g, ' ').slice(0, 30)}`))
+  const keysBefore = await keysOf()
   await tab(ch2)
   await d.wait(800)
   await tab(ch)
   await d.wait(900)
   await alternates('c. after a switch away and back', 0, true)
+  const keysAfter = await keysOf()
+  const lost = keysBefore.filter((k) => !keysAfter.includes(k))
+  d.check(lost.length === 0, `c. a switch away and back keeps every line (lost ${JSON.stringify(lost)})`)
   for (const raw of mixOf(ch, 'c')) d.irc(raw)
   await alternates('c. and the lines that come after the draw', 5)
 
@@ -164,6 +170,17 @@ export async function zebraRowChecks(d: ZebraDriver) {
     d.irc(plain(`h${n}`, 10))
     await alternates(`h. and the next one (${n})`, 1)
   }
+
+  // i: a switch away and back with the not-live row in the middle of the list: every line is still there, and they alternate
+  const keysBeforeI = await keysOf()
+  await tab(ch2)
+  await d.wait(800)
+  await tab(ch)
+  await d.wait(900)
+  await alternates('i. after a switch away and back with the not-live row in the middle', 0, true)
+  const keysAfterI = await keysOf()
+  const lostI = keysBeforeI.filter((k) => !keysAfterI.includes(k))
+  d.check(lostI.length === 0, `i. the switch keeps every line (lost ${JSON.stringify(lostI)})`)
 
   // g: the backlog a room sends on join, then live lines
   d.backlog([...mixOf(ch3, 'h1', 60_000), ...mixOf(ch3, 'h2', 30_000)])

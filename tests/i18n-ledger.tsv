@@ -767,6 +767,10 @@ mc_ircx_timed_out_by	f54e1544	67186679
 mc_ircx_timed_out_dur	2439cda3	cac86119
 mc_ircx_unbanned	c9bb6f3e	fe154ec3
 mc_kick_exists	911c4122	cf8919cd
+mc_kick_follows_copied	12acef10	6aa75133
+mc_kick_follows_copy	fa25ab6e	be8bef4b
+mc_kick_follows_none	585bb9a2	6ab555d5
+mc_kick_follows_signin	2470d3e7	83486a39
 mc_kms_cat_drugs	b39861d4	e41a64e4
 mc_kms_cat_gibberish	09284bbe	d2fbb42a
 mc_kms_cat_hate_speech	52a08589	9306c62c

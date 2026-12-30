@@ -63,6 +63,7 @@ declare const LARGE_KEY_SYNC_MAX: typeof import('../../src/lib/ui-sync.js').LARG
 declare const LEGACY_LOCAL_KEYS: typeof import('../../src/multichat/filter-rules-legacy.js').LEGACY_LOCAL_KEYS
 declare const LEGACY_UI_KEYS: typeof import('../../src/multichat/filter-rules-legacy.js').LEGACY_UI_KEYS
 declare const LIVE_WEAVE_SKEW_MS: typeof import('../../src/lib/utils.js').LIVE_WEAVE_SKEW_MS
+declare const LOGO_PX: typeof import('../../src/lib/platform-logos.js').LOGO_PX
 declare const MASKED_CLASS: typeof import('../../src/lib/paint-spec.js').MASKED_CLASS
 declare const MAX_ANIMATED_LAYERS: typeof import('../../src/lib/paint-spec.js').MAX_ANIMATED_LAYERS
 declare const MAX_EFFECTS: typeof import('../../src/lib/paint-spec.js').MAX_EFFECTS
@@ -112,6 +113,7 @@ declare const PAN_MAX_SCALE: typeof import('../../src/lib/paint-spec.js').PAN_MA
 declare const PAN_MIN_SCALE: typeof import('../../src/lib/paint-spec.js').PAN_MIN_SCALE
 declare const PLATE_OVERHANG_X: typeof import('../../src/lib/scene-spec.js').PLATE_OVERHANG_X
 declare const PLATE_OVERHANG_Y: typeof import('../../src/lib/scene-spec.js').PLATE_OVERHANG_Y
+declare const PLATFORM_LOGOS: typeof import('../../src/lib/platform-logos.js').PLATFORM_LOGOS
 declare const PLUS_MAX_EFFECTS: typeof import('../../src/lib/paint-authoring.js').PLUS_MAX_EFFECTS
 declare const REPLAY_WINDOW_MS: typeof import('../../src/lib/stream-event-text.js').REPLAY_WINDOW_MS
 declare const RESERVED_PATHS: typeof import('../../src/lib/reserved-paths.js').RESERVED_PATHS
@@ -195,6 +197,7 @@ declare const buildLiveSearchMatcher: typeof import('../../src/multichat/live-se
 declare const buildSceneCss: typeof import('../../src/lib/scene-spec.js').buildSceneCss
 declare const buildSubBadge: typeof import('../../src/lib/sub-badge.js').buildSubBadge
 declare const canCompositeHsFills: typeof import('../../src/multichat/paints.js').canCompositeHsFills
+declare const canDrawLogo: typeof import('../../src/lib/platform-logos.js').canDrawLogo
 declare const canonPlatform: typeof import('../../src/lib/user-key.js').canonPlatform
 declare const canonicalFillSpec: typeof import('../../src/lib/paint-authoring.js').canonicalFillSpec
 declare const canonicalFillStops: typeof import('../../src/lib/paint-authoring.js').canonicalFillStops
@@ -298,6 +301,7 @@ declare const getI18nLocale: typeof import('../../src/lib/browser-api.js').getI1
 declare const getNameMinRatio: typeof import('../../src/lib/utils.js').getNameMinRatio
 declare const getSenderEmotes: typeof import('../../src/multichat/emotes.js').getSenderEmotes
 declare const hasHeatsyncPaint: typeof import('../../src/lib/paint-spec.js').hasHeatsyncPaint
+declare const hasPlatformLogo: typeof import('../../src/lib/platform-logos.js').hasPlatformLogo
 declare const hasResolvedHsPaint: typeof import('../../src/multichat/paints.js').hasResolvedHsPaint
 declare const hashPaintSpec: typeof import('../../src/lib/paint-spec.js').hashPaintSpec
 declare const heldPick: typeof import('../../src/lib/emote-refs.js').heldPick
@@ -337,12 +341,12 @@ declare const hsListboxSelect: typeof import('../../src/multichat/composer-attrs
 declare const hsListboxSync: typeof import('../../src/multichat/composer-attrs.js').hsListboxSync
 declare const hsLiveChannelEntry: typeof import('../../src/lib/utils.js').hsLiveChannelEntry
 declare const hsLoadRecentGifs: typeof import('../../src/multichat/gifs.js').hsLoadRecentGifs
-declare const hsMarkBadgeSet: typeof import('../../src/multichat/hs-origins.js').hsMarkBadgeSet
 declare const hsMarksBar: typeof import('../../src/multichat/name-marks.js').hsMarksBar
 declare const hsMarksFlair: typeof import('../../src/multichat/name-marks.js').hsMarksFlair
 declare const hsMarksHtml: typeof import('../../src/multichat/name-marks.js').hsMarksHtml
 declare const hsMarksImageOk: typeof import('../../src/multichat/name-marks.js').hsMarksImageOk
 declare const hsMarksScore: typeof import('../../src/multichat/name-marks.js').hsMarksScore
+declare const hsMarksSet: typeof import('../../src/multichat/hs-origins.js').hsMarksSet
 declare const hsMarksValidLogin: typeof import('../../src/multichat/name-marks.js').hsMarksValidLogin
 declare const hsMarksWear: typeof import('../../src/multichat/name-marks.js').hsMarksWear
 declare const hsModAnimClassAttr: typeof import('../../src/lib/modifiers.js').hsModAnimClassAttr
@@ -409,6 +413,7 @@ declare const hsQueryAll: typeof import('../../src/lib/diag.js').hsQueryAll
 declare const hsRecordRecentGif: typeof import('../../src/multichat/gifs.js').hsRecordRecentGif
 declare const hsReleaseHeld: typeof import('../../src/multichat/hs-origins.js').hsReleaseHeld
 declare const hsReportOnce: typeof import('../../src/lib/diag.js').hsReportOnce
+declare const hsRowMarks: typeof import('../../src/multichat/hs-origins.js').hsRowMarks
 declare const hsRowNameColour: typeof import('../../src/multichat/paints.js').hsRowNameColour
 declare const hsRowTag: typeof import('../../src/multichat/hs-origins.js').hsRowTag
 declare const hsSentHistoryClear: typeof import('../../src/multichat/sent-history.js').hsSentHistoryClear
@@ -588,8 +593,13 @@ declare const pickerTab: typeof import('../../src/multichat/emotes.js').pickerTa
 declare const pinPickedEmote: typeof import('../../src/lib/emote-refs.js').pinPickedEmote
 declare const placeHsBadgeToken: typeof import('../../src/multichat/badges.js').placeHsBadgeToken
 declare const platform: typeof import('../../src/lib/browser-api.js').platform
+declare const platformFeedTagHtml: typeof import('../../src/lib/palette.js').platformFeedTagHtml
+declare const platformLogoHtml: typeof import('../../src/lib/platform-logos.js').platformLogoHtml
 declare const platformMark: typeof import('../../src/lib/palette.js').platformMark
 declare const platformMarkHtml: typeof import('../../src/lib/palette.js').platformMarkHtml
+declare const platformMarkInner: typeof import('../../src/lib/palette.js').platformMarkInner
+declare const platformMarksHtml: typeof import('../../src/lib/palette.js').platformMarksHtml
+declare const platformTagInto: typeof import('../../src/lib/palette.js').platformTagInto
 declare const plusFit: typeof import('../../src/multichat/plus-fit.js').plusFit
 declare const plusTenureMonths: typeof import('../../src/lib/plus-tenure.js').plusTenureMonths
 declare const plusTenureTitle: typeof import('../../src/lib/plus-tenure.js').plusTenureTitle
@@ -751,6 +761,7 @@ declare const withLegacyProjections: typeof import('../../src/lib/paint-authorin
 declare const withLegacyShadow: typeof import('../../src/lib/paint-authoring.js').withLegacyShadow
 declare const withTicket: typeof import('../../src/lib/emote-ticket.js').withTicket
 declare const wrapperIsEmote: typeof import('../../src/multichat/emotes.js').wrapperIsEmote
+declare const youtubeHref: typeof import('../../src/lib/platform-logos.js').youtubeHref
 declare const ytGiftNotice: typeof import('../../src/lib/utils.js').ytGiftNotice
 declare const ytHandleLiveUrl: typeof import('../../src/lib/utils.js').ytHandleLiveUrl
 declare const ytHasModItems: typeof import('../../src/lib/utils.js').ytHasModItems

@@ -124,7 +124,10 @@ const scanRows = (p: any, markCls: string): Promise<{ rows: number; keys: number
         if (filled ? !FILL_OK.has(bg) && !PLAIN_OK.has(bg) : !PLAIN_OK.has(bg)) hit('palette', id, { why: `${filled ? 'filled' : 'plain'} row background ${bg}`, cls: cls.slice(0, 100), row: sample })
         for (const el of [r, ...(r.querySelectorAll('*') as NodeListOf<HTMLElement>)]) {
           const cs = getComputedStyle(el)
-          if (el !== r && !(el.childNodes.length && [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent || '').trim()))) {
+          // a logo mark keeps its letters as font-size 0 text beside the picture (read aloud and copied, never seen), and its
+          // `.hs-plat-hide` twins are 1px clipped: the logo is what shows, so neither is a text size to measure
+          const logoLetters = el.classList.contains('hs-plat-hide') || (el.classList.contains('hs-mc-platform-badge') && !!el.querySelector('img.hs-plat-logo'))
+          if (logoLetters || (el !== r && !(el.childNodes.length && [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent || '').trim())))) {
             // only elements that own text are measured for size
           } else if (Number.parseFloat(cs.fontSize) < 13) hit('palette', id, { why: `font-size ${cs.fontSize}`, el: `${el.tagName.toLowerCase()}.${el.className.toString().slice(0, 40)}`, row: sample })
           const br = cs.borderTopLeftRadius

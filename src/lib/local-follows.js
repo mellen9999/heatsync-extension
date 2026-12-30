@@ -6,6 +6,10 @@
 
 const LF_KEY = 'heatsync_local_follows'
 const LF_TAGS_KEY = 'heatsync_local_tags' // the same list shape for followed hashtags ({ id: tag, username: '' }); every function below takes the key last
+// Channels followed by name only, for live lines (no heatsync account behind them): the same list shape, ids
+// `w-twitch-<login>` and `w-kick-<slug>`, the username the channel's name. Never moved to the account (lfMerge is not run
+// on this key): they have no heatsync id to move, and a login never takes one off.
+const LF_WATCH_KEY = 'heatsync_local_watch'
 const LF_CAP = 200
 const LF_ID = /^[a-zA-Z0-9_-]{1,50}$/
 
@@ -53,9 +57,9 @@ async function lfAdd(store, id, username, key = LF_KEY) {
  * first, so a follow made meanwhile is kept. Answers { added, have, full } (full: some did not fit) or
  * null when storage failed.
  */
-async function lfAddMany(store, entries) {
+async function lfAddMany(store, entries, key = LF_KEY) {
   try {
-    const list = await lfRead(store)
+    const list = await lfRead(store, key)
     const known = new Set(list.map((e) => e.id))
     let added = 0
     let have = 0
@@ -74,7 +78,7 @@ async function lfAddMany(store, entries) {
       list.push({ id: e.id, username: String(e.username || '').slice(0, 100) })
       added++
     }
-    if (added) await store.set({ [LF_KEY]: list })
+    if (added) await store.set({ [key]: list })
     return { added, have, full }
   } catch (_) {
     return null
@@ -117,4 +121,12 @@ async function lfMerge(store, post, key = LF_KEY) {
       moved++
   }
   return moved
+}
+
+/** the watch entry for a channel: { id, username } or null when the platform or name is not one the live check reads */
+function lfWatchEntry(platform, login) {
+  const name = String(login || '').toLowerCase()
+  if (platform === 'twitch' && /^[a-z0-9_]{1,25}$/.test(name)) return { id: `w-twitch-${name}`, username: name }
+  if (platform === 'kick' && /^[a-z0-9_-]{1,25}$/.test(name)) return { id: `w-kick-${name}`, username: name }
+  return null
 }

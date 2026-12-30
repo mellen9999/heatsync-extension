@@ -19,6 +19,7 @@ function rig(answer) {
     LIVE_NOTIFY_THROTTLE_MS: 30 * 60 * 1000,
     LIVE_FETCH_TIMEOUT_MS: 8000,
     getAuthCookie: async () => 'tok',
+    LF_WATCH_KEY: 'heatsync_local_watch',
     lfRead: async () => [],
     browser: { storage: { local: {} } },
     fetchWithTimeout: async () => ({ ok: true, json: async () => ({ streams: answer() }) }),

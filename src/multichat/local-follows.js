@@ -71,8 +71,14 @@ async function hsImportTwitchFollowsLocal() {
   } catch (_) {}
   // twitch answered and nobody you follow there has a heatsync account yet: say so (none: the feed stays empty, an
   // import again would find the same)
-  if (r?.ok && !r.added && !r.have && !r.partial) return { ok: true, none: true, text: t('mc_local_import_none') }
-  if (r?.ok) return { ok: true, text: r.full ? t('mc_local_follow_full') : t('mc_social_synced', [String(r.added)]) }
+  // (the ones with no account are kept by name for their live lines, and count as synced)
+  const n = (r?.added || 0) + (r?.watched || 0)
+  if (r?.ok && !n && !r.have && !r.partial) return { ok: true, none: true, text: t('mc_local_import_none') }
+  if (r?.ok)
+    return {
+      ok: true,
+      text: (r.full && !r.watched) || r.watchFull ? t('mc_local_follow_full') : t('mc_social_synced', [String(n)]),
+    }
   return { ok: false, text: hsImportFailText(r) }
 }
 

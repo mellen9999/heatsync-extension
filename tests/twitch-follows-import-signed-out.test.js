@@ -138,11 +138,13 @@ describe('import twitch follows, signed out', () => {
       heatsync: { alice: { uid: '1' }, carol: { uid: '3' } },
     })
     const r = await w.run()
-    expect(r).toEqual({ ok: true, added: 2, have: 0, full: false, partial: false })
+    expect(r).toEqual({ ok: true, added: 2, have: 0, full: false, partial: false, watched: 1, watchFull: false })
     expect(w.store.data.heatsync_local_follows).toEqual([
       { id: '1', username: 'alice' },
       { id: '3', username: 'carol' },
     ])
+    // bob has no heatsync account: followed by name, for his live lines only
+    expect(w.store.data.heatsync_local_watch).toEqual([{ id: 'w-twitch-bob', username: 'bob' }])
   })
   test('a heatsync handle that is another person, or a merged account, is not imported', async () => {
     const w = world({
@@ -177,7 +179,9 @@ describe('import twitch follows, signed out', () => {
     expect(r.added).toBe(2)
     expect(r.full).toBe(true)
     expect(ids(w.store)).toHaveLength(200)
-    expect(w.gql).toHaveLength(1)
+    // the device list stays at 200; the ones that did not fit are followed by name, so the walk goes on
+    expect(w.store.data.heatsync_local_watch.map((e) => e.username)).toEqual(['a3', 'a4'])
+    expect(w.gql).toHaveLength(2)
   })
   test('someone already followed is counted, not added twice', async () => {
     const w = world({
@@ -211,7 +215,7 @@ describe('the way in: straight from the worker, then through an open twitch tab'
   test('a refusal of the direct read goes to the twitch tab, and the rest of the walk stays there', async () => {
     const w = world({ pages: two, heatsync: known, direct: { body: refusal.body }, tab: 'ok' })
     const r = await w.run()
-    expect(r).toEqual({ ok: true, added: 2, have: 0, full: false, partial: false })
+    expect(r).toEqual({ ok: true, added: 2, have: 0, full: false, partial: false, watched: 0, watchFull: false })
     expect(w.gql).toHaveLength(1) // asked once, refused, not asked again
     expect(w.relayed.map((m) => m.args)).toEqual([
       { login: 'streamer', cursor: null },

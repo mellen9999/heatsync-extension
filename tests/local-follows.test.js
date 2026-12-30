@@ -284,3 +284,35 @@ return mergeLocalFollows`,
     expect(ids(store)).toEqual(['kick_5'])
   })
 })
+
+describe('channels followed by name only', () => {
+  const run = (body) => new Function(`${LIB}\n${body}`)()
+
+  test('a name makes an entry the live check reads, anything else makes none', () => {
+    expect(
+      run(
+        `return [lfWatchEntry('twitch','Shroud'), lfWatchEntry('kick','some-slug'), lfWatchEntry('twitch','some-slug'), lfWatchEntry('youtube','x'), lfWatchEntry('kick','')]`,
+      ),
+    ).toEqual([
+      { id: 'w-twitch-shroud', username: 'shroud' },
+      { id: 'w-kick-some-slug', username: 'some-slug' },
+      null,
+      null,
+      null,
+    ])
+  })
+
+  test('their own key: add many keeps the cap and never touches the device follows', async () => {
+    const store = fakeStore([{ id: '123', username: 'a' }])
+    const got = await new Function(
+      'store',
+      `${LIB}\nreturn (async () => {
+        const r = await lfAddMany(store, [lfWatchEntry('twitch','amy'), lfWatchEntry('twitch','amy'), lfWatchEntry('kick','kim')], LF_WATCH_KEY)
+        return { r, watch: await lfRead(store, LF_WATCH_KEY), follows: await lfRead(store) }
+      })()`,
+    )(store)
+    expect(got.r).toEqual({ added: 2, have: 1, full: false })
+    expect(got.watch.map((e) => e.id)).toEqual(['w-twitch-amy', 'w-kick-kim'])
+    expect(got.follows).toEqual([{ id: '123', username: 'a' }])
+  })
+})

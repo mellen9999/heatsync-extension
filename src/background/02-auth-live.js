@@ -1461,7 +1461,7 @@ async function heatsyncAmong(people) {
 }
 
 /**
- * @returns {Promise<{ok: true, added: number, have: number, full: boolean, partial: boolean} | {ok: false, error: 'twitch_login'|'twitch_unavailable'|'storage', reason?: string, why?: string}>}
+ * @returns {Promise<{ok: true, added: number, have: number, full: boolean, partial: boolean, watched: number, watchFull: boolean} | {ok: false, error: 'twitch_login'|'twitch_unavailable'|'storage', reason?: string, why?: string}>}
  * reason: what twitch itself said about a refusal (lowercase, short), when it said anything. why, when it said
  * nothing: 'no_tab' | 'stale_tab' | 'slow' | 'offline' (twitchFollowsDirect, twitchFollowsViaTab)
  */
@@ -1474,7 +1474,9 @@ async function importTwitchFollowsToDevice() {
   let have = 0
   let full = false
   let partial = false
-  for (let page = 0; page < TWITCH_FOLLOW_MAX_PAGES && !full; page++) {
+  let watched = 0
+  let watchFull = false
+  for (let page = 0; page < TWITCH_FOLLOW_MAX_PAGES && !(full && watchFull); page++) {
     const got = await twitchFollowsPage(session, cursor, st)
     if (!got.people) {
       if (page === 0) {
@@ -1490,6 +1492,17 @@ async function importTwitchFollowsToDevice() {
     added += r.added
     have += r.have
     full = r.full
+    // the rest of the page (no heatsync account, or the check was cut short) are followed by name, for their live lines
+    const onDevice = new Set((await lfRead(browser.storage.local)).map((e) => e.id))
+    const byName = got.people
+      .filter((p) => !onDevice.has(p.id))
+      .map((p) => lfWatchEntry('twitch', p.login))
+      .filter(Boolean)
+    const w = await lfAddMany(browser.storage.local, byName, LF_WATCH_KEY)
+    if (w) {
+      watched += w.added
+      watchFull = watchFull || w.full
+    }
     if (mine.stopped) {
       partial = true
       break
@@ -1497,20 +1510,24 @@ async function importTwitchFollowsToDevice() {
     if (!got.cursor) break
     cursor = got.cursor
   }
-  return { ok: true, added, have, full, partial }
+  return { ok: true, added, have, full, partial, watched, watchFull }
 }
 
 // signed out, a follow made in any tab updates the inline-row filter at once (and a worker waking with a
 // list on the device reads it, so the first live post is not dropped)
 // and the live badge follows the list: a channel followed while live is not announced (quiet)
 browser.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes[LF_WATCH_KEY]) return
+  if (typeof pollFollowedLive === 'function') pollFollowedLive({ quiet: true }).catch(() => {})
+})
+browser.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local' || !changes[LF_KEY] || authToken) return
   fetchFollowedUsers().catch(() => {})
   if (typeof pollFollowedLive === 'function') pollFollowedLive({ quiet: true }).catch(() => {})
 })
-lfRead(browser.storage.local)
-  .then((l) => {
-    if (!l.length) return
+Promise.all([lfRead(browser.storage.local), lfRead(browser.storage.local, LF_WATCH_KEY)])
+  .then(([l, w]) => {
+    if (!l.length && !w.length) return
     fetchFollowedUsers().catch(() => {})
     if (typeof pollFollowedLive === 'function') pollFollowedLive().catch(() => {})
   })
@@ -1718,6 +1735,12 @@ const LIVE_STATUS_BATCH = 20
 // no public live check. null = nothing to ask about.
 function deviceFollowChannel(e) {
   const name = String(e?.username || '').toLowerCase()
+  // a channel followed by name only (lfWatchEntry): its id says the platform, no heatsync account behind it
+  const w = /^w-(twitch|kick)-/.exec(String(e?.id))
+  if (w) {
+    const okName = w[1] === 'twitch' ? /^[a-z0-9_]{1,25}$/.test(name) : /^[a-z0-9_-]{1,25}$/.test(name)
+    return okName && String(e.id) === `w-${w[1]}-${name}` ? { platform: w[1], name, display: name } : null
+  }
   if (/^\d+$/.test(e?.id) && /^[a-z0-9_]{1,25}$/.test(name)) return { platform: 'twitch', name, display: e.username }
   const slug = name.replace(/_/g, '-')
   if (/^kick_\d+$/.test(e?.id) && /^[a-z0-9_-]{1,25}$/.test(slug))
@@ -1758,22 +1781,24 @@ async function fetchDeviceLiveStreams(follows) {
       console.warn('[heatsync] /api/platform/live-status failed:', e?.message)
       return null
     }
-    for (const [list, platform] of [
-      [body?.live, 'twitch'],
-      [body?.kickLive, 'kick'],
+    for (const [list, platform, games] of [
+      [body?.live, 'twitch', body?.games],
+      [body?.kickLive, 'kick', body?.kickGames],
     ]) {
       if (!Array.isArray(list)) continue
       for (const n of list) {
         const name = String(n || '').toLowerCase()
+        // a newer server names the game each is playing; an older one names none (a missing game is never a switch)
+        const game = typeof games?.[name] === 'string' ? games[name].slice(0, 200) : ''
         if (byPlat[platform].has(name))
-          streams.push({ username: name, platform, displayName: byPlat[platform].get(name) })
+          streams.push({ username: name, platform, displayName: byPlat[platform].get(name), game, fromDevice: true })
       }
     }
   }
   return streams
 }
 
-/** the category a live-list card names, '' when it names none (the device list reads no games) */
+/** the category a live-list card names, empty when it names none (an older server tells the device list no game) */
 function streamGameOf(stream) {
   return String(stream?.game || stream?.gameName || stream?.game_name || stream?.category || '')
 }
@@ -1785,8 +1810,10 @@ async function pollFollowedLive({ quiet = false } = {}) {
   _livePollInflight = true
   try {
     const authToken = await getAuthCookie()
-    // signed out the follows live on this device (lib/local-follows.js); none = nothing to watch
-    const device = authToken ? null : await lfRead(browser.storage.local)
+    // signed out the follows live on this device (lib/local-follows.js); none = nothing to watch. the channels
+    // followed by name only are read either way: a login never takes their lines away
+    const watch = await lfRead(browser.storage.local, LF_WATCH_KEY)
+    const device = authToken ? null : [...(await lfRead(browser.storage.local)), ...watch]
     if (device && !device.some(deviceFollowChannel)) {
       _liveFollowedCount = 0
       _liveFollowedSnapshot = []
@@ -1798,8 +1825,16 @@ async function pollFollowedLive({ quiet = false } = {}) {
     if (!_liveStatusInitialized) await loadLiveStatusState()
     const wasFirstPoll = !_liveStatusInitialized || quiet
 
-    const streams = device ? await fetchDeviceLiveStreams(device) : await fetchAccountLiveStreams(authToken)
+    let streams = device ? await fetchDeviceLiveStreams(device) : await fetchAccountLiveStreams(authToken)
     if (!streams) return
+    if (!device && watch.some(deviceFollowChannel)) {
+      // signed in: the account's rows, and the name-only channels beside them (a channel the account has keeps its row)
+      const extra = await fetchDeviceLiveStreams(watch)
+      // half a list reads as channels going offline: the whole poll waits for the next
+      if (!extra) return
+      const have = new Set(streams.flatMap(liveLegKeys))
+      streams = [...streams, ...extra.filter((s) => !have.has(`${s.platform}:${s.username}`))]
+    }
     const { transitions, seen } = liveTransitions(streams, _liveStatusState, Date.now(), wasFirstPoll)
     const snapshot = []
     // the game each live follow was on at the last answer: a frame the server never sent (kick tells followers of a
@@ -1857,7 +1892,7 @@ async function pollFollowedLive({ quiet = false } = {}) {
     // the Twitch push gives — not just a desktop toast.
     for (const t of transitions) announceWentLive(t.username, t.platform, t.stream)
     // a channel live at both answers on another game is a switch; the first answer, a quiet one and a card that names
-    // no game (the device list) never are. handleFollowStreamEvent keeps it to one row when the server's frame came too
+    // no game (an older server tells the device list none) never are. handleFollowStreamEvent keeps it to one row when the server's frame came too
     if (!wasFirstPoll)
       for (const e of snapshot) {
         const was = games.get(e.key)

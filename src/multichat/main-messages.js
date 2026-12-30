@@ -1532,28 +1532,69 @@ function reconcileMentionNames(root) {
 // keeps a tag click from also firing a row-level handler (search/pinned rows).
 function appendTextWithHashtags(parent, text) {
   const s = String(text == null ? '' : text)
-  if (!s.includes('#')) {
+  if (!s.includes('#') && !s.includes('/')) {
     if (s) parent.appendChild(document.createTextNode(s))
     return
   }
-  const parts = s.split(/(#[a-zA-Z][a-zA-Z0-9_]{1,29})\b/g)
-  for (const p of parts) {
-    if (!p) continue
-    if (p[0] === '#' && /^#[a-zA-Z][a-zA-Z0-9_]{1,29}$/.test(p)) {
-      const tag = p.slice(1)
-      const a = document.createElement('a')
-      a.className = 'hs-hashtag'
-      a.href = `https://heatsync.org/feed/tags/${encodeURIComponent(tag)}`
-      a.target = '_blank'
-      a.rel = 'noopener noreferrer'
-      a.dataset.tag = tag
-      a.textContent = `#${tag}`
-      a.addEventListener('click', (e) => e.stopPropagation())
-      parent.appendChild(a)
+  // Word by word, links first: a link-shaped word is one whole anchor (links on) or one whole run of plain
+  // text (links off), never cut at its "#fragment" — a fragment is part of the address, not a tag. Linear:
+  // one split, each word looked at once.
+  const canLink = typeof linksEnabled !== 'undefined' && linksEnabled
+  let plain = ''
+  const flush = () => {
+    if (plain) parent.appendChild(document.createTextNode(plain))
+    plain = ''
+  }
+  for (const w of s.split(/(\s+)/)) {
+    if (!w) continue
+    if (/^\s/.test(w)) {
+      plain += w
+    } else if (hashtagWordIsLink(w, 0)) {
+      // a word holding a direction override stays text, as in a chat line
+      if (canLink && !/[\u202a-\u202e\u2066-\u2069]/.test(w)) {
+        flush()
+        const a = document.createElement('a')
+        a.className = 'hs-mc-link hs-link'
+        a.href = /^https?:\/\//i.test(w) ? w : `https://${w}`
+        a.target = '_blank'
+        a.rel = 'noopener noreferrer'
+        a.textContent = w
+        a.addEventListener('click', (e) => e.stopPropagation())
+        parent.appendChild(a)
+      } else plain += w
+    } else if (!w.includes('#')) {
+      plain += w
     } else {
-      parent.appendChild(document.createTextNode(p))
+      for (const p of w.split(/(#[a-zA-Z][a-zA-Z0-9_]{1,29})\b/g)) {
+        if (!p) continue
+        if (p[0] === '#' && /^#[a-zA-Z][a-zA-Z0-9_]{1,29}$/.test(p)) {
+          flush()
+          const tag = p.slice(1)
+          const a = document.createElement('a')
+          a.className = 'hs-hashtag'
+          a.href = `https://heatsync.org/feed/tags/${encodeURIComponent(tag)}`
+          a.target = '_blank'
+          a.rel = 'noopener noreferrer'
+          a.dataset.tag = tag
+          a.textContent = `#${tag}`
+          a.addEventListener('click', (e) => e.stopPropagation())
+          parent.appendChild(a)
+        } else plain += p
+      }
     }
   }
+  flush()
+}
+
+// Is the word of `s` that holds index `at` (or starts there) link-shaped: `http(s)://…` or `host.tld/…`, the
+// head of the chat link rule (LINK_RE, emotes.js) — so a "#fragment" inside it is part of the address. Sticky and
+// anchored: one linear look from the word's start, no backtracking across words.
+const HASHTAG_LINK_HEAD = /(?:https?:\/\/\S|[a-z0-9-]+(?:\.[a-z0-9-]+)+\/)/iy
+function hashtagWordIsLink(s, at) {
+  let i = at
+  while (i > 0 && s.charCodeAt(i - 1) > 32) i--
+  HASHTAG_LINK_HEAD.lastIndex = i
+  return HASHTAG_LINK_HEAD.test(s)
 }
 
 // Magenta #hashtags in chat — same pattern + link target as the feed so tags
@@ -1568,7 +1609,10 @@ function highlightHashtagsInHtml(html) {
   // (?<!&) — seg is already escaped, so a #tag inside an HTML entity
   // (&#x27; → #x27, &#39; → #39) must NOT match, else an apostrophe renders
   // as a bogus magenta tag.
-  return outsideTags(html, /(?<!&)#([a-zA-Z][a-zA-Z0-9_]{1,29})\b/g, (_m, tag) => {
+  // A "#fragment" inside a link-shaped word is the address's, not a tag: that word stays whole whether or not the
+  // links setting made it an anchor (hashtagWordIsLink).
+  return outsideTags(html, /(?<!&)#([a-zA-Z][a-zA-Z0-9_]{1,29})\b/g, (m, tag, at, str) => {
+    if (hashtagWordIsLink(str, at)) return m
     return `<a href="https://heatsync.org/feed/tags/${encodeURIComponent(tag)}" target="_blank" rel="noopener noreferrer" class="hs-hashtag" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</a>`
   })
 }

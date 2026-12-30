@@ -16,10 +16,14 @@ globalThis.escapeHtml = escapeHtml
 globalThis.outsideTags = outsideTags
 
 const MAIN_SRC = mainSource()
+const helper = MAIN_SRC.slice(
+  MAIN_SRC.indexOf('const HASHTAG_LINK_HEAD'),
+  MAIN_SRC.indexOf('// Magenta #hashtags in chat'),
+)
 const start = MAIN_SRC.indexOf('function highlightHashtagsInHtml(html) {')
 const fnSrc = MAIN_SRC.slice(start, MAIN_SRC.indexOf('\n// Yellow >>id HeatSync thread', start))
 const { highlightHashtagsInHtml } = new Function(
-  `function highlightHashtagsInHtml(html) {${fnSrc.slice(fnSrc.indexOf('{') + 1)}\nreturn { highlightHashtagsInHtml }`,
+  `${helper}\nfunction highlightHashtagsInHtml(html) {${fnSrc.slice(fnSrc.indexOf('{') + 1)}\nreturn { highlightHashtagsInHtml }`,
 )()
 
 const tagsOf = (text) => [...highlightHashtagsInHtml(text).matchAll(/data-tag="([^"]+)"/g)].map((m) => m[1])

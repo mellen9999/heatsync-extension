@@ -1635,17 +1635,18 @@ function computeMessageText(m, big) {
   }
   // Highlight mentions AFTER emote processing so emote-name <img> tags aren't touched.
   processedText = highlightMentionsInHtml(processedText, room.platform, String(room.channel || '').toLowerCase()) // the room's, not the copy's
-  // Magenta #hashtags — mirrors the feed (renderFeedContent) so tags read the same everywhere.
-  processedText = highlightHashtagsInHtml(processedText)
   // Yellow >>id thread references — links a HeatSync thread from inside platform
   // chat, mirroring the feed's >>id convention. Click opens the thread in the
   // overlay (wired per-row in buildMessageDiv), not a new tab.
   processedText = highlightThreadRefsInHtml(processedText)
   // Partial/defanged links ("watch?v=…", "heatsync (dot) org") — html
-  // post-pass, skips existing anchors/tags. Rides the links master toggle.
+  // post-pass, skips existing anchors/tags. Rides the links master toggle. Before the tags: links are found
+  // first, so a "#fragment" in one is the address's, never a tag (the tag pass skips every anchor).
   if (linksEnabled) {
     processedText = linkifyPartialLinks(processedText)
   }
+  // Magenta #hashtags — mirrors the feed (renderFeedContent) so tags read the same everywhere.
+  processedText = highlightHashtagsInHtml(processedText)
   // Cheermotes — only when twitch IRC tagged bits=N (server-confirmed cheer).
   if (m.bits) processedText = renderCheermotesInText(processedText, m.bits)
   // the cut `@parent ` stays in the row, unseen: copy, search and the row's text read the whole line, as on the

@@ -946,14 +946,14 @@ const PARTIAL_TWEET_RE = /(?<![\w/.@-])@?([A-Za-z0-9_]{1,15})\/status\/(\d{8,25}
 const COMMON_TLDS =
   'com|net|org|io|gg|tv|dev|app|xyz|info|online|shop|club|wiki|news|blog|art|fm|ai|co|uk|de|fr|jp|nl|se|pl|ru|br|ca|au|eu'
 const BARE_HOST_RE = new RegExp(
-  String.raw`(?<![\w.@/-])((?:[a-z0-9][a-z0-9-]*\.)+(?:${COMMON_TLDS}))(?![\w.\-/])`,
+  String.raw`(?<![\w.@/#-])((?:[a-z0-9][a-z0-9-]*\.)+(?:${COMMON_TLDS}))(?![\w.\-/])`,
   'gi',
 )
 // separator between defanged labels: (dot) [dot] {dot} (.) [.] {.} — spaces
 // optional inside/around brackets — or the bare spaced word "dot".
 const DEFANG_SEP_SRC = String.raw`(?:\s*[([{]\s*(?:dot|\.)\s*[)\]}]\s*|\s+dot\s+)`
 const DEFANG_RE = new RegExp(
-  String.raw`(?<![\w.-])(h(?:xx|tt)ps?:\/\/)?([a-z0-9][a-z0-9-]*(?:${DEFANG_SEP_SRC}[a-z0-9][a-z0-9-]*)+)((?:\/[^\s<>"'()]*)?)`,
+  String.raw`(?<![\w.#-])(h(?:xx|tt)ps?:\/\/)?([a-z0-9][a-z0-9-]*(?:${DEFANG_SEP_SRC}[a-z0-9][a-z0-9-]*)+)((?:\/[^\s<>"'()]*)?)`,
   'gi',
 )
 const DEFANG_SPLIT_RE = new RegExp(DEFANG_SEP_SRC, 'gi')

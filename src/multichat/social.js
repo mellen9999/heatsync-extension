@@ -2773,41 +2773,29 @@ function renderFeedContent(content, emoteRefs) {
     return `<span class="hs-post-link" data-id="${paddedId}" style="cursor:pointer">&gt;&gt;${displayId}</span>`
   })
 
-  // Parse @mentions — must skip inside HTML tags (already-built anchors, post-links, etc.)
+  // Parse @mentions — outsideTags skips whole <a>…</a> spans, not just tags: an "@name" or a "#word" inside a
+  // link the pass above built (".../#executive-summary", "x.com/@name") is the address's, and an anchor
+  // inside an anchor makes the browser close the outer link there, cutting it.
   // Match site's pattern: @username with 1-25 word chars
-  {
-    const parts = html.split(/(<[^>]+>)/)
-    html = parts
-      .map((part, i) => {
-        if (i % 2 === 1) return part
-        return part.replace(/@([\w]{1,25})\b/g, (_m, name) => {
-          const lower = name.toLowerCase()
-          const isSelf = hsCurrentUsername === lower
-          const href = `https://heatsync.org/user/${encodeURIComponent(name)}`
-          // your own mention keeps its inverted plate; everyone else's name
-          // wears the colour + paints they wear everywhere (looked up by name).
-          if (isSelf)
-            return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="hs-mention self" data-username="${escapeHtml(lower)}">@${escapeHtml(name)}</a>`
-          const p = hsNameParts({ name: `@${name}`, login: lower, resolve: true })
-          return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="hs-mention${p.cls ? ` ${p.cls}` : ''}" data-username="${escapeHtml(lower)}"${p.attrs} style="${escapeHtml(p.style)}">${p.inner}</a>`
-        })
-      })
-      .join('')
-  }
+  html = outsideTags(html, /@([\w]{1,25})\b/g, (_m, name) => {
+    const lower = name.toLowerCase()
+    const isSelf = hsCurrentUsername === lower
+    const href = `https://heatsync.org/user/${encodeURIComponent(name)}`
+    // your own mention keeps its inverted plate; everyone else's name
+    // wears the colour + paints they wear everywhere (looked up by name).
+    if (isSelf)
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="hs-mention self" data-username="${escapeHtml(lower)}">@${escapeHtml(name)}</a>`
+    const p = hsNameParts({ name: `@${name}`, login: lower, resolve: true })
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="hs-mention${p.cls ? ` ${p.cls}` : ''}" data-username="${escapeHtml(lower)}"${p.attrs} style="${escapeHtml(p.style)}">${p.inner}</a>`
+  })
 
-  // Parse #hashtags — site pattern: leading letter, 2-30 chars total
-  {
-    const parts = html.split(/(<[^>]+>)/)
-    html = parts
-      .map((part, i) => {
-        if (i % 2 === 1) return part
-        // (?<!&) — part is already escaped; don't tag #x27 inside &#x27; etc.
-        return part.replace(/(?<!&)#([a-zA-Z][a-zA-Z0-9_]{1,29})\b/g, (_m, tag) => {
-          return `<a href="https://heatsync.org/feed/tags/${encodeURIComponent(tag)}" target="_blank" rel="noopener noreferrer" class="hs-hashtag" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</a>`
-        })
-      })
-      .join('')
-  }
+  // Parse #hashtags — site pattern: leading letter, 2-30 chars total. Same link rule as chat rows: a link-shaped
+  // word is never tagged, so its text stays whole when the links setting is off.
+  // (?<!&) — the text is already escaped; don't tag #x27 inside &#x27; etc.
+  html = outsideTags(html, /(?<!&)#([a-zA-Z][a-zA-Z0-9_]{1,29})\b/g, (m, tag, at, str) => {
+    if (hashtagWordIsLink(str, at)) return m
+    return `<a href="https://heatsync.org/feed/tags/${encodeURIComponent(tag)}" target="_blank" rel="noopener noreferrer" class="hs-hashtag" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</a>`
+  })
 
   // Render emote refs as inline images (AFTER linkification so img tags aren't corrupted)
   // emote_refs can be { name: url } or { name: { url, hash, name, provider } }

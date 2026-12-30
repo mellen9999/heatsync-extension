@@ -32,9 +32,10 @@ function sliceBetween(startMarker, endMarker) {
   return MAIN_SRC.slice(s, e)
 }
 
+const helper = sliceBetween('const HASHTAG_LINK_HEAD', '// Magenta #hashtags in chat')
 const fnSrc = sliceBetween('function highlightHashtagsInHtml(html) {', '\n// Yellow >>id HeatSync thread')
 const { highlightHashtagsInHtml } = new Function(
-  `function highlightHashtagsInHtml(html) {${fnSrc.slice(fnSrc.indexOf('{') + 1)}\nreturn { highlightHashtagsInHtml }`,
+  `${helper}\nfunction highlightHashtagsInHtml(html) {${fnSrc.slice(fnSrc.indexOf('{') + 1)}\nreturn { highlightHashtagsInHtml }`,
 )()
 
 const A = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer" class="hs-mc-link">${text}</a>`

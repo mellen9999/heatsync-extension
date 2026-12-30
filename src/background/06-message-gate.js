@@ -63,8 +63,32 @@ async function driveYoutubeChat({ videoId, senderTabId, payload }) {
 
 // awaitConfirm makes youtube-content.js wait to see the line land, so a
 // rate-limit / slow-mode / disabled button is reported, not called sent.
-function sendYoutubeChat({ videoId, text, senderTabId }) {
-  return driveYoutubeChat({ videoId, senderTabId, payload: { type: 'youtube_send_relay', text, awaitConfirm: true } })
+async function sendYoutubeChat({ videoId, text, senderTabId }) {
+  const r = await driveYoutubeChat({
+    videoId,
+    senderTabId,
+    payload: { type: 'youtube_send_relay', text, awaitConfirm: true },
+  })
+  // a chat frame that never answered, or one with no box, is "try again" copy for someone who is logged in, and the
+  // wrong copy for someone who never logged into youtube: that is the cause, so say it
+  if (!r.ok && (r.error === 'no_chat_frame' || r.error === 'no_input') && (await youtubeLoggedIn()) === false) {
+    return { ok: false, error: 'yt_not_logged_in' }
+  }
+  return r
+}
+
+// Is this browser logged into youtube: true / false, null when it cannot be told (no cookie api, a read that threw),
+// and null never changes an answer. youtube's own session cookies, read here and never sent anywhere or logged.
+async function youtubeLoggedIn() {
+  try {
+    if (!browser.cookies?.get) return null
+    for (const name of ['SAPISID', '__Secure-3PAPISID']) {
+      if (await browser.cookies.get({ url: 'https://www.youtube.com', name })) return true
+    }
+    return false
+  } catch {
+    return null
+  }
 }
 
 // The reasons heatsync's youtube route gives for a refused send (its error_code), said to the panel as

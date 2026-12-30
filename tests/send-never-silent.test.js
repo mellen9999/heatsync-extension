@@ -119,6 +119,8 @@ const REASONS = [
   ['yt_auth_required', t('mc_yt_send_login'), SIGN_IN],
   ['auth_required', t('mc_yt_send_login'), SIGN_IN],
   ['chat_disabled', null, t('mc_notif_open_youtube')], // the tab path: log into youtube (words in the key map)
+  // no chat frame or no box, and no youtube login in the browser: the login is the cause, not "try again"
+  ['yt_not_logged_in', t('mc_yt_send_login'), t('mc_notif_open_youtube')],
   ['chat_restricted:Subscribers-only mode', t('mc_notif_r_restricted_detail', ['subscribers-only mode'])],
   ['chat_restricted:liveChatBanned', t('mc_notif_r_restricted_detail', ['livechatbanned'])],
   ['no_input', t('mc_notif_r_no_input')],

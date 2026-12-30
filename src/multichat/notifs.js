@@ -845,6 +845,7 @@ const HsNotifs = (() => {
     kick_not_logged_in: { label: t('mc_notif_open_kick'), url: 'https://kick.com/' },
     twitch_not_logged_in: { label: t('mc_notif_open_twitch'), url: 'https://www.twitch.tv/' },
     chat_disabled: { label: t('mc_notif_open_youtube'), url: 'https://www.youtube.com/' },
+    yt_not_logged_in: { label: t('mc_notif_open_youtube'), url: 'https://www.youtube.com/' },
     no_youtube_tab: HS_SIGN_IN,
     yt_auth_required: HS_SIGN_IN,
     auth_required: HS_SIGN_IN,

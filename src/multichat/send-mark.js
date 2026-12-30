@@ -38,6 +38,8 @@ function sendFailWhy(reason, platforms) {
     yt_rate_limited: 'mc_yt_send_rate_limited',
     // a youtube send heatsync answered with no session: the one platform this code is read for
     yt_auth_required: 'mc_yt_send_login',
+    // a youtube tab whose chat never answered, in a browser with no youtube login: the cause is the login
+    yt_not_logged_in: 'mc_yt_send_login',
     // the line's youtube stream is not known yet, so there is nowhere to send it; or the tab's chat frame never answered
     no_video: 'mc_yt_send_open_stream',
     no_chat_frame: 'mc_yt_send_bridge_timeout',

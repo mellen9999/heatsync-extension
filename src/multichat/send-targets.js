@@ -380,6 +380,8 @@ function youtubeSendErrorMessage(err) {
     case 'chat_disabled':
     case 'auth_required':
     case 'yt_auth_required':
+    // no chat frame or no box, and no youtube login in this browser (06-message-gate.js sendYoutubeChat)
+    case 'yt_not_logged_in':
       return t('mc_yt_send_login')
     case 'no_input':
       return t('mc_yt_send_loading')

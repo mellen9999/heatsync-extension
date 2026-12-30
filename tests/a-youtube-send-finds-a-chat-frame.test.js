@@ -28,11 +28,15 @@ function load({
   watchAnswers = undefined,
   watchThrows = null,
   bridgeAnswers = { ok: true, ytUsername: 'devownpvp' },
+  cookies = undefined, // names of the youtube cookies this browser holds; undefined = no cookie api
 } = {}) {
   const tabs = new Map([[1, { id: 1, url: `https://www.youtube.com/watch?v=${VID}` }]])
   const sent = []
   let nextId = 100
   const browser = {
+    ...(cookies && {
+      cookies: { get: async ({ name }) => (cookies.includes(name) ? { name, value: 'x' } : null) },
+    }),
     tabs: {
       onRemoved: { addListener() {} },
       get: async (id) => tabs.get(id) ?? Promise.reject(new Error('no tab')),
@@ -53,7 +57,7 @@ function load({
       },
     },
   }
-  const fn = new Function('browser', 'log', `${CARVED}\nreturn { sendYoutubeChat, driveYoutubeChat }`)
+  const fn = new Function('browser', 'log', `${CARVED}\nreturn { sendYoutubeChat, driveYoutubeChat, youtubeLoggedIn }`)
   const { sendYoutubeChat, driveYoutubeChat } = fn(browser, () => {})
   return { send: sendYoutubeChat, drive: driveYoutubeChat, sent, tabs }
 }
@@ -104,5 +108,28 @@ describe('a youtube send finds a chat frame', () => {
     const { send, sent } = load()
     expect(await send({ text: 'hi' })).toEqual({ ok: false, error: 'no_youtube_tab' })
     expect(sent).toEqual([])
+  })
+
+  test('a chat frame that never answered, in a browser with no youtube login, says the cause is the login', async () => {
+    const { send, sent } = load({ cookies: [] })
+    expect(await send({ videoId: VID, text: 'hi' })).toEqual({ ok: false, error: 'yt_not_logged_in' })
+    expect(sent.some((s) => s.id === 100)).toBe(false)
+  })
+
+  test('a box that is not there, signed out of youtube, says the login too', async () => {
+    const { send } = load({ cookies: [], watchAnswers: { ok: false, error: 'no_input' } })
+    expect(await send({ videoId: VID, text: 'hi' })).toEqual({ ok: false, error: 'yt_not_logged_in' })
+  })
+
+  test('logged into youtube, the same silence stays the retry copy: the login is not blamed', async () => {
+    for (const cookie of ['SAPISID', '__Secure-3PAPISID']) {
+      const { send } = load({ cookies: [cookie] })
+      expect(await send({ videoId: VID, text: 'hi' })).toEqual({ ok: false, error: 'no_chat_frame' })
+    }
+  })
+
+  test('only the two "nothing answered" codes are re-read as a login; every other answer is final', async () => {
+    const { send } = load({ cookies: [], watchAnswers: { ok: false, error: 'rate_limited' } })
+    expect(await send({ videoId: VID, text: 'hi' })).toEqual({ ok: false, error: 'rate_limited' })
   })
 })

@@ -1,5 +1,33 @@
 # changelog
 
+## [1.7.235] — 2026-12-30
+
+### added
+- **twitch, kick and youtube show as their own logos** in place of [T] [K] [Y]: the leftmost badge, full badge height at its own width. a send on several chats wears each chat's logo, a heatsync-only line wears none, and youtube's logo links to the video.
+- **resting on a channel tab shows a card**: each live channel's preview, title, category, viewers and uptime.
+- **follow on twitch, follow on kick and subscribe on youtube** on a person's card, and on a followers-only refusal.
+- **a went-live title draws its emotes** at chat size.
+- **copy my kick follows**: one button in the follow import copies a /kickfollows line for the desktop and terminal apps.
+- **channels followed by name get went-live and switched lines with no heatsync login.** the twitch import keeps follows with no account.
+
+### changed
+- **typing on a busy kick room no longer lags**: kick's own page rules that re-checked every element for each new line are off while our chat is up (typing p95 975ms → 161ms).
+- **a click on a send chip sends to that chat alone**; ctrl, shift or cmd + click adds or takes one out.
+- **the settings page is the desktop app's**: one tight line a row, its order and names.
+- **one stream start is one row**: a second platform going live within ten minutes adds its mark to that row.
+- the time on a line is dim gray, white on a coloured row.
+
+### fixed
+- a reply draws without the @name its bar names, and a reply that came through the takeover relay keeps its parent.
+- a live line always lands at the bottom, whatever time its platform stamped it.
+- a youtube-only send is confirmed only by your own row, and a failed one leaves its red ✗ row in the tab.
+- a followers-only refusal on kick says how long to have followed.
+- a twitch send with no twitch login says log into twitch.tv to chat, once.
+- a /w that cannot go says why.
+- the zebra stripe skips status rows; a tab switched back keeps its oldest line.
+- a name with no colour of its own is heatsync's colour everywhere, and keeps its platform colour when its paint is removed.
+- the panel no longer restyles every row when the window loses focus with the pointer off it.
+
 ## [1.7.234] — 2026-12-29
 
 ### fixed

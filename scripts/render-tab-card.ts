@@ -91,12 +91,14 @@ try {
       }
     })
 
+  // the page's own live checks ask on load: what the card asks is counted from here
+  const base = asked.live
   // a. passing over a tab: nothing
   await p.hover(TAB)
   await p.waitForTimeout(120)
   await p.mouse.move(700, 600)
   await p.waitForTimeout(600)
-  check((await card()) === null && asked.live === 0, `a. a pass over the tab shows nothing and asks nothing (live ${asked.live})`)
+  check((await card()) === null && asked.live === base, `a. a pass over the tab shows nothing and asks nothing (live ${asked.live - base})`)
 
   // b. resting on it
   await p.hover(TAB)
@@ -120,7 +122,7 @@ try {
   await p.hover(TAB)
   for (let i = 0; i < 20 && !(await card()); i++) await p.waitForTimeout(150)
   check(!!(await card()), 'c. the card comes up again')
-  check(asked.live === before.live && asked.live === 2, `c. one ask per leg for the whole stay (live ${asked.live})`)
+  check(asked.live === before.live && asked.live - base === 2, `c. one ask per leg for the whole stay (live ${asked.live - base})`)
 
   // d. a click sends it away until the pointer has left
   await p.mouse.down()

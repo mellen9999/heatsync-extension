@@ -48,7 +48,7 @@ const ownBadgeShare = (own: string) => `(() => {
   const plat = (r) => (r.querySelector('.hs-mc-user:not(.hs-mc-reply-user)')?.getAttribute('data-platform') || r._hsMsg?.platform || ${JSON.stringify(own)})
   const marked = (r) => !!r.querySelector('.hs-mc-platform-badge')
   // a numbered tile ([T2], a tab with two channels of a platform) always shows, whatever the setting says: not counted
-  const numbered = (r) => /\\d\\]/.test(r.querySelector('.hs-mc-platform-badge')?.textContent || '')
+  const numbered = (r) => /\\d\\]/.test(r.querySelector('.hs-mc-platform-badge')?.dataset.mark || r.querySelector('.hs-mc-platform-badge')?.textContent || '')
   const mine = rows.filter((r) => plat(r) === ${JSON.stringify(own)} && !numbered(r))
   const others = rows.filter((r) => plat(r) !== ${JSON.stringify(own)} && !numbered(r))
   const lost = others.filter((r) => !marked(r)).length

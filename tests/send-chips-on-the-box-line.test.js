@@ -9,6 +9,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Window } from 'happy-dom'
+import { platformMark, platformMarkInner } from '../src/lib/palette.js'
 
 const ml = (...p) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', ...p), 'utf8')
 const BAR = ml('input.js')
@@ -39,6 +40,8 @@ function rig(channel, { skip = new Set(), reply = null, ytOff = false } = {}) {
     'showToast',
     'HsNotifs',
     'ytLegIsOff',
+    'platformMark',
+    'platformMarkInner',
     `${ml('send-targets.js')}\n${ml('tab-legs.js')}\n${ml('send-strip.js')}\nreturn { updateSendStrip, sendStripPlaceholder, sendStripKey, sendStripTab }`,
   )
   const api = make(
@@ -57,6 +60,8 @@ function rig(channel, { skip = new Set(), reply = null, ytOff = false } = {}) {
     (m) => toasts.push(m),
     { emit: () => {} },
     () => ytOff,
+    platformMark,
+    platformMarkInner,
   )
   api.updateSendStrip()
   const host = d.getElementById('hs-mc-send-strip')
@@ -64,7 +69,7 @@ function rig(channel, { skip = new Set(), reply = null, ytOff = false } = {}) {
   const click = (leg, mods = {}) => chip(leg).dispatchEvent(new win.MouseEvent('click', { bubbles: true, ...mods }))
   const add = (leg) => click(leg, { ctrlKey: true })
   const text = () =>
-    [...host.children].map((b) => `${b.textContent}${b.classList.contains('is-on') ? '*' : ''}`).join(' ')
+    [...host.children].map((b) => `${b.dataset.tile}${b.classList.contains('is-on') ? '*' : ''}`).join(' ')
   return { host, chip, click, add, text, api }
 }
 
@@ -140,7 +145,7 @@ describe('the chips are the switch', () => {
 describe('the chips carry the words, not names', () => {
   test('a chip is its tile and nothing else; its title and aria-label are the full words, platform:channel and the key', () => {
     const r = rig({ ...TKY })
-    expect(r.host.textContent).toBe('[T][K][Y]')
+    expect([...r.host.children].map((b) => b.dataset.tile).join('')).toBe('[T][K][Y]')
     expect(r.chip('twitch').title).toBe('mc_send_chip_here_only:twitch:c')
     expect(r.chip('kick').title).toBe('mc_send_chip_here_off:kick:ck,2')
     expect(r.chip('kick').getAttribute('aria-label')).toBe(r.chip('kick').title)
@@ -274,7 +279,7 @@ describe('a chip is struck through while its line cannot go there', () => {
     r.chip(leg).classList.contains('is-unlinked') || r.chip(leg).classList.contains('is-off-air')
   const size = (r, leg) => {
     const b = r.chip(leg)
-    return `${b.textContent}|${b.className.replace(/ is-(unlinked|off-air)/g, '')}`
+    return `${b.dataset.tile}|${b.className.replace(/ is-(unlinked|off-air)/g, '')}`
   }
   test('struck when unlinked, struck when youtube is not on air, plain when linked and live', () => {
     const live = rig({ ...TKY })

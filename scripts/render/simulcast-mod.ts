@@ -97,7 +97,7 @@ export async function simulcastModCheck({ dim }: { dim: boolean }) {
             .map((r) => ({
               cleared: r.classList.contains('hs-mc-msg-cleared'),
               plat: (r as HTMLElement).dataset.msgPlatform || '',
-              mark: (r.querySelector('.hs-mc-platform-badge')?.textContent || '').trim(),
+              mark: ((r.querySelector('.hs-mc-platform-badge') as HTMLElement | null)?.dataset.mark || r.querySelector('.hs-mc-platform-badge')?.textContent || '').trim(),
               text: (r.textContent || '').trim().slice(0, 120),
             })),
         text,

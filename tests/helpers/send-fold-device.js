@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { platformMark } from '../../src/lib/palette.js'
+import { platformMark, platformMarkPatch } from '../../src/lib/palette.js'
 import { mainSource } from '../main-src.js'
 
 const MC = join(import.meta.dir, '..', '..', 'src', 'multichat')
@@ -50,6 +50,7 @@ const YT_OWN = between(SOCIAL, '// Recorded before the dual-send drop', '// Same
 const saved = {}
 const GLOBALS = [
   'platformMark',
+  'platformMarkPatch',
   'safeSendMessage',
   'document',
   'isSelf',
@@ -65,6 +66,7 @@ const GLOBALS = [
 export async function setupDevices() {
   for (const k of GLOBALS) saved[k] = globalThis[k]
   globalThis.platformMark = platformMark
+  globalThis.platformMarkPatch = platformMarkPatch
   // the tracker's own lookup, of whichever device is under test (hs-origins.js reads it as a bundle global)
   globalThis.peekSentRefs = (...a) => H.cur?.inp?.peekSentRefs(...a)
   globalThis.peekSentLegs = (...a) => H.cur?.inp?.peekSentLegs(...a) ?? 0
@@ -161,10 +163,22 @@ export function device({ kind, host, names = SELF }) {
 }
 
 export function buildRow(d, m) {
-  const badge = { className: '', style: {}, textContent: '' }
+  // a mark span as the row has it: a logo's letters ride on data-mark, a letter mark is its text
+  const badge = {
+    className: '',
+    style: {},
+    dataset: {},
+    _t: '',
+    set textContent(v) {
+      this._t = v
+    },
+    get textContent() {
+      return this.dataset.mark ?? this._t
+    },
+    innerHTML: '',
+  }
   H.origins.hsOriginStamp(m)
-  const mk = platformMark(H.origins.hsRowTag(m))
-  badge.textContent = mk.label
+  platformMarkPatch(badge, H.origins.hsRowTag(m))
   const row = {
     _hsMsg: m,
     badge,

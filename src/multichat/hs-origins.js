@@ -279,10 +279,7 @@ function hsKickSendAck(slug, ack, sendId, text) {
 
 // the one DOM patch for "this row is [H] now": the mark span's class, colour, text
 function hsMarkBadgeSet(pb, plat = 'heatsync') {
-  const hm = platformMark(plat)
-  pb.className = `hs-mc-platform-badge hs-mc-pb-${hm.cls}`
-  pb.style.color = hm.color
-  pb.textContent = hm.label
+  platformMarkPatch(pb, plat)
 }
 
 // flip every on-screen row whose id just became known, or whose send just proved to have 2+ legs. Two

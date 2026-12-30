@@ -710,6 +710,7 @@ const LIB_ORDER = [
   'ui-sync.js',
   'utils.js',
   'diag.js',
+  'platform-logos.js',
   'palette.js',
   'font-grid.js',
   'settings-schema.js',
@@ -752,6 +753,7 @@ const LIB_EXTRAS = {
     'user-key.js',
     'modifiers.js',
     'reserved-paths.js',
+    'platform-logos.js',
     'palette.js',
     'badge-index.js',
     'badge-hires.js',
@@ -761,7 +763,7 @@ const LIB_EXTRAS = {
   ],
   'youtube-content.js': ['config.js', 'modifiers.js'],
   'autocomplete-hook.js': ['modifiers.js'],
-  'heatsync-button.js': ['reserved-paths.js', 'palette.js', 'emote-notice.js', 'emote-cw.js'],
+  'heatsync-button.js': ['reserved-paths.js', 'platform-logos.js', 'palette.js', 'emote-notice.js', 'emote-cw.js'],
   'chat-injector.js': [],
 }
 

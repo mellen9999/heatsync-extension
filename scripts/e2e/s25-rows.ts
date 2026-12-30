@@ -104,7 +104,7 @@ const scanRows = (p: any, markCls: string): Promise<{ rows: number; keys: number
         for (const pb of r.querySelectorAll('.hs-mc-platform-badge')) {
           const m = [...pb.classList].find((c) => c.startsWith('hs-mc-pb-'))?.slice(9)
           const twin = mark !== 'youtube' && (m === 'twitch' || m === 'kick') && ownChans.has((r.dataset.msgChannel || '').toLowerCase())
-          if (m !== mark && m !== 'heatsync' && !twin) hit('identity', id, { why: `mark [${pb.textContent}] (${m}) on a ${mark} pane`, row: sample })
+          if (m !== mark && m !== 'heatsync' && !twin) hit('identity', id, { why: `mark [${(pb as HTMLElement).dataset.mark || pb.textContent}] (${m}) on a ${mark} pane`, row: sample })
         }
 
         // 4 links

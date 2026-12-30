@@ -740,6 +740,11 @@
     .hs-mc-platform-badge.hs-mc-pb-kick { color: var(--hs-plat-kick); }
     .hs-mc-platform-badge.hs-mc-pb-yt { color: var(--hs-plat-youtube); }
     .hs-mc-platform-badge.hs-mc-pb-heatsync { color: var(--hs-plat-hs); }
+    /* a platform's own logo (lib/platform-logos.js): its own colours, one badge tall; the stamp's 4px + this 4px
+       and the 8px after it are the clear space youtube's rules ask around its icon, kept the same for all three */
+    .hs-plat-logo { display: block; flex: none; }
+    .hs-plat-link { display: inline-flex; line-height: 0; text-decoration: none; }
+    .hs-plat-leg { font-family: var(--hs-mc-font, monospace); font-size: 13px; font-weight: 700; margin-left: 2px; color: var(--hs-fg); }
     .hs-mc-badge {
       display: inline-block;
       /* Single font setting drives family + size (see .hs-mc-platform-badge). */

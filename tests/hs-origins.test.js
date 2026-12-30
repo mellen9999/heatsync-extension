@@ -5,11 +5,14 @@
  */
 import { afterAll, beforeEach, expect, test } from 'bun:test'
 import { Window } from 'happy-dom'
-import { platformMark } from '../src/lib/palette.js'
+import { platformMark, platformMarkPatch } from '../src/lib/palette.js'
 
+// a logo's letters ride on data-mark; a letter mark is its text
+const letters = (pb) => pb.dataset.mark ?? pb.textContent
 const asked = []
 let reply = { ok: true, origins: [] }
 globalThis.platformMark = platformMark
+globalThis.platformMarkPatch = platformMarkPatch
 globalThis.safeSendMessage = (m) => {
   asked.push(m)
   return Promise.resolve(reply)
@@ -19,7 +22,7 @@ globalThis.document = win.document
 const lib = await import('../src/multichat/hs-origins.js')
 const { platformMarkHtml } = await import('../src/lib/palette.js')
 afterAll(() => {
-  for (const k of ['platformMark', 'safeSendMessage', 'document']) delete globalThis[k]
+  for (const k of ['platformMark', 'platformMarkPatch', 'safeSendMessage', 'document']) delete globalThis[k]
 })
 
 beforeEach(() => {
@@ -75,7 +78,7 @@ test('the first row of a channel asks for its seed once; the answer stamps later
   expect(asked).toEqual([{ type: 'api_fetch', path: '/api/chat/origins?platform=kick&channel=seedroom&limit=500' }])
   await new Promise((r) => setTimeout(r, 0))
   expect(row._hsMsg.hsSendId).toBe('send_s')
-  expect(row.querySelector('.hs-mc-platform-badge').textContent).toBe('[K]') // one leg here: still its own chat's letter
+  expect(letters(row.querySelector('.hs-mc-platform-badge'))).toBe('[K]') // one leg here: still its own chat's letter
   expect(lib.hsOriginStamp({ platform: 'kick', id: 'seed-2', channel: 'seedroom' })).toBe(false)
   host.remove()
 })
@@ -104,15 +107,15 @@ test('a live origin gives the row on screen its send id, and no other row; the l
   const b = mk('live-2', 'twitch')
   lib.hsOriginLive({ platform: 'twitch', id: 'live-1', sendId: 'send_l' })
   const pb = a.querySelector('.hs-mc-platform-badge')
-  expect(pb.textContent).toBe('[T]')
+  expect(letters(pb)).toBe('[T]')
   expect(a._hsMsg.hsSendId).toBe('send_l')
   expect(b._hsMsg.hsSendId).toBeUndefined()
   // the send proving to have reached 2+ chats flips that row in place, and no other
   a._hsMsg.hsMulti = true
   lib.hsOriginRepaint()
-  expect(pb.textContent).toBe('[H]')
+  expect(letters(pb)).toBe('[H]')
   expect(pb.className).toContain('hs-mc-pb-heatsync')
-  expect(b.querySelector('.hs-mc-platform-badge').textContent).toBe('[T]')
+  expect(letters(b.querySelector('.hs-mc-platform-badge'))).toBe('[T]')
   host.remove()
 })
 

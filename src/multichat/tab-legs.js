@@ -350,6 +350,7 @@ function tabSendChips(ch, on, o = {}) {
     id: l.id,
     platform: l.platform,
     tile: `[${l.platform[0].toUpperCase()}${per[l.platform] > 1 ? l.n : ''}]`,
+    num: per[l.platform] > 1 ? String(l.n) : '',
     channel: l.channel,
     on: !!on[l.id],
     unlinked: !!(o.skip?.has(l.id) || o.skip?.has(l.platform)),

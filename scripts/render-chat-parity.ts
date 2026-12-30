@@ -79,7 +79,8 @@ function readRows() {
       whispers.push({ name: text('.hs-dm-name'), color: hex(getComputedStyle(el.querySelector('.hs-dm-name') as Element).color), body: words(text('.hs-whisper-text')).join(' ') })
       continue
     }
-    const mark = text('.hs-mc-platform-badge').replace(/[[\]]/g, '')
+    const markEl = el.querySelector('.hs-mc-platform-badge') as HTMLElement | null
+    const mark = (markEl?.dataset.mark || text('.hs-mc-platform-badge')).replace(/[[\]]/g, '')
     if (mark) row.mark = mark
     const nameEl = [...el.querySelectorAll('.hs-mc-user')].find((u) => !u.classList.contains('hs-mc-reply-user') && !u.closest('.hs-mc-text') && !(u.classList.contains('hs-mc-mention') && !u.closest('.hs-name-cut') && el.classList.contains('hs-mc-notice-timeout')))
     const fill = [...el.classList].find((c) => c.startsWith('hs-fill-') && c !== 'hs-fill-touch')?.slice(8)

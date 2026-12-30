@@ -127,6 +127,11 @@
       color: var(--hs-bg);
       text-decoration: none;
     }
+    /* a platform's logo in a feed row: the clear space youtube's rules ask, each side, same as a chat row's */
+    .hs-feed-tag-logo, .hs-discover-post-plat .hs-plat-logo, .hs-ownname-plat .hs-plat-logo { vertical-align: middle; }
+    .hs-feed-tag-logo { display: inline-flex; margin: 0 2px; }
+    .hs-discover-post-plat:has(.hs-plat-logo) { display: inline-flex; vertical-align: middle; margin: 0 2px; }
+    .hs-ownname-plat:has(.hs-plat-logo) { display: inline-flex; align-items: center; margin-right: 2px; }
     .hs-feed-tag {
       font-size: 13px;
       font-weight: 700;

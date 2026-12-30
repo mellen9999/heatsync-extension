@@ -95,12 +95,21 @@ function paintSendStrip(host, chips, alone) {
       b.className = 'hs-mc-send-chip'
       b.dataset.leg = c.id
       b.dataset.platform = c.platform
-      b.textContent = c.tile
       host.appendChild(b)
     }
   }
   chips.forEach((c, i) => {
     const b = host.children[i]
+    // the chip wears the platform's logo; a struck chip (a leg that cannot be sent on, a channel off air) keeps its
+    // letters, because a line through an official logo would alter it
+    const struck = c.unlinked || c.offAir
+    const mark = `${struck ? 'l' : 'g'}${c.num}`
+    if (b.dataset.hsMark !== mark) {
+      b.dataset.hsMark = mark
+      if (struck) b.textContent = c.tile
+      else b.innerHTML = platformMarkInner(platformMark(c.platform), { num: c.num })
+    }
+    b.dataset.tile = c.tile
     const cls = `hs-mc-send-chip ${c.on ? 'is-on' : 'is-off'}${c.locked ? ' is-locked' : ''}${c.unlinked ? ' is-unlinked' : ''}${c.offAir ? ' is-off-air' : ''}`
     if (b.className !== cls) b.className = cls
     const pressed = String(c.on)

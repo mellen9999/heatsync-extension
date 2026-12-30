@@ -135,8 +135,11 @@ function ownNameRow(h, fresh) {
   row.className = `hs-ownname-row${fresh ? ' hs-ownname-fresh' : ''}`
   const tag = document.createElement('span')
   tag.className = 'hs-ownname-plat'
-  tag.textContent = mk.label
-  tag.style.color = mk.color
+  if (mk.logo) tag.innerHTML = platformMarkInner(mk)
+  else {
+    tag.textContent = mk.label
+    tag.style.color = mk.color
+  }
   const where = document.createElement('span')
   where.className = 'hs-ownname-where'
   where.textContent = h.channel

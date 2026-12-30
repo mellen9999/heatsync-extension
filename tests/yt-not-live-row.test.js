@@ -34,7 +34,8 @@ test("the copy is the desktop app's words, lowercase", () => {
 test('a not-live row reads [Y] then the words, in the dim gray token, with no fill', () => {
   const box = doc.createElement('div')
   const row = ytNotLiveRow(box, 'yt1', EN.mc_social_yt_not_live.message)
-  expect(row.textContent).toBe('[Y]youtube: not live right now')
+  expect(row.textContent).toBe('youtube: not live right now') // the logo is a picture, its letters ride on data-mark
+  expect(row.querySelector('.hs-mc-pb-yt').dataset.mark).toBe('[Y]')
   expect(row.style.color).toBe('var(--hs-dim)')
   expect(row.style.background).toBe('')
   expect(row.style.backgroundColor).toBe('')

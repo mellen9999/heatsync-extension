@@ -50,6 +50,10 @@ const TWITCH_FILES = new Set([
 
 /** Whole files that are not ours to recolour. */
 const EXEMPT_FILES = new Map([
+  [
+    'src/lib/platform-logos.js',
+    "twitch's, kick's and youtube's own logos, drawn unmodified in their official colours (pinned to the brand files by platform-logos.test.js)",
+  ],
   ['src/lib/paint-core.js', 'name-paint compiler, byte-synced from the site'],
   ['src/lib/scene-spec.js', 'name-paint compiler, byte-synced from the site'],
   ['src/lib/paint-spec.js', 'name-paint compiler, byte-synced from the site'],

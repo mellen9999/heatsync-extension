@@ -59,7 +59,7 @@ if (cmd === 'signin') {
   try {
     const rows = (ff: typeof a, t: string) =>
       ff.page<string[]>(
-        `return [...document.querySelectorAll('#hs-mc-messages > *')].filter((r) => r.textContent.includes(arguments[0])).map((r) => (r.querySelector('.hs-mc-platform-badge')?.textContent || '?').trim())`,
+        `return [...document.querySelectorAll('#hs-mc-messages > *')].filter((r) => r.textContent.includes(arguments[0])).map((r) => ((r.querySelector('.hs-mc-platform-badge') || {}).dataset?.mark || r.querySelector('.hs-mc-platform-badge')?.textContent || '?').trim())`,
         [t],
       )
     for (const [n, ff] of [['a', a], ['b', b]] as const) console.log(`${n}: account=${(await who(ff)) || 'SIGNED OUT'} errors=${JSON.stringify((await ff.addonErrors()).slice(0, 3))} 401s=${(await ff.consoleMessages('401')).length}`)

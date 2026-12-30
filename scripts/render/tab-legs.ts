@@ -84,10 +84,10 @@ export async function tabLegsCheck() {
         return {
           hidden: host.hidden,
           chips: [...host.querySelectorAll('.hs-mc-send-chip')].map((b) => ({
-            text: (b.textContent || '').trim(),
+            text: ((b as HTMLElement).dataset.tile || b.textContent || '').trim(),
             on: b.classList.contains('is-on'),
             locked: b.classList.contains('is-locked'),
-            tile: (b.textContent || '').trim(),
+            tile: ((b as HTMLElement).dataset.tile || b.textContent || '').trim(),
             title: (b as HTMLElement).title,
           })),
           // the chips sit on the box's own line: level with it, left of it, no row above
@@ -124,7 +124,7 @@ export async function tabLegsCheck() {
     const rows: Array<{ text: string; mark: string; title: string }> = await p.evaluate(() =>
       [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')].map((r) => ({
         text: (r.textContent || '').trim(),
-        mark: r.querySelector('.hs-mc-platform-badge')?.textContent?.trim() || '',
+        mark: (r.querySelector('.hs-mc-platform-badge') as HTMLElement | null)?.dataset.mark || r.querySelector('.hs-mc-platform-badge')?.textContent?.trim() || '',
         title: (r.querySelector('.hs-mc-platform-badge') as HTMLElement | null)?.title || '',
       })),
     )

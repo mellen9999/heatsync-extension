@@ -97,6 +97,49 @@ describe('a post the server withheld (media_held)', () => {
   })
 })
 
+describe('a post whose scan has not answered', () => {
+  // the live new-message frame reaches every socket with the file in it and moderation_pending: the picture is
+  // not drawn, with no show button, and none of its markup is in the page (not even inside a template)
+  const live = (extra) => ({
+    has_media: true,
+    base36_id: '00004b',
+    media_url: 'https://x.test/a.webp',
+    moderation_pending: true,
+    ...extra,
+  })
+  test('a live frame still being scanned draws the box and no picture, no button', () => {
+    for (const m of [
+      live({}),
+      live({ media: [{ url: 'https://x.test/a.webp', type: 'image' }], media_url: null }),
+      live({ moderation_pending: false, moderation_status: 'pending' }),
+    ]) {
+      const html = buildFeedMediaHtml(m)
+      expect(html).toContain('hs-mc-held-post')
+      expect(html).not.toContain('<img')
+      expect(html).not.toContain('<template>')
+      expect(html).not.toContain('hs-mc-held-post-show')
+    }
+  })
+
+  test('a withheld scan_pending / scan_failed box has no button either', () => {
+    for (const cat of ['scan_pending', 'scan_failed']) {
+      const html = buildFeedMediaHtml({
+        has_media: true,
+        base36_id: '00004c',
+        media: [],
+        media_url: null,
+        media_held: [cat],
+      })
+      expect(html).toContain('hs-mc-held-post')
+      expect(html).not.toContain('hs-mc-held-post-show')
+    }
+  })
+
+  test('once the scan answered (no pending flag) the picture is drawn as before', () => {
+    expect(buildFeedMediaHtml(live({ moderation_pending: false, moderation_status: 'approved' }))).toBe(REAL)
+  })
+})
+
 describe('show / hide wiring', () => {
   test('the click handler offers hide after show and removes the real markup again', () => {
     expect(SRC).toContain("'.hs-mc-held-post-show, .hs-mc-held-post-hide'")

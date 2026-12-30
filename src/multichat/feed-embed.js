@@ -772,8 +772,14 @@ function buildFeedMediaHtml(m) {
   // The server already took the file out for this viewer (media_held): draw the
   // box; "show" fetches the media from /api/messages/:id/media. Only the
   // categories a viewer may open get a button (never csam, spam, a ban).
-  if (Array.isArray(m?.media_held) && m.media_held.length && m.has_media) {
-    const cat = m.media_held[0]
+  // A post whose scan has not answered (the live frame carries the file with moderation_pending) is held like a
+  // withheld one: no file in the page, no button, the same as viewer-media-gate.ts says for every viewer.
+  const unscanned =
+    (m?.moderation_pending || m?.moderation_status === 'pending') && (m.has_media || m.media_url || m.media?.length)
+  const heldCats =
+    Array.isArray(m?.media_held) && m.media_held.length ? m.media_held : unscanned ? ['scan_pending'] : null
+  if (heldCats && (m.has_media || unscanned)) {
+    const cat = heldCats[0]
     const label = hsHeldLabel(cat)
     const open = HS_MEDIA_SETTING[cat] && m.base36_id
     const reveal = open

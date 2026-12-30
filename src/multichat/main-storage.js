@@ -753,6 +753,7 @@ function listenForSettingsChanges() {
       if (u && !mutedUsers.has(u)) {
         mutedUsers.add(u)
         applyMcMutes()
+        refreshPeopleLists()
       }
     }
     if (msg.type === 'user_unmuted') {
@@ -772,6 +773,7 @@ function listenForSettingsChanges() {
       if (changed) {
         restoreMcUnmutedDom(bare || u)
         renderMessages(currentTab, { bypassScrollPause: true })
+        refreshPeopleLists()
       }
     }
     // Server cleared the entire mute list (e.g. user clicked "clear all" on heatsync.org)
@@ -783,6 +785,7 @@ function listenForSettingsChanges() {
       }
       mutedUsers.clear()
       renderMessages(currentTab, { bypassScrollPause: true })
+      refreshPeopleLists()
     }
     // Cross-surface block sync (content.js, other tabs). Re-render: the render pass
     // drops blocked people's rows and draws them back (isMsgUserDropped).
@@ -791,6 +794,7 @@ function listenForSettingsChanges() {
       if (u && !blockedUsers.has(u)) {
         blockedUsers.add(u)
         renderMessages(currentTab, { bypassScrollPause: true })
+        refreshPeopleLists()
       }
     }
     if (msg.type === 'user_unblocked') {
@@ -798,7 +802,10 @@ function listenForSettingsChanges() {
       const u = msg.username?.toLowerCase()
       const bare = u?.includes(':') ? u.split(':')[1] : null
       const had = (u && blockedUsers.delete(u)) | (bare && blockedUsers.delete(bare))
-      if (had) renderMessages(currentTab, { bypassScrollPause: true })
+      if (had) {
+        renderMessages(currentTab, { bypassScrollPause: true })
+        refreshPeopleLists()
+      }
     }
 
     // A different user's emote set changed. New servers send senderKeys —

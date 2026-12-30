@@ -773,7 +773,7 @@ const _FE_HAY =
 
 function _renderMutedGroup() {
   return (
-    '<div class="hs-mc-settings-group">' +
+    '<div class="hs-mc-settings-group" data-hs-muted-list>' +
     '<div class="hs-mc-settings-group-title">' +
     t('mc_settings_muted_users') +
     '</div>' +
@@ -832,6 +832,33 @@ function _renderBlockedGroup() {
           .join('')) +
     '</div>'
   )
+}
+
+// a mute or block came in from the site or another device while this tab is open: the two lists of people are drawn
+// again where they stand. no other row, box or scroll moves, and a button the keyboard was on keeps it
+function refreshPeopleLists() {
+  if (typeof currentTab === 'undefined' || currentTab !== 'settings' || hsPaneTaken()) return
+  const root = document.getElementById('hs-mc-messages')
+  if (!root) return
+  for (const sel of ['[data-hs-muted-list]', '[data-hs-blocked-list]']) {
+    const old = root.querySelector(sel)
+    if (!old) continue
+    const held = old.contains(document.activeElement) ? document.activeElement : null
+    const attr = held?.hasAttribute('data-username') ? 'data-username' : 'data-key'
+    const was = held?.getAttribute(attr)
+    const tpl = document.createElement('template')
+    tpl.innerHTML = sel === '[data-hs-muted-list]' ? _renderMutedGroup() : _renderBlockedGroup()
+    const next = tpl.content.firstElementChild
+    if (!next) continue
+    old.replaceWith(next)
+    if (was != null) {
+      for (const b of /** @type {NodeListOf<HTMLElement>} */ (next.querySelectorAll(`[${attr}]`)))
+        if (b.getAttribute(attr) === was) {
+          b.focus({ preventScroll: true })
+          break
+        }
+    }
+  }
 }
 
 // land on the blocked list: scroll it into view and put the keyboard on its first unblock button (its heading when empty)

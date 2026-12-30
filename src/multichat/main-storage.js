@@ -572,6 +572,7 @@ function listenForSettingsChanges() {
         _pendingEmoteAdds = false
         loadEmotes()
           .then(() => {
+            streamTitlesRepaint() // a go-live row waiting on its streamer's set draws its title with it
             // Heal plain-text history rows whenever this flush made new names
             // renderable (additive diff), or during a scope's cold-load window
             // (covers global/inventory scopes with no diff). In-place text
@@ -579,8 +580,6 @@ function listenForSettingsChanges() {
             // rebuild (the flash). Additive-only outside the window, so a
             // removal never re-renders history ("history is sacred").
             if (hadAdds || _emoteColdLoad(pending)) reloadEmotesInPlace()
-            // a go-live row waiting on its streamer's set draws its title with it (stream-title-emotes.js)
-            streamTitlesRepaint()
             // the box reads this tab's emotes too: a chip whose picture changed or went follows
             rereadInputChips()
           })

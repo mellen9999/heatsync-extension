@@ -1318,7 +1318,7 @@ async function handleMessage(message, sender, sendResponse) {
       const channel = String(message.channel || '').toLowerCase()
       const platform = message.platform === 'kick' ? 'kick' : message.platform === 'twitch' ? 'twitch' : ''
       if (!platform || !/^[a-z0-9_-]{1,64}$/.test(channel)) return sendResponse({ ok: false })
-      await fetchChannelOwnerEmotes(channel, null, platform, true).catch(() => {})
+      await fetchChannelOwnerEmotes(channel, null, platform).catch(() => {})
       sendResponse({ ok: true })
     })()
     return true

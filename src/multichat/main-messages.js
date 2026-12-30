@@ -144,12 +144,10 @@ function buildMessageDiv(m, tabId) {
         ? `<span class="${evtCls}" data-username="${escapeHtml(ch)}"${platAttr}${evt.attrs} style="${escapeHtml(evt.style)}">${evt.inner}</span>`
         : `<a href="${escapeHtml(streamEventUrl(evtPlat, ch).replace(/#hs-live$/, ''))}" target="_blank" rel="noopener noreferrer" class="${evtCls}" data-username="${escapeHtml(ch)}"${platAttr}${evt.attrs} style="${escapeHtml(evt.style)}">${evt.inner}</a>`)
     const textAfterChannel = escapeHtml(m.text).replace(/^\[[^\]]+\]\s*/, '')
-    // a line from history never asks for the streamer's set (stream-title-emotes.js); a go-live heard just now does
-    const titleFresh = streamTitleFresh(m.time)
     const actionHtml = look
       ? `<span class="hs-evt-what">${escapeHtml(look.glyph)} ${escapeHtml(look.what)}</span>${
           look.title
-            ? `<span class="hs-evt-sep"> \u00B7 </span><span class="hs-evt-title"${streamTitleAttrs(look.title, chLc, evtPlat, titleFresh)}>${streamTitleHtml(look.title, chLc, evtPlat, titleFresh)}</span>`
+            ? `<span class="hs-evt-sep"> \u00B7 </span><span class="hs-evt-title">${escapeHtml(look.title)}</span>`
             : ''
         }`
       : textAfterChannel.replace(
@@ -167,6 +165,10 @@ function buildMessageDiv(m, tabId) {
       evtTitle.textContent = ''
       appendTextWithHashtags(evtTitle, rawTitle)
     }
+    // the title's emotes are its streamer's own room's, in any tab. a line from history never asks for the set
+    // (stream-title-emotes.js); a go-live heard just now does
+    const titleSpan = /** @type {HTMLElement|null} */ (rawTitle ? div.querySelector('.hs-evt-title') : null)
+    if (titleSpan) streamTitleDraw(titleSpan, rawTitle, chLc, evtPlat, streamTitleFresh(m.time))
     // The whole row is a shortcut to that channel's page. Clicks that land on
     // the username (or any link/emote) are left alone so the existing
     // profile-card / context-menu behaviour still wins there — only the empty

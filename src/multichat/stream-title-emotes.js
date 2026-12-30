@@ -86,13 +86,38 @@ function streamTitleHtml(title, channel, platform, fresh = true) {
   return processEmotes(plain, room.channel, null, null, undefined, true, null, /** @type {any} */ (room.platform))
 }
 
-/** the attributes a title span carries so its set can draw it again: the words and the room, never html.
- *  `data-hs-tdone` says it was drawn with the set in hand (or is history, which never waits): nothing more to wait for */
-function streamTitleAttrs(title, channel, platform, fresh = true) {
+/**
+ * Draw a title span's words with the streamer's set: the span already holds the row's words (text, and a #tag as its
+ * magenta link), each run of plain text becomes its html with the emotes drawn. The span remembers its words and
+ * room so a set that lands later can draw it again; `data-hs-tdone` says it was drawn with the set in hand (or is
+ * history, which never waits): nothing more to wait for.
+ * @param {HTMLElement} span
+ * @param {string} title
+ * @param {string} channel
+ * @param {string} [platform]
+ * @param {boolean} [fresh] the row is news (streamTitleFresh): only then is a missing set asked for
+ */
+function streamTitleDraw(span, title, channel, platform, fresh = true) {
   const room = streamTitleRoom(channel, platform)
-  if (!room || !title) return ''
-  const done = !fresh || streamTitleSetHeld(room) ? ' data-hs-tdone="1"' : ''
-  return ` data-hs-tch="${escapeHtml(room.channel)}" data-hs-tplat="${room.platform}" data-hs-ttext="${escapeHtml(title)}"${done}`
+  if (!room || !title) return
+  const held = streamTitleSetHeld(room)
+  span.dataset.hsTch = room.channel
+  span.dataset.hsTplat = room.platform
+  span.dataset.hsTtext = title
+  if (held || !fresh) span.dataset.hsTdone = '1'
+  if (!held) {
+    if (fresh) streamTitleAsk(room)
+    return
+  }
+  for (const node of [...span.childNodes]) {
+    if (node.nodeType !== 3) continue
+    const words = node.nodeValue || ''
+    const html = streamTitleHtml(words, room.channel, room.platform, false)
+    if (html === escapeHtml(words)) continue
+    const t = document.createElement('template')
+    t.innerHTML = html
+    node.replaceWith(t.content)
+  }
 }
 
 /**
@@ -113,8 +138,10 @@ function streamTitlesRepaint(root = document) {
   for (const span of spans) {
     const room = streamTitleRoom(span.dataset.hsTch, span.dataset.hsTplat)
     if (!room || !streamTitleSetHeld(room)) continue
-    span.innerHTML = streamTitleHtml(span.dataset.hsTtext || '', room.channel, room.platform)
-    span.dataset.hsTdone = '1'
+    const words = span.dataset.hsTtext || ''
+    span.textContent = ''
+    appendTextWithHashtags(span, words)
+    streamTitleDraw(span, words, room.channel, room.platform, false)
     changed = true
   }
   if (!changed || !box) return

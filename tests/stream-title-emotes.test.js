@@ -42,7 +42,25 @@ const sent = []
 let hold = false // a background that has not answered yet
 let scrolled = 0
 const box = { scrollHeight: 100, scrollTop: 0 }
-const doc = { getElementById: () => box }
+// a span is a few text nodes; a template keeps the html it is given, and a node replaced by it becomes that html
+const doc = {
+  getElementById: () => box,
+  createElement: () => ({
+    set innerHTML(h) {
+      this.content = { html: h }
+    },
+  }),
+}
+const textNode = (v) => ({
+  nodeType: 3,
+  nodeValue: v,
+  replaceWith(f) {
+    this.html = f.html
+  },
+})
+const linkNode = () => ({ nodeType: 1 })
+const spanOf = (...nodes) => ({ dataset: {}, childNodes: nodes, textContent: 'x' })
+const drawn = (span) => span.childNodes.map((n) => n.html ?? n.nodeValue ?? '<a>').join('')
 const mod = new Function(
   'escapeHtml',
   'processEmotes',
@@ -52,8 +70,9 @@ const mod = new Function(
   'scrollMsgsToBottom',
   'isScrolledUp',
   'channelLegHeld',
+  'appendTextWithHashtags',
   `${read('src', 'multichat', 'stream-title-emotes.js')}\n` +
-    'return { streamTitleFresh, streamTitleRoom, streamTitleHtml, streamTitleAttrs, streamTitlesRepaint, streamTitleAsk, titleAsked, titleQueue }',
+    'return { streamTitleFresh, streamTitleRoom, streamTitleHtml, streamTitleDraw, streamTitlesRepaint, streamTitleAsk, titleAsked, titleQueue }',
 )(
   escapeHtml,
   processEmotes,
@@ -66,6 +85,7 @@ const mod = new Function(
   () => scrolled++,
   false,
   globalThis.channelLegHeld, // emote-rooms.js, preloaded as the bundle global it is
+  (span, text) => span.childNodes.push(textNode(text)), // the one DOM hashtag builder: a run of words, here one
 )
 const stv = (name, id) => ({ name, url: `https://cdn.7tv.app/emote/${id}/2x.webp`, source: '7tv', hash: id })
 const wait = () => new Promise((r) => setTimeout(r, 0))
@@ -169,7 +189,11 @@ describe('no set yet', () => {
     expect(mod.streamTitleHtml('hello PogU', 'cyr', 'twitch', false)).toBe('hello PogU')
     await wait()
     expect(sent).toEqual([])
-    expect(mod.streamTitleAttrs('hello PogU', 'cyr', 'twitch', false)).toContain('data-hs-tdone="1"')
+    const hist = spanOf(textNode('hello PogU'))
+    mod.streamTitleDraw(hist, 'hello PogU', 'cyr', 'twitch', false)
+    expect(hist.dataset.hsTdone).toBe('1')
+    await wait()
+    expect(sent).toEqual([])
     build('cyr', [stv('PogU', 'AAA')], 'twitch')
     expect(mod.streamTitleHtml('hello PogU', 'cyr', 'twitch', false)).toContain('AAA')
   })
@@ -201,68 +225,79 @@ describe('no set yet', () => {
   })
 })
 
-describe('the redraw when the set lands', () => {
-  const span = (title, platform = 'twitch') => {
-    const attrs = mod.streamTitleAttrs(title, 'cyr', platform)
-    const dataset = {}
-    for (const m of attrs.matchAll(/data-hs-(\w+)="([^"]*)"/g)) {
-      dataset[`hs${m[1][0].toUpperCase()}${m[1].slice(1)}`] = unescapeHtml(m[2])
-    }
-    return { dataset, innerHTML: escapeHtml(title) }
-  }
+describe('a span is drawn, and drawn again when the set lands', () => {
   const root = (spans) => ({
     querySelectorAll: (sel) => {
       expect(sel).toBe('.hs-evt-title[data-hs-tch]:not([data-hs-tdone])')
       return spans.filter((s) => !s.dataset.hsTdone)
     },
   })
+  test('a set in hand draws the span at once and marks it done', () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    const s = spanOf(textNode('PogU time'))
+    mod.streamTitleDraw(s, 'PogU time', 'cyr', 'twitch')
+    expect(drawn(s)).toContain('AAA')
+    expect(s.dataset.hsTdone).toBe('1')
+  })
+  test('a #tag link beside the words is left alone, only the words around it are drawn', () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    const s = spanOf(textNode('PogU '), linkNode(), textNode(' PogU'))
+    mod.streamTitleDraw(s, 'PogU #tag PogU', 'cyr', 'twitch')
+    const out = s.childNodes
+    expect(out[1].nodeType).toBe(1)
+    expect(out[0].html).toContain('AAA')
+    expect(out[2].html).toContain('AAA')
+  })
   test('a title that waited draws its pictures, once', () => {
-    const s = span('PogU time')
+    const s = spanOf(textNode('PogU time'))
+    mod.streamTitleDraw(s, 'PogU time', 'cyr', 'twitch')
     expect(s.dataset.hsTdone).toBeUndefined()
+    expect(s.dataset.hsTtext).toBe('PogU time')
     build('cyr', [stv('PogU', 'AAA')], 'twitch')
     mod.streamTitlesRepaint(root([s]))
-    expect(s.innerHTML).toContain('AAA')
+    expect(drawn(s)).toContain('AAA')
     expect(s.dataset.hsTdone).toBe('1')
     expect(scrolled).toBe(1)
-    const before = s.innerHTML
-    s.innerHTML = 'sentinel'
+    s.childNodes = [textNode('sentinel')]
     mod.streamTitlesRepaint(root([s]))
-    expect(s.innerHTML).toBe('sentinel') // history is sacred: drawn once with its set, never again
-    expect(before).toContain('AAA')
+    expect(drawn(s)).toBe('sentinel') // history is sacred: drawn once with its set, never again
   })
   test('a title whose set has not landed stays words and keeps waiting', () => {
-    const s = span('PogU')
+    const s = spanOf(textNode('PogU'))
+    mod.streamTitleDraw(s, 'PogU', 'cyr', 'twitch')
     mod.streamTitlesRepaint(root([s]))
-    expect(s.innerHTML).toBe('PogU')
+    expect(drawn(s)).toBe('PogU')
     expect(s.dataset.hsTdone).toBeUndefined()
     expect(scrolled).toBe(0)
   })
-  test('a title drawn with its set in hand is marked done at once', () => {
-    build('cyr', [stv('PogU', 'AAA')], 'twitch')
-    expect(mod.streamTitleAttrs('PogU', 'cyr', 'twitch')).toContain('data-hs-tdone="1"')
+  test('youtube and a row with no title carry no room at all', () => {
+    const s = spanOf(textNode('x'))
+    mod.streamTitleDraw(s, 'x', 'cyr', 'youtube')
+    mod.streamTitleDraw(s, '', 'cyr', 'twitch')
+    expect(s.dataset).toEqual({})
   })
-  test('the attributes carry words, never markup', () => {
-    const a = mod.streamTitleAttrs('say "hi" <b>', 'cyr', 'twitch')
-    expect(a).not.toContain('<b>')
-    expect(a).toContain('&quot;hi&quot;')
-    expect(mod.streamTitleAttrs('x', 'cyr', 'youtube')).toBe('')
+  test('the words go in as text: a title with markup is never html', () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    const s = spanOf(textNode('<img src=x onerror=1> PogU'))
+    mod.streamTitleDraw(s, '<img src=x onerror=1> PogU', 'cyr', 'twitch')
+    expect(drawn(s)).not.toContain('<img src=x')
+    expect(drawn(s)).toContain('&lt;img')
   })
 })
 
 describe('wired in', () => {
   const MAIN = mainSource()
   test('the went-live row draws its title through the streamers room and repaints on a landed set', () => {
-    expect(MAIN).toContain('streamTitleHtml(look.title, chLc, evtPlat, titleFresh)')
-    expect(MAIN).toContain('streamTitleAttrs(look.title, chLc, evtPlat, titleFresh)')
+    expect(MAIN).toContain('streamTitleDraw(titleSpan, rawTitle, chLc, evtPlat, streamTitleFresh(m.time))')
     expect(MAIN).toContain('streamTitlesRepaint()')
   })
-  test('the background reads the set the way a joined room does, quietly, for a twitch or kick name only', () => {
+  test('the background reads the set the way a joined room does, for a twitch or kick name only', () => {
     const bg = read('src', 'background', '07-handle-message.js')
     const h = bg.slice(
       bg.indexOf("message.type === 'stream_title_emotes'"),
       bg.indexOf("message.type === 'get_picker_emotes'"),
     )
-    expect(h).toContain('fetchChannelOwnerEmotes(channel, null, platform, true)')
+    expect(h).toContain('fetchChannelOwnerEmotes(channel, null, platform)')
     expect(h).toContain("message.platform === 'kick'")
     expect(h).toContain('^[a-z0-9_-]{1,64}$')
   })

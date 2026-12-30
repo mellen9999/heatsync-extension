@@ -499,12 +499,20 @@ function getUserAliasKeys(username, platform) {
   return keys
 }
 
-function isUserMuted(username, platform) {
+// `ytUid`: the sender's youtube channel id, bare or as the row's `yt_<UCid>` paint uid (optional).
+function isUserMuted(username, platform, ytUid) {
   // Per-message hot path — short-circuit the empty set before allocating.
   // userSetMatches checks the legacy bare key first, so pre-namespace stored
   // mutes still match on every platform (no migration); the platform-scoped and
   // linked-identity keys match new namespaced writes. See user-key.js.
   if (!username || mutedUsers.size === 0) return false
+  // A youtube mute made from the card is the channel id's: it follows the person through a rename.
+  if (
+    typeof ytUid === 'string' && ytUid.startsWith('yt_')
+      ? mutedUsers.has(userKey(ytUid.slice(3), 'youtube'))
+      : ytUid && mutedUsers.has(userKey(ytUid, 'youtube'))
+  )
+    return true
   return userSetMatches(mutedUsers, username, platform, getUserAliasKeys(username, platform))
 }
 

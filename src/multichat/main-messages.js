@@ -2203,7 +2203,7 @@ function appendMessage(msg, tabId) {
   // through isUserMuted so a kick chatter whose linked twitch handle was
   // muted (or vice-versa) gets stripped on either platform.
   const username = msg.user ? String(msg.user).toLowerCase() : ''
-  if (username && isUserMuted(username, msg.platform || 'twitch')) {
+  if (username && isUserMuted(username, msg.platform || 'twitch', msg.hsPaintUid)) {
     stripMcMutedMessage(div)
   }
 

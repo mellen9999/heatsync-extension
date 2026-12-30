@@ -127,6 +127,10 @@ const earliest = (...dates) => {
 // extension, which has no import.)
 const loginText = (platform, login) => (platform === 'youtube' && typeof login === 'string' && login ? `@${login.replace(/^@+/, '')}` : login)
 
+// A chatter with no heatsync account has nobody to follow, whisper, dm or block — the only things a card can
+// still do for them are @name in the box and a local mute.
+const CHATTER_ACTIONS = ['mention', 'mute']
+
 // `hotkey` is the card's own key for the action: the renderer underlines it in the
 // label and stamps data-hs-hotkey, and hsCardHotkeyTarget (card-render.js) reads it
 // back. Platform pills and the note's edit carry theirs the same way.
@@ -151,8 +155,10 @@ const ACTION_DEFS = [
  *   for scoping corpus "also in" + naming channel-follow/sub rows
  * @param {number|null} [ctx.chSubMonths] local IRC sub-tenure for `channel`
  *   (host-only data — never comes from the server)
- * @param {{platform?: string, login?: string}} [ctx.hint] identity hint —
- *   the surface's data-platform/data-username, or a slash-command argument
+ * @param {{platform?: string, login?: string, userId?: string|null}} [ctx.hint] identity hint —
+ *   the surface's data-platform/data-username, or a slash-command argument;
+ *   `userId` is the host's own stable id for a chatter with no profile (a
+ *   youtube `yt_UC…` channel id), carried to `identity.userId` untouched
  * @param {boolean} [ctx.liveHint] force platforms[twitch].live true (a
  *   went-live notif's own platform can lag the profile snapshot by minutes)
  * @param {Record<string, boolean>} [ctx.capabilities] which actions this
@@ -196,7 +202,7 @@ export function hsCardModel(payload = {}, ctx = {}, deps) {
     if (hint.platform && hint.login) {
       return {
         kind: 'chatter',
-        identity: { platform: hint.platform, login: hint.login, userId: null, isAnonymous: false },
+        identity: { platform: hint.platform, login: hint.login, userId: hint.userId ?? null, isAnonymous: false },
         displayName: loginText(hint.platform, hint.login),
         // the face they wear in chat — youtube has no profile call, so the
         // archive's last-seen photo is all a chatter-only card can show
@@ -204,8 +210,8 @@ export function hsCardModel(payload = {}, ctx = {}, deps) {
         isOwnProfile: false,
         corpus: buildCorpusRow(payload.corpus, ctx, fmt),
         links: { chatterUrl: `/chatter/${encodeURIComponent(hint.platform)}/${encodeURIComponent(hint.login)}` },
-        actions: [],
-        sheet: [], platforms: [], channel: null, note: null, recent: null,
+        actions: ACTION_DEFS.filter(a => CHATTER_ACTIONS.includes(a.key) && capabilities[a.key]),
+        sheet: [], platforms: [], channel: null, note: null, recent: buildRecent(payload.recent),
         socials: null, mod: null, accent: ctx.accent || null,
       }
     }
@@ -342,17 +348,7 @@ export function hsCardModel(payload = {}, ctx = {}, deps) {
     : null
 
   // ---- recent logs -----------------------------------------------------------
-  const recent = Array.isArray(payload.recent)
-    ? payload.recent.map(r => ({
-        timestamp: r.timestamp,
-        channel: r.channel || null,
-        // youtube lines carry the channel's name next to its archive key
-        channelLabel: r.channel_label || null,
-        message: r.message || '',
-        messageHtml: r.message_html || null,
-        permalink: r.permalink || null,
-      }))
-    : null
+  const recent = buildRecent(payload.recent)
 
   // ---- socials (host- or server-resolved external links) ---------------------
   const socials = Array.isArray(payload.socials) && payload.socials.length ? payload.socials : null
@@ -399,6 +395,19 @@ export function hsCardModel(payload = {}, ctx = {}, deps) {
     },
     actions,
   }
+}
+
+function buildRecent(rows) {
+  if (!Array.isArray(rows)) return null
+  return rows.map(r => ({
+    timestamp: r.timestamp,
+    channel: r.channel || null,
+    // youtube lines carry the channel's name next to its archive key
+    channelLabel: r.channel_label || null,
+    message: r.message || '',
+    messageHtml: r.message_html || null,
+    permalink: r.permalink || null,
+  }))
 }
 
 function buildCorpusRow(corpus, ctx, fmt) {

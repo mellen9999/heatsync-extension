@@ -248,8 +248,15 @@ async function openProfileCard(username, platform, opts = {}) {
     } else if (platform === 'youtube' || platform === 'yt') {
       // No enrichment API for YT (BUG 1b) — fall back to a UC id scraped off
       // one of this chatter's own messages, if we've seen one this session.
+      // No channel id seen either: the archive still knows their lines, so it is a chatter card
+      // (recent lines, mention, mute), not an error, unless the lookup itself failed.
       const ucId = pcFindYtChannelId(username)
-      activeProfileCard.data = ucId ? pcSynthFromYtContext(username, ucId) : { error: true, username }
+      activeProfileCard.chatter = payload.chatter || null
+      activeProfileCard.data = ucId
+        ? pcSynthFromYtContext(username, ucId)
+        : payload.failed
+          ? { error: true, transient: true, username }
+          : { _chatter_only: true, username }
     } else {
       // payload.failed = the request itself failed, not "no profile" — same
       // transient state the catch below uses, so it reads as a retryable hiccup
@@ -376,6 +383,15 @@ function pcFindYtChannelId(username) {
   return null
 }
 
+// The UC channel id a youtube card is about, or null: the synthesized profile
+// carries it as `yt_<UCid>`, a registered one as youtube_channel_id. A youtube
+// mute is keyed by this, never by the display name (names change and repeat).
+function pcYtChannelId(platform, data) {
+  if (platform !== 'yt' && platform !== 'youtube') return null
+  const raw = data?.youtube_channel_id || (String(data?.id || '').startsWith('yt_') ? String(data.id).slice(3) : '')
+  return /^UC[A-Za-z0-9_-]{22}$/.test(raw) ? raw : null
+}
+
 // Symmetric to pcSynthFromKickEnrich (BUG 1b) — no bio/socials available for
 // YT (no enrichment API), but a known UC id is enough to synthesize a
 // followable profileId. Server materializes the yt_<UCid> shadow user on
@@ -429,6 +445,7 @@ function pcRereadOpenCard(open) {
     .then((p) => {
       if (activeProfileCard !== open || open.reread !== asked || !p?.profile) return
       Object.assign(open.data, p.profile)
+      delete open.data._chatter_only // an account that turned up since is a real profile now
       // the note rides the same payload: one changed on another client is read here too
       open.note = p.note || ''
       renderProfileCardView()
@@ -1003,7 +1020,9 @@ function renderProfileCardView() {
   // card-render.js's renderNote never fires — one note section, not two.
   const model = hsCardModel(
     {
-      profile: normalizedProfile,
+      // a youtube name with no account and no channel id seen: the card of the chatter, from the archive alone
+      profile: data._chatter_only ? null : normalizedProfile,
+      chatter: activeProfileCard.chatter || null,
       socials: pcBuildSocials(data),
       corpus: activeProfileCard.corpus || null,
       recent: pcMergeRecent(activeProfileCard.recentServer, username, platform),
@@ -1021,6 +1040,7 @@ function renderProfileCardView() {
     { formatCompactNumber: pcFmt },
   )
 
+  const chatterOnly = !!data._chatter_only
   const html = hsCardHtmlL10n(model, {
     variant: floating ? 'full' : 'panel',
     // this card dispatches its own keys (pcOnCardKey) — the underlines are promises it keeps
@@ -1074,7 +1094,10 @@ function renderProfileCardView() {
   // Mute label — local-only ephemeral state (chrome.storage), never part of
   // the shared model: unlike follow/block it isn't server-authoritative, and
   // the site has no equivalent capability at all.
-  const isMuted = typeof isUserMuted === 'function' ? isUserMuted(username, platform) : mutedUsers.has(username)
+  const isMuted =
+    typeof isUserMuted === 'function'
+      ? isUserMuted(username, platform, pcYtChannelId(platform, data))
+      : mutedUsers.has(username)
   if (isMuted) {
     const muteBtn = card.querySelector('.hs-card-action[data-hs-card-action="mute"]')
     if (muteBtn) {
@@ -1091,7 +1114,7 @@ function renderProfileCardView() {
     const lower = (username || '').toLowerCase()
     return id === lower || c.twitch?.toLowerCase() === lower || c.kick?.toLowerCase() === lower
   })
-  if (!inChannels) {
+  if (!inChannels && !chatterOnly) {
     const actionsRow = card.querySelector('.hs-card-actions')
     if (actionsRow) {
       const addBtn = document.createElement('button')
@@ -1160,7 +1183,7 @@ function renderProfileCardView() {
   // /api/user-notes/:id on save (see hsNotePutServer) — nothing to batch
   // there, a note is only ever written on demand. Still not wired to the
   // shared model's `note` field (see the model-building comment above).
-  if (typeof hsNoteRenderCardSection === 'function') {
+  if (!chatterOnly && typeof hsNoteRenderCardSection === 'function') {
     const nsec = hsNoteRenderCardSection(username, platform, pcMakeSection, data.id, activeProfileCard.note)
     if (nsec) card.querySelector('.hs-card-body')?.appendChild(nsec)
   }
@@ -1170,7 +1193,7 @@ function renderProfileCardView() {
   // retargeted at this card's own root instead of #hs-user-tooltip.
   const idUid = String(data.twitch_user_id || data.twitch_id || '')
   const chain = pickBannerChain(data, platform, username)
-  if (chain.length) pcApplyBanner(card, chain)
+  if (chain.length && !chatterOnly) pcApplyBanner(card, chain)
   if (idUid) pcApplyPronouns(card, idUid)
 
   // Live Twitch followage — already in activeProfileCard.followage (part of
@@ -1392,17 +1415,22 @@ async function pcApplyBanner(card, chain) {
 async function pcToggleMute(username) {
   username = username.toLowerCase()
   const platform = activeProfileCard?.platform
+  // A youtube mute is the channel id's, not the display name's, once the card knows it.
+  const ytId = pcYtChannelId(platform, activeProfileCard?.data)
   // Namespaced keys (async: includes heatsync-profile linked identities) prevent
   // twitch:alice / kick:alice collisions while still covering linked accounts.
-  const aliasKeys =
-    typeof expandUserAliasKeys === 'function'
+  const aliasKeys = ytId
+    ? [userKey(ytId, 'youtube')]
+    : typeof expandUserAliasKeys === 'function'
       ? await expandUserAliasKeys(username, platform)
       : typeof getUserAliasKeys === 'function'
         ? getUserAliasKeys(username, platform)
         : [username]
-  const wasMuted = typeof isUserMuted === 'function' ? isUserMuted(username, platform) : mutedUsers.has(username)
+  const wasMuted = typeof isUserMuted === 'function' ? isUserMuted(username, platform, ytId) : mutedUsers.has(username)
   if (wasMuted) {
-    for (const k of aliasKeys) mutedUsers.delete(k)
+    // Unmute clears the name forms too: a mute made before the channel id was known.
+    const nameKeys = ytId && typeof getUserAliasKeys === 'function' ? getUserAliasKeys(username, platform) : []
+    for (const k of [...aliasKeys, ...nameKeys]) mutedUsers.delete(k)
     // Also clear legacy forms: bare (pre-namespace), yt: (pre-canonPlatform,
     // still matched by enforcement), heatsync: — so unmute always lands.
     const _bare = String(username || '')
@@ -1410,7 +1438,7 @@ async function pcToggleMute(username) {
       .replace(/^@/, '')
     const _legacy = _bare ? [_bare, `yt:${_bare}`, `heatsync:${_bare}`] : []
     for (const k of _legacy) mutedUsers.delete(k)
-    for (const k of [...aliasKeys, ..._legacy]) safeSendMessage({ type: 'unmute_user', username: k })
+    for (const k of [...aliasKeys, ...nameKeys, ..._legacy]) safeSendMessage({ type: 'unmute_user', username: k })
   } else {
     for (const k of aliasKeys) mutedUsers.add(k)
     const exp = Date.now() + 86400000

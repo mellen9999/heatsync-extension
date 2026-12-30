@@ -155,7 +155,7 @@ export function hsCardHtml(model, opts) {
     return `<div class="hs-card hs-card-${esc(variant)} hs-card-empty">${closeButtonHtml(variant)}<div class="hs-card-name">${esc(model?.identity?.login || 'unknown')}</div><div class="hs-card-meta">lookup failed</div></div>`
   }
   if (model.kind === 'chatter') {
-    return renderChatter(model, { esc, variant, navInBar: !!opts.navInBar })
+    return renderChatter(model, { esc, variant, navInBar: !!opts.navInBar, keys, timeFormat: opts.timeFormat })
   }
   return renderProfile(model, {
     esc,
@@ -174,7 +174,7 @@ export function hsCardHtml(model, opts) {
   })
 }
 
-function renderChatter(model, { esc, variant, navInBar }) {
+function renderChatter(model, { esc, variant, navInBar, keys, timeFormat }) {
   const parts = []
   parts.push(closeButtonHtml(variant))
   const name = `<div class="hs-card-name">${esc(model.displayName)}<span class="hs-card-plat">${esc(model.identity.platform)}</span></div>`
@@ -183,7 +183,9 @@ function renderChatter(model, { esc, variant, navInBar }) {
     ? `<div class="hs-card-identity"><img class="hs-card-avatar" src="${esc(model.avatarUrl)}" alt="${esc(model.displayName)}" data-imgerr-src="/anon.webp">${name}</div>`
     : name)
   if (model.corpus) parts.push(renderCorpusRow(model.corpus, esc))
-  else if (!model.avatarUrl) parts.push('<div class="hs-card-meta">nothing here yet</div>')
+  else if (!model.avatarUrl && !model.recent?.length) parts.push('<div class="hs-card-meta">nothing here yet</div>')
+  parts.push(renderRecent(model.recent, esc, timeFormat))
+  parts.push(renderActions(model.actions, esc, model.identity.userId, keys))
   if (!navInBar) parts.push(renderNavRow(model, esc, variant, false))
   return `<div class="hs-card hs-card-${esc(variant)} hs-card-chatter">${parts.join('')}</div>`
 }

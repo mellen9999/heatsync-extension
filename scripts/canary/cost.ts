@@ -53,6 +53,48 @@ export async function measureCost(page: any): Promise<Cost | null> {
   return { ...counted, rows }
 }
 
+/**
+ * Is kick's css fixer engaged on this page? What it leaves a person who reads a red canary: the path, whether our chat holds
+ * kick's place (body.hs-kick-native-hidden), how many of kick's own sheets are swapped for its copies (their <link> switched
+ * off), and how many of the cut-out style tags are off (they are off only while our chat holds the place on a channel page).
+ */
+export type FixerState = { path: string; ours: boolean; kickLinks: number; kickLinksOff: number; kickSheetsLive: number; copies: number; copiesOff: number }
+export async function fixerState(page: any): Promise<FixerState> {
+  return page.evaluate(() => {
+    const links = [...document.querySelectorAll<HTMLLinkElement>('link[rel~="stylesheet"]')].filter((l) => /^https:\/\/assets\.kick\.com\//.test(l.href))
+    // the fixer puts its copies as <style> tags right before the <link> each one replaces
+    const copies: HTMLStyleElement[] = []
+    for (const l of links) for (let e = l.previousElementSibling; e instanceof HTMLStyleElement; e = e.previousElementSibling) copies.push(e)
+    return {
+      path: location.pathname,
+      ours: document.body.classList.contains('hs-kick-native-hidden'),
+      kickLinks: links.length,
+      kickLinksOff: links.filter((l) => l.disabled).length,
+      // swapped links whose own sheet is still in force: it loaded before the worker answered, and `link.disabled` alone leaves it on
+      kickSheetsLive: links.filter((l) => l.disabled && l.sheet && !l.sheet.disabled).length,
+      copies: copies.length,
+      copiesOff: copies.filter((c) => c.disabled).length,
+    }
+  })
+}
+
+/** engaged: kick's sheets are swapped for the fixer's copies (the originals fully off) and the cut-out rules are off, as they are while our chat holds kick's place */
+export const fixerEngaged = (f: FixerState) => f.ours && f.kickLinksOff > 0 && f.copiesOff > 0 && f.kickSheetsLive === 0
+
+/**
+ * The fixer works from kick's sheet text, asked of the extension's worker once per sheet after the page starts, so a measurement
+ * taken before it is done reads the page as kick wrote it. Waits for it, up to `ms`; gives the last look either way.
+ */
+export async function waitFixer(page: any, ms = 25_000): Promise<{ state: FixerState; waitedMs: number }> {
+  const t0 = Date.now()
+  let state = await fixerState(page)
+  while (!fixerEngaged(state) && Date.now() - t0 < ms) {
+    await sleep(500)
+    state = await fixerState(page)
+  }
+  return { state, waitedMs: Date.now() - t0 }
+}
+
 /** runs `during` under a trace and counts the elements the engine re-styled meanwhile (UpdateLayoutTree elementCount) */
 export async function traceElements(page: any, during: () => Promise<unknown>, settleMs = 300) {
   const cdp = await page.context().newCDPSession(page)
@@ -82,7 +124,7 @@ export async function traceElements(page: any, during: () => Promise<unknown>, s
  * The window losing focus, or the pointer leaving the page, with the pointer NOT on our panel: the panel's hover gate
  * (main-overlay.js hoverOff) must not touch the class that every hover rule hangs on, because that restyles every element
  * under the panel (8,400 on a 500-row kick chat, about 100ms). Twelve blur + pointer-move rounds with the pointer parked
- * outside the panel; healthy is 0-100 elements.
+ * outside the panel; healthy is 0-100 elements over a control window of the same length.
  */
 export const TOGGLE_LIMIT = 2000
 export async function measureHoverToggle(page: any): Promise<{ elements: number; recalcs: number } | null> {
@@ -96,8 +138,12 @@ export async function measureHoverToggle(page: any): Promise<{ elements: number;
   })
   if (!spot) return null
   await page.mouse.move(spot.x, spot.y)
-  return traceElements(page, async () => {
-    for (let i = 0; i < 12; i++) {
+  // a live room draws rows meanwhile, and rows re-style things too (about 600-2,000 elements in this window on a busy room):
+  // the same window with no events is the control, and only what the rounds add over it is the gate's
+  const ROUNDS = 12
+  const control = await traceElements(page, () => sleep(ROUNDS * 120))
+  const rounds = await traceElements(page, async () => {
+    for (let i = 0; i < ROUNDS; i++) {
       await page.evaluate(() => {
         window.dispatchEvent(new Event('blur'))
         document.documentElement.dispatchEvent(new Event('mouseleave'))
@@ -106,11 +152,32 @@ export async function measureHoverToggle(page: any): Promise<{ elements: number;
       await sleep(120)
     }
   })
+  return { elements: Math.max(0, rounds.elements - control.elements), recalcs: rounds.recalcs }
 }
 
 /** the one sentence for a run that went over the line */
 export const toggleSentence = (c: { elements: number }) =>
   `the panel's hover gate re-styled ${c.elements} elements with the pointer off the panel (over ${TOGGLE_LIMIT}): hoverOff in main-overlay.js sets its class when nothing is hovered`
+
+/** the one sentence for a run where the fixer never took hold, so the numbers below it are kick's own sheets */
+export const fixerSentence = (f: FixerState, asked: string) =>
+  `kick's css fixer never took hold in 25s (${JSON.stringify(f)}; the worker's own fetch of a kick sheet: ${asked}): src/content/kick-css-fix.js swaps kick's sheets for its own copies while our chat holds kick's place on a channel page`
+
+/** what the extension's worker is told when it asks for one of kick's sheets, the one thing the fixer needs from the network */
+export async function askWorker(page: any, worker: any): Promise<string> {
+  const href = await page.evaluate(() => [...document.querySelectorAll<HTMLLinkElement>('link[rel~="stylesheet"]')].map((l) => l.href).find((h) => /^https:\/\/assets\.kick\.com\//.test(h)))
+  if (!href) return 'the page has no kick sheet link'
+  return worker
+    .evaluate(async (u: string) => {
+      try {
+        const r = await fetch(u, { credentials: 'omit' })
+        return `status ${r.status}, ${(await r.text()).length} bytes, ${/Headless/.test(navigator.userAgent) ? 'headless' : 'plain'} agent`
+      } catch (e) {
+        return `threw ${(e as Error).name}`
+      }
+    }, href)
+    .catch((e: Error) => `could not ask (${e.message.slice(0, 60)})`)
+}
 
 /** the one sentence for a run that went over the line */
 export const costSentence = (c: Cost) =>

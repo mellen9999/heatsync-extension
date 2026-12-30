@@ -18,7 +18,7 @@ import { join } from 'node:path'
 import { launch, liveChannels, liveKickCalmer, liveYtVideo, OUT, panel, rowsFlow, sleep, waitPanel } from '../e2e/lib'
 import { collect, format, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
 import { blankChat, chatIsBlank } from './blank'
-import { costSentence, ELEMENT_LIMIT, measureCost, measureHoverToggle, TOGGLE_LIMIT, toggleSentence } from './cost'
+import { costSentence, ELEMENT_LIMIT, askWorker, fixerEngaged, fixerSentence, measureCost, measureHoverToggle, TOGGLE_LIMIT, toggleSentence, waitFixer } from './cost'
 import { plain } from './plain'
 import { sentBy, watchSent } from './sent'
 import { decide, type Outcome, sentence } from './verdict'
@@ -79,6 +79,15 @@ export async function look(env: Awaited<ReturnType<typeof launch>>, host: Host, 
         await p.keyboard.press('Backspace')
       } catch {
         problems.push({ check: 'composer', text: 'composer takes no click' })
+      }
+    }
+    // kick: both measurements below read kick's own sheets until the fixer has swapped them in, so wait for it first
+    // (a fixer that never takes hold is the finding, and says so, instead of the two counts it makes red)
+    if (mounted && host === 'kick') {
+      const fixer = await waitFixer(p).catch(() => null)
+      if (fixer) {
+        console.log(`kick: css fixer ${fixer.waitedMs}ms ${JSON.stringify(fixer.state)}`)
+        if (!fixerEngaged(fixer.state)) problems.push({ check: 'css fixer', text: fixerSentence(fixer.state, await askWorker(p, env.worker())) })
       }
     }
     // every host: the panel's hover gate must not re-style the panel when the pointer is elsewhere (see cost.ts)

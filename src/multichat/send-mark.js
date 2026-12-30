@@ -94,7 +94,7 @@ function sendOwedLegs(entry) {
  * Put the mark in the chat of the room the line went to. Twitch rooms through the irc client,
  * kick through its buffer; a youtube-only send has no room of either, so its row goes in the youtube
  * feed of the tab it was typed in (the buffer the tab draws from, so a repaint keeps it).
- * @param {{ synthId: string, text: string, channel: string, platforms?: Iterable<string>, markId?: string }} entry
+ * @param {{ synthId: string, text: string, channel: string, platforms?: Iterable<string>, markId?: string, legs?: Array<{ id: string, platform: string }>, markYtFeed?: string }} entry
  * @param {string} reason
  * @returns {string} the row's id ('' when no room could take it)
  */

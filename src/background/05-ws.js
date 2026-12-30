@@ -2757,7 +2757,8 @@ function handleWSMessage(msg) {
       case 'stream:online':
       case 'stream:offline': {
         // Dedup: same channel+event within 60s (prevents dupes from stream:* and follow:stream:*)
-        const streamKey = `${msg.channel}:${msg.type}:${msg.game || ''}`
+        // per platform: the same person's go-live on another platform is a telling of its own (it joins the row)
+        const streamKey = `${msg.platform || ''}:${msg.channel}:${msg.type}:${msg.game || ''}`
         const streamNow = Date.now()
         if (wsStreamEventDedup.has(streamKey) && streamNow - wsStreamEventDedup.get(streamKey) < 60000) break
         wsStreamEventDedup.set(streamKey, streamNow)

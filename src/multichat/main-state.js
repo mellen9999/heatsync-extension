@@ -256,6 +256,8 @@ function tabIsLiveFromSets(ch) {
 // re-subscribe, emote-add round-trip, etc.). Cleared by stream:offline so a
 // genuine re-go-live during a long session still shows.
 const sessionWentLiveSeen = new Set()
+// ...per platform: a twin on another platform is a telling of the same stream start, which joins its row (join-row.js)
+const startedRowKey = (msg, channel) => `${streamEventPlatform(msg.platform)}/${channel}`
 // Content-script load time. Used as a connect-snapshot grace for the FIRST
 // stream:online emission per channel — sessionWentLiveSeen only catches the
 // second emission onward. SW WS auth + snapshot burst can take ~20-60s on

@@ -26,7 +26,7 @@ describe('follow stream events render inline', () => {
 
   test('a channel tab keeps the row in its own buffer so a repaint does not drop it', () => {
     expect(helper).toContain('buf.push(evt)')
-    expect(helper).toContain("m.type === 'stream-event' && m.text === evt.text")
+    expect(helper).toContain('sameRow(m, evt)')
   })
 })
 

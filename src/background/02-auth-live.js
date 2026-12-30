@@ -1702,7 +1702,9 @@ function pushedGoLive(liveKey, state, now) {
   const person = samePersonKeys(liveKey, state.peers)
   const peerLive = person.some((k) => k !== liveKey && state.lastSeenLive[k])
   const recent = person.some((k) => now - (state.lastNotifiedAt[k] || 0) <= LIVE_NOTIFY_THROTTLE_MS)
-  return { person, peerLive, notify: !peerLive && !recent }
+  // the channel of the leg that is live already (`platform:name`): where its row is, whatever the handles
+  const peer = person.find((k) => k !== liveKey && state.lastSeenLive[k]) || ''
+  return { person, peerLive, peer: peer.slice(peer.indexOf(':') + 1), notify: !peerLive && !recent }
 }
 
 // The account's live follows: ONE call to /api/live/following replaces the per-user /api/profile loop.
@@ -2008,7 +2010,7 @@ function removeLiveSnapshotEntry(platform, username) {
 // off→on transitions still pass (lastSeenLive cleared on offline / poll absence).
 function handleFollowStreamEvent(msg) {
   const now = Date.now()
-  const dedupKey = `${msg.channel}:${msg.type.replace('follow:', '')}:${msg.game || ''}`
+  const dedupKey = `${msg.platform || ''}:${msg.channel}:${msg.type.replace('follow:', '')}:${msg.game || ''}`
   if (wsStreamEventDedup.has(dedupKey) && now - wsStreamEventDedup.get(dedupKey) < 60000) return
   wsStreamEventDedup.set(dedupKey, now)
   if (wsStreamEventDedup.size > 100) {
@@ -2021,14 +2023,14 @@ function handleFollowStreamEvent(msg) {
   const platform = String(msg.platform || '').toLowerCase()
   const channel = String(msg.channel || '').toLowerCase()
   const liveKey = `${platform}:${channel}`
-  // a simulcast's second leg: no notification, fresh:false drops the page line
-  let peerLive = false
+  // a simulcast's second leg: no notification; its page line joins the first leg's row (multichat join-row.js)
+  let peerName = ''
   if (msg.type === 'follow:stream:online') {
     if (_liveStatusState.lastSeenLive?.[liveKey]) return
     if (!_liveStatusState.lastSeenLive) _liveStatusState.lastSeenLive = {}
     if (!_liveStatusState.lastNotifiedAt) _liveStatusState.lastNotifiedAt = {}
     const push = pushedGoLive(liveKey, _liveStatusState, now)
-    peerLive = push.peerLive
+    peerName = push.peer
     _liveStatusState.lastSeenLive[liveKey] = true
     saveLiveStatusState().catch(() => {})
 
@@ -2097,8 +2099,10 @@ function handleFollowStreamEvent(msg) {
     // An online event only gets this far when lastSeenLive did not already
     // know the channel (the early return above): a real off->on transition.
     // The page cannot work that out itself — the snapshot broadcast just above
-    // already put the channel in its live set.
-    fresh: msg.type === 'follow:stream:online' && !peerLive,
+    // already put the channel in its live set. A second platform's go-live is one too:
+    // `peer` names the leg already live, so the page adds this platform's mark to that row
+    fresh: msg.type === 'follow:stream:online',
+    peer: peerName,
   })
 }
 

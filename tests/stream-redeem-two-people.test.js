@@ -29,7 +29,7 @@ describe('two people, one reward', () => {
   })
   test('every redeem dedup in main.js asks who: the 60s key and the four buffer checks', () => {
     expect(SRC).toContain("const dedupKey = `${channel}\\0${actor || ''}\\0${text}`")
-    const checks = SRC.match(/m\.text === evt\.text && sameActor\(m, evt\) && !m\.histWentLive/g) || []
+    const checks = SRC.match(/sameRow\(m, evt\) && sameActor\(m, evt\)/g) || []
     expect(checks.length).toBe(4)
   })
 })

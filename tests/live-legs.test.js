@@ -122,7 +122,7 @@ describe('pushedGoLive (the socket)', () => {
     expect(first).toMatchObject({ peerLive: false, notify: true })
     st.lastSeenLive['twitch:tbp'] = true
     for (const k of first.person) st.lastNotifiedAt[k] = 1e9
-    expect(pushedGoLive('kick:tbp', st, 1e9 + 5e3)).toMatchObject({ peerLive: true, notify: false })
+    expect(pushedGoLive('kick:tbp', st, 1e9 + 5e3)).toMatchObject({ peerLive: true, peer: 'tbp', notify: false })
   })
 
   test("divergent handles are one person through the last poll's card", () => {

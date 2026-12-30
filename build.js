@@ -896,6 +896,7 @@ const MULTICHAT_MODULES = [
   'stream-tab-light.js',
   'tab-rows.js',
   'hype-row.js',
+  'join-row.js',
   'room-note.js',
   'dm-delete.js',
   'chat-lock.js',

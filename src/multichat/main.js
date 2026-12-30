@@ -1344,8 +1344,7 @@ async function init() {
     const live = getLiveChannel()
     const [tw, ki] = tabCh ? [tabCh.twitch, tabCh.kick] : [live, live]
     for (const buf of [irc?.channels?.get(tw?.toLowerCase()), kickChat?.channels?.get(ki?.toLowerCase())]) {
-      if (buf && !buf.getAll().some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive))
-        buf.push(evt)
+      if (buf && !buf.getAll().some((m) => sameRow(m, evt))) buf.push(evt)
     }
     if (!appendMessage(evt, currentTab)) renderMessages(currentTab)
   }
@@ -1396,17 +1395,17 @@ async function init() {
           // A genuine off→on transition beats the 60s poll and arrives outside
           // the grace, so it still surfaces (and gets recorded so any later
           // re-broadcast of the same channel is deduped).
-          if (sessionWentLiveSeen.has(channel)) return
+          if (sessionWentLiveSeen.has(startedRowKey(msg, channel))) return
           const _alreadyLive = isChannelLive(channel)
           const _inGrace = Date.now() - mcStartedAt < 90000
-          sessionWentLiveSeen.add(channel)
+          sessionWentLiveSeen.add(startedRowKey(msg, channel))
           // a poll-made go-live (msg.vetted) is a vetted off->on between two answers: the poll that made it has
           // just put the channel in the live set, and it only speaks once its first answer has set the book
           if (!msg.vetted && (_alreadyLive || _inGrace)) return
           text = `[${channel}] \u25C6 ${streamEventBody('online', msg)}`
           eventClass = 'event-online'
         } else if (msg.eventType === 'stream:offline') {
-          sessionWentLiveSeen.delete(channel) // genuine re-go-live can resurface
+          sessionWentLiveSeen.delete(startedRowKey(msg, channel)) // genuine re-go-live can resurface
           try {
             markStreamEnded(channel)
           } catch (_) {}
@@ -1490,6 +1489,10 @@ async function init() {
           return
         }
 
+        // one stream start is one row: another platform telling the same go-live or switch inside ten minutes
+        // adds its mark to the row already drawn, in place (join-row.js)
+        if (/event-(online|update)/.test(eventClass) && joinGoLive(msg, channel, eventClass, text)) return
+
         // Dedup: skip if same event was shown in last 60s. Key by channel too —
         // redeem text carries no channel, so a global text key would drop an
         // identical reward redeemed in a different channel as a false duplicate.
@@ -1533,11 +1536,7 @@ async function init() {
             : null
         if (liveBuffer) {
           const existing = liveBuffer.getAll()
-          if (
-            !existing.some(
-              (m) => m.type === 'stream-event' && m.text === evt.text && sameActor(m, evt) && !m.histWentLive,
-            )
-          ) {
+          if (!existing.some((m) => sameRow(m, evt) && sameActor(m, evt))) {
             liveBuffer.push(evt)
             saveStreamEvent(evt)
           }
@@ -1548,11 +1547,7 @@ async function init() {
           const chBuffer = irc?.channels?.get(channel) || kickChat?.channels?.get(channel)
           if (chBuffer) {
             const existing = chBuffer.getAll()
-            if (
-              !existing.some(
-                (m) => m.type === 'stream-event' && m.text === evt.text && sameActor(m, evt) && !m.histWentLive,
-              )
-            ) {
+            if (!existing.some((m) => sameRow(m, evt) && sameActor(m, evt))) {
               chBuffer.push(evt)
               if (!liveBuffer) saveStreamEvent(evt)
             }
@@ -1675,11 +1670,7 @@ async function init() {
       const chBuffer = irc?.channels?.get(channel)
       if (chBuffer) {
         const existing = chBuffer.getAll()
-        if (
-          !existing.some(
-            (m) => m.type === 'stream-event' && m.text === evt.text && sameActor(m, evt) && !m.histWentLive,
-          )
-        ) {
+        if (!existing.some((m) => sameRow(m, evt) && sameActor(m, evt))) {
           chBuffer.push(evt)
           saveStreamEvent(evt)
         }
@@ -1689,11 +1680,7 @@ async function init() {
         const liveBuffer = irc?.channels?.get(liveChannel)
         if (liveBuffer && liveBuffer !== chBuffer) {
           const existing = liveBuffer.getAll()
-          if (
-            !existing.some(
-              (m) => m.type === 'stream-event' && m.text === evt.text && sameActor(m, evt) && !m.histWentLive,
-            )
-          ) {
+          if (!existing.some((m) => sameRow(m, evt) && sameActor(m, evt))) {
             liveBuffer.push(evt)
           }
         }
@@ -1777,10 +1764,10 @@ async function init() {
           // A genuine off→on transition beats the 60s poll and arrives outside
           // the grace, so it still surfaces (and gets recorded so any later
           // re-broadcast of the same channel is deduped).
-          if (sessionWentLiveSeen.has(channel)) return
+          if (sessionWentLiveSeen.has(startedRowKey(msg, channel))) return
           const _alreadyLive = isChannelLive(channel)
           const _inGrace = Date.now() - mcStartedAt < 90000
-          sessionWentLiveSeen.add(channel)
+          sessionWentLiveSeen.add(startedRowKey(msg, channel))
           // The service worker already vetted it as a real off->on transition
           // (msg.fresh) — and its snapshot broadcast lands just before this
           // event, so _alreadyLive is true for EVERY genuine go-live. Only an
@@ -1789,12 +1776,16 @@ async function init() {
           text = `[${channel}] \u25C6 ${streamEventBody('online', msg)}`
           eventClass = 'event-follow event-online'
         } else if (msg.eventType === 'stream:offline') {
-          sessionWentLiveSeen.delete(channel) // genuine re-go-live can resurface
+          sessionWentLiveSeen.delete(startedRowKey(msg, channel)) // genuine re-go-live can resurface
           if (!hermesToggles?.offline) return
           text = `[${channel}] \u25C6 ${streamEventBody('offline', msg)}`
           eventClass = 'event-follow event-offline'
         }
         if (!text) return
+
+        // one stream start is one row: another platform telling the same go-live or switch inside ten minutes
+        // adds its mark to the row already drawn, in place (join-row.js)
+        if (/event-(online|update)/.test(eventClass) && joinGoLive(msg, channel, eventClass, text)) return
 
         // Dedup: skip if same text was shown in last 60s (same dedup map as stream_event)
         const now = Date.now()
@@ -1820,7 +1811,7 @@ async function init() {
         const liveBuffer = liveChannel ? irc?.channels?.get(liveChannel) : null
         if (liveBuffer) {
           const existing = liveBuffer.getAll()
-          if (!existing.some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive)) {
+          if (!existing.some((m) => sameRow(m, evt))) {
             liveBuffer.push(evt)
             saveStreamEvent(evt)
           }
@@ -1831,7 +1822,7 @@ async function init() {
           const chBuffer = irc?.channels?.get(channel)
           if (chBuffer) {
             const existing = chBuffer.getAll()
-            if (!existing.some((m) => m.type === 'stream-event' && m.text === evt.text && !m.histWentLive)) {
+            if (!existing.some((m) => sameRow(m, evt))) {
               chBuffer.push(evt)
               if (!liveBuffer) saveStreamEvent(evt)
             }

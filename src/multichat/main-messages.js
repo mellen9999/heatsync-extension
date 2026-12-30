@@ -97,7 +97,10 @@ function buildMessageDiv(m, tabId) {
     const evtPlat = streamEventPlatform(m.platform)
     // [T]/[K]/[Y] platform badge on every went-live / switch / offline row — the same
     // span and gate as regular chat rows (platformMarkHtml).
-    const platBadge = platformMarkHtml(m.platform || 'twitch', { enabled: platformBadgesEnabled, host: hostPlatform })
+    // a row two or more platforms told wears a mark each, [T][K] (join-row.js)
+    const platBadge = m.also?.length
+      ? joinedMarksHtml(m.platform || 'twitch', m.also, hostPlatform)
+      : platformMarkHtml(m.platform || 'twitch', { enabled: platformBadgesEnabled, host: hostPlatform })
     // For redeems, the actor is the redeemer (m.actor). For other events the channel is the actor.
     const ch = m.actor || m.channel || ''
     const chLc = ch.toLowerCase()

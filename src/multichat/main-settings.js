@@ -1491,10 +1491,10 @@ async function saveStreamEvent(evt) {
     try {
       const data = await api.storage.local.get(STREAM_EVENTS_KEY)
       const events = data[STREAM_EVENTS_KEY] || []
-      // Dedup by text before saving
-      if (!events.some((e) => sameStreamEvent(e, evt))) {
-        events.push(evt)
-      }
+      // Dedup by text before saving; a row another platform joined keeps its new mark
+      const had = events.find((e) => sameStreamEvent(e, evt))
+      if (!had) events.push(evt)
+      else if (evt.also?.length) had.also = evt.also
       await api.storage.local.set({ [STREAM_EVENTS_KEY]: pruneStreamEvents(events) })
     } catch {}
   })

@@ -3442,7 +3442,7 @@ function applyMcMutes() {
     const muted =
       username &&
       (typeof isUserMuted === 'function'
-        ? isUserMuted(username, platform, msg.dataset.hsPaintUid)
+        ? isUserMuted(username, platform, msg.getAttribute('data-hs-paint-uid'))
         : mutedUsers.has(username))
     if (muted) {
       stripMcMutedMessage(msg)

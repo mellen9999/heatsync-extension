@@ -126,7 +126,7 @@ describe('the extension: a youtube mute is keyed by the channel id', () => {
     const input = readFileSync(join(ROOT, 'src', 'multichat', 'input.js'), 'utf8')
     expect(msgs).toContain("isUserMuted(username, msg.platform || 'twitch', msg.hsPaintUid)")
     expect(slice(input, 'function applyMcMutes()', 'function restoreMcUnmutedDom')).toContain(
-      'isUserMuted(username, platform, msg.dataset.hsPaintUid)',
+      "isUserMuted(username, platform, msg.getAttribute('data-hs-paint-uid'))",
     )
   })
   test('a youtube card with no profile is a chatter card, not an error, unless the lookup itself failed', () => {

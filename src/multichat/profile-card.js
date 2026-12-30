@@ -192,6 +192,7 @@ async function openProfileCard(username, platform, opts = {}) {
     username,
     platform: platform || null,
     data: null,
+    chatter: null, // the archive's own picture of a youtube chatter with no account
     ts: Date.now(),
     followageRows: null,
     followageFetchedFor: null,

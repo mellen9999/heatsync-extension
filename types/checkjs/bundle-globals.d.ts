@@ -466,6 +466,7 @@ declare const kickBadgeString: typeof import('../../src/lib/kick-send-wire.js').
 declare const kickChatModeAnswer: typeof import('../../src/lib/kick-mod-wire.js').kickChatModeAnswer
 declare const kickChatModeRequest: typeof import('../../src/lib/kick-mod-wire.js').kickChatModeRequest
 declare const kickChatModeThrown: typeof import('../../src/lib/kick-mod-wire.js').kickChatModeThrown
+declare const kickFollowWords: typeof import('../../src/lib/kick-send-wire.js').kickFollowWords
 declare const kickModAnswer: typeof import('../../src/lib/kick-mod-wire.js').kickModAnswer
 declare const kickModRequest: typeof import('../../src/lib/kick-mod-wire.js').kickModRequest
 declare const kickModThrown: typeof import('../../src/lib/kick-mod-wire.js').kickModThrown

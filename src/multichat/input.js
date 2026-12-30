@@ -743,7 +743,6 @@ function markPendingFailed(synthId, reason, { quiet = false } = {}) {
     try {
       HsNotifs.emit('send-pending', {
         synthId,
-        sendId: entry.sendId,
         text: entry.text,
         channel: entry.channel,
         reason,

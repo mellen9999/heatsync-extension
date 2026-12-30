@@ -24,11 +24,13 @@ describe('the links a card offers', () => {
     expect(urls({ twitch_username: 'zq7', kick_username: 'zq_7', youtube_channel_id: `UC${'a'.repeat(22)}` })).toEqual([
       'twitch follow on twitch https://www.twitch.tv/zq7',
       'kick follow on kick https://kick.com/zq_7',
-      `youtube subscribe on youtube https://www.youtube.com/channel/UC${'a'.repeat(22)}`,
+      `youtube subscribe on youtube https://www.youtube.com/channel/UC${'a'.repeat(22)}?sub_confirmation=1`,
     ])
     expect(urls({ kick_username: 'zq7' })).toEqual(['kick follow on kick https://kick.com/zq7'])
     expect(urls({ twitch_username: 'zq7' })).toEqual(['twitch follow on twitch https://www.twitch.tv/zq7'])
-    expect(urls({ youtube_username: '@zq7' })).toEqual(['youtube subscribe on youtube https://www.youtube.com/@zq7'])
+    expect(urls({ youtube_username: '@zq7' })).toEqual([
+      'youtube subscribe on youtube https://www.youtube.com/@zq7?sub_confirmation=1',
+    ])
     expect(urls({})).toEqual([])
     expect(urls(null)).toEqual([])
     expect(urls({ error: 'x', twitch_username: 'zq7' })).toEqual([])
@@ -61,7 +63,7 @@ describe('the links a card offers', () => {
   test('a youtube channel id is the stable page; a kick profile’s listed youtube address is read back, not copied', () => {
     expect(urls({ youtube_channel_id: `UC${'b'.repeat(22)}`, youtube_username: 'x' })[0]).toContain('/channel/UC')
     expect(urls({ _kick_socials: { youtube: 'https://www.youtube.com/@zq7' } })).toEqual([
-      'youtube subscribe on youtube https://www.youtube.com/@zq7',
+      'youtube subscribe on youtube https://www.youtube.com/@zq7?sub_confirmation=1',
     ])
     expect(urls({ _kick_socials: { youtube: `https://youtube.com/channel/UC${'c'.repeat(22)}/` } })[0]).toContain(
       '/channel/UC',
@@ -86,7 +88,7 @@ describe('the links a card offers', () => {
     expect(L.followLinkUrl('twitter', 'zq7')).toBe('')
     expect(L.followLinkUrl('twitch', 42)).toBe('')
     // a handle with a letter outside ascii is still a handle, and is encoded
-    expect(L.followLinkUrl('youtube', 'zé')).toBe('https://www.youtube.com/@z%C3%A9')
+    expect(L.followLinkUrl('youtube', 'zé')).toBe('https://www.youtube.com/@z%C3%A9?sub_confirmation=1')
   })
 })
 
@@ -139,7 +141,7 @@ describe('where it is wired', () => {
   })
   test('kick’s followers-only refusal marks the line, and the failed-send toast and row carry the link', () => {
     expect(SRC('multichat/kick-send.js')).toContain("lock.cause === 'followers'")
-    expect(NOTIFS).toContain('followLinkOfSend(data.sendId)')
+    expect(NOTIFS).toContain('followLinkOfSend(pendingSends.get(data.synthId)?.sendId)')
     expect(SRC('multichat/send-mark.js')).toContain('followLinkOfSend(entry.sendId)')
   })
   test('nothing here asks the account or the network', () => {

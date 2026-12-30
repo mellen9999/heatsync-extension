@@ -17,6 +17,7 @@ const FOLLOW_LINK_YT_ID = /^UC[\w-]{22}$/
 const FOLLOW_LINK_YT_HANDLE = /^[\p{L}\p{N}._-]{1,60}$/u
 // a youtube address a kick profile lists: only the two forms that name a channel, read back into their parts
 const FOLLOW_LINK_YT_ADDRESS = /^https:\/\/(?:www\.)?youtube\.com\/(?:@([^/?#]+)|channel\/(UC[\w-]{22}))\/?$/i
+const FOLLOW_LINK_YT_SUB = '?sub_confirmation=1' // youtube opens its own subscribe confirm on the channel
 const FOLLOW_SEEN_MAX = 50
 
 /** the streamer's own page for one platform, or '' when the name is not a name that platform has */
@@ -26,9 +27,11 @@ function followLinkUrl(platform, who) {
   if (platform === 'twitch') return FOLLOW_LINK_TWITCH.test(v) ? `https://www.twitch.tv/${v.toLowerCase()}` : ''
   if (platform === 'kick') return FOLLOW_LINK_KICK.test(v) ? `https://kick.com/${v.toLowerCase()}` : ''
   if (platform !== 'youtube') return ''
-  if (FOLLOW_LINK_YT_ID.test(v)) return `https://www.youtube.com/channel/${v}`
+  if (FOLLOW_LINK_YT_ID.test(v)) return `https://www.youtube.com/channel/${v}${FOLLOW_LINK_YT_SUB}`
   const handle = v.replace(/^@/, '')
-  return FOLLOW_LINK_YT_HANDLE.test(handle) ? `https://www.youtube.com/@${encodeURIComponent(handle)}` : ''
+  return FOLLOW_LINK_YT_HANDLE.test(handle)
+    ? `https://www.youtube.com/@${encodeURIComponent(handle)}${FOLLOW_LINK_YT_SUB}`
+    : ''
 }
 
 /** a youtube address a profile lists (a kick profile's socials) → the channel's page, or '' */

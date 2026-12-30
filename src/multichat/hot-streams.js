@@ -7,6 +7,8 @@
 // renderAddChannelForm, formatDiscoverCount, formatHeat and hsOwnCwHiddenCat (emotes.js) are bundle globals.
 
 const HOT_ROWS = 40
+// the list is read again this often while it is on screen
+const HOT_REFRESH_MS = 60000
 // the same shapes the add form takes (channel-mgmt.js MC_TWITCH_LOGIN, MC_KICK_SLUG), checked again here
 // because these names come off the network
 const HOT_TWITCH = /^[a-z0-9_]{1,25}$/
@@ -73,6 +75,64 @@ function hotTabOf(row) {
   )
 }
 
+/** one row of the list: the stream, and what a tap does (open the tab you have, or add it) */
+function hotRowEl(r, status) {
+  const have = hotTabOf(r)
+  const row = document.createElement('button')
+  row.type = 'button'
+  row.className = 'hs-hot-row'
+  row.style.cssText =
+    'display:flex;align-items:center;gap:8px;padding:3px 4px;cursor:pointer;font-size:13px;font-family:monospace;color:var(--hs-fg);background:transparent;border:0;border-radius:0;text-align:left;width:100%;'
+  row.addEventListener('mouseenter', () => {
+    row.style.background = 'var(--hs-fg)'
+    row.style.color = 'var(--hs-bg)'
+  })
+  row.addEventListener('mouseleave', () => {
+    row.style.background = 'transparent'
+    row.style.color = 'var(--hs-fg)'
+  })
+  const dot = document.createElement('span')
+  // the one round thing in here: a status dot reads as a dot
+  dot.style.cssText = 'width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:var(--hs-live, var(--hs-green));'
+  const name = document.createElement('span')
+  const marks = [r.legs.twitch ? 't' : '', r.legs.kick ? 'k' : '', r.legs.youtube ? 'y' : ''].join('')
+  name.textContent = `${have ? '✓ ' : ''}${r.name} · ${marks}`
+  name.style.cssText = 'flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
+  const cat = document.createElement('span')
+  cat.textContent = r.category
+  cat.style.cssText = 'flex:0 1 90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
+  const views = document.createElement('span')
+  views.textContent = formatDiscoverCount(r.viewers)
+  views.title = t(r.viewers === 1 ? 'mc_social_live_viewer' : 'mc_social_live_viewers', [r.viewers.toLocaleString()])
+  views.style.cssText = 'flex:0 0 auto;font-variant-numeric:tabular-nums;'
+  row.append(dot, name, cat, views)
+  if (r.heat > 0) {
+    const heat = document.createElement('span')
+    heat.textContent = `${formatHeat(r.heat)}${r.heat >= 10 ? '°' : ''}`
+    heat.style.cssText = 'flex:0 0 auto;font-variant-numeric:tabular-nums;'
+    row.appendChild(heat)
+  }
+  row.addEventListener('click', () => {
+    if (have) {
+      switchTab(have.id)
+      return
+    }
+    const added = addChannelsBulk([
+      {
+        twitch: r.legs.twitch || '',
+        kick: r.legs.kick || '',
+        youtube: r.legs.youtube ? normalizeYtUrl(r.legs.youtube) : '',
+      },
+    ])
+    if (added) switchTab(config.channels[config.channels.length - 1].id)
+    else {
+      status.style.display = ''
+      status.textContent = t('mc_nothing_added')
+    }
+  })
+  return row
+}
+
 /** "the hottest live" view of the + tab: one row per stream, a tap adds it (or opens the tab you already have) */
 export async function renderHotPicker(msgsEl) {
   const wrapper = makeAddViewShell(msgsEl, t('mc_hot_live'), t('mc_hot_desc'))
@@ -112,62 +172,27 @@ export async function renderHotPicker(msgsEl) {
   const list = document.createElement('div')
   list.style.cssText =
     'display:flex;flex-direction:column;gap:2px;width:100%;max-width:320px;max-height:240px;overflow-y:auto;border:1px solid var(--hs-fg);padding:6px;box-sizing:border-box;'
-  for (const r of rows) {
-    const have = hotTabOf(r)
-    const row = document.createElement('button')
-    row.type = 'button'
-    row.className = 'hs-hot-row'
-    row.style.cssText =
-      'display:flex;align-items:center;gap:8px;padding:3px 4px;cursor:pointer;font-size:13px;font-family:monospace;color:var(--hs-fg);background:transparent;border:0;border-radius:0;text-align:left;width:100%;'
-    row.addEventListener('mouseenter', () => {
-      row.style.background = 'var(--hs-fg)'
-      row.style.color = 'var(--hs-bg)'
-    })
-    row.addEventListener('mouseleave', () => {
-      row.style.background = 'transparent'
-      row.style.color = 'var(--hs-fg)'
-    })
-    const dot = document.createElement('span')
-    // the one round thing in here: a status dot reads as a dot
-    dot.style.cssText =
-      'width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:var(--hs-live, var(--hs-green));'
-    const name = document.createElement('span')
-    const marks = [r.legs.twitch ? 't' : '', r.legs.kick ? 'k' : '', r.legs.youtube ? 'y' : ''].join('')
-    name.textContent = `${have ? '✓ ' : ''}${r.name} · ${marks}`
-    name.style.cssText = 'flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
-    const cat = document.createElement('span')
-    cat.textContent = r.category
-    cat.style.cssText = 'flex:0 1 90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'
-    const views = document.createElement('span')
-    views.textContent = formatDiscoverCount(r.viewers)
-    views.title = t(r.viewers === 1 ? 'mc_social_live_viewer' : 'mc_social_live_viewers', [r.viewers.toLocaleString()])
-    views.style.cssText = 'flex:0 0 auto;font-variant-numeric:tabular-nums;'
-    row.append(dot, name, cat, views)
-    if (r.heat > 0) {
-      const heat = document.createElement('span')
-      heat.textContent = `${formatHeat(r.heat)}${r.heat >= 10 ? '°' : ''}`
-      heat.style.cssText = 'flex:0 0 auto;font-variant-numeric:tabular-nums;'
-      row.appendChild(heat)
-    }
-    row.addEventListener('click', () => {
-      if (have) {
-        switchTab(have.id)
-        return
-      }
-      const added = addChannelsBulk([
-        {
-          twitch: r.legs.twitch || '',
-          kick: r.legs.kick || '',
-          youtube: r.legs.youtube ? normalizeYtUrl(r.legs.youtube) : '',
-        },
-      ])
-      if (added) switchTab(config.channels[config.channels.length - 1].id)
-      else {
-        status.style.display = ''
-        status.textContent = t('mc_nothing_added')
-      }
-    })
-    list.appendChild(row)
-  }
+  list.append(...rows.map((r) => hotRowEl(r, status)))
   wrapper.insertBefore(list, backRow)
+  // it stays true while it is on screen: read again every minute, the rows replaced where they stand. a row that has
+  // the keyboard, or an open pane that moved on, is left alone (the next minute tries again)
+  const again = () => cleanup.setTimeout(refresh, HOT_REFRESH_MS)
+  const refresh = async () => {
+    if (!wrapper.isConnected) return
+    const next = await apiFetch(`/api/live/top?limit=${HOT_ROWS}`, { auth: false })
+    if (!wrapper.isConnected) return
+    const more = next?.ok ? (next.data?.streams ?? next.streams) : null
+    if (Array.isArray(more) && !next.data?.error && !list.contains(document.activeElement)) {
+      const got = hotRows(more, { adultHidden: hsOwnCwHiddenCat({ cwCats: ['sexual'] }) !== '' })
+      if (got.rows.length) {
+        const top = list.scrollTop
+        list.replaceChildren(...got.rows.map((r) => hotRowEl(r, status)))
+        list.scrollTop = top
+        status.textContent = got.hidden ? t('mc_hot_adult', [String(got.hidden)]) : ''
+        status.style.display = got.hidden ? '' : 'none'
+      }
+    }
+    again()
+  }
+  again()
 }

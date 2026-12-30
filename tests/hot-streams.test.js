@@ -93,6 +93,7 @@ describe('the picker', () => {
   let switched
   let asked
   let answer
+  let timers
 
   // one process runs every test file: what this one borrows it puts back
   const BORROWED = [
@@ -112,6 +113,7 @@ describe('the picker', () => {
     'addChannelsBulk',
     'switchTab',
     'liveTarget',
+    'cleanup',
   ]
   const prev = Object.fromEntries(BORROWED.map((k) => [k, k in globalThis ? { v: globalThis[k] } : null]))
   afterAll(() => {
@@ -128,6 +130,8 @@ describe('the picker', () => {
     switched = []
     asked = []
     answer = { ok: true, data: { streams: [] } }
+    timers = []
+    globalThis.cleanup = { setTimeout: (fn, ms) => timers.push({ fn, ms }) }
     globalThis.document = doc
     globalThis.config = config
     globalThis.t = (key, subs) => {
@@ -237,6 +241,56 @@ describe('the picker', () => {
     answer = { ok: true, data: { streams: [] } }
     msgs = await mount()
     expect(msgs.textContent).toContain(EN.mc_hot_none.message)
+  })
+
+  // nothing in heatsync needs a reload: the list on screen reads again by itself, the rows change where they stand
+  test('it reads the list again every minute while it is on screen, and the rows change in place', async () => {
+    answer = { ok: true, data: { streams: [stream({ username: 'one' })] } }
+    const msgs = await mount()
+    expect(timers.map((x) => x.ms)).toEqual([60000])
+    expect(rowsOf(msgs).map((r) => r.textContent)).toEqual([expect.stringContaining('zQ7')])
+    const list = rowsOf(msgs)[0].parentElement
+    answer = {
+      ok: true,
+      data: {
+        streams: [stream({ username: 'two', displayName: 'Two' }), stream({ username: 'three', displayName: 'Three' })],
+      },
+    }
+    await timers.shift().fn()
+    expect(asked).toHaveLength(2)
+    expect(rowsOf(msgs).map((r) => r.textContent.split(' · ')[0])).toEqual(['Two', 'Three'])
+    expect(rowsOf(msgs)[0].parentElement).toBe(list)
+    expect(timers.map((x) => x.ms)).toEqual([60000])
+  })
+
+  test('a failed read, an empty one, or a row the keyboard is on leaves the list as it was and tries again', async () => {
+    answer = { ok: true, data: { streams: [stream({ username: 'one' })] } }
+    const msgs = await mount()
+    const before = rowsOf(msgs)[0]
+    answer = { ok: false }
+    await timers.shift().fn()
+    expect(rowsOf(msgs)[0]).toBe(before)
+    answer = { ok: true, data: { streams: [] } }
+    await timers.shift().fn()
+    expect(rowsOf(msgs)[0]).toBe(before)
+    answer = { ok: true, data: { streams: [stream({ username: 'two', displayName: 'Two' })] } }
+    before.focus()
+    expect(doc.activeElement).toBe(before)
+    await timers.shift().fn()
+    expect(rowsOf(msgs)[0]).toBe(before)
+    expect(timers).toHaveLength(1)
+    before.blur()
+    await timers.shift().fn()
+    expect(rowsOf(msgs)[0].textContent).toContain('Two')
+  })
+
+  test('once the pane has moved on the list is not read again', async () => {
+    answer = { ok: true, data: { streams: [stream()] } }
+    const msgs = await mount()
+    msgs.replaceChildren()
+    await timers.shift().fn()
+    expect(asked).toHaveLength(1)
+    expect(timers).toHaveLength(0)
   })
 })
 

@@ -8942,9 +8942,9 @@
     "message": "sohbet etmek için kick.com'ye giriş yap"
   },
   "mc_tour_send_t": {
-    "message": "sohbet etmek için twitch.tv / kick.com'ye giriş yap"
+    "message": "sohbet etmek için twitch / kick'ye giriş yap"
   },
   "mc_tour_send_d": {
-    "message": "buradan mesaj göndermek için her sitede bir kez giriş yap. okumak için hesap gerekmez · gizle düğmesi veya \\ onu saklar. kenardaki ince beyaz şerit geri getirir"
+    "message": "buradan mesaj göndermek için her sitede bir kez giriş yap. okumak için hesap gerekmez"
   }
 }

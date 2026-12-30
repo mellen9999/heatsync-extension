@@ -17,7 +17,7 @@ const SLICE = INPUT.slice(
 )
 
 // the rig's t() says each key and its arguments; the hint is the login words, then the lead
-const LOGIN = 'mc_ph_log_in: · mc_input_send_message:'
+const LOGIN = 'mc_notif_login_twitch:' // the rig's host is twitch: the hint names the site
 
 function rig({ cookie = false } = {}) {
   const st = { cookie, kick: null, said: [], kickAsks: 0, hostPlatform: 'twitch', hsAuthToken: false }

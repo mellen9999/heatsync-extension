@@ -69,12 +69,8 @@ describe('tour: the switches are the real settings', () => {
   test('the cards teach what a new viewer cannot find', () => {
     const body = (id) => EN[`mc_tour_${id}_d`].message
     expect(`${EN.mc_tour_menu_t.message} ${body('menu')}`).toContain('right-click')
-    // the welcome page no longer teaches this: the tour does, both halves (the button, the strip back)
-    expect(body('send')).toMatch(/hide/)
-    expect(body('send')).toMatch(/strip/)
-    expect(body('send')).toMatch(/back/)
     // how to send: log in on the platform itself, and no heatsync account (the card is never "type in the box")
-    expect(EN.mc_tour_send_t.message).toMatch(/twitch\.tv \/ kick\.com/)
+    expect(EN.mc_tour_send_t.message).toMatch(/twitch \/ kick/)
     expect(body('send')).toMatch(/sign in on each site once/)
     expect(body('send')).toMatch(/no account/)
     expect(body('send')).not.toMatch(/type in the box/)

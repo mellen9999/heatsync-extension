@@ -8942,9 +8942,9 @@
     "message": "登入 kick.com 才能聊天"
   },
   "mc_tour_send_t": {
-    "message": "登入 twitch.tv / kick.com 才能聊天"
+    "message": "登入 twitch / kick 才能聊天"
   },
   "mc_tour_send_d": {
-    "message": "想從這裡傳訊息，每個網站要登入一次。只看聊天不需要帳號 · 隱藏按鈕或 \\ 可以把它收起來。邊緣那條細白條能把它請回來"
+    "message": "想從這裡傳訊息，每個網站要登入一次。只看聊天不需要帳號"
   }
 }

@@ -8942,9 +8942,9 @@
     "message": "accedi a kick.com per scrivere in chat"
   },
   "mc_tour_send_t": {
-    "message": "accedi a twitch.tv / kick.com per scrivere in chat"
+    "message": "accedi a twitch / kick per scrivere in chat"
   },
   "mc_tour_send_d": {
-    "message": "per scrivere da qui, accedi una volta su ogni sito. leggere non richiede un account · il pulsante nascondi, o \\, la mette via. la sottile striscia bianca al bordo la fa tornare"
+    "message": "per scrivere da qui, accedi una volta su ogni sito. leggere non richiede un account"
   }
 }

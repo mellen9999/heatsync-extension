@@ -8942,9 +8942,9 @@
     "message": "entre no kick.com para conversar"
   },
   "mc_tour_send_t": {
-    "message": "entre no twitch.tv / kick.com para conversar"
+    "message": "entre no twitch / kick para conversar"
   },
   "mc_tour_send_d": {
-    "message": "para enviar daqui, entre uma vez em cada site. ler não precisa de conta · o botão de esconder, ou \\, guarda ele. a faixa branca fina na borda traz de volta"
+    "message": "para enviar daqui, entre uma vez em cada site. ler não precisa de conta"
   }
 }

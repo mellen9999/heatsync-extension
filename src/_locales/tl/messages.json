@@ -8942,9 +8942,9 @@
     "message": "mag-log in sa kick.com para mag-chat"
   },
   "mc_tour_send_t": {
-    "message": "mag-log in sa twitch.tv / kick.com para mag-chat"
+    "message": "mag-log in sa twitch / kick para mag-chat"
   },
   "mc_tour_send_d": {
-    "message": "para makapagpadala mula rito, mag-sign in sa bawat site nang isang beses. hindi kailangan ng account para magbasa · itinatago ito ng hide button, o \\. ibinabalik ito ng manipis na puting guhit sa gilid"
+    "message": "para makapagpadala mula rito, mag-sign in sa bawat site nang isang beses. hindi kailangan ng account para magbasa"
   }
 }

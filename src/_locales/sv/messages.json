@@ -8942,9 +8942,9 @@
     "message": "logga in på kick.com för att chatta"
   },
   "mc_tour_send_t": {
-    "message": "logga in på twitch.tv / kick.com för att chatta"
+    "message": "logga in på twitch / kick för att chatta"
   },
   "mc_tour_send_d": {
-    "message": "för att skicka härifrån, logga in på varje sajt en gång. för att läsa behövs inget konto · dölj-knappen, eller \\, gömmer den. den smala vita remsan i kanten tar tillbaka den"
+    "message": "för att skicka härifrån, logga in på varje sajt en gång. för att läsa behövs inget konto"
   }
 }

@@ -8942,9 +8942,9 @@
     "message": "zaloguj się na kick.com, żeby czatować"
   },
   "mc_tour_send_t": {
-    "message": "zaloguj się na twitch.tv / kick.com, żeby czatować"
+    "message": "zaloguj się na twitch / kick, żeby czatować"
   },
   "mc_tour_send_d": {
-    "message": "żeby wysyłać stąd, zaloguj się raz na każdej stronie. do czytania konto nie jest potrzebne · przycisk ukrywania lub \\ chowa czat. cienki biały pasek na brzegu go przywraca"
+    "message": "żeby wysyłać stąd, zaloguj się raz na każdej stronie. do czytania konto nie jest potrzebne"
   }
 }

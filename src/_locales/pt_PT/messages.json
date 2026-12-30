@@ -8942,9 +8942,9 @@
     "message": "inicia sessão em kick.com para falar no chat"
   },
   "mc_tour_send_t": {
-    "message": "inicia sessão em twitch.tv / kick.com para falar no chat"
+    "message": "inicia sessão em twitch / kick para falar no chat"
   },
   "mc_tour_send_d": {
-    "message": "para enviar daqui, inicia sessão em cada site uma vez. para ler não precisas de conta · o botão de esconder, ou \\, guarda-o. a faixa branca fina no canto traz de volta"
+    "message": "para enviar daqui, inicia sessão em cada site uma vez. para ler não precisas de conta"
   }
 }

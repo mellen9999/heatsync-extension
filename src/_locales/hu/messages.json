@@ -8942,9 +8942,9 @@
     "message": "jelentkezz be a kick.com-re a csevegéshez"
   },
   "mc_tour_send_t": {
-    "message": "jelentkezz be a twitch.tv / kick.com-re a csevegéshez"
+    "message": "jelentkezz be a twitch / kick-re a csevegéshez"
   },
   "mc_tour_send_d": {
-    "message": "hogy innen küldhess, jelentkezz be egyszer minden oldalon. az olvasáshoz nem kell fiók · az elrejtés gomb vagy a \\ eltünteti. a szélén lévő vékony fehér csík visszahozza"
+    "message": "hogy innen küldhess, jelentkezz be egyszer minden oldalon. az olvasáshoz nem kell fiók"
   }
 }

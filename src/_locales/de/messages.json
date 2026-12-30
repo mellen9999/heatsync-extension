@@ -8942,9 +8942,9 @@
     "message": "bei kick.com anmelden, um zu chatten"
   },
   "mc_tour_send_t": {
-    "message": "bei twitch.tv / kick.com anmelden, um zu chatten"
+    "message": "bei twitch / kick anmelden, um zu chatten"
   },
   "mc_tour_send_d": {
-    "message": "um von hier zu senden, melde dich einmal auf jeder Seite an. zum Lesen brauchst du kein Konto · der Ausblenden-Button oder \\ versteckt ihn. der dünne weiße Streifen am Rand holt ihn zurück"
+    "message": "um von hier zu senden, melde dich einmal auf jeder Seite an. zum Lesen brauchst du kein Konto"
   }
 }

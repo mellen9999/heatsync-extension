@@ -1854,8 +1854,8 @@ mc_tour_menu_t	57a897d0	10b63929
 mc_tour_more	e406e486	405ffbc3
 mc_tour_next	b02e707e	6eba7996
 mc_tour_page_bg_tip	51a6db32	4b93c1c9
-mc_tour_send_d	0736806c	b619e40f
-mc_tour_send_t	3e64603b	7472ba9f
+mc_tour_send_d	d4ec2ba7	ec416cee
+mc_tour_send_t	0c13cd18	18ccd8e8
 mc_tour_skip	416b7bc2	72668194
 mc_tour_zebra_tip	584cb497	612b407b
 mc_tr_set_display	4569f715	2d475f35

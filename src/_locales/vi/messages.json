@@ -8942,9 +8942,9 @@
     "message": "đăng nhập kick.com để chat"
   },
   "mc_tour_send_t": {
-    "message": "đăng nhập twitch.tv / kick.com để chat"
+    "message": "đăng nhập twitch / kick để chat"
   },
   "mc_tour_send_d": {
-    "message": "để gửi từ đây, hãy đăng nhập mỗi trang một lần. chỉ đọc thì không cần tài khoản · nút ẩn, hoặc \\, sẽ giấu chat đi. dải trắng mỏng ở mép đưa nó trở lại"
+    "message": "để gửi từ đây, hãy đăng nhập mỗi trang một lần. chỉ đọc thì không cần tài khoản"
   }
 }

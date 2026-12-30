@@ -8942,9 +8942,9 @@
     "message": "kirjaudu kick.com:hen chatataksesi"
   },
   "mc_tour_send_t": {
-    "message": "kirjaudu twitch.tv / kick.com:hen chatataksesi"
+    "message": "kirjaudu twitch / kick:hen chatataksesi"
   },
   "mc_tour_send_d": {
-    "message": "lähettääksesi täältä kirjaudu kerran jokaiselle sivustolle. lukemiseen ei tarvita tiliä · piilotusnappi tai \\ kätkee chatin. reunan ohut valkoinen kaista tuo sen takaisin"
+    "message": "lähettääksesi täältä kirjaudu kerran jokaiselle sivustolle. lukemiseen ei tarvita tiliä"
   }
 }

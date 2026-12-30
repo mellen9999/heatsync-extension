@@ -8942,9 +8942,9 @@
     "message": "autentifică-te pe kick.com ca să scrii în chat"
   },
   "mc_tour_send_t": {
-    "message": "autentifică-te pe twitch.tv / kick.com ca să scrii în chat"
+    "message": "autentifică-te pe twitch / kick ca să scrii în chat"
   },
   "mc_tour_send_d": {
-    "message": "ca să trimiți de aici, conectează-te o dată pe fiecare site. pentru citit nu trebuie cont · butonul de ascundere, sau \\, îl strânge. fâșia albă subțire de la margine îl aduce înapoi"
+    "message": "ca să trimiți de aici, conectează-te o dată pe fiecare site. pentru citit nu trebuie cont"
   }
 }

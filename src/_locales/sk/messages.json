@@ -8942,9 +8942,9 @@
     "message": "na chatovanie sa prihlás na kick.com"
   },
   "mc_tour_send_t": {
-    "message": "na chatovanie sa prihlás na twitch.tv / kick.com"
+    "message": "na chatovanie sa prihlás na twitch / kick"
   },
   "mc_tour_send_d": {
-    "message": "ak chceš odtiaľto písať, prihlás sa raz na každom webe. na čítanie účet netreba · tlačidlo skryť alebo \\ chat schová. tenký biely pásik na okraji ho vráti"
+    "message": "ak chceš odtiaľto písať, prihlás sa raz na každom webe. na čítanie účet netreba"
   }
 }

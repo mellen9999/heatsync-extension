@@ -8942,9 +8942,9 @@
     "message": "logg inn på kick.com for å chatte"
   },
   "mc_tour_send_t": {
-    "message": "logg inn på twitch.tv / kick.com for å chatte"
+    "message": "logg inn på twitch / kick for å chatte"
   },
   "mc_tour_send_d": {
-    "message": "for å sende herfra må du logge inn på hver side én gang. å lese trenger ingen konto · skjul-knappen, eller \\, gjemmer den unna. den tynne hvite stripen ved kanten henter den tilbake"
+    "message": "for å sende herfra må du logge inn på hver side én gang. å lese trenger ingen konto"
   }
 }

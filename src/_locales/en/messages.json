@@ -8974,9 +8974,9 @@
     "message": "log into kick.com to chat"
   },
   "mc_tour_send_t": {
-    "message": "log into twitch.tv / kick.com to chat"
+    "message": "log into twitch / kick to chat"
   },
   "mc_tour_send_d": {
-    "message": "to send from here, sign in on each site once. reading needs no account · the hide button, or \\, tucks it away. the thin white strip at the edge brings it back"
+    "message": "to send from here, sign in on each site once. reading needs no account"
   }
 }

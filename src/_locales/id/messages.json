@@ -8942,9 +8942,9 @@
     "message": "masuk ke kick.com untuk chat"
   },
   "mc_tour_send_t": {
-    "message": "masuk ke twitch.tv / kick.com untuk chat"
+    "message": "masuk ke twitch / kick untuk chat"
   },
   "mc_tour_send_d": {
-    "message": "untuk mengirim dari sini, masuk sekali di tiap situs. membaca tidak perlu akun · tombol sembunyikan, atau \\, menyimpannya. garis putih tipis di tepi memunculkannya lagi"
+    "message": "untuk mengirim dari sini, masuk sekali di tiap situs. membaca tidak perlu akun"
   }
 }

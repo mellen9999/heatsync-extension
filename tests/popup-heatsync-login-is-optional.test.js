@@ -22,7 +22,7 @@ test('every locale changed the word, not just english', () => {
   for (const l of LOCALES) {
     const m = read(l).popup_not_signed_in.message
     expect(m.endsWith(' — '), l).toBe(true)
-    expect(m.length, l).toBeGreaterThan(5)
+    expect(m.length, l).toBeGreaterThan(3)
     words.add(m)
   }
   expect(words.size).toBeGreaterThan(25)

@@ -8942,9 +8942,9 @@
     "message": "log in op kick.com om te chatten"
   },
   "mc_tour_send_t": {
-    "message": "log in op twitch.tv / kick.com om te chatten"
+    "message": "log in op twitch / kick om te chatten"
   },
   "mc_tour_send_d": {
-    "message": "om vanaf hier te sturen, log je één keer in op elke site. lezen kan zonder account · de verbergknop, of \\, bergt hem op. de dunne witte streep aan de rand haalt hem terug"
+    "message": "om vanaf hier te sturen, log je één keer in op elke site. lezen kan zonder account"
   }
 }

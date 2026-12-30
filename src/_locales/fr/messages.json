@@ -8942,9 +8942,9 @@
     "message": "connecte-toi sur kick.com pour chatter"
   },
   "mc_tour_send_t": {
-    "message": "connecte-toi sur twitch.tv / kick.com pour chatter"
+    "message": "connecte-toi sur twitch / kick pour chatter"
   },
   "mc_tour_send_d": {
-    "message": "pour écrire d'ici, connecte-toi une fois sur chaque site. lire ne demande aucun compte · le bouton cacher, ou \\, le range. la fine bande blanche au bord le fait revenir"
+    "message": "pour écrire d'ici, connecte-toi une fois sur chaque site. lire ne demande aucun compte"
   }
 }

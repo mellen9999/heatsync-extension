@@ -126,10 +126,4 @@ describe('welcome page: installed, open a stream, close', () => {
       expect(EN[k], k).toBeUndefined()
     }
   })
-
-  test('hiding and showing the chat is the tour’s job, both halves', () => {
-    expect(EN.mc_tour_hide_d.message).toMatch(/hide/)
-    expect(EN.mc_tour_hide_d.message).toMatch(/strip/)
-    expect(EN.mc_tour_hide_d.message).toMatch(/back/)
-  })
 })

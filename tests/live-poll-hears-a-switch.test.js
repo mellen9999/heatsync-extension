@@ -90,6 +90,8 @@ describe('the live poll hears a switch', () => {
 
   test('the switch takes the follow frame path, one row with the server frame', () => {
     expect(BG).toContain("handleFollowStreamEvent({\n    type: 'follow:stream:update',")
-    expect(BG).toContain("const dedupKey = `${msg.channel}:${msg.type.replace('follow:', '')}:${msg.game || ''}`")
+    expect(BG).toContain(
+      "const dedupKey = `${msg.platform || ''}:${msg.channel}:${msg.type.replace('follow:', '')}:${msg.game || ''}`",
+    )
   })
 })

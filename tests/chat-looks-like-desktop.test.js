@@ -135,7 +135,7 @@ test("the box is the desktop app's size: 20px lines no shorter than an emote's, 
   expect(barRule).not.toMatch(/border-top/)
   // the counter and the chips are 15px too, and a chip that is off is the dim gray
   expect(input).toMatch(/#hs-mc-charcount \{[^}]*font-size: var\(--hs-mc-base-size, 15px\)/)
-  expect(input).toMatch(/\.hs-mc-send-chip \{ color: var\(--hs-dim\)/)
+  expect(input).toMatch(/\.hs-mc-send-chip \{[^}]*color: var\(--hs-dim\)/)
 })
 
 test('the placeholder is the desktop words in every language', () => {

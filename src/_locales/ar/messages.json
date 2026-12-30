@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "خطاب كراهية"
   },
+  "mc_held_scan": {
+    "message": "قيد الفحص"
+  },
   "mc_reply_blocked": {
     "message": "[محظور]"
   },

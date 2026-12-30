@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "hate speech"
   },
+  "mc_held_scan": {
+    "message": "sinusuri"
+  },
   "mc_reply_blocked": {
     "message": "[naka-block]"
   },

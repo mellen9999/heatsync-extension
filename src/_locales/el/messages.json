@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "ρητορική μίσους"
   },
+  "mc_held_scan": {
+    "message": "ελέγχεται"
+  },
   "mc_reply_blocked": {
     "message": "[αποκλεισμένο]"
   },

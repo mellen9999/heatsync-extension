@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "דברי שנאה"
   },
+  "mc_held_scan": {
+    "message": "בבדיקה"
+  },
   "mc_reply_blocked": {
     "message": "[חסום]"
   },

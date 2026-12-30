@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "คำพูดเกลียดชัง"
   },
+  "mc_held_scan": {
+    "message": "กำลังตรวจสอบ"
+  },
   "mc_reply_blocked": {
     "message": "[บล็อกแล้ว]"
   },

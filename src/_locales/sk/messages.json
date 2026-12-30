@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "nenávistné prejavy"
   },
+  "mc_held_scan": {
+    "message": "kontroluje sa"
+  },
   "mc_reply_blocked": {
     "message": "[zablokované]"
   },

@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "ucapan kebencian"
   },
+  "mc_held_scan": {
+    "message": "sedang disemak"
+  },
   "mc_reply_blocked": {
     "message": "[disekat]"
   },

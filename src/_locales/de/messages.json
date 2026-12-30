@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "hassrede"
   },
+  "mc_held_scan": {
+    "message": "wird geprüft"
+  },
   "mc_reply_blocked": {
     "message": "[blockiert]"
   },

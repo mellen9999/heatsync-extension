@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "gyűlöletbeszéd"
   },
+  "mc_held_scan": {
+    "message": "ellenőrzés alatt"
+  },
   "mc_reply_blocked": {
     "message": "[blokkolva]"
   },

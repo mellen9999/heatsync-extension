@@ -967,6 +967,9 @@ const HS_MEDIA_LABEL_KEY = {
   weapons: 'mc_held_weapons',
   drugs: 'mc_held_drugs',
   hate: 'mc_held_hate',
+  // a scan that has not answered, or failed and is being retried: the same words, held for every viewer
+  scan_pending: 'mc_held_scan',
+  scan_failed: 'mc_held_scan',
 }
 // the scanner's category in the viewer's language; an id with no label (csam) shows as itself
 const hsHeldLabel = (cat) => (HS_MEDIA_LABEL_KEY[cat] ? t(HS_MEDIA_LABEL_KEY[cat]) : cat)

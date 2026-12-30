@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "язык вражды"
   },
+  "mc_held_scan": {
+    "message": "проверяется"
+  },
   "mc_reply_blocked": {
     "message": "[заблокирован]"
   },

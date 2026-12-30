@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "仇恨言論"
   },
+  "mc_held_scan": {
+    "message": "檢查中"
+  },
   "mc_reply_blocked": {
     "message": "[已封鎖]"
   },

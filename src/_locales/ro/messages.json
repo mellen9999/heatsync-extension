@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "discurs de ură"
   },
+  "mc_held_scan": {
+    "message": "se verifică"
+  },
   "mc_reply_blocked": {
     "message": "[blocat]"
   },

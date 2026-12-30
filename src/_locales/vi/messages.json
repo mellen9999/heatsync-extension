@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "ngôn từ thù ghét"
   },
+  "mc_held_scan": {
+    "message": "đang kiểm tra"
+  },
   "mc_reply_blocked": {
     "message": "[đã chặn]"
   },

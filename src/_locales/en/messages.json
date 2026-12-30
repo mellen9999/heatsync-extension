@@ -6928,6 +6928,9 @@
   "mc_held_hate": {
     "message": "hate speech"
   },
+  "mc_held_scan": {
+    "message": "being checked"
+  },
   "mc_reply_blocked": {
     "message": "[blocked]"
   },

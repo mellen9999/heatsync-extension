@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "реч на омразата"
   },
+  "mc_held_scan": {
+    "message": "проверява се"
+  },
   "mc_reply_blocked": {
     "message": "[блокиран]"
   },

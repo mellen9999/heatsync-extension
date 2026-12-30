@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "हेट स्पीच"
   },
+  "mc_held_scan": {
+    "message": "जाँच हो रही है"
+  },
   "mc_reply_blocked": {
     "message": "[ब्लॉक]"
   },

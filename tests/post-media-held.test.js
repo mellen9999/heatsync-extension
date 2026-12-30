@@ -140,6 +140,25 @@ describe('a post whose scan has not answered', () => {
   })
 })
 
+describe('the box of a scan that has not answered', () => {
+  test('says being checked in words, not the scanner id', () => {
+    for (const cat of ['scan_pending', 'scan_failed']) {
+      const html = buildFeedMediaHtml({
+        has_media: true,
+        base36_id: '00004d',
+        media: [],
+        media_url: null,
+        media_held: [cat],
+      })
+      expect(html).toContain('[media hidden — being checked]')
+      expect(html).not.toContain('— scan_')
+    }
+    expect(
+      buildFeedMediaHtml({ has_media: true, moderation_pending: true, media_url: 'https://x.test/a.webp' }),
+    ).toContain('being checked')
+  })
+})
+
 describe('show / hide wiring', () => {
   test('the click handler offers hide after show and removes the real markup again', () => {
     expect(SRC).toContain("'.hs-mc-held-post-show, .hs-mc-held-post-hide'")

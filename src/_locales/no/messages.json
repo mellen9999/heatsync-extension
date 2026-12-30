@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "hatprat"
   },
+  "mc_held_scan": {
+    "message": "sjekkes"
+  },
   "mc_reply_blocked": {
     "message": "[blokkert]"
   },

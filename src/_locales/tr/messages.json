@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "nefret söylemi"
   },
+  "mc_held_scan": {
+    "message": "kontrol ediliyor"
+  },
   "mc_reply_blocked": {
     "message": "[engellendi]"
   },

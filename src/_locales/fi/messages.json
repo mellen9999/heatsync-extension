@@ -6896,6 +6896,9 @@
   "mc_held_hate": {
     "message": "vihapuhe"
   },
+  "mc_held_scan": {
+    "message": "tarkistetaan"
+  },
   "mc_reply_blocked": {
     "message": "[estetty]"
   },

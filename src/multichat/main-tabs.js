@@ -804,6 +804,9 @@ function ensureUIElements() {
   if (!pickerEl) {
     pickerEl = document.createElement('div')
     pickerEl.id = 'hs-mc-emote-picker'
+    // a picture of ours the cdn mirror has not synced yet (a new upload) is never left broken (emote-rungs.js);
+    // `error` does not bubble, so one capture listener on the panel covers every cell the chunked render draws
+    pickerEl.addEventListener('error', (e) => hsOwnImgFailed(/** @type {HTMLImageElement} */ (e.target)), true)
   }
   if (!container.contains(pickerEl)) {
     container.appendChild(pickerEl)

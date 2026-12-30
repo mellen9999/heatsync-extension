@@ -11,7 +11,10 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { mainSource } from './main-src.js'
 
-const SRC = readFileSync(join(import.meta.dir, '..', 'src', 'multichat', 'emote-comeback.js'), 'utf8')
+// emote-rungs.js comes first in the bundle: a new upload's name is waited for on a clock it owns
+const SRC = ['emote-rungs.js', 'emote-comeback.js']
+  .map((f) => readFileSync(join(import.meta.dir, '..', 'src', 'multichat', f), 'utf8'))
+  .join('\n')
 
 class FakeImg {
   constructor() {

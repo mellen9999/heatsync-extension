@@ -136,17 +136,84 @@ function hsEmoteBoxWidth(box, img) {
 }
 
 /**
- * A chat emote <img> that failed on one of our own smaller copies — the cdn
- * mirror has not synced it yet (a new upload is advertised seconds before the
- * mirror has it). The 128px original is always there, so go straight to it
- * instead of the retry-with-backoff a flaky third-party cdn gets. True when
- * handled.
+ * A chat emote <img> of ours that failed on a copy the cdn mirror has not synced yet (a new upload is advertised
+ * before the mirror has any of its files, its smaller sizes and its original alike, up to minutes). The original is
+ * on our own server at once, so go straight to it, on the site's own address, instead of the retry-with-backoff a
+ * flaky third-party cdn gets. True when handled; false for the original itself (then the clock below takes over).
  */
 function hsOwnCopyFallback(img) {
-  const m = /^(https:\/\/(?:cdn\.)?heatsync\.org\/uploads\/[A-Za-z0-9_-]+)-[123]x\.webp/.exec(img.src)
+  const m =
+    /^https:\/\/(?:cdn\.)?heatsync\.org\/uploads\/([A-Za-z0-9_-]+?)(?:-[123]x)?\.(webp|gif|png|jpe?g)(?:[?#].*)?$/.exec(
+      img.src,
+    )
   if (!m) return false
-  img.src = `${m[1]}.webp`
+  const original = `https://heatsync.org/uploads/${m[1]}.${m[2]}`
+  if (img.src.split(/[?#]/)[0] === original) return false
+  img.src = original
   return true
+}
+
+/** waits before each ask for a new upload's picture: four quick ones, then slower, 15 minutes in all (a failed
+ * upload younger than that is never written off) */
+const HS_OWN_RETRY_MS = [2000, 5000, 15000, 45000, 120000, 240000, 480000]
+
+/**
+ * A picture of ours that failed even at its original: a file just uploaded and advertised before the cdn
+ * mirror has it. Asked for again 2s, 5s, 15s, 45s, then 2, 4 and 8 minutes later, off the page, at a fresh address (?hsr=N, so no cache
+ * in between hands back a remembered 404), and handed to `back` the moment one answers. Each wait checks
+ * `onScreen` first: a picture whose row is gone is not asked for. Whatever the end, `done` runs once.
+ * False (nothing started) for a picture that is not one of our uploads.
+ * @param {string} url
+ * @param {{ crossOrigin?: string|null, referrerPolicy?: string }|null} like how the row's own picture asks
+ * @param {() => boolean} onScreen
+ * @param {(askedUrl: string) => void} back
+ * @param {() => void} [done]
+ */
+function hsOwnUploadRetry(url, like, onScreen, back, done) {
+  if (!/^https:\/\/(?:cdn\.)?heatsync\.org\/uploads\//.test(url || '')) return false
+  const base = url.replace(/[?&]hsr=\d+$/, '')
+  let n = 0
+  const next = () => {
+    if (n >= HS_OWN_RETRY_MS.length) return done?.()
+    setTimeout(() => {
+      if (!onScreen()) return done?.()
+      const asked = `${base}${base.includes('?') ? '&' : '?'}hsr=${++n}`
+      const probe = new Image()
+      if (like?.crossOrigin != null) probe.crossOrigin = like.crossOrigin
+      if (like?.referrerPolicy) probe.referrerPolicy = like.referrerPolicy
+      probe.addEventListener(
+        'load',
+        () => {
+          if (onScreen()) back(asked)
+          done?.()
+        },
+        { once: true },
+      )
+      probe.addEventListener('error', next, { once: true })
+      probe.src = asked
+    }, HS_OWN_RETRY_MS[n])
+  }
+  next()
+  return true
+}
+
+/**
+ * An <img> of ours that failed where no chat row owns it (the picker, the composer, native chat): our own server's
+ * original first, then the clock above, once. True when the picture is one of ours (so the caller leaves it be).
+ * @param {HTMLImageElement} img
+ */
+function hsOwnImgFailed(img) {
+  if (!img || img.tagName !== 'IMG') return false
+  if (hsOwnCopyFallback(img)) return true
+  if (img.dataset.hsOwnWait) return true
+  const started = hsOwnUploadRetry(
+    img.src,
+    img,
+    () => img.isConnected,
+    (u) => (img.src = u),
+  )
+  if (started) img.dataset.hsOwnWait = '1'
+  return started
 }
 
 /**

@@ -6199,11 +6199,13 @@
 
   // Retry broken emote imgs — 7TV/BTTV/FFZ CDNs occasionally serve 503 and
   // Chrome surfaces them as broken (complete=true, naturalWidth=0). Re-assigning
-  // the same src refetches and recovers. Backoff: 1s, 3s, 8s; max 3 tries.
+  // the same src refetches and recovers. Backoff: 1s, 3s, 8s; max 3 tries. Our own uploads wait longer (below).
   function hsArmEmoteRetry(img) {
     let tries = 0
     img.addEventListener('error', () => {
-      if (hsOwnCopyFallback(img) || tries >= 3 || !img.src || !img.isConnected) return
+      // one of ours the cdn mirror has not synced yet (a new upload): our server's original, then a clock (emote-rungs.js)
+      if (hsOwnImgFailed(img)) return
+      if (tries >= 3 || !img.src || !img.isConnected) return
       tries++
       const delay = tries === 1 ? 1000 : tries === 2 ? 3000 : 8000
       const target = img.src

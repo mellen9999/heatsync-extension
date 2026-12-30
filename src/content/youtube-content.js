@@ -318,7 +318,7 @@
         if (emote) {
           const img = document.createElement('img')
           img.src = hsNativeRowUrl(emote)
-          img.addEventListener('error', () => hsOwnCopyFallback(img))
+          img.addEventListener('error', () => hsOwnImgFailed(img))
           img.alt = emote.name
           if (!renderMap.has(word)) img.dataset.hsBlocked = '1'
           if (emote.hash) img.dataset.emoteHash = emote.hash

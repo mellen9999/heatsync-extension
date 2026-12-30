@@ -59,9 +59,9 @@ describe('native rows pick your own emote rung by screen', () => {
     const c = read('src/content/content.js')
     const y = read('src/content/youtube-content.js')
     expect(c).toContain('hsNativeRowUrl(emote)')
-    expect(c).toContain('hsOwnCopyFallback(img)')
+    expect(c).toContain('hsOwnImgFailed(img)')
     expect(y).toContain('hsNativeRowUrl(emote)')
-    expect(y).toContain('hsOwnCopyFallback(img)')
+    expect(y).toContain('hsOwnImgFailed(img)')
   })
 })
 

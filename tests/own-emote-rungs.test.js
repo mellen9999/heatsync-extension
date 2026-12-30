@@ -149,6 +149,31 @@ describe('hsOwnCanonicalUrl / hsOwnCopyFallback', () => {
     expect(img.src).toBe(`${ORIGIN}/abc.webp`)
     expect(hsOwnCopyFallback(img)).toBe(false)
   })
+
+  // the cdn mirror follows a new upload minutes late (every file of it, the original too): the fallback is our
+  // own server's original, on the site's address, whichever copy failed
+  test("the mirror's copy, a smaller size or the original alike, falls back to the original on our own server", () => {
+    for (const src of [`${CDN}/abc-2x.webp`, `${CDN}/abc.webp`, `${CDN}/abc-1x.webp?hsr=2`, `${ORIGIN}/abc-3x.webp`]) {
+      const img = { src }
+      expect(hsOwnCopyFallback(img)).toBe(true)
+      expect(img.src).toBe(`${ORIGIN}/abc.webp`)
+    }
+    const img = { src: `${ORIGIN}/abc.webp?hsr=1` }
+    expect(hsOwnCopyFallback(img)).toBe(false) // the original itself: the clock takes over, not another swap
+    expect(img.src).toBe(`${ORIGIN}/abc.webp?hsr=1`)
+  })
+
+  test('a picture that is not ours is left to the page-wide fallback', () => {
+    for (const src of [
+      'https://cdn.7tv.app/emote/x/2x.webp',
+      'https://cdn.heatsync.org/emotes/x.webp',
+      'https://cdn.heatsync.org.evil.test/uploads/a.webp',
+    ]) {
+      const img = { src }
+      expect(hsOwnCopyFallback(img)).toBe(false)
+      expect(img.src).toBe(src)
+    }
+  })
 })
 
 // ── the chain emotes.js runs: screen → wanted rung → url ─────────────────────

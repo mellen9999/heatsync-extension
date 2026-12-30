@@ -15,6 +15,8 @@ const fireInput = (el) => el.dispatchEvent(new Event('input', { bubbles: true })
 // fall back to the alt text so the message still ships as plain text.
 function attachInputEmoteErrorRecovery(img) {
   img.addEventListener('error', () => {
+    // one of ours the cdn mirror has not synced yet (a new upload): our server's original, then a clock (emote-rungs.js)
+    if (hsOwnImgFailed(img)) return
     if (img.dataset.hsRetried) {
       const t = document.createTextNode(img.alt || '')
       img.replaceWith(t)

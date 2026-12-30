@@ -16,6 +16,10 @@
 //        on proof and no more; an emote that is truly gone stays its name and costs nothing further
 //    and the name stays where it is until the picture has really loaded: nothing flickers, and a second
 //    failure is never seen. The site's rule, client/utils/emote-word.js.
+//
+// 3. a just-uploaded heatsync emote is not waited for by the network but by the clock: the cdn mirror has the
+//    file up to minutes after the upload is advertised, so its name asks again at 2s, 5s, 15s, 45s, then 2, 4 and
+//    8 minutes (15 in all) while its row is on the page (hsOwnUploadRetry, emote-rungs.js), once an address however many rows.
 
 /** how often one address is asked for again on the strength of another picture loading */
 const HS_COMEBACK_TRIES = 2
@@ -33,6 +37,8 @@ const HS_COMEBACK_COPY = 'https://heatsync.org/api/emotes/cdn?u='
 const hsFallen = new Map()
 /** address → proof tries spent */
 const hsFallenTries = new Map()
+/** own-upload addresses being waited for: one chain of asks each, however many rows wear the name */
+const hsUploadWaits = new Set()
 let hsComebackTimer = 0
 let hsComebackListening = false
 
@@ -62,6 +68,7 @@ function hsEmoteFell(word, box) {
   if (box._hsFalls > HS_COMEBACK_ROUNDS) return
   hsFallen.set(word, { box, img, url })
   if (hsFallen.size > HS_COMEBACK_CAP) hsFallen.delete(hsFallen.keys().next().value)
+  hsWaitForUpload(url, img)
   if (hsComebackListening) return
   hsComebackListening = true
   window.addEventListener(
@@ -69,6 +76,32 @@ function hsEmoteFell(word, box) {
     () => hsAskFallenAgain(true),
     typeof mcSignal !== 'undefined' ? { signal: mcSignal } : undefined,
   )
+}
+
+/** The names standing for one address that are still on the page. */
+function hsNamesOn(url) {
+  const out = []
+  for (const [word, f] of hsFallen) if (f.url === url && word.isConnected) out.push(word)
+  return out
+}
+
+/** A new upload's names ask on the clock, not on the network; every one on the page comes back at once. */
+function hsWaitForUpload(url, like) {
+  if (hsUploadWaits.has(url)) return
+  hsUploadWaits.add(url)
+  const started = hsOwnUploadRetry(
+    url,
+    like,
+    () => hsNamesOn(url).length > 0,
+    (asked) => {
+      for (const word of hsNamesOn(url)) {
+        hsFallen.get(word).src = asked
+        hsPictureIsBack(word)
+      }
+    },
+    () => hsUploadWaits.delete(url),
+  )
+  if (!started) hsUploadWaits.delete(url)
 }
 
 /** A chat picture loaded from somewhere: if the browser thinks it is online, the network answers. */
@@ -136,7 +169,7 @@ function hsPictureIsBack(word) {
   )
   // its first address and sizes, and every one-time fallback free to run again; a picture that failed stays
   // failed until it is asked for again
-  const src = img.dataset.hsEcSrc || img.getAttribute('src')
+  const src = f.src || img.dataset.hsEcSrc || img.getAttribute('src')
   const srcset = img.dataset.hsEcSrcset
   for (const k of ['hsEcFb', 'hsEcSrc', 'hsEcSrcset', 'hsProxyFell', 'hsStaticFell', 'hsAvifFell'])
     delete img.dataset[k]

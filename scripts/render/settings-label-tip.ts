@@ -38,6 +38,8 @@ export async function settingsLabelTipCheck() {
     // the panel draws once more when the account and emotes land (a re-draw closes an open tip, as it does any), so let it finish
     await p.waitForTimeout(2500)
     const tap = async (n: number) => {
+      // the tight settings page puts the first switch rows below the first screen: a person scrolls to a row before tapping it
+      await p.locator(LABEL).nth(n).scrollIntoViewIfNeeded()
       const b = await p.locator(LABEL).nth(n).boundingBox()
       if (!b) fail(`label ${n} has no box`)
       await p.touchscreen.tap(b!.x + 4, b!.y + b!.height / 2)

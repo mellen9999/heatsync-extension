@@ -103,7 +103,7 @@ export async function followLinksCheck() {
     const want = [
       { platform: 'twitch', href: 'https://www.twitch.tv/streamer', text: 'follow on twitch' },
       { platform: 'kick', href: 'https://kick.com/streamer_k', text: 'follow on kick' },
-      { platform: 'youtube', href: `https://www.youtube.com/channel/${YT}`, text: 'subscribe on youtube' },
+      { platform: 'youtube', href: `https://www.youtube.com/channel/${YT}?sub_confirmation=1`, text: 'subscribe on youtube' },
     ]
     if (JSON.stringify(all.map((l: any) => ({ platform: l.platform, href: l.href, text: l.text }))) !== JSON.stringify(want))
       fail(`follow links: a streamer with all three should show exactly these, got ${JSON.stringify(all)}`)
@@ -116,20 +116,23 @@ export async function followLinksCheck() {
     await openCard('kickonly', 12, 'f2')
     await until(p, async () => (await linksOf()).length > 0)
     const one = await linksOf()
-    if (one.length !== 1 || one[0].platform !== 'kick' || one[0].href !== 'https://kick.com/kick-only')
-      fail(`follow links: a streamer with only kick should show only the kick link, got ${JSON.stringify(one)}`)
-    ok('a streamer with only a kick channel shows only the kick link')
+    // the profile lists a kick channel only, but the card was opened on a twitch line: a person chatting on twitch has
+    // a twitch channel under that name (follow-links.js followLinksOf), so twitch is there too and youtube is not
+    if (JSON.stringify(one.map((l: any) => [l.platform, l.href])) !== JSON.stringify([['twitch', 'https://www.twitch.tv/kickonly'], ['kick', 'https://kick.com/kick-only']]))
+      fail(`follow links: a kick-only profile opened from a twitch line should show twitch (the name it was opened on) and kick, no youtube, got ${JSON.stringify(one)}`)
+    ok('a kick-only profile opened from a twitch line shows the twitch name it was opened on and its kick channel, and no youtube')
     await p.keyboard.press('Escape')
     await p.waitForSelector('#hs-mc-messages .hs-card', { state: 'detached', timeout: 10_000 })
 
     // a line twitch refuses for followers-only mode: the refusal carries the link to follow
     push('@msg-id=msg_followersonly :tmi.twitch.tv NOTICE #probechan :This room is in 10 minutes followers-only mode.\r\n')
-    const seen = await until(p, () =>
+    const readSeen = () =>
       p.evaluate(() => {
         const a: any = document.querySelector('.hs-notif-follow-needed a[data-hs-follow-link]')
         return a ? { href: a.getAttribute('href'), rel: a.getAttribute('rel'), target: a.getAttribute('target'), text: a.textContent, notif: (a.closest('.hs-notif')?.textContent || '').trim() } : null
-      }),
-    )
+      })
+    await until(p, async () => !!(await readSeen()))
+    const seen = await readSeen()
     if (!seen || seen.href !== 'https://www.twitch.tv/probechan' || seen.target !== '_blank' || !/noopener/.test(seen.rel || ''))
       fail(`follow links: a followers-only refusal should carry the link to the channel's twitch page, got ${JSON.stringify(seen)}`)
     ok(`a followers-only refusal carries "${seen.text}" to the channel's own page`)

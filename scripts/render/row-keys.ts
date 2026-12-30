@@ -285,6 +285,11 @@ export async function rowKeysCheck() {
           .filter((t) => t === 'probechan' || t === 'otherchan'),
       )
     const tabMenu = async (tab: string) => {
+      // the hand goes to the tab: leaving the last one sends its card away (the card for a tab the pointer rests on can
+      // sit over the next tab, and a click that checks its target before it moves the pointer waits on that card forever)
+      const box = await p.locator(`.hs-mc-tab[data-tab="${tab}"]`).boundingBox()
+      if (!box) fail(`tab menu: ${tab} has no box`)
+      await p.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
       await p.click(`.hs-mc-tab[data-tab="${tab}"]`, { button: 'right', timeout: 5000 })
       await p.waitForSelector('#hs-mc-ctx-menu', { timeout: 5000 })
       return within(

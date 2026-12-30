@@ -97,7 +97,8 @@ export async function simulcastModCheck({ dim }: { dim: boolean }) {
             .map((r) => ({
               cleared: r.classList.contains('hs-mc-msg-cleared'),
               plat: (r as HTMLElement).dataset.msgPlatform || '',
-              mark: ((r.querySelector('.hs-mc-platform-badge') as HTMLElement | null)?.dataset.mark || r.querySelector('.hs-mc-platform-badge')?.textContent || '').trim(),
+              // one mark per chat the row stands for, left to right: a logo carries its letter as data-mark, a letter fallback is its own text
+              marks: [...r.querySelectorAll('.hs-mc-platform-badge')].map((b) => ((b as HTMLElement).dataset.mark || b.textContent || '').trim()),
               text: (r.textContent || '').trim().slice(0, 120),
             })),
         text,
@@ -155,7 +156,7 @@ export async function simulcastModCheck({ dim }: { dim: boolean }) {
         channelId: CH,
         messages: [{ id: ids.youtube, user: FAN, text, time: at('youtube'), authorChannelId: 'UCsimulfan00000000000000' }],
       })
-      // every leg has landed when the row stands for all three: one row, [H]
+      // every leg has landed when the row stands for all three: one row, three marks
       const one = await until(p, async () => {
         const rows = await rowsWith(text)
         return rows.length === 1
@@ -166,8 +167,9 @@ export async function simulcastModCheck({ dim }: { dim: boolean }) {
       await p.waitForTimeout(1200)
       const settled = await rowsWith(text)
       if (settled.length !== 1) fail(`send ${n} split after settling: ${JSON.stringify(settled)}`)
-      // one send on three chats is the one row [H]; the tag never waits on the server's word beyond the fold
-      if (settled[0].mark !== '[H]') fail(`send ${n} (${first} first) folded from three chats but wears ${settled[0].mark}: ${JSON.stringify(settled)}`)
+      // one send on three chats is the one row, wearing each chat's logo side by side (there is no [H] any more), in the
+      // fixed order whichever leg came first
+      if (settled[0].marks.join('') !== '[T][K][Y]') fail(`send ${n} (${first} first) folded from three chats but wears ${JSON.stringify(settled[0].marks)}, not one mark per chat: ${JSON.stringify(settled)}`)
       return { text, ids }
     }
     // dim on: the row stays, grey and readable. dim off: the row is gone.
@@ -220,8 +222,8 @@ export async function simulcastModCheck({ dim }: { dim: boolean }) {
     for (const t of Object.keys(letter)) {
       const rows = await rowsWith(t)
       if (rows.length !== 1 || rows[0].cleared) missed.push(`a removal reached a bystander: ${JSON.stringify(rows)}`)
-      // a line on one chat wears that chat's letter, nothing else
-      else if (rows[0].mark !== letter[t]) missed.push(`a one-chat line wears ${rows[0].mark}, not ${letter[t]}: ${JSON.stringify(rows)}`)
+      // a line on one chat wears that chat's mark, nothing else
+      else if (rows[0].marks.join('') !== letter[t]) missed.push(`a one-chat line wears ${JSON.stringify(rows[0].marks)}, not ${letter[t]}: ${JSON.stringify(rows)}`)
     }
     if (missed.length) fail(`${missed.length} removal(s) went wrong:\n  ${missed.join('\n  ')}`)
     ok('a ban on one platform leaves the same name on another alone, and every other line too')

@@ -153,6 +153,21 @@ describe('frame → cached post', () => {
   })
 })
 
+describe('a vote pushed to the feed list', () => {
+  test('names its post by id: the number lands on the cached copy and only that post repaints, the list is not redrawn', () => {
+    const m = { base36_id: 'p', vote_score: 1, heat: 1 }
+    const other = { base36_id: 'q', vote_score: 1, heat: 1 }
+    const e = load({ p: m, q: other })
+    e.feedOnFrame({ type: 'vote:updated', id: 'p', score: 12 })
+    expect(m.vote_score).toBe(12)
+    expect(other.vote_score).not.toBe(12)
+    expect(e.painted).toEqual([['v', 'p']])
+    e.feedOnFrame({ type: 'vote:updated', id: 'nope', score: 3 })
+    e.feedOnFrame({ type: 'vote:updated', score: 3 })
+    expect(e.painted).toEqual([['v', 'p']])
+  })
+})
+
 describe('review fixes', () => {
   test('an open thread re-announces its room on a timer (re-registers after a bg restart); close stops it', () => {
     const e = load()

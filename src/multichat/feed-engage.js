@@ -341,7 +341,8 @@ function feedFrameApply(m, frame, selfId) {
 function feedOnFrame(frame) {
   // Every cached copy, not just the first: the open thread and the feed each
   // hold their own object for the same post.
-  for (const m of feedCachedCopies(frame?.message_id)) {
+  // a vote sent to the feed's list rooms names its post `id` (the thread rooms' frames say message_id)
+  for (const m of feedCachedCopies(frame?.message_id ?? (frame?.type === 'vote:updated' ? frame.id : undefined))) {
     const changed = feedFrameApply(m, frame, hsCurrentUserId)
     if (changed === 'reactions') feedPaintReactions(m)
     else if (changed === 'vote') feedPaintVote(m)

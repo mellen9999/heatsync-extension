@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "küldés ide: $CHANNEL$ · kattintás: csak ide küld · ctrl/shift+kattintás: levesz · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "nem küld ide: $CHANNEL$ · kattintás: csak ide küld · ctrl/shift+kattintás: hozzáad · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "küldés ide: $CHANNEL$ · az egyetlen bekapcsolt · ctrl/shift+kattintás egy másikra hozzáadja",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "küldés ide: $LEG$",
     "placeholders": {

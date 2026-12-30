@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "กำลังส่งไป $CHANNEL$ · คลิก: ส่งที่นี่ที่เดียว · ctrl/shift+คลิก: เอาออก · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "ไม่ส่งไป $CHANNEL$ · คลิก: ส่งที่นี่ที่เดียว · ctrl/shift+คลิก: เพิ่ม · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "กำลังส่งไป $CHANNEL$ · เปิดอยู่ช่องเดียว · ctrl/shift+คลิกช่องอื่นเพื่อเพิ่ม",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "กำลังส่งไปที่ $LEG$",
     "placeholders": {

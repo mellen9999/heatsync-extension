@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "đang gửi tới $CHANNEL$ · bấm: chỉ gửi vào đây · ctrl/shift+bấm: bỏ · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "không gửi tới $CHANNEL$ · bấm: chỉ gửi vào đây · ctrl/shift+bấm: thêm · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "đang gửi tới $CHANNEL$ · kênh duy nhất đang bật · ctrl/shift+bấm kênh khác để thêm",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "đang gửi tới $LEG$",
     "placeholders": {

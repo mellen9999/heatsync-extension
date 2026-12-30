@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "الإرسال إلى $CHANNEL$ · انقر: الإرسال هنا فقط · ctrl/shift+انقر: إزالة · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "لا يُرسل إلى $CHANNEL$ · انقر: الإرسال هنا فقط · ctrl/shift+انقر: إضافة · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "الإرسال إلى $CHANNEL$ · القناة الوحيدة المفعّلة · ctrl/shift+انقر على أخرى لإضافتها",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "الإرسال إلى $LEG$",
     "placeholders": {

@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "$CHANNEL$ に送信中 · クリック: ここだけに送信 · ctrl/shift+クリック: 外す · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "$CHANNEL$ には送信しない · クリック: ここだけに送信 · ctrl/shift+クリック: 追加 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "$CHANNEL$ に送信中 · オンは 1 つだけ · ctrl/shift+クリックで別のを追加",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "$LEG$ に送信中",
     "placeholders": {

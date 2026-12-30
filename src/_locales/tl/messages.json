@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "nagpapadala sa $CHANNEL$ · click: dito lang magpadala · ctrl/shift+click: alisin · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "hindi nagpapadala sa $CHANNEL$ · click: dito lang magpadala · ctrl/shift+click: magdagdag · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "nagpapadala sa $CHANNEL$ · ito lang ang bukas · ctrl/shift+click sa iba para idagdag",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "nagpapadala sa $LEG$",
     "placeholders": {

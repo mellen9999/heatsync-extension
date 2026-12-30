@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "$CHANNEL$ kanalına gönderiliyor · tıklama: yalnız buraya gönder · ctrl/shift+tıklama: çıkar · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "$CHANNEL$ kanalına gönderilmiyor · tıklama: yalnız buraya gönder · ctrl/shift+tıklama: ekle · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "$CHANNEL$ kanalına gönderiliyor · açık olan tek kanal · ctrl/shift+tıklama ile başka birini ekle",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "$LEG$ kanalına gönderiliyor",
     "placeholders": {

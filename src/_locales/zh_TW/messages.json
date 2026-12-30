@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "正在傳送到 $CHANNEL$ · 點擊：僅傳送到這裡 · ctrl/shift+點擊：移除 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "不傳送到 $CHANNEL$ · 點擊：僅傳送到這裡 · ctrl/shift+點擊：加入 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "正在傳送到 $CHANNEL$ · 唯一開啟的 · ctrl/shift+點擊其他的即可加入",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "正在傳送到 $LEG$",
     "placeholders": {

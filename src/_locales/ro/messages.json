@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "se trimite la $CHANNEL$ · click: trimite doar aici · ctrl/shift+click: scoate · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "nu se trimite la $CHANNEL$ · click: trimite doar aici · ctrl/shift+click: adaugă · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "se trimite la $CHANNEL$ · singurul pornit · ctrl/shift+click pe altul îl adaugă",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "se trimite către $LEG$",
     "placeholders": {

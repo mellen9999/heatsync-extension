@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "正在发送到 $CHANNEL$ · 点击：仅发送到这里 · ctrl/shift+点击：移除 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "不发送到 $CHANNEL$ · 点击：仅发送到这里 · ctrl/shift+点击：添加 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "正在发送到 $CHANNEL$ · 唯一开启的 · ctrl/shift+点击其他的即可添加",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "正在发送到 $LEG$",
     "placeholders": {

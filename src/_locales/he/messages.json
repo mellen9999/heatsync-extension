@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "שולח אל $CHANNEL$ · לחיצה: שליחה לכאן בלבד · ctrl/shift+לחיצה: הסרה · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "לא שולח אל $CHANNEL$ · לחיצה: שליחה לכאן בלבד · ctrl/shift+לחיצה: הוספה · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "שולח אל $CHANNEL$ · היחיד שפעיל · ctrl/shift+לחיצה על אחר מוסיפה אותו",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "שולח אל $LEG$",
     "placeholders": {

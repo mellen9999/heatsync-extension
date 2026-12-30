@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "$CHANNEL$ को भेज रहे हैं · क्लिक: सिर्फ़ यहीं भेजें · ctrl/shift+क्लिक: हटाएँ · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "$CHANNEL$ को नहीं भेज रहे · क्लिक: सिर्फ़ यहीं भेजें · ctrl/shift+क्लिक: जोड़ें · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "$CHANNEL$ को भेज रहे हैं · यही अकेला चालू है · ctrl/shift+क्लिक से दूसरा जुड़ता है",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "$LEG$ को भेज रहे हैं",
     "placeholders": {

@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "odesílání do $CHANNEL$ · klik: poslat jen sem · ctrl/shift+klik: odebrat · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "neodesílá se do $CHANNEL$ · klik: poslat jen sem · ctrl/shift+klik: přidat · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "odesílání do $CHANNEL$ · jediný zapnutý · ctrl/shift+klik na jiný ho přidá",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "odesílám do $LEG$",
     "placeholders": {

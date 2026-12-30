@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "изпращане до $CHANNEL$ · клик: изпращане само тук · ctrl/shift+клик: премахване · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "не се изпраща до $CHANNEL$ · клик: изпращане само тук · ctrl/shift+клик: добавяне · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "изпращане до $CHANNEL$ · единственият включен · ctrl/shift+клик на друг го добавя",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "изпращане към $LEG$",
     "placeholders": {

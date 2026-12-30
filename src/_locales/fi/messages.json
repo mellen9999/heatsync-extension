@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "lähetetään kanavalle $CHANNEL$ · klikkaus: lähetä vain tänne · ctrl/shift+klikkaus: poista · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "ei lähetetä kanavalle $CHANNEL$ · klikkaus: lähetä vain tänne · ctrl/shift+klikkaus: lisää · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "lähetetään kanavalle $CHANNEL$ · ainoa päällä · ctrl/shift+klikkaus toiseen lisää sen",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "lähetetään kanavalle $LEG$",
     "placeholders": {

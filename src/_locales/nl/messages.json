@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "verstuurt naar $CHANNEL$ · klik: alleen hierheen sturen · ctrl/shift+klik: weghalen · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "verstuurt niet naar $CHANNEL$ · klik: alleen hierheen sturen · ctrl/shift+klik: toevoegen · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "verstuurt naar $CHANNEL$ · de enige die aan staat · ctrl/shift+klik op een andere voegt die toe",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "verzenden naar $LEG$",
     "placeholders": {

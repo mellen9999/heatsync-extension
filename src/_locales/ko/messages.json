@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "$CHANNEL$에 전송 중 · 클릭: 여기에만 전송 · ctrl/shift+클릭: 제외 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "$CHANNEL$에 전송 안 함 · 클릭: 여기에만 전송 · ctrl/shift+클릭: 추가 · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "$CHANNEL$에 전송 중 · 켜진 건 이것뿐 · 다른 걸 ctrl/shift+클릭하면 추가",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "$LEG$에 전송 중",
     "placeholders": {

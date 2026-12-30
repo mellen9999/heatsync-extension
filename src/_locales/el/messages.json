@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "αποστολή στο $CHANNEL$ · κλικ: αποστολή μόνο εδώ · ctrl/shift+κλικ: αφαίρεση · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "δεν γίνεται αποστολή στο $CHANNEL$ · κλικ: αποστολή μόνο εδώ · ctrl/shift+κλικ: προσθήκη · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "αποστολή στο $CHANNEL$ · το μόνο ενεργό · ctrl/shift+κλικ σε άλλο το προσθέτει",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "αποστολή σε $LEG$",
     "placeholders": {

@@ -1308,6 +1308,9 @@ mc_saved_title_device	8c105819	537a887a
 mc_select_all_live	39fe2a7d	a587e084
 mc_select_at_least_one	2d218d57	88dc6b6c
 mc_send_again_item	6d2df5ef	c2ba6a9e
+mc_send_chip_here_off	ad543ea9	df52fef5
+mc_send_chip_here_on	46239c9d	8867dba8
+mc_send_chip_here_only	03fd2595	f1f40ad9
 mc_send_chip_off	ff9c77e9	0b9e38e8
 mc_send_chip_on	4011f870	d4eed78f
 mc_send_chip_only	856879c9	72f4478f

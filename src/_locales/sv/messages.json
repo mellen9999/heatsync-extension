@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "skickar till $CHANNEL$ · klick: skicka bara hit · ctrl/shift+klick: ta bort · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "skickar inte till $CHANNEL$ · klick: skicka bara hit · ctrl/shift+klick: lägg till · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "skickar till $CHANNEL$ · den enda som är på · ctrl/shift+klick på en annan lägger till den",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "skickar till $LEG$",
     "placeholders": {

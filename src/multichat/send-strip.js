@@ -2,7 +2,8 @@
 // several platforms): a `[T] [K] [Y]` chip per leg at the box's left edge on the box's own line (reversed = the line goes
 // there, dim = it does not), the words in the box ("send to name", "send to 2: name,
 // poke", "reply to @bob in poke"), and the keys that switch it (alt+t steps to the tab's next channel,
-// alt+shift+1..6 switches that chip). Each chip's title has the full words. The rule is send-targets.js (the shared
+// alt+shift+1..6 switches that chip). A click on a chip sends to that chat alone; ctrl, shift or cmd + click adds
+// it to, or takes it out of, the send. Each chip's title has the full words. The rule is send-targets.js (the shared
 // vectors); nothing here decides, it shows the answer and writes the person's choice. The one mechanism: there is
 // no separate letters tag and no row of its own.
 //
@@ -69,12 +70,15 @@ const sendChipDoes = (c, i, chips, alone) => {
     return c.on ? t('mc_send_chip_reply', [name(c)]) : t('mc_send_chip_reply_off', [name(chips.find((d) => d.on) || c)])
   }
   if (c.locked) return t('mc_send_chip_reply', [name(c)])
+  // a struck chip (not on air) keeps its old words: a click on it still turns it in or out beside the rest
+  const struck = !!c.offAir
   if (c.on) {
-    return chips.filter((d) => d.on).length === 1
-      ? t('mc_send_chip_only', [name(c)])
-      : t('mc_send_chip_on', [name(c), key])
+    if (chips.filter((d) => d.on).length === 1) {
+      return struck ? t('mc_send_chip_only', [name(c)]) : t('mc_send_chip_here_only', [name(c)])
+    }
+    return struck ? t('mc_send_chip_on', [name(c), key]) : t('mc_send_chip_here_on', [name(c), key])
   }
-  return t('mc_send_chip_off', [name(c), key])
+  return struck ? t('mc_send_chip_off', [name(c), key]) : t('mc_send_chip_here_off', [name(c), key])
 }
 
 /** paint the chips into `host`: patched in place while the same channels are there, so a chip the keyboard is on keeps its focus */
@@ -133,7 +137,9 @@ function updateSendStrip() {
       const b = /** @type {HTMLElement|null|undefined} */ (
         /** @type {HTMLElement} */ (e.target).closest?.('.hs-mc-send-chip')
       )
-      if (b && b.getAttribute('aria-disabled') !== 'true') toggleSendLeg(b.dataset.leg || '')
+      // ctrl, shift or cmd adds (or takes out); a plain click sends here alone
+      if (b && b.getAttribute('aria-disabled') !== 'true')
+        toggleSendLeg(b.dataset.leg || '', !(e.ctrlKey || e.shiftKey || e.metaKey))
     })
     // a key typed on a chip is the box's own key
     host.addEventListener('keydown', (e) => {
@@ -148,8 +154,15 @@ function updateSendStrip() {
   }
 }
 
-/** a chip was pressed: switch that channel. At least one channel stays on; one you are not logged in on says how to get in */
-function toggleSendLeg(id) {
+/** the tab's send choice with this one leg on and every other off */
+const onlySendTargets = (ch, id) => Object.fromEntries(Object.keys(tabJoinedLegs(ch)).map((k) => [k, k === id]))
+
+/**
+ * A chip was pressed: `only` (a plain click) sends to that channel alone, else (ctrl, shift or cmd, or a key) it is
+ * switched in or out beside the rest; a struck (not on air) chip is switched as it always was. At least one channel
+ * stays on; one you are not logged in on says how to get in.
+ */
+function toggleSendLeg(id, only) {
   const ch = sendStripTab()
   if (!ch) return false
   const { chips, lock } = sendStripState(ch)
@@ -168,7 +181,9 @@ function toggleSendLeg(id) {
   }
   const answered = replyLegOf(replyState)
   const opts = { skip: legsSkipFor(ch, answered), live: liveLegsOf(ch) }
-  const next = nextSendTargets(ch.sendTargets, tabJoinedLegs(ch), id, !chip.on, opts)
+  const solo = only && !chip.offAir
+  if (solo && chip.on && chips.filter((c) => c.on).length === 1) return true
+  const next = solo ? onlySendTargets(ch, id) : nextSendTargets(ch.sendTargets, tabJoinedLegs(ch), id, !chip.on, opts)
   if (!next) {
     showToast(t('mc_send_one_stays'), 'info')
     return true
@@ -192,7 +207,7 @@ function cycleSendTarget() {
   }
   const id = nextSendLeg(ch.sendTargets, joined, { skip: legsSkipFor(ch), live: liveLegsOf(ch) })
   if (!id) return false
-  ch.sendTargets = Object.fromEntries(Object.keys(joined).map((k) => [k, k === id]))
+  ch.sendTargets = onlySendTargets(ch, id)
   saveConfig()
   updateInputPlaceholder()
   const leg = tabLegList(ch).find((l) => l.id === id)

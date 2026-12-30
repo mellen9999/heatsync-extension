@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "invio a $CHANNEL$ · clic: invia solo qui · ctrl/shift+clic: rimuovi · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "nessun invio a $CHANNEL$ · clic: invia solo qui · ctrl/shift+clic: aggiungi · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "invio a $CHANNEL$ · l'unico attivo · ctrl/shift+clic su un altro lo aggiunge",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "invio a $LEG$",
     "placeholders": {

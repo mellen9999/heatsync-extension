@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "надсилання в $CHANNEL$ · клік: надсилати тільки сюди · ctrl/shift+клік: прибрати · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "не надсилається в $CHANNEL$ · клік: надсилати тільки сюди · ctrl/shift+клік: додати · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "надсилання в $CHANNEL$ · єдиний ввімкнений · ctrl/shift+клік по іншому додасть його",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "надсилання до $LEG$",
     "placeholders": {

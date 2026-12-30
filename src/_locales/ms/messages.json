@@ -8159,6 +8159,36 @@
       }
     }
   },
+  "mc_send_chip_here_on": {
+    "message": "menghantar ke $CHANNEL$ · klik: hantar ke sini sahaja · ctrl/shift+klik: buang · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_off": {
+    "message": "tidak menghantar ke $CHANNEL$ · klik: hantar ke sini sahaja · ctrl/shift+klik: tambah · alt+shift+$KEY$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "key": {
+        "content": "$2"
+      }
+    }
+  },
+  "mc_send_chip_here_only": {
+    "message": "menghantar ke $CHANNEL$ · satu-satunya yang hidup · ctrl/shift+klik yang lain untuk menambah",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_target_now": {
     "message": "menghantar ke $LEG$",
     "placeholders": {

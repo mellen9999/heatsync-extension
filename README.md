@@ -15,7 +15,7 @@ then open any twitch, kick or youtube stream: the panel takes over the chat colu
 
 - `alt+1..9` — jump to a tab. `alt+[` and `alt+]` — previous and next.
 - `alt+r` — row mode: move through chat lines and act on one with the keyboard.
-- `alt+t` — send to the tab's next channel. `alt+shift+1..6` — pick that channel.
+- `alt+t` — send to the tab's next channel. `alt+shift+1..6` — add that channel to, or take it out of, the send. a click on a channel's chip sends to it alone; ctrl, shift or cmd + click adds it.
 - `/help` — every slash command. `f1` — every key, in settings.
 - vim keys are opt-in — normal and insert mode in every chat box, turned on in settings.
 

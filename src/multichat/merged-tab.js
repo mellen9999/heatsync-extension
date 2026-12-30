@@ -249,7 +249,11 @@ function noteStands(row, stand) {
 function noteFoldedLeg(folds, row, m, stand) {
   const legs = folds.get(row) || []
   noteStands(row, stand)
-  legs.push({ platform: legPlatform(m), id: String(m.id || ''), channel: String(m.channel || '').toLowerCase() })
+  const platform = legPlatform(m)
+  // a leg from a chat the row did not yet wear a mark for (the youtube copy landing after the twitch one folded): the
+  // drawn row predates it, so it is redrawn once with every chat's mark
+  if (!(_foldedLegs.get(row) || []).some((l) => l.platform === platform)) _legBadgesFresh.add(row)
+  legs.push({ platform, id: String(m.id || ''), channel: String(m.channel || '').toLowerCase() })
   folds.set(row, legs)
 }
 /** the other platforms' copies folded into this row's message ([] when none) */

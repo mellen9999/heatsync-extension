@@ -30,7 +30,7 @@
     "message": "chat v bočnom paneli"
   },
   "popup_not_signed_in": {
-    "message": "neprihlásený — "
+    "message": "voliteľné — "
   },
   "popup_setup_link": {
     "message": "nastav heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "otvorí sa ponuka: odpovedať, kopírovať, stlmiť, nasledovať a ďalšie. na telefóne podrž prst"
   },
-  "mc_tour_hide_t": {
-    "message": "skry a zobraz chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "tlačidlo skryť alebo \\ chat schová. tenký biely pásik na okraji ho vráti"
-  },
   "mc_tour_look_t": {
     "message": "tvoj vzhľad. klikni a vyskúšaj"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "žiadne sledovania na kicku"
+  },
+  "mc_ph_login_kick": {
+    "message": "na chatovanie sa prihlás na kick.com"
+  },
+  "mc_tour_send_t": {
+    "message": "na chatovanie sa prihlás na twitch.tv / kick.com"
+  },
+  "mc_tour_send_d": {
+    "message": "ak chceš odtiaľto písať, prihlás sa raz na každom webe. na čítanie účet netreba · tlačidlo skryť alebo \\ chat schová. tenký biely pásik na okraji ho vráti"
   }
 }

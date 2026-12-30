@@ -30,7 +30,7 @@
     "message": "chat în bara laterală"
   },
   "popup_not_signed_in": {
-    "message": "neconectat — "
+    "message": "opțional — "
   },
   "popup_setup_link": {
     "message": "configurează heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "se deschide un meniu: răspunde, copiază, mute, urmărește și altele. pe telefon, ține apăsat"
   },
-  "mc_tour_hide_t": {
-    "message": "ascunde și arată chatul"
-  },
-  "mc_tour_hide_d": {
-    "message": "butonul de ascundere, sau \\, îl strânge. fâșia albă subțire de la margine îl aduce înapoi"
-  },
   "mc_tour_look_t": {
     "message": "aspectul tău. dă clic ca să încerci"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "nu am găsit urmăriri kick"
+  },
+  "mc_ph_login_kick": {
+    "message": "autentifică-te pe kick.com ca să scrii în chat"
+  },
+  "mc_tour_send_t": {
+    "message": "autentifică-te pe twitch.tv / kick.com ca să scrii în chat"
+  },
+  "mc_tour_send_d": {
+    "message": "ca să trimiți de aici, conectează-te o dată pe fiecare site. pentru citit nu trebuie cont · butonul de ascundere, sau \\, îl strânge. fâșia albă subțire de la margine îl aduce înapoi"
   }
 }

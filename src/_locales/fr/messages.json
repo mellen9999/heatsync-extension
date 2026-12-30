@@ -30,7 +30,7 @@
     "message": "chat dans la barre latérale"
   },
   "popup_not_signed_in": {
-    "message": "pas connecté — "
+    "message": "facultatif — "
   },
   "popup_setup_link": {
     "message": "configurer heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "un menu s'ouvre : répondre, copier, muet, suivre et plus. sur téléphone, appuie longuement"
   },
-  "mc_tour_hide_t": {
-    "message": "cache et montre le chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "le bouton cacher, ou \\, le range. la fine bande blanche au bord le fait revenir"
-  },
   "mc_tour_look_t": {
     "message": "ton look. clique pour essayer"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "aucun abonnement kick trouvé"
+  },
+  "mc_ph_login_kick": {
+    "message": "connecte-toi sur kick.com pour chatter"
+  },
+  "mc_tour_send_t": {
+    "message": "connecte-toi sur twitch.tv / kick.com pour chatter"
+  },
+  "mc_tour_send_d": {
+    "message": "pour écrire d'ici, connecte-toi une fois sur chaque site. lire ne demande aucun compte · le bouton cacher, ou \\, le range. la fine bande blanche au bord le fait revenir"
   }
 }

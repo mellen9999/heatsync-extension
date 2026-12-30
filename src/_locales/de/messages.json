@@ -30,7 +30,7 @@
     "message": "chat in der seitenleiste"
   },
   "popup_not_signed_in": {
-    "message": "nicht angemeldet — "
+    "message": "optional — "
   },
   "popup_setup_link": {
     "message": "heatsync einrichten →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "ein Menü öffnet sich: antworten, kopieren, stummschalten, folgen und mehr. auf dem Handy: gedrückt halten"
   },
-  "mc_tour_hide_t": {
-    "message": "chat ausblenden und einblenden"
-  },
-  "mc_tour_hide_d": {
-    "message": "der Ausblenden-Button oder \\ versteckt ihn. der dünne weiße Streifen am Rand holt ihn zurück"
-  },
   "mc_tour_look_t": {
     "message": "dein look. klick zum ausprobieren"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "keine kick-follows gefunden"
+  },
+  "mc_ph_login_kick": {
+    "message": "bei kick.com anmelden, um zu chatten"
+  },
+  "mc_tour_send_t": {
+    "message": "bei twitch.tv / kick.com anmelden, um zu chatten"
+  },
+  "mc_tour_send_d": {
+    "message": "um von hier zu senden, melde dich einmal auf jeder Seite an. zum Lesen brauchst du kein Konto · der Ausblenden-Button oder \\ versteckt ihn. der dünne weiße Streifen am Rand holt ihn zurück"
   }
 }

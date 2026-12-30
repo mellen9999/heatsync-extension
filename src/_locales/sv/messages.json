@@ -30,7 +30,7 @@
     "message": "chatt i sidopanelen"
   },
   "popup_not_signed_in": {
-    "message": "inte inloggad — "
+    "message": "valfritt — "
   },
   "popup_setup_link": {
     "message": "sätt upp heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "en meny öppnas: svara, kopiera, tysta, följ med mera. på mobil, tryck och håll"
   },
-  "mc_tour_hide_t": {
-    "message": "dölj och visa chatten"
-  },
-  "mc_tour_hide_d": {
-    "message": "dölj-knappen, eller \\, gömmer den. den smala vita remsan i kanten tar tillbaka den"
-  },
   "mc_tour_look_t": {
     "message": "ditt utseende. klicka för att prova"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "inga kick-följningar hittades"
+  },
+  "mc_ph_login_kick": {
+    "message": "logga in på kick.com för att chatta"
+  },
+  "mc_tour_send_t": {
+    "message": "logga in på twitch.tv / kick.com för att chatta"
+  },
+  "mc_tour_send_d": {
+    "message": "för att skicka härifrån, logga in på varje sajt en gång. för att läsa behövs inget konto · dölj-knappen, eller \\, gömmer den. den smala vita remsan i kanten tar tillbaka den"
   }
 }

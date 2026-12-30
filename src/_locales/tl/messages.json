@@ -30,7 +30,7 @@
     "message": "chat sa sidebar"
   },
   "popup_not_signed_in": {
-    "message": "hindi naka-sign in — "
+    "message": "opsyonal — "
   },
   "popup_setup_link": {
     "message": "i-set up ang heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "may bubukas na menu: sagutin, kopyahin, i-mute, i-follow at iba pa. sa phone, pindutin nang matagal"
   },
-  "mc_tour_hide_t": {
-    "message": "itago at ipakita ang chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "itinatago ito ng hide button, o \\. ibinabalik ito ng manipis na puting guhit sa gilid"
-  },
   "mc_tour_look_t": {
     "message": "ang itsura mo. i-click para subukan"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "walang nakitang sinusundan sa kick"
+  },
+  "mc_ph_login_kick": {
+    "message": "mag-log in sa kick.com para mag-chat"
+  },
+  "mc_tour_send_t": {
+    "message": "mag-log in sa twitch.tv / kick.com para mag-chat"
+  },
+  "mc_tour_send_d": {
+    "message": "para makapagpadala mula rito, mag-sign in sa bawat site nang isang beses. hindi kailangan ng account para magbasa · itinatago ito ng hide button, o \\. ibinabalik ito ng manipis na puting guhit sa gilid"
   }
 }

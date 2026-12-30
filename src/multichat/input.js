@@ -3502,6 +3502,9 @@ function _composerLoginHint() {
           : null
   if (!composerNeedsLogin({ hsAuth: hsAuthToken, hostSession })) return ''
   _loginHintShown = true
+  // say where: the platform's own site (a heatsync login is not what sends). Another host keeps the generic words
+  if (hostPlatform === 'twitch') return t('mc_notif_login_twitch')
+  if (hostPlatform === 'kick') return t('mc_ph_login_kick')
   return `${t('mc_ph_log_in')} · ${t('mc_input_send_message')}`
 }
 

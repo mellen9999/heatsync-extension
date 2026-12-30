@@ -30,7 +30,7 @@
     "message": "chat sivupalkissa"
   },
   "popup_not_signed_in": {
-    "message": "ei kirjautunut — "
+    "message": "valinnainen — "
   },
   "popup_setup_link": {
     "message": "ota heatsync käyttöön →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "valikko aukeaa: vastaa, kopioi, mykistä, seuraa ja muuta. puhelimella paina pitkään"
   },
-  "mc_tour_hide_t": {
-    "message": "piilota ja näytä chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "piilotusnappi tai \\ kätkee chatin. reunan ohut valkoinen kaista tuo sen takaisin"
-  },
   "mc_tour_look_t": {
     "message": "sinun ulkoasusi. kokeile klikkaamalla"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "kick-seurattuja ei löytynyt"
+  },
+  "mc_ph_login_kick": {
+    "message": "kirjaudu kick.com:hen chatataksesi"
+  },
+  "mc_tour_send_t": {
+    "message": "kirjaudu twitch.tv / kick.com:hen chatataksesi"
+  },
+  "mc_tour_send_d": {
+    "message": "lähettääksesi täältä kirjaudu kerran jokaiselle sivustolle. lukemiseen ei tarvita tiliä · piilotusnappi tai \\ kätkee chatin. reunan ohut valkoinen kaista tuo sen takaisin"
   }
 }

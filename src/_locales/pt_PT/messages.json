@@ -30,7 +30,7 @@
     "message": "chat na barra lateral"
   },
   "popup_not_signed_in": {
-    "message": "sem sessão iniciada — "
+    "message": "opcional — "
   },
   "popup_setup_link": {
     "message": "configurar o heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "abre-se um menu: responder, copiar, silenciar, seguir e mais. no telemóvel, carrega sem soltar"
   },
-  "mc_tour_hide_t": {
-    "message": "esconder e mostrar o chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "o botão de esconder, ou \\, guarda-o. a faixa branca fina no canto traz de volta"
-  },
   "mc_tour_look_t": {
     "message": "o teu visual. clica para experimentar"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "nenhum seguido do kick encontrado"
+  },
+  "mc_ph_login_kick": {
+    "message": "inicia sessão em kick.com para falar no chat"
+  },
+  "mc_tour_send_t": {
+    "message": "inicia sessão em twitch.tv / kick.com para falar no chat"
+  },
+  "mc_tour_send_d": {
+    "message": "para enviar daqui, inicia sessão em cada site uma vez. para ler não precisas de conta · o botão de esconder, ou \\, guarda-o. a faixa branca fina no canto traz de volta"
   }
 }

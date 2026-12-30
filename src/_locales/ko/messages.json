@@ -30,7 +30,7 @@
     "message": "사이드바에서 채팅"
   },
   "popup_not_signed_in": {
-    "message": "로그인 안 됨 — "
+    "message": "선택 사항 — "
   },
   "popup_setup_link": {
     "message": "heatsync 설정하기 →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "메뉴가 열려요: 답장, 복사, 뮤트, 팔로우 등. 폰에서는 길게 눌러요"
   },
-  "mc_tour_hide_t": {
-    "message": "채팅 숨기기와 보이기"
-  },
-  "mc_tour_hide_d": {
-    "message": "숨김 버튼이나 \\ 로 치워요. 가장자리의 얇은 흰 띠로 다시 불러와요"
-  },
   "mc_tour_look_t": {
     "message": "내 화면 스타일. 눌러서 써 보기"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "kick 팔로우를 찾지 못했어요"
+  },
+  "mc_ph_login_kick": {
+    "message": "채팅하려면 kick.com에 로그인"
+  },
+  "mc_tour_send_t": {
+    "message": "채팅하려면 twitch.tv / kick.com에 로그인"
+  },
+  "mc_tour_send_d": {
+    "message": "여기서 보내려면 각 사이트에 한 번씩 로그인해요. 읽기만 하는 건 계정이 필요 없어요 · 숨김 버튼이나 \\ 로 치워요. 가장자리의 얇은 흰 띠로 다시 불러와요"
   }
 }

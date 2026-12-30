@@ -30,7 +30,7 @@
     "message": "obrolan di bilah samping"
   },
   "popup_not_signed_in": {
-    "message": "belum masuk — "
+    "message": "opsional — "
   },
   "popup_setup_link": {
     "message": "atur heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "menu terbuka: balas, salin, bisukan, ikuti, dan lainnya. di ponsel, tekan dan tahan"
   },
-  "mc_tour_hide_t": {
-    "message": "sembunyikan dan tampilkan chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "tombol sembunyikan, atau \\, menyimpannya. garis putih tipis di tepi memunculkannya lagi"
-  },
   "mc_tour_look_t": {
     "message": "tampilanmu. klik untuk mencoba"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "tidak ada ikutan kick"
+  },
+  "mc_ph_login_kick": {
+    "message": "masuk ke kick.com untuk chat"
+  },
+  "mc_tour_send_t": {
+    "message": "masuk ke twitch.tv / kick.com untuk chat"
+  },
+  "mc_tour_send_d": {
+    "message": "untuk mengirim dari sini, masuk sekali di tiap situs. membaca tidak perlu akun · tombol sembunyikan, atau \\, menyimpannya. garis putih tipis di tepi memunculkannya lagi"
   }
 }

@@ -30,7 +30,7 @@
     "message": "sembang di bar sisi"
   },
   "popup_not_signed_in": {
-    "message": "belum log masuk — "
+    "message": "pilihan — "
   },
   "popup_setup_link": {
     "message": "sediakan heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "satu menu terbuka: balas, salin, senyap, ikut dan lagi. pada telefon, tekan dan tahan"
   },
-  "mc_tour_hide_t": {
-    "message": "sorok dan tunjuk sembang"
-  },
-  "mc_tour_hide_d": {
-    "message": "butang sorok, atau \\, menyimpannya. jalur putih nipis di tepi membawanya balik"
-  },
   "mc_tour_look_t": {
     "message": "rupa anda. klik untuk cuba"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "tiada ikutan kick ditemui"
+  },
+  "mc_ph_login_kick": {
+    "message": "log masuk kick.com untuk bersembang"
+  },
+  "mc_tour_send_t": {
+    "message": "log masuk twitch.tv / kick.com untuk bersembang"
+  },
+  "mc_tour_send_d": {
+    "message": "untuk hantar dari sini, log masuk di setiap laman sekali. membaca tidak perlukan akaun · butang sorok, atau \\, menyimpannya. jalur putih nipis di tepi membawanya balik"
   }
 }

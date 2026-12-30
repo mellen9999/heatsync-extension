@@ -30,7 +30,7 @@
     "message": "czat w panelu bocznym"
   },
   "popup_not_signed_in": {
-    "message": "niezalogowany — "
+    "message": "opcjonalne — "
   },
   "popup_setup_link": {
     "message": "skonfiguruj heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "otworzy się menu: odpowiedz, kopiuj, wycisz, obserwuj i więcej. na telefonie przytrzymaj"
   },
-  "mc_tour_hide_t": {
-    "message": "ukryj i pokaż czat"
-  },
-  "mc_tour_hide_d": {
-    "message": "przycisk ukrywania lub \\ chowa czat. cienki biały pasek na brzegu go przywraca"
-  },
   "mc_tour_look_t": {
     "message": "twój wygląd. kliknij, by wypróbować"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "nie znaleziono obserwowanych na kicku"
+  },
+  "mc_ph_login_kick": {
+    "message": "zaloguj się na kick.com, żeby czatować"
+  },
+  "mc_tour_send_t": {
+    "message": "zaloguj się na twitch.tv / kick.com, żeby czatować"
+  },
+  "mc_tour_send_d": {
+    "message": "żeby wysyłać stąd, zaloguj się raz na każdej stronie. do czytania konto nie jest potrzebne · przycisk ukrywania lub \\ chowa czat. cienki biały pasek na brzegu go przywraca"
   }
 }

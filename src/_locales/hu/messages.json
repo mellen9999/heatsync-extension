@@ -30,7 +30,7 @@
     "message": "chat az oldalsávban"
   },
   "popup_not_signed_in": {
-    "message": "nincs bejelentkezve — "
+    "message": "opcionális — "
   },
   "popup_setup_link": {
     "message": "heatsync beállítása →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "megnyílik egy menü: válasz, másolás, némítás, követés és még több. telefonon nyomd hosszan"
   },
-  "mc_tour_hide_t": {
-    "message": "rejtsd el és mutasd meg a chatet"
-  },
-  "mc_tour_hide_d": {
-    "message": "az elrejtés gomb vagy a \\ eltünteti. a szélén lévő vékony fehér csík visszahozza"
-  },
   "mc_tour_look_t": {
     "message": "a te kinézeted. kattints a kipróbáláshoz"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "nincs kick-követés"
+  },
+  "mc_ph_login_kick": {
+    "message": "jelentkezz be a kick.com-re a csevegéshez"
+  },
+  "mc_tour_send_t": {
+    "message": "jelentkezz be a twitch.tv / kick.com-re a csevegéshez"
+  },
+  "mc_tour_send_d": {
+    "message": "hogy innen küldhess, jelentkezz be egyszer minden oldalon. az olvasáshoz nem kell fiók · az elrejtés gomb vagy a \\ eltünteti. a szélén lévő vékony fehér csík visszahozza"
   }
 }

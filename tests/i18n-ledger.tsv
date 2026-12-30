@@ -1217,6 +1217,7 @@ mc_pcard_vip_grant	c8ddaa7a	417ad322
 mc_pcard_vip_remove	50167a0a	282a21ec
 mc_ph_chat_as	3c3ad49e	f5a36dec
 mc_ph_log_in	cd6e6cf0	406d3eca
+mc_ph_login_kick	3f2f21d3	4b9c6ed3
 mc_ph_mentions	63ef10a2	e06f9aae
 mc_ph_reply_in	257a71d5	f01447c9
 mc_ph_reply_many	17d698ba	558a4bb5
@@ -1847,14 +1848,14 @@ mc_tour_back	7063489e	dc8fe593
 mc_tour_done	90a193ca	056fea06
 mc_tour_done_tip	c30921ce	ff7b93e1
 mc_tour_font_size_tip	c93f41b7	c744691e
-mc_tour_hide_d	8e1e4541	0608f54a
-mc_tour_hide_t	03dacb44	8ec111ed
 mc_tour_look_t	a6330860	42d06cd0
 mc_tour_menu_d	db01cc96	5ebef155
 mc_tour_menu_t	57a897d0	10b63929
 mc_tour_more	e406e486	405ffbc3
 mc_tour_next	b02e707e	6eba7996
 mc_tour_page_bg_tip	51a6db32	4b93c1c9
+mc_tour_send_d	0736806c	b619e40f
+mc_tour_send_t	3e64603b	7472ba9f
 mc_tour_skip	416b7bc2	72668194
 mc_tour_zebra_tip	584cb497	612b407b
 mc_tr_set_display	4569f715	2d475f35
@@ -2047,7 +2048,7 @@ popup_inv_emotes	92e1cc02	2db70a45
 popup_inv_import_hint	80ef80f0	0f7c5a1c
 popup_inv_signed_in_as	05763595	3c8198da
 popup_no_errors	8ac64571	551eacd6
-popup_not_signed_in	6dfd66f5	fa717d4d
+popup_not_signed_in	834f33dd	00cfa8d7
 popup_privacy_link	77fef4c3	3b6ea1d1
 popup_setup_link	72f32523	21a68fb7
 popup_site_label	94e63487	f6c3a283

@@ -5,7 +5,7 @@ import { SETTINGS } from '../src/lib/settings-schema.js'
 import { mainSource } from './main-src.js'
 
 /**
- * First-run tour card (tour.js): three cards, one idea each (your look, the row menu, hide and show). The look
+ * First-run tour card (tour.js): three cards, one idea each (your look, the row menu, how to chat and hide). The look
  * switches are a thin skin over the real settings: every one writes the registry key the settings panel writes. tour.js runs for real against a happy-dom
  * document with the registry, storage and mod caches faked; wiring checks read the sources.
  */
@@ -62,17 +62,22 @@ describe('tour: the switches are the real settings', () => {
     for (const k of ['timestamps', 'hover_reply', 'vi', 'mod']) expect(EN[`mc_tour_${k}_tip`], k).toBeUndefined()
   })
 
-  test('the tour is exactly three cards, in order: look, menu, hide', () => {
-    expect(STEPS).toEqual(['look', 'menu', 'hide'])
+  test('the tour is exactly three cards, in order: look, menu, send', () => {
+    expect(STEPS).toEqual(['look', 'menu', 'send'])
   })
 
   test('the cards teach what a new viewer cannot find', () => {
     const body = (id) => EN[`mc_tour_${id}_d`].message
     expect(`${EN.mc_tour_menu_t.message} ${body('menu')}`).toContain('right-click')
     // the welcome page no longer teaches this: the tour does, both halves (the button, the strip back)
-    expect(body('hide')).toMatch(/hide/)
-    expect(body('hide')).toMatch(/strip/)
-    expect(body('hide')).toMatch(/back/)
+    expect(body('send')).toMatch(/hide/)
+    expect(body('send')).toMatch(/strip/)
+    expect(body('send')).toMatch(/back/)
+    // how to send: log in on the platform itself, and no heatsync account (the card is never "type in the box")
+    expect(EN.mc_tour_send_t.message).toMatch(/twitch\.tv \/ kick\.com/)
+    expect(body('send')).toMatch(/sign in on each site once/)
+    expect(body('send')).toMatch(/no account/)
+    expect(body('send')).not.toMatch(/type in the box/)
     // and the way on to everything the tour no longer covers
     expect(EN.mc_tour_more.message).toContain('settings')
   })
@@ -392,7 +397,7 @@ describe('tour: behavior', () => {
       btn('next').click()
       btn('next').click()
       await flush()
-      expect(store.hs_tour_card).toBe('hide')
+      expect(store.hs_tour_card).toBe('send')
       doc.getElementById('hs-mc-tour')?.remove()
       const again = await boot() // new module instance, same storage
       again.initTour()
@@ -413,14 +418,15 @@ describe('tour: behavior', () => {
     })
 
     test('a saved card the tour dropped resumes on the next card still in it, never a blank one', async () => {
-      // old order: look, menu, cmd, find, tabs, settings, hide, switches
+      // old order: look, menu, cmd, find, tabs, settings, hide, switches ('hide' is now the send card)
       const want = {
-        cmd: 'hide',
-        find: 'hide',
-        tabs: 'hide',
-        settings: 'hide',
+        cmd: 'send',
+        find: 'send',
+        tabs: 'send',
+        settings: 'send',
         switches: 'look',
-        hide: 'hide',
+        hide: 'send',
+        send: 'send',
         menu: 'menu',
       }
       for (const [saved, landed] of Object.entries(want)) {
@@ -443,7 +449,7 @@ describe('tour: behavior', () => {
       btn('next').click()
       btn('next').click()
       await flush()
-      expect(store.hs_tour_card).toBe('hide')
+      expect(store.hs_tour_card).toBe('send')
       btn('done').click()
       await flush()
       expect(shown()).toBe(false)

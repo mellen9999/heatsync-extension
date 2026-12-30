@@ -30,7 +30,7 @@
     "message": "在侧边栏聊天"
   },
   "popup_not_signed_in": {
-    "message": "未登录 — "
+    "message": "可选 — "
   },
   "popup_setup_link": {
     "message": "设置 heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "会打开一个菜单：回复、复制、静音、关注等。在手机上，长按"
   },
-  "mc_tour_hide_t": {
-    "message": "隐藏和显示聊天"
-  },
-  "mc_tour_hide_d": {
-    "message": "隐藏按钮或 \\ 可以把它收起来。边缘那条细白条能把它请回来"
-  },
   "mc_tour_look_t": {
     "message": "你的外观。点一下试试"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "没有找到 kick 关注"
+  },
+  "mc_ph_login_kick": {
+    "message": "登录 kick.com 后才能聊天"
+  },
+  "mc_tour_send_t": {
+    "message": "登录 twitch.tv / kick.com 后才能聊天"
+  },
+  "mc_tour_send_d": {
+    "message": "想从这里发消息，每个网站要登录一次。只看聊天不需要账号 · 隐藏按钮或 \\ 可以把它收起来。边缘那条细白条能把它请回来"
   }
 }

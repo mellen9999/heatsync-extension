@@ -30,7 +30,7 @@
     "message": "trò chuyện ở thanh bên"
   },
   "popup_not_signed_in": {
-    "message": "chưa đăng nhập — "
+    "message": "tùy chọn — "
   },
   "popup_setup_link": {
     "message": "thiết lập heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "một menu mở ra: trả lời, sao chép, tắt tiếng, theo dõi và nhiều hơn. trên điện thoại, nhấn giữ"
   },
-  "mc_tour_hide_t": {
-    "message": "ẩn và hiện chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "nút ẩn, hoặc \\, sẽ giấu chat đi. dải trắng mỏng ở mép đưa nó trở lại"
-  },
   "mc_tour_look_t": {
     "message": "diện mạo của bạn. bấm để thử"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "không tìm thấy kênh kick nào đang theo dõi"
+  },
+  "mc_ph_login_kick": {
+    "message": "đăng nhập kick.com để chat"
+  },
+  "mc_tour_send_t": {
+    "message": "đăng nhập twitch.tv / kick.com để chat"
+  },
+  "mc_tour_send_d": {
+    "message": "để gửi từ đây, hãy đăng nhập mỗi trang một lần. chỉ đọc thì không cần tài khoản · nút ẩn, hoặc \\, sẽ giấu chat đi. dải trắng mỏng ở mép đưa nó trở lại"
   }
 }

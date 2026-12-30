@@ -30,7 +30,7 @@
     "message": "chat in the sidebar"
   },
   "popup_not_signed_in": {
-    "message": "not signed in — "
+    "message": "optional — "
   },
   "popup_setup_link": {
     "message": "set up heatsync →"
@@ -7563,12 +7563,6 @@
   "mc_tour_menu_d": {
     "message": "a menu opens: reply, copy, mute, follow and more. on a phone, press and hold"
   },
-  "mc_tour_hide_t": {
-    "message": "hide and show the chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "the hide button, or \\, tucks it away. the thin white strip at the edge brings it back"
-  },
   "mc_tour_look_t": {
     "message": "your look. click to try it"
   },
@@ -8975,5 +8969,14 @@
   },
   "mc_kick_follows_none": {
     "message": "no kick follows found"
+  },
+  "mc_ph_login_kick": {
+    "message": "log into kick.com to chat"
+  },
+  "mc_tour_send_t": {
+    "message": "log into twitch.tv / kick.com to chat"
+  },
+  "mc_tour_send_d": {
+    "message": "to send from here, sign in on each site once. reading needs no account · the hide button, or \\, tucks it away. the thin white strip at the edge brings it back"
   }
 }

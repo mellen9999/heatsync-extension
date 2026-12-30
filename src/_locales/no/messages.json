@@ -30,7 +30,7 @@
     "message": "chat i sidepanelet"
   },
   "popup_not_signed_in": {
-    "message": "ikke logget inn — "
+    "message": "valgfritt — "
   },
   "popup_setup_link": {
     "message": "sett opp heatsync →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "en meny åpnes: svar, kopier, demp, følg og mer. på mobil: trykk og hold"
   },
-  "mc_tour_hide_t": {
-    "message": "skjul og vis chatten"
-  },
-  "mc_tour_hide_d": {
-    "message": "skjul-knappen, eller \\, gjemmer den unna. den tynne hvite stripen ved kanten henter den tilbake"
-  },
   "mc_tour_look_t": {
     "message": "ditt utseende. klikk for å prøve"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "fant ingen kick-følginger"
+  },
+  "mc_ph_login_kick": {
+    "message": "logg inn på kick.com for å chatte"
+  },
+  "mc_tour_send_t": {
+    "message": "logg inn på twitch.tv / kick.com for å chatte"
+  },
+  "mc_tour_send_d": {
+    "message": "for å sende herfra må du logge inn på hver side én gang. å lese trenger ingen konto · skjul-knappen, eller \\, gjemmer den unna. den tynne hvite stripen ved kanten henter den tilbake"
   }
 }

@@ -30,7 +30,7 @@
     "message": "chat in de zijbalk"
   },
   "popup_not_signed_in": {
-    "message": "niet ingelogd — "
+    "message": "optioneel — "
   },
   "popup_setup_link": {
     "message": "heatsync instellen →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "er opent een menu: antwoorden, kopiëren, dempen, volgen en meer. op een telefoon: houd ingedrukt"
   },
-  "mc_tour_hide_t": {
-    "message": "verberg en toon de chat"
-  },
-  "mc_tour_hide_d": {
-    "message": "de verbergknop, of \\, bergt hem op. de dunne witte streep aan de rand haalt hem terug"
-  },
   "mc_tour_look_t": {
     "message": "jouw look. klik om te proberen"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "geen kick-volgingen gevonden"
+  },
+  "mc_ph_login_kick": {
+    "message": "log in op kick.com om te chatten"
+  },
+  "mc_tour_send_t": {
+    "message": "log in op twitch.tv / kick.com om te chatten"
+  },
+  "mc_tour_send_d": {
+    "message": "om vanaf hier te sturen, log je één keer in op elke site. lezen kan zonder account · de verbergknop, of \\, bergt hem op. de dunne witte streep aan de rand haalt hem terug"
   }
 }

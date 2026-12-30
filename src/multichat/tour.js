@@ -3,8 +3,8 @@
 // The overlay replaces the site's own chat, so a new viewer could not see what it
 // does. Three cards, one idea each: how the chat looks (three switches that ship OFF: the
 // site's own page background, zebra stripes, the 13px size), the row menu (right-click a
-// message), and how to hide the chat and get it back (the safety card, with a way on to
-// settings, where everything else lives: commands, search, tabs, timestamps, vim keys, mod buttons).
+// message), and how to chat (sign in on twitch.tv or kick.com once, no heatsync account) with how to hide the
+// chat and get it back (the last card, with a way on to settings, where everything else lives: commands, search, tabs, timestamps, vim keys, mod buttons).
 //
 //   initTour()          read the seen flag + saved step, listen for changes (once)
 //   tourSync(tabId)     the tab on screen changed / the pane repainted: draw or
@@ -38,11 +38,11 @@ const TOUR_STEP_KEY_OLD = 'hs_tour_step'
 // The cards, in order. A card's words are mc_tour_<id>_t (title) and mc_tour_<id>_d (one or
 // two short lines). A card that owns switches (TOUR_ROWS .card) has no line of its own: the
 // switches are its body. 'look' comes first: the chat's looks are judged in the first seconds.
-const TOUR_STEPS = ['look', 'menu', 'hide']
+const TOUR_STEPS = ['look', 'menu', 'send']
 const TOUR_LAST = TOUR_STEPS.length - 1
-// The order of the longer tour this one replaced. A saved place on a card that is gone resumes on the
+// The order of the longer tour this one replaced ('hide' became 'send', which keeps its words: a place on 'hide' resumes there). A saved place on a card that is gone resumes on the
 // next card that is still here (none left after it = the first), so an old id never lands on a blank card.
-const TOUR_RETIRED = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'hide', 'switches']
+const TOUR_RETIRED = ['look', 'menu', 'cmd', 'find', 'tabs', 'settings', 'hide', 'send', 'switches']
 // key = the registry key, label = the SAME label settings shows for it, card = the card it lives on.
 // A row with `sizes` is the font size read as a switch: on = the first size, off = the second.
 const TOUR_ROWS = [
@@ -104,7 +104,7 @@ function tourArrow(t, c, b, s = TOUR_ARROW) {
   return pick
 }
 
-// the real thing a card is about; null when it is not on screen (no rows yet, no hide button), and
+// the real thing a card is about; null when it is not on screen (no rows yet, no box), and
 // the first card has none: it holds the switches itself
 function tourTargetRect(id) {
   const q = (sel) => document.querySelector(sel)
@@ -124,7 +124,7 @@ function tourTargetRect(id) {
     }
     return null
   }
-  const el = id === 'hide' ? q('#hs-mc-collapse-btn') : null
+  const el = id === 'send' ? q('#hs-mc-input') : null
   return el?.getBoundingClientRect() ?? null
 }
 

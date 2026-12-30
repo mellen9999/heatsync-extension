@@ -30,7 +30,7 @@
     "message": "kenar çubuğunda sohbet"
   },
   "popup_not_signed_in": {
-    "message": "giriş yapılmadı — "
+    "message": "isteğe bağlı — "
   },
   "popup_setup_link": {
     "message": "heatsync'i kur →"
@@ -7531,12 +7531,6 @@
   "mc_tour_menu_d": {
     "message": "bir menü açılır: yanıtla, kopyala, sustur, takip et ve daha fazlası. telefonda basılı tut"
   },
-  "mc_tour_hide_t": {
-    "message": "sohbeti gizle ve göster"
-  },
-  "mc_tour_hide_d": {
-    "message": "gizle düğmesi veya \\ onu saklar. kenardaki ince beyaz şerit geri getirir"
-  },
   "mc_tour_look_t": {
     "message": "görünümün. denemek için tıkla"
   },
@@ -8943,5 +8937,14 @@
   },
   "mc_kick_follows_none": {
     "message": "kick takibi bulunamadı"
+  },
+  "mc_ph_login_kick": {
+    "message": "sohbet etmek için kick.com'ye giriş yap"
+  },
+  "mc_tour_send_t": {
+    "message": "sohbet etmek için twitch.tv / kick.com'ye giriş yap"
+  },
+  "mc_tour_send_d": {
+    "message": "buradan mesaj göndermek için her sitede bir kez giriş yap. okumak için hesap gerekmez · gizle düğmesi veya \\ onu saklar. kenardaki ince beyaz şerit geri getirir"
   }
 }

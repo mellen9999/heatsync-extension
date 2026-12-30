@@ -2928,6 +2928,11 @@ function handleWSMessage(msg) {
             persistMutedUsers()
             broadcastToTabs({ type: 'user_muted', username: u, expiresAt })
             log(' mute:added from server:', u)
+          } else if (mutedUsers.get(u) !== expiresAt) {
+            // already muted here, and the mute was changed elsewhere (a timed one made longer or permanent, or
+            // cut short): the panels only hold names, the expiry is kept and swept here, so just take the new one
+            mutedUsers.set(u, expiresAt)
+            persistMutedUsers()
           }
         }
         break

@@ -40,7 +40,8 @@ test('input.js wires the hint into live + channel placeholders', () => {
 })
 
 test('the login hint names the site to log into, in every locale', () => {
-  const read = (l) => JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', l, 'messages.json'), 'utf8'))
+  const read = (l) =>
+    JSON.parse(readFileSync(join(import.meta.dir, '..', 'src', '_locales', l, 'messages.json'), 'utf8'))
   const en = read('en')
   expect(en.mc_notif_login_twitch.message).toBe('log into twitch.tv to chat')
   expect(en.mc_ph_login_kick.message).toBe('log into kick.com to chat')

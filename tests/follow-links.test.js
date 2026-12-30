@@ -141,7 +141,7 @@ describe('where it is wired', () => {
   })
   test('kick’s followers-only refusal marks the line, and the failed-send toast and row carry the link', () => {
     expect(SRC('multichat/kick-send.js')).toContain("lock.cause === 'followers'")
-    expect(NOTIFS).toContain('followLinkOfSend(pendingSends.get(data.synthId)?.sendId)')
+    expect(NOTIFS).toContain('followLinkOfSend(globalThis.__hsPendingSends?.get(data.synthId)?.sendId)')
     expect(SRC('multichat/send-mark.js')).toContain('followLinkOfSend(entry.sendId)')
   })
   test('nothing here asks the account or the network', () => {

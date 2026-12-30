@@ -886,7 +886,7 @@ const HsNotifs = (() => {
       const btn = loginButton(data.reason)
       if (btn) el.append(' ', btn)
       // refused for followers-only: the streamer's own page, where you follow
-      const follow = followLinkOfSend(pendingSends.get(data.synthId)?.sendId)
+      const follow = followLinkOfSend(globalThis.__hsPendingSends?.get(data.synthId)?.sendId)
       if (follow) el.append(' ', followLinkEl(follow, 'hs-notif-action hs-notif-action-secondary'))
       return el
     },

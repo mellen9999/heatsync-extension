@@ -55,6 +55,7 @@ beforeEach(() => {
     'retryPendingSend',
     'commitPacedYtMsg',
     'channelYtMessages',
+    'followLinkOfSend',
     `${MARK}\nreturn { sendMarkKind, sendFailWhy, injectSendMark, retireSendMark, sendMarkMenu }`,
   )(
     t,
@@ -71,6 +72,7 @@ beforeEach(() => {
       ytBuf.get(key).push(m)
     },
     ytBuf,
+    () => null, // follow-links.js: a followers-only refusal has no link here
   )
 })
 

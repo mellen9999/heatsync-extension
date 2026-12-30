@@ -50,7 +50,7 @@ function page() {
   win.document.body.appendChild(bar)
   const hs = new Function(
     'scope',
-    `with (scope) { ${read('send-targets.js')}\n${read('send-mark.js')}\n${read('notifs.js')}\nreturn { HsNotifs, sendFailWhy, youtubeSendErrorMessage } }`,
+    `with (scope) { ${read('follow-links.js')}\n${read('send-targets.js')}\n${read('send-mark.js')}\n${read('notifs.js')}\nreturn { HsNotifs, sendFailWhy, youtubeSendErrorMessage } }`,
   )(scope)
   /** every notice the page draws now: { type, text, buttons: [label] } */
   const notices = () =>

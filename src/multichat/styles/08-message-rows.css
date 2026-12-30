@@ -748,6 +748,8 @@
     .hs-plat-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* a filled row: the logo sits on a black square exactly its size, as the name does */
     .hs-filled .hs-plat-logo { background: var(--hs-bg); }
+    /* the badge is font-size 0 (its letters are text with no box); a leg number is the one thing in it to read */
+    .hs-mc-platform-badge .hs-plat-leg { font-size: 13px; font-weight: 700; margin-left: 2px; }
     .hs-mc-badge {
       display: inline-block;
       /* Single font setting drives family + size (see .hs-mc-platform-badge). */

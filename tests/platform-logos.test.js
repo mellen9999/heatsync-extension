@@ -100,10 +100,18 @@ describe('the mark in a row', () => {
   test('the letters stay in the row, hidden: a copied line says [T]', () => {
     const h = platformMarkHtml('twitch', { leg: '2' })
     expect(h).toContain('data-mark="[T2]"')
-    expect(h).toContain('<span class="hs-plat-hide">[T</span>')
-    expect(h).toContain('2<span class="hs-plat-hide">]</span>')
+    // a row's badge is font-size 0 with its letters as plain text: no element per row for the page to restyle on a resize
+    expect(h).toContain('font-size:0')
+    expect(h).toContain('<span class="hs-plat-leg">2</span>')
+    expect(h).not.toContain('hs-plat-hide')
     const text = h.replace(/<[^>]*>/g, '')
     expect(text).toBe('[T2]')
+    expect(platformMarkHtml('kick').replace(/<[^>]*>/g, '')).toBe('[K]')
+  })
+  test('a tag outside a row keeps its letters in hidden spans (nothing there is font-size 0)', () => {
+    const h = platformMarkInner(platformMark('twitch'), { num: '2' })
+    expect(h).toContain('<span class="hs-plat-hide">[T</span>')
+    expect(h).toContain('2<span class="hs-plat-hide">]</span>')
   })
   test('the title is escaped', () => {
     expect(platformMarkHtml('twitch', { leg: '2', title: '"><b>' })).not.toContain('<b>')

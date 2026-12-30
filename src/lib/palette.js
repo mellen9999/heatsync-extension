@@ -55,11 +55,15 @@ export function platformMark(platform) {
  * The mark's inside: the platform's logo (twitch, kick, youtube) between its hidden text tag, or the letters `[T]` /
  * `[H]` / `[?]` where no logo is drawn (youtube with no video or channel id to link to). `num` is a leg's number,
  * `title` the hover, `ref` what the line can link to (platform-logos.js youtubeHref).
+ * `bare` is a chat row's own badge (font-size 0, LOGO_STYLE): its letters are plain text in the badge, no element of
+ * their own, because a row costs the page a style pass per element on every width change and a thousand rows carry this.
  * @param {any} mk
- * @param {{num?: string, title?: string, ref?: import('./platform-logos.js').YtRef|null}} [o]
+ * @param {{num?: string, title?: string, ref?: import('./platform-logos.js').YtRef|null, bare?: boolean}} [o]
  */
-export function platformMarkInner(mk, { num = '', title = '', ref = null } = {}) {
+export function platformMarkInner(mk, { num = '', title = '', ref = null, bare = false } = {}) {
   if (!mk.logo || !canDrawLogo(mk.key, ref)) return escapeHtml(`[${mk.letter}${num}]`)
+  if (bare)
+    return `[${escapeHtml(mk.letter)}${platformLogoHtml(mk.key, { title, ref })}${num ? `<span class="hs-plat-leg">${escapeHtml(num)}</span>` : ''}]`
   // the letters stay in the row, visually hidden, so a copied line and a screen reader say what they always said
   return `<span class="hs-plat-hide">[${escapeHtml(mk.letter)}</span>${platformLogoHtml(mk.key, { title, ref })}${escapeHtml(num)}<span class="hs-plat-hide">]</span>`
 }
@@ -79,7 +83,7 @@ export function platformTagInto(el, mk) {
 }
 
 // the badge spacing (.hs-mc-badge-img's 2px) is the only thing outside the logo: nothing before it
-const LOGO_STYLE = 'display:inline-flex;align-items:center;vertical-align:middle;margin-right:2px'
+const LOGO_STYLE = 'display:inline-flex;align-items:center;vertical-align:middle;margin-right:2px;font-size:0'
 const LETTER_STYLE = 'font-size:13px;margin-right:3px;font-weight:700;vertical-align:middle'
 
 // The mark span every chat/event row wears. `host` is the page's platform
@@ -101,7 +105,7 @@ export function platformMarkHtml(platform, { enabled = true, host = '', leg = ''
   const tip = title || (logo ? PLATFORM_LOGOS[mk.key].name : '')
   const attrs = `${logo ? ` data-mark="${escapeHtml(`[${mk.letter}${leg}]`)}"` : ''}${tip ? ` title="${escapeHtml(tip)}"` : ''}`
   const style = logo ? LOGO_STYLE : `${LETTER_STYLE};color:${escapeHtml(mk.color)}`
-  return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)}"${attrs} style="${style}">${platformMarkInner(mk, { num: leg, title, ref })}</span>`
+  return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)}"${attrs} style="${style}">${platformMarkInner(mk, { num: leg, title, ref, bare: logo })}</span>`
 }
 
 /**

@@ -38,9 +38,10 @@ function repushKickHostSizes() {
   document.documentElement.style.setProperty('--hs-kick-topnav-h', `${_kickTopNavH}px`)
 }
 
-function syncKickSidebarVar() {
+/** `measured` is a width read earlier: a caller that just wrote a variable on the root reads before it writes */
+function syncKickSidebarVar(measured) {
   if (_hostMeasuredOff) return
-  document.documentElement.style.setProperty('--hs-kick-sidebar-w', `${getKickSidebarWidth()}px`)
+  document.documentElement.style.setProperty('--hs-kick-sidebar-w', `${measured ?? getKickSidebarWidth()}px`)
 }
 
 /**
@@ -52,9 +53,12 @@ function applyKickChatWidth() {
   chatWidth = Math.min(MAX_CHAT_WIDTH, Math.max(MIN_CHAT_WIDTH, chatWidth))
   // a window narrower than the saved width squeezes it (and gives it back when the window widens again)
   fitChatWidth(chatPosition === 'top' || chatPosition === 'bottom' ? MAX_CHAT_WIDTH : getKickMaxChatWidth())
+  // every read before the writes: the sidebar read after a write of a variable on the root made the page restyle and
+  // lay out in place to answer it (~60ms on a full chat), and the frame then did it all over again
+  const sidebar = getKickSidebarWidth()
   document.documentElement.style.setProperty('--hs-kick-chat-width', `${chatWidth}px`)
   document.documentElement.style.setProperty('--chat-width', `${chatWidth}px`)
-  syncKickSidebarVar()
+  syncKickSidebarVar(sidebar)
   // C button took chat off the right edge — chatroom is hidden via CSS,
   // skip restoring its width (would un-hide it visually as the shell still
   // claims layout when display is intercepted by the cascade).
@@ -115,8 +119,8 @@ function setupKickResizeHandle() {
       const w0 = Math.round(rect.width)
       pendingWidth = chatWidth
       lastGhostWidth = w0
-      document.body.style.cursor = 'col-resize'
-      document.body.style.userSelect = 'none'
+      // the cursor and the no-select go on the overlay (a leaf), not on <body>: both inherit, so on <body> each of the
+      // two writes (and their undoing) made the page restyle every element, ~50ms apiece on a full chat
 
       ghost = document.createElement('div')
       ghost.id = 'hs-resize-ghost'
@@ -125,7 +129,7 @@ function setupKickResizeHandle() {
 
       overlay = document.createElement('div')
       overlay.id = 'hs-resize-overlay'
-      overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;cursor:col-resize'
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;cursor:col-resize;user-select:none'
       document.body.appendChild(overlay)
       handle.classList.add('hs-resizing') // lit for the whole drag (the pointer leaves it)
       e.preventDefault()
@@ -158,8 +162,6 @@ function setupKickResizeHandle() {
       ghost = null
     }
     applyKickChatWidth()
-    document.body.style.cursor = ''
-    document.body.style.userSelect = ''
     if (overlay) {
       overlay.remove()
       overlay = null

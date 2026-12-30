@@ -1,4 +1,4 @@
-import { hasPlatformLogo, logoBoxPx, platformLogoName, platformLogoSvg } from './platform-logos.js'
+import { hasPlatformLogo, platformLogoName, platformLogoSvg } from './platform-logos.js'
 import { escapeHtml } from './utils.js'
 
 // Palette — the ONE source of the brand hexes in JS (and, with 00-palette.css's
@@ -55,7 +55,7 @@ export function platformMark(platform) {
 export function platformMarkInner(mk, { num = '', title = '' } = {}) {
   if (!mk.logo) return escapeHtml(`[${mk.letter}${num}]`)
   const n = num ? `<span class="hs-plat-leg">${escapeHtml(num)}</span>` : ''
-  return `<span class="hs-plat-box" style="display:inline-flex;align-items:center;justify-content:center;width:${logoBoxPx()}px">${platformLogoSvg(mk.key, { title })}</span>${n}`
+  return `${platformLogoSvg(mk.key, { title })}${n}`
 }
 
 // the badge spacing (.hs-mc-badge-img's 2px) is the only thing outside the box
@@ -74,7 +74,7 @@ export function platformMarkHtml(platform, { enabled = true, host = '', leg = ''
   if (mk.logo) {
     // the hover is the platform's name unless the caller says more (a leg's channel)
     const hover = ` title="${escapeHtml(title || platformLogoName(mk.key))}"`
-    // a logo: its own colours, in the one equal-width box that holds its clear space
+    // a logo: its own colours, full badge height, its own width
     return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)} hs-mc-plat-logo" data-mark="${escapeHtml(`[${mk.letter}${leg}]`)}"${hover} style="${LOGO_STYLE}">${platformMarkInner(mk, { num: leg, title })}</span>`
   }
   return `<span class="hs-mc-platform-badge hs-mc-pb-${escapeHtml(mk.cls)}"${tip} style="${LETTER_STYLE};color:${escapeHtml(mk.color)}">${platformMarkInner(mk, { num: leg })}</span>`

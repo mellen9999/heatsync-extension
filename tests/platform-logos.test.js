@@ -9,14 +9,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { platformMark, platformMarkHtml, platformMarkInner } from '../src/lib/palette.js'
-import {
-  hasPlatformLogo,
-  LOGO_CLEAR_PX,
-  LOGO_PX,
-  logoBoxPx,
-  PLATFORM_LOGOS,
-  platformLogoSvg,
-} from '../src/lib/platform-logos.js'
+import { hasPlatformLogo, LOGO_PX, PLATFORM_LOGOS, platformLogoSvg } from '../src/lib/platform-logos.js'
 
 const FIX = join(import.meta.dir, 'fixtures', 'platform-logos')
 const fx = (f) => readFileSync(join(FIX, f), 'utf8')
@@ -68,17 +61,6 @@ describe('the drawn art is those files, unmodified', () => {
 describe("youtube's api branding rules", () => {
   test('the icon is at least 12px tall (the data api minimum)', () => {
     expect(LOGO_PX).toBeGreaterThanOrEqual(12)
-  })
-  test('clear space each side is at least the triangle inside the icon', () => {
-    const tri = fx('youtube-icon-red-18.svg')
-      .match(/points="([^"]+)"/)[1]
-      .trim()
-      .split(/\s+/)
-      .map(Number)
-    const ys = tri.filter((_, i) => i % 2)
-    const triangle = (Math.max(...ys) - Math.min(...ys)) * (LOGO_PX / 18)
-    expect(LOGO_CLEAR_PX).toBeGreaterThanOrEqual(triangle)
-    expect(LOGO_CLEAR_PX - triangle).toBeLessThan(0.5) // strictly what the rule needs, not more
   })
   test('never stretched: every logo keeps its file ratio', () => {
     for (const k of ['twitch', 'kick', 'youtube']) {
@@ -132,14 +114,14 @@ describe('the mark in a row', () => {
     expect(platformMarkHtml('twitch', { enabled: false, host: 'twitch' })).toBe('')
     expect(platformMarkHtml('twitch', { enabled: false, host: 'kick' })).toContain('<svg')
   })
-  test('all three sit in one box of the same width, so a name starts at the same x; margin outside it is the badge spacing', () => {
-    const box = (p) => platformMarkHtml(p).match(/hs-plat-box" style="[^"]*width:([\d.]+)px/)[1]
-    expect(box('twitch')).toBe(box('kick'))
-    expect(box('kick')).toBe(box('youtube'))
-    expect(Number(box('twitch'))).toBe(logoBoxPx())
-    // the box holds the widest logo (youtube) and its clear space each side, nothing more
-    const yt = PLATFORM_LOGOS.youtube.vb
-    expect(logoBoxPx()).toBeCloseTo((LOGO_PX * yt[0]) / yt[1] + 2 * LOGO_CLEAR_PX, 1)
+  test('every logo is drawn at the full badge height at its own width (youtube wider, never shrunk); only the badge spacing follows', () => {
+    const h = (p) => Number(platformMarkHtml(p).match(/<svg[^>]* height="([\d.]+)"/)[1])
+    expect(h('twitch')).toBe(LOGO_PX)
+    expect(h('kick')).toBe(LOGO_PX)
+    expect(h('youtube')).toBe(LOGO_PX)
+    const w = (p) => Number(platformMarkHtml(p).match(/<svg[^>]* width="([\d.]+)"/)[1])
+    expect(w('youtube')).toBeGreaterThan(w('twitch'))
+    expect(platformMarkHtml('youtube')).not.toContain('hs-plat-box')
     for (const p of ['twitch', 'kick', 'youtube']) expect(platformMarkHtml(p)).toContain('margin-right:2px')
   })
 })

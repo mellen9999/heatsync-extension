@@ -8,19 +8,16 @@
  * width always follows the file's own ratio. The same bytes are agreed with the site and the other apps in
  * ~/.local/state/heatsync/logo-badges-1230.md (art, size, gap, each brand's rules).
  *
- * LOGO_PX is the one number: the mark's height in css px, the badge height. Youtube's api rules set the floor
- * (12px) and a clear space around the icon of at least its triangle (7.72px at 18px). The mark is the leftmost
- * badge and sits in ONE box the same width for all three (youtube's icon plus that clear space each side, the
- * narrower twitch and kick centred in it), so a name starts at the same x on a T, K and Y line; nothing is added
- * outside the box, the next badge follows at the badge spacing. A test pins all of it.
+ * LOGO_PX is the one number: the mark's height in css px, the badge height. Every logo, youtube's wider icon
+ * included, is drawn at that full height at its own natural width (never shrunk to match the others, never
+ * stretched). The mark is the leftmost badge and the next badge follows at the badge spacing: no gap is added.
+ * Youtube's api rules set the floor (12px); a test pins it.
  *
  * Inline svg (no file to fetch, nothing for a host page's csp to refuse, nothing the host can fingerprint).
  */
 
 /** the mark's height in css px: the badge height. Change it here and nowhere else. */
 export const LOGO_PX = 18
-/** clear space each side of the icon inside the box, css px: >= youtube's icon triangle (7.72px at 18px), no more */
-export const LOGO_CLEAR_PX = 7.75
 
 /** @type {Record<string, {name: string, vb: [number, number], body: string, href?: string}>} */
 export const PLATFORM_LOGOS = {
@@ -65,7 +62,3 @@ export function platformLogoSvg(key, { title = '', px = LOGO_PX } = {}) {
     ? `<a class="hs-plat-link" href="${l.href}" target="_blank" rel="noopener noreferrer" title="${name}">${svg}</a>`
     : svg
 }
-
-/** the box every mark sits in, css px: the widest logo (youtube's icon) plus its clear space each side */
-export const logoBoxPx = (px = LOGO_PX) =>
-  +((px * PLATFORM_LOGOS.youtube.vb[0]) / PLATFORM_LOGOS.youtube.vb[1] + 2 * LOGO_CLEAR_PX * (px / LOGO_PX)).toFixed(2)

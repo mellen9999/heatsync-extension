@@ -26,6 +26,15 @@ const colonKept = new Map()
 const colonOut = new Set()
 let colonRestTimer = null
 
+/**
+ * The name a `:` list row shows: an emoji is its shortcode between single colons. The law's emoji already carries
+ * its colons (raw.name is ':desert:', which Tab and the pick use as is), so they are never added twice.
+ * @param {{type?: string, name: string}} entry
+ */
+function colonRowLabel(entry) {
+  return entry.type === 'emoji' ? `:${entry.name.replace(/^:|:$/g, '')}:` : entry.name
+}
+
 /** the catalog's rows for a word that are still fresh, as the law's emotes; null = none held */
 function colonKeptRows(query) {
   const k = colonKept.get(String(query).toLowerCase())

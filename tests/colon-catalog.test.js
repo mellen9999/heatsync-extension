@@ -368,3 +368,21 @@ describe('an answer is kept for the word', () => {
     expect(rig.colonKept.size).toBeLessThanOrEqual(20)
   })
 })
+
+describe('the emoji row label', () => {
+  test('the law\'s emoji rows read ":desert:" once, whatever colons their name carries, and an emote reads as its name', () => {
+    room.emoji.push({ name: 'desert', emoji: '🏜️' }, { name: 'desert_island', emoji: '🏝️' })
+    const label = new Function(`${carve(COLON, 'function colonRowLabel', '/** the catalog')}\nreturn colonRowLabel`)()
+    const rows = room.findEmoteMatches(':desert')
+    const emoji = rows.filter((m) => m.type === 'emoji')
+    expect(emoji.map((m) => m.name)).toContain(':desert:') // the law's own name keeps its colons
+    expect(emoji.map(label)).toEqual([':desert:', ':desert_island:'])
+    expect(label({ type: 'emoji', name: 'cat' })).toBe(':cat:')
+    expect(label({ type: 'emote', name: 'DesertEagle' })).toBe('DesertEagle')
+  })
+
+  test('the dropdown draws the label function, not its own colons', () => {
+    expect(INPUT).toContain('nameSpan.textContent = colonRowLabel(entry)')
+    expect(INPUT).not.toContain("entry.type === 'emoji' ? `:${entry.name}:`")
+  })
+})

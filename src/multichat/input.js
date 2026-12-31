@@ -6145,7 +6145,7 @@ function showEmojiDropdown(matches, selectedIndex) {
 
     const nameSpan = document.createElement('span')
     nameSpan.className = 'hs-mc-emoji-name'
-    nameSpan.textContent = entry.type === 'emoji' ? `:${entry.name}:` : entry.name
+    nameSpan.textContent = colonRowLabel(entry)
     row.appendChild(nameSpan)
 
     row.addEventListener('mousedown', (e) => {

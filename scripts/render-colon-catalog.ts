@@ -123,6 +123,7 @@ try {
   const early = await list()
   check(early.shown && early.names.includes('DesertEagle'), `local rows at once, before the search answers (got ${early.names.join(' ')})`)
   check(!early.names.includes('DesertBeagle'), 'no catalog row yet: nothing waited on the network')
+  check(early.names.includes(':desert:') && !early.names.some((n) => n.includes('::')), `an emoji row reads :desert: once, single colons (got ${early.names.join(' ')})`)
   await p.keyboard.press('ArrowDown')
   const moved = await list()
   const under = moved.names[moved.sel]

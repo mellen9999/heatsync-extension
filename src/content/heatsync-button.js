@@ -1486,25 +1486,6 @@
         margin-left: 8px;
       }
 
-      /* Connection status in header */
-      .heatsync-connection-status {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 13px;
-        color: var(--hs-fg);
-      }
-
-      .heatsync-status-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-      }
-
-      .heatsync-status-dot.connected { background: var(--hs-green); }
-      .heatsync-status-dot.disconnected { background: var(--hs-yellow); }
-      .heatsync-status-dot.error { background: var(--hs-red); }
-
       /* Disabled add buttons when not logged in */
       .heatsync-add-all-btn.disabled {
         opacity: 0.4;

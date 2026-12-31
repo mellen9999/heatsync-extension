@@ -90,48 +90,44 @@ function clientTypes(root) {
 }
 
 /**
- * Server messages the extension deliberately does not handle, each with the
- * reason. Anything NOT listed here that the server sends is a silent gap.
+ * The site's outbound matrix (tests/server/ws-outbound-matrix.txt) is the one list of frames a surface
+ * does not handle, each with its reason; site ci reds a frame with no handler and no row. Its `ext n/a`
+ * rows excuse a frame here too, so a site land that adds a frame with its row never reds this repo
+ * (12-31: feed:scores, tags:trending, thread:locked, moderation:queue-update had rows there, none here).
+ */
+function matrixExcuses(root) {
+  const p = join(root, 'tests', 'server', 'ws-outbound-matrix.txt')
+  if (!existsSync(p)) throw new Error(`${p} is missing: the site repo moved its ws matrix, point this test at it`)
+  const out = new Map()
+  for (const line of readFileSync(p, 'utf8').split('\n')) {
+    const m = line.match(/^(\S+) ext n\/a: (.+)$/)
+    if (m) out.set(m[1], m[2])
+  }
+  if (out.size === 0) throw new Error(`${p} has no "<type> ext n/a: <why>" rows: its format changed`)
+  return out
+}
+
+/**
+ * Excuses the matrix cannot carry: frames its walker does not count as sent (so they have no ext row),
+ * which this test's wider walker does. Everything else lives in the site's matrix, never twice.
  */
 const NOT_FOR_EXTENSION = new Map([
   // website surfaces the extension has no UI for
   ['reaction:added', 'site feed reactions — no extension surface'],
   ['reaction:removed', 'site feed reactions — no extension surface'],
   ['vote:updated', 'site feedback-board votes — no extension surface'],
-  ['presence:count', 'site presence counter'],
-  ['emote:inventory', 'site inventory page; the ext syncs over http'],
   [
     'site-settings:patch',
     "the site's own setting names; the ext gets its keys translated through settings-bridge as ui-state:update",
   ],
-  // advisory capability frame: it says the server reads channel:join-many. the ext still sends one channel:join a room
-  // and the unknown-type default of handleWSMessage (05-ws.js) drops the frame with a log line; join-many is an open gap
-  [
-    'server:hello',
-    'advisory capability frame; the ext keeps one channel:join per room, join-many is not in this release',
-  ],
   // protocol plumbing, not features
   ['batch', 'declared in the union but never emitted — no send site exists'],
-  ['pong', 'keepalive, consumed by the socket layer'],
-  ['session_expired', 'handled outside handleWSMessage'],
-  ['chat:send_kick_result', 'send-ack for the kick relay; the ext does not await it'],
-  ['chat:send_youtube_result', 'send-ack for the yt relay; the ext does not await it'],
   // the ext reads a twitch room's polls (and predictions) off the twitch.tv page itself, for every room;
   // the server's copy covers only connected streamers and would draw each one twice
   ['stream:poll', "twitch polls come from the twitch.tv page in the ext; the server's copy would draw them twice"],
   [
     'stream:prediction',
     "kick predictions come from the kick page's own channel; the server's copy would draw them twice",
-  ],
-  // the ext's own kick tap reads these two off the room's socket (10-kick-yt.js _kpHandleHostEvent and
-  // _kpHandleChatroomUpdated); the server's copy, read off the same socket for the apps with no tap, would draw each twice
-  [
-    'stream:raid-in',
-    "a kick raid in comes from the ext's own kick tap (StreamHostEvent); the server's copy would draw it twice",
-  ],
-  [
-    'stream:room-mode',
-    "kick's mode changes come from the ext's own kick tap (ChatroomUpdatedEvent); the server's copy would draw them twice",
   ],
 ])
 
@@ -143,8 +139,9 @@ describe('websocket contract', () => {
   test.skipIf(!siteRoot)('every type the server sends is handled or explicitly excused', () => {
     const handled = handledTypes()
     const client = clientTypes(siteRoot)
+    const matrix = matrixExcuses(siteRoot)
     const gaps = [...serverSentTypes(siteRoot).entries()]
-      .filter(([t]) => !handled.has(t) && !client.has(t) && !NOT_FOR_EXTENSION.has(t))
+      .filter(([t]) => !handled.has(t) && !client.has(t) && !NOT_FOR_EXTENSION.has(t) && !matrix.has(t))
       .map(([t, f]) => `${t} (emitted in ${f})`)
     expect(gaps, 'server sends this and the extension silently drops it — handle it, or list it with a reason').toEqual(
       [],
@@ -157,5 +154,12 @@ describe('websocket contract', () => {
     const client = clientTypes(siteRoot)
     const stale = [...NOT_FOR_EXTENSION.keys()].filter((t) => !sent.has(t) && !client.has(t))
     expect(stale, 'these are no longer sent by the server — delete the entry').toEqual([])
+  })
+
+  test.skipIf(!siteRoot)('no excuse here repeats a row of the site matrix', () => {
+    // two lists drift: the site moves its row and this copy keeps a reason nobody reads
+    const matrix = matrixExcuses(siteRoot)
+    const twice = [...NOT_FOR_EXTENSION.keys()].filter((t) => matrix.has(t))
+    expect(twice, 'the site matrix already excuses these — delete the entry here').toEqual([])
   })
 })

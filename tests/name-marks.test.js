@@ -19,12 +19,12 @@ describe('heat bar tiers (heatsync-chat contract)', () => {
     [19, ['▎', 'w']],
     [20, ['▍', 'w']],
     [49, ['▍', 'w']],
-    [50, ['▍', 'y']],
-    [99, ['▍', 'y']],
-    [100, ['▌', 'y']],
-    [200, ['▌', 'y']],
-    [500, ['▌', 'y']],
-    [999, ['▌', 'y']],
+    [50, ['▍', 'w']],
+    [99, ['▍', 'w']],
+    [100, ['▌', 'w']],
+    [200, ['▌', 'w']],
+    [500, ['▌', 'w']],
+    [999, ['▌', 'w']],
     [1000, ['▊', 'r']],
     [5000, ['▊', 'r']],
     [1e12, ['▊', 'r']],
@@ -35,6 +35,15 @@ describe('heat bar tiers (heatsync-chat contract)', () => {
       expect(b ? [b.glyph, b.ink] : null).toEqual(want)
     })
   }
+  test('no yellow step: white from 5 to 999, red from 1000, nothing under 5', () => {
+    for (let h = 0; h < 5; h++) expect(hsMarksBar(h)).toBeNull()
+    for (let h = 5; h < 1000; h++) expect(hsMarksBar(h).ink).toBe('w')
+    for (const h of [1000, 5000, 1e9]) expect(hsMarksBar(h).ink).toBe('r')
+    const inks = new Set()
+    for (let h = 0; h <= 3000; h++) inks.add(hsMarksBar(h)?.ink)
+    expect(inks.has('y')).toBe(false)
+    expect(hsMarksHtml(null, { bar: hsMarksBar(500) })).not.toContain('hs-mark-heat-y')
+  })
   test('scores off the wire are bounded', () => {
     for (const bad of [-1, Number.NaN, Infinity, '9', null, undefined, {}]) expect(hsMarksScore(bad)).toBe(0)
     expect(hsMarksScore(7.9)).toBe(7)

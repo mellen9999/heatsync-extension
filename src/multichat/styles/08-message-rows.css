@@ -788,6 +788,9 @@
     .hs-mark-heat-w {
       color: var(--hs-fg);
     }
+    .hs-mark-heat-y {
+      color: var(--hs-yellow);
+    }
     .hs-mark-heat-r {
       color: var(--hs-red);
     }

@@ -39,15 +39,15 @@ function hsMarksScore(v) {
   return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(Math.min(v, HSM_HEAT_CAP)) : 0
 }
 
-/** The bar a score draws: { glyph, ink:'w'|'r' } or null under 5.
- * white, thicker as it climbs, red from 1000. */
+/** The bar a score draws: { glyph, ink:'w'|'y'|'r' } or null under 5.
+ * white while cold, yellow warming, red from 1000; thicker as it climbs. */
 function hsMarksBar(heat) {
   const h = hsMarksScore(heat)
   if (h < 5) return null
   if (h < 20) return { glyph: '▎', ink: 'w' }
   if (h < 50) return { glyph: '▍', ink: 'w' }
-  if (h < 100) return { glyph: '▍', ink: 'w' }
-  if (h < 1000) return { glyph: '▌', ink: 'w' }
+  if (h < 100) return { glyph: '▍', ink: 'y' }
+  if (h < 1000) return { glyph: '▌', ink: 'y' }
   return { glyph: '▊', ink: 'r' }
 }
 

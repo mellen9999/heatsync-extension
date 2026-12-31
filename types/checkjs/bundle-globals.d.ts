@@ -40,6 +40,7 @@ declare const HEX_RE: typeof import('../../src/lib/paint-core.js').HEX_RE
 declare const HSM_FLAIR_BATCH: typeof import('../../src/multichat/name-marks.js').HSM_FLAIR_BATCH
 declare const HSM_FLAIR_MAX: typeof import('../../src/multichat/name-marks.js').HSM_FLAIR_MAX
 declare const HSM_FLAIR_TTL: typeof import('../../src/multichat/name-marks.js').HSM_FLAIR_TTL
+declare const HSM_HEAT_BADGES: typeof import('../../src/multichat/name-marks.js').HSM_HEAT_BADGES
 declare const HSM_HEAT_BATCH: typeof import('../../src/multichat/name-marks.js').HSM_HEAT_BATCH
 declare const HSM_HEAT_MAX: typeof import('../../src/multichat/name-marks.js').HSM_HEAT_MAX
 declare const HSM_HEAT_TTL: typeof import('../../src/multichat/name-marks.js').HSM_HEAT_TTL
@@ -344,7 +345,7 @@ declare const hsListboxSelect: typeof import('../../src/multichat/composer-attrs
 declare const hsListboxSync: typeof import('../../src/multichat/composer-attrs.js').hsListboxSync
 declare const hsLiveChannelEntry: typeof import('../../src/lib/utils.js').hsLiveChannelEntry
 declare const hsLoadRecentGifs: typeof import('../../src/multichat/gifs.js').hsLoadRecentGifs
-declare const hsMarksBar: typeof import('../../src/multichat/name-marks.js').hsMarksBar
+declare const hsMarksBadge: typeof import('../../src/multichat/name-marks.js').hsMarksBadge
 declare const hsMarksFlair: typeof import('../../src/multichat/name-marks.js').hsMarksFlair
 declare const hsMarksHtml: typeof import('../../src/multichat/name-marks.js').hsMarksHtml
 declare const hsMarksImageOk: typeof import('../../src/multichat/name-marks.js').hsMarksImageOk

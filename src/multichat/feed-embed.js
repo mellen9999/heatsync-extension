@@ -903,16 +903,18 @@ function feedFetchHeldMedia(id, attempt = 0) {
   })
 }
 
-// every box drawn for a post, swapped for `html` where it stands. The row never repaints, the reading place
+// every box drawn for a post, swapped for what `copy` draws now (none = the box just goes) where it stands. The row never repaints, the reading place
 // stays: the browser's own anchoring keeps it in the feed list; where that is off (the thread, the chat
 // list) the height change of a box above the viewport is taken back by hand.
-function feedSwapHeldBoxes(id, html, size) {
+function feedSwapHeldBoxes(id, copy, size) {
   const boxes = document.querySelectorAll(`.hs-mc-held-post[data-mid="${CSS.escape(id)}"]`)
   for (const box of boxes) {
     const scroller = box.closest('#hs-mc-messages')
     const above = !!scroller && box.getBoundingClientRect().bottom <= scroller.getBoundingClientRect().top
     const before = scroller ? scroller.scrollHeight : 0
     const row = box.parentElement
+    // built here, from the copy, so the markup is the renderer's own and not a string handed in
+    const html = copy ? buildFeedMediaHtml(copy) : ''
     if (!html) {
       box.remove()
     } else {
@@ -946,8 +948,7 @@ function feedFillHeldMedia(id, d) {
     media_width: d.media_width || null,
     media_height: d.media_height || null,
   }
-  const html = buildFeedMediaHtml({ ...copies[0], media_held: undefined, ...fields, has_media: true })
-  if (!html) return false
+  if (!buildFeedMediaHtml({ ...copies[0], media_held: undefined, ...fields, has_media: true })) return false
   for (const m of copies) {
     delete m.media_held
     delete m.held_ask_done
@@ -956,7 +957,7 @@ function feedFillHeldMedia(id, d) {
   const first = fields.media[0]
   const w = Number(fields.media_width || first?.width)
   const h = Number(fields.media_height || first?.height)
-  feedSwapHeldBoxes(id, html, w > 0 && h > 0 && fields.media.length < 2 ? { w, h } : null)
+  feedSwapHeldBoxes(id, copies[0], w > 0 && h > 0 && fields.media.length < 2 ? { w, h } : null)
   return true
 }
 
@@ -966,7 +967,7 @@ function feedDropHeldMedia(id) {
     delete m.media_held
     m.has_media = false
   }
-  feedSwapHeldBoxes(id, '', null)
+  feedSwapHeldBoxes(id, null, null)
 }
 
 // the picture will not come on its own: the box stays and "show" asks again when pressed
@@ -974,7 +975,7 @@ function feedGiveUpHeld(id) {
   const copies = feedCachedCopies(id).filter(feedHeldForScan)
   if (!copies.length) return
   for (const m of copies) m.held_ask_done = true
-  feedSwapHeldBoxes(id, buildFeedMediaHtml(copies[0]), null)
+  feedSwapHeldBoxes(id, copies[0], null)
 }
 
 // "show" on a held post's media opens it in place and offers "hide" to put the

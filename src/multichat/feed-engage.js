@@ -354,6 +354,7 @@ function feedOnFrame(frame) {
 // Returns how many copies changed.
 function feedApplyModeration(d) {
   let n = 0
+  let asks = false
   for (const m of feedCachedCopies(d?.id)) {
     if (!m.moderation_pending) continue
     if (!m.moderation_result) {
@@ -363,8 +364,12 @@ function feedApplyModeration(d) {
           ? { action: 'review', isFlagged: true, flaggedCategories: cats }
           : { action: 'approve', isFlagged: false, flaggedCategories: [] }
     }
+    // the frame left the picture out while the scan ran: an approval fetches it (the box fills in place, so the
+    // list is not repainted for it); a flag keeps the box as it was
+    if (!d.flagged && feedHeldForScan(m)) asks = true
+    else n++
     delete m.moderation_pending
-    n++
   }
+  if (asks) feedFetchHeldMedia(d.id)
   return n
 }

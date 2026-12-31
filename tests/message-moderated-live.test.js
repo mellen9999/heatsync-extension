@@ -15,7 +15,16 @@ const fn = (code, name) => {
 }
 const frame = new Function(`${fn(BG, 'moderationFrame')}; return moderationFrame`)()
 const rig = (copies) =>
-  new Function('feedCachedCopies', `${fn(ENGAGE, 'feedApplyModeration')}; return feedApplyModeration`)(() => copies)
+  new Function(
+    'feedCachedCopies',
+    'feedHeldForScan',
+    'feedFetchHeldMedia',
+    `${fn(ENGAGE, 'feedApplyModeration')}; return feedApplyModeration`,
+  )(
+    () => copies,
+    () => false,
+    () => {},
+  )
 
 describe('moderationFrame', () => {
   test('approved and flagged, nested or flat', () => {

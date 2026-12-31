@@ -781,11 +781,13 @@ function buildFeedMediaHtml(m) {
   if (heldCats && (m.has_media || unscanned)) {
     const cat = heldCats[0]
     const label = hsHeldLabel(cat)
-    const open = HS_MEDIA_SETTING[cat] && m.base36_id
+    // a scan that settled but whose picture could not be fetched (feedGiveUpHeld) leaves the box with "show"
+    const open = (HS_MEDIA_SETTING[cat] || (cat === 'scan_pending' && m.held_ask_done)) && m.base36_id
     const reveal = open
       ? ` <button type="button" class="hs-mc-held-post-show" data-mid="${attr(m.base36_id)}">${attr(t('mc_held_show'))}</button></span>`
       : '</span>'
-    return `<div class="hs-mc-held-post"><span class="hs-mc-held" data-cat="${attr(cat)}">${attr(t('mc_held_media', [label]))}${reveal}</div>`
+    const mid = m.base36_id ? ` data-mid="${attr(m.base36_id)}"` : ''
+    return `<div class="hs-mc-held-post"${mid}><span class="hs-mc-held" data-cat="${attr(cat)}">${attr(t('mc_held_media', [label]))}${reveal}</div>`
   }
   const html = _feedMediaHtml(m)
   const cat = html ? hsHeldMediaCat(m.moderation_result?.flaggedCategories) : ''
@@ -864,6 +866,115 @@ function _feedMediaHtml(m) {
   }
 
   return ''
+}
+
+// A picture the server held back while its scan ran (media_held scan_pending, no file in the frame) is asked
+// for once, after message:approved: one read per post however many frames or copies there are, in the
+// background, and it lands in place in every box drawn for it. A network error, a 429 or a 5xx tries again
+// on a backoff; a 403 (login or age needed) or a spent ladder leaves the box with "show"; a 404 means the
+// post is gone, so its box goes.
+const HELD_ASK_BACKOFF = [1500, 4000, 10000]
+const HELD_ASKED_MAX = 500
+const _heldAsked = new Set()
+
+function feedHeldForScan(m) {
+  return !!m && Array.isArray(m.media_held) && m.media_held.includes('scan_pending') && !m.media_url && !m.media?.length
+}
+
+function feedFetchHeldMedia(id, attempt = 0) {
+  if (!id) return
+  if (attempt === 0) {
+    if (_heldAsked.has(id)) return
+    _heldAsked.add(id)
+    if (_heldAsked.size > HELD_ASKED_MAX) _heldAsked.delete(_heldAsked.values().next().value)
+  }
+  // signed out works: no token means no Authorization header, and the route answers the public
+  apiFetch(`/api/messages/${encodeURIComponent(id)}/media`, { auth: true }).then((resp) => {
+    if (mcSignal?.aborted) return
+    if (resp?.ok && resp.data && feedFillHeldMedia(id, resp.data)) return
+    const status = Number(resp?.status) || 0
+    if (status === 404) return feedDropHeldMedia(id)
+    const transient = !resp?.ok && (!status || status === 429 || status >= 500)
+    if (transient && attempt < HELD_ASK_BACKOFF.length) {
+      cleanup.setPageTimeout(() => feedFetchHeldMedia(id, attempt + 1), HELD_ASK_BACKOFF[attempt])
+      return
+    }
+    feedGiveUpHeld(id)
+  })
+}
+
+// every box drawn for a post, swapped for `html` where it stands. The row never repaints, the reading place
+// stays: the browser's own anchoring keeps it in the feed list; where that is off (the thread, the chat
+// list) the height change of a box above the viewport is taken back by hand.
+function feedSwapHeldBoxes(id, html, size) {
+  const boxes = document.querySelectorAll(`.hs-mc-held-post[data-mid="${CSS.escape(id)}"]`)
+  for (const box of boxes) {
+    const scroller = box.closest('#hs-mc-messages')
+    const above = !!scroller && box.getBoundingClientRect().bottom <= scroller.getBoundingClientRect().top
+    const before = scroller ? scroller.scrollHeight : 0
+    const row = box.parentElement
+    if (!html) {
+      box.remove()
+    } else {
+      const frag = document.createRange().createContextualFragment(html)
+      // the box the picture will take, held before it decodes so the decode moves nothing
+      const wrap = size && frag.querySelector('.hs-feed-media:not(.hs-feed-media-multi)')
+      if (wrap && frag.querySelector('img, video')) {
+        const avail = row?.clientWidth || size.w
+        const scale = Math.min(1, 320 / size.h, avail / size.w)
+        wrap.style.minHeight = `${Math.round(size.h * scale)}px`
+      }
+      attachFeedFallbacks(frag)
+      box.replaceWith(frag)
+      if (row && typeof resolvePendingFeedEmbeds === 'function') resolvePendingFeedEmbeds(row)
+    }
+    if (above && getComputedStyle(scroller).overflowAnchor === 'none') {
+      scroller.scrollTop += scroller.scrollHeight - before
+    }
+  }
+}
+
+// the answer carried the picture: every cached copy takes it, every box draws it. false = nothing drawable.
+function feedFillHeldMedia(id, d) {
+  const copies = feedCachedCopies(id).filter(feedHeldForScan)
+  if (!copies.length) return true // nothing waits for it any more
+  const fields = {
+    media: Array.isArray(d.media) ? d.media : [],
+    media_url: d.media_url || null,
+    media_type: d.media_type || null,
+    thumbnail_url: d.thumbnail_url || null,
+    media_width: d.media_width || null,
+    media_height: d.media_height || null,
+  }
+  const html = buildFeedMediaHtml({ ...copies[0], media_held: undefined, ...fields, has_media: true })
+  if (!html) return false
+  for (const m of copies) {
+    delete m.media_held
+    delete m.held_ask_done
+    Object.assign(m, fields, { has_media: true })
+  }
+  const first = fields.media[0]
+  const w = Number(fields.media_width || first?.width)
+  const h = Number(fields.media_height || first?.height)
+  feedSwapHeldBoxes(id, html, w > 0 && h > 0 && fields.media.length < 2 ? { w, h } : null)
+  return true
+}
+
+// a 404: the post is gone, its picture box goes with it
+function feedDropHeldMedia(id) {
+  for (const m of feedCachedCopies(id).filter(feedHeldForScan)) {
+    delete m.media_held
+    m.has_media = false
+  }
+  feedSwapHeldBoxes(id, '', null)
+}
+
+// the picture will not come on its own: the box stays and "show" asks again when pressed
+function feedGiveUpHeld(id) {
+  const copies = feedCachedCopies(id).filter(feedHeldForScan)
+  if (!copies.length) return
+  for (const m of copies) m.held_ask_done = true
+  feedSwapHeldBoxes(id, buildFeedMediaHtml(copies[0]), null)
 }
 
 // "show" on a held post's media opens it in place and offers "hide" to put the

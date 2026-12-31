@@ -284,7 +284,7 @@ const api = new Function(
   'lookupEmoteWithOverlay',
   'emoteIsBlocked',
   'blockedEmoteNames',
-  'getChatResUrl',
+  'boxEmoteSrc',
   'hsPictureReady',
   'lawScopeOf',
   'activeTabEmotePools',
@@ -306,7 +306,7 @@ const api = new Function(
   () => null,
   () => false,
   new Set(),
-  (url) => url,
+  (match) => match.url,
   // the site's stand-in for a picture still downloading, the text that ships, on this fake DOM (no canvas here: no name card,
   // but the wait is marked and its width held, which is what the test reads)
   new Function(

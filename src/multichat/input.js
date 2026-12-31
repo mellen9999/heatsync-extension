@@ -5537,7 +5537,7 @@ function insertCompletionWysiwyg(match) {
   }
   // the file the box draws (createInputEmoteImg's): the raw 7tv avif read as another picture to the
   // re-read after a pick, which redrew the chip without its cycling mark — Tab once, then nothing
-  const stepSrc = getChatResUrl(match.url, match.variants)
+  const stepSrc = boxEmoteSrc(match)
   // the chip a Tab step draws: the match's own picture, marked as the step being cycled
   const cyclingImg = () => {
     const img = document.createElement('img')

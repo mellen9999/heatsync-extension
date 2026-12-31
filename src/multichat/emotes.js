@@ -778,6 +778,13 @@ function getChatResUrl(url, variants, big) {
   return out
 }
 
+// The file a message-box chip draws: the one a chat row draws under the animate-emotes setting. The animated
+// file while it is 'always' (the browser plays it, nothing is decoded per key), the still one for 'hover' and
+// 'never' (the box has no row to hover). Read when the chip is built; a chip already in the box keeps its file.
+function boxEmoteSrc(emote) {
+  return staticEmoteSrc(getChatResUrl(emote.url, emote.variants), emoteMotion(emote) === true)
+}
+
 // Upgrade emote URL to highest resolution for tooltip
 function getHighResUrl(url) {
   if (!url) return url
@@ -1812,7 +1819,7 @@ function createInputEmoteImg(emoteName) {
   const os = _hsEmoteOversize(emote)
   if (os) img.style.setProperty('--hs-os', os)
   // a picture still on its way shows the name in its place, never an empty box (hsPictureReady)
-  hsPictureReady.pictureWhenReady(img, getChatResUrl(emote.url, emote.variants))
+  hsPictureReady.pictureWhenReady(img, boxEmoteSrc(emote))
   img.dataset.emoteName = emoteName
   img.draggable = false
   // State + source + the picture's own url and hash ride on the chip: a right-click on it

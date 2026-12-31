@@ -20,13 +20,16 @@ const saved = {}
 let ns
 beforeAll(async () => {
   for (const [k, v] of Object.entries(G)) {
-    saved[k] = globalThis[k]
+    if (Object.hasOwn(globalThis, k)) saved[k] = globalThis[k]
     globalThis[k] = v
   }
   ns = await import('../src/multichat/name-style.js')
 })
 afterAll(() => {
-  for (const k of Object.keys(G)) globalThis[k] = saved[k]
+  for (const k of Object.keys(G)) {
+    if (Object.hasOwn(saved, k)) globalThis[k] = saved[k]
+    else delete globalThis[k]
+  }
 })
 
 describe('hsNameUid — the paint id for a (user_id, platform) pair', () => {

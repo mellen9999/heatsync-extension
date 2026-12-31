@@ -28,13 +28,16 @@ const saved = {}
 let ns
 beforeAll(async () => {
   for (const [k, v] of Object.entries(G)) {
-    saved[k] = globalThis[k]
+    if (Object.hasOwn(globalThis, k)) saved[k] = globalThis[k]
     globalThis[k] = v
   }
   ns = await import('../src/multichat/name-style.js')
 })
 afterAll(() => {
-  for (const k of Object.keys(G)) globalThis[k] = saved[k]
+  for (const k of Object.keys(G)) {
+    if (Object.hasOwn(saved, k)) globalThis[k] = saved[k]
+    else delete globalThis[k]
+  }
 })
 
 describe('stream-event streamer name', () => {
@@ -77,7 +80,7 @@ describe('stream-event streamer name', () => {
     }
     const prev = {}
     for (const [k, v] of Object.entries(stubs)) {
-      prev[k] = globalThis[k]
+      if (Object.hasOwn(globalThis, k)) prev[k] = globalThis[k]
       globalThis[k] = v
     }
     try {
@@ -92,7 +95,10 @@ describe('stream-event streamer name', () => {
       await new Promise((r) => setTimeout(r, 0))
       expect(el.before.split('<img').length - 1).toBe(1)
     } finally {
-      for (const k of Object.keys(stubs)) globalThis[k] = prev[k]
+      for (const k of Object.keys(stubs)) {
+        if (Object.hasOwn(prev, k)) globalThis[k] = prev[k]
+        else delete globalThis[k]
+      }
     }
   })
   test('the row looks an unheard streamer up and marks it for late badges', () => {

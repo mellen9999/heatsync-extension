@@ -304,10 +304,14 @@ describe('mergedTabSources: one resolver for the render and the gate', () => {
     return w
   }
   beforeAll(() => {
-    for (const n of names) saved[n] = globalThis[n]
+    for (const n of names) if (Object.hasOwn(globalThis, n)) saved[n] = globalThis[n]
   })
   afterAll(() => {
-    for (const n of names) globalThis[n] = saved[n]
+    // a name that was absent goes away again: one left as undefined is still `in globalThis`
+    for (const n of names) {
+      if (Object.hasOwn(saved, n)) globalThis[n] = saved[n]
+      else delete globalThis[n]
+    }
   })
 
   test('live tab: the newest `take` rows of each leg, in fairMerge order [twitch, kick, youtube]', () => {

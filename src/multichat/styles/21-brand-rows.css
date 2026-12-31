@@ -2,7 +2,7 @@
    extension mirrors this file byte for byte). Written against the shared vocabulary the
    renderers emit:
      hs-filled            a row that wears a fill; never takes part in striping
-     hs-fill-<name>       olive stream events · purple new people · navy support ·
+     hs-fill-<name>       olive stream notes (offline, hype, polls) · stream went live / switched · purple new people · navy support ·
                           teal channel points + the broadcaster's voice · green mods · red needs you ·
                           rule: the dim twin of the colour a rule chose (--hs-rule-bg)
      hs-row-label         the label text of a filled row (colour = the fill's label colour)
@@ -22,6 +22,7 @@
 /* a label that is its own line above the message: the row's size, the label's line */
 .hs-filled .hs-row-label { font-size: inherit; line-height: var(--brand-label-line); }
 .hs-fill-olive  { background: var(--brand-fill-olive);  --hs-label: var(--brand-label-olive); }
+.hs-fill-stream { background: var(--brand-fill-stream); --hs-label: var(--brand-label-stream); }
 .hs-fill-purple { background: var(--brand-fill-purple); --hs-label: var(--brand-label-purple); }
 .hs-fill-navy   { background: var(--brand-fill-navy);   --hs-label: var(--brand-label-navy); }
 .hs-fill-teal   { background: var(--brand-fill-teal);   --hs-label: var(--brand-label-teal); }

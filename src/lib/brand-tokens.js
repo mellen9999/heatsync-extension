@@ -24,6 +24,7 @@ export const BRAND = {
   },
   "fills": {
     "olive": "#808000",
+    "stream": "#5f5f00",
     "purple": "#800080",
     "navy": "#000080",
     "teal": "#008080",

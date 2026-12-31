@@ -5,14 +5,15 @@
 // The two clients each hand-wrote this and drifted: the extension and the site
 // worded a first-known-game update differently, and the site brought stored
 // events back as rows where the extension dropped some. Same event, different
-// chat. Users only ever see "went live — X", "switched to X", "went offline".
+// chat. Users only ever see "went live — X", "switched — X", "went offline" (a switch wore "switched to X"
+// until 12-31; rows stored or replayed in that wording still read, see chat/stream-row-look.js).
 
 /** A reload re-injects stored events only this young: older ones are news you already missed. */
 export const REPLAY_WINDOW_MS = 15 * 60 * 1000
 
 /**
  * The words for a stream event, without the channel (each client prefixes its
- * own: the site "cyr switched to X", the extension "[cyr] ◆ switched to X").
+ * own: the site "cyr switched — X", the extension "[cyr] ◆ switched — X").
  * @param {'update'|'online'|'offline'} kind
  * @param {{ game?: string, prevGame?: string }} e
  * @returns {string|null} null = nothing worth a line (no new game)
@@ -20,7 +21,7 @@ export const REPLAY_WINDOW_MS = 15 * 60 * 1000
 export function streamEventBody(kind, e) {
   if (kind === 'update') {
     if (!e.game || e.prevGame === e.game) return null
-    return `switched to ${e.game}`
+    return `switched — ${e.game}`
   }
   if (kind === 'online') return e.game ? `went live — ${e.game}` : 'went live'
   if (kind === 'offline') return 'went offline'
@@ -41,16 +42,16 @@ export function replayKeeps(kind, time, now = Date.now()) {
   return Number.isFinite(time) && now - time <= REPLAY_WINDOW_MS
 }
 
-/** How long a first "switched to" waits for the "went live" that usually rides with it. */
+/** How long a first "switched" waits for the "went live" that usually rides with it. */
 export const GO_LIVE_PAIR_MS = 2000
-/** A "switched to" for the game a channel just went live with, inside this, is the same news. */
+/** A "switched" for the game a channel just went live with, inside this, is the same news. */
 const GO_LIVE_ECHO_MS = 30000
 
 /**
  * Twitch announces one go-live as two events: `channel.update` (the game, with
- * no previous one — "switched to X") and `stream.online` ("went live — X").
+ * no previous one — "switched — X") and `stream.online` ("went live — X").
  * Shown raw that is two lines for one thing. This pairs them per channel: a
- * "switched to" with no previous game waits a moment, and a "went live" for
+ * "switched" with no previous game waits a moment, and a "went live" for
  * the same game replaces it; one that arrives AFTER a go-live for the same game
  * is dropped. A real switch (a previous game) is never held.
  *

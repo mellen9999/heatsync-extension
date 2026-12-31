@@ -180,6 +180,10 @@ jobs:
         timeout-minutes: 6
         run: bun scripts/render-chat-parity.ts
 
+      - name: notice row badge gap (went live / switched to vs a chat row)
+        timeout-minutes: 5
+        run: bun scripts/render-notice-gap.ts
+
       # A trace, not a gate: it prints what a hover, a tab click, a keystroke and
       # a send cost the page's main thread. It fails only if the page cannot be
       # driven at all. Read the numbers in the step log.

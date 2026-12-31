@@ -29,6 +29,15 @@
       -webkit-text-fill-color: var(--hs-fg) !important;
     }
     .hs-name-cut { background: var(--hs-bg); }
+    /* The cutout behind a name (and the badges a notice row keeps inside it) opens with the same 2px a plain line leaves after the
+       mark and after each badge: logo, 2px, badge, 2px, name on a filled row exactly as on a chat line, that 2px black and not a
+       strip of the fill. Its own 4px left pad used to sit on top of the mark's 2px (6px, fill between); it is 2px now and the
+       cutout starts 2px early, over the slot the item before it already leaves. Direct children of the row only: an @name cutout
+       inside a message's words keeps its pad. The right 4px stay. The site's copy is brand-rows-site.css. */
+    :is(.hs-filled, .hs-row-mention) > .hs-name-cut {
+      margin-left: -2px;
+      padding-left: 2px;
+    }
 
     /* A chat row runs edge to edge, as the desktop app draws it: a 2px edge (the returning and raider bars sit in it) and
        4px of padding, so the words start 6px in, not the site's 10px (--brand-row-pad-x stays the site's). Every

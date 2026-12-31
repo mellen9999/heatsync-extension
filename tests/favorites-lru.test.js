@@ -375,7 +375,7 @@ describe('what is on the device is never lost on upgrade, and junk is ignored', 
     rig.kv.set('auth_token', 'x')
     rig.sign(true, '7')
     const theirs = [{ name: 'Acct', url: stv('ACCT').url, provider: '7tv', id: 'ACCT' }]
-    rig.fetch = (path, o) =>
+    rig.fetch = (_path, o) =>
       o?.method === 'PUT' ? TOOK : { ok: true, ts: 1, data: { settings: { emoteFavorites: theirs } } }
     rig.calls.length = 0
     await rig.hsLoadFavorites()

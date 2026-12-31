@@ -33,3 +33,14 @@
       .hs-x { min-width: 40px; min-height: 40px; }
       .hs-x svg { width: 16px; height: 16px; }
     }
+    /* the x on a video's bar (the player's transport, the dock's bar) is the bar's height: the 24px floor above is taller
+       than those 18px strips and stuck out of them, so the bottom of it was cut off by the strip's own edge. a finger
+       gets the bigger x instead and the strip grows to hold it. */
+    .hs-mc-transport .hs-x,
+    .hs-mc-player-dock-bar .hs-x { min-height: 0; height: 18px; }
+    @media (pointer: coarse) {
+      .hs-mc-transport,
+      #hs-mc-player-dock .hs-mc-player-dock-bar { height: auto; min-height: 18px; }
+      .hs-mc-transport .hs-x,
+      .hs-mc-player-dock-bar .hs-x { min-height: 40px; height: auto; }
+    }

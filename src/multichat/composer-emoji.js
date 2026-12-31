@@ -13,6 +13,7 @@ const HS_NON_ASCII = /[^\x00-\x7f]/
 
 /** A word that is nothing but emoji: the rule chat uses to draw it as a chip. */
 function hsEmojiWord(w) {
+  // @ts-expect-error — emotes.js's const, a bare global in the bundle (guarded: absent in a rig that loads this file alone)
   return typeof UNICODE_EMOJI_RE !== 'undefined' && HS_NON_ASCII.test(w) && UNICODE_EMOJI_RE.test(w)
 }
 
@@ -47,7 +48,7 @@ function hsChipRawEmoji(e) {
   const node = range.startContainer
   if (!range.collapsed || node?.nodeType !== Node.TEXT_NODE || !node.parentElement?.closest('#hs-mc-input'))
     return false
-  const text = node.textContent
+  const text = node.textContent ?? ''
   const cursor = range.startOffset
   const parts = text.split(/(\s+)/)
   if (!parts.some((p) => p && !/^\s/.test(p) && hsEmojiWord(p))) return false
@@ -89,6 +90,7 @@ function hsChipRawEmoji(e) {
   const last = out[out.length - 1]
   if (!caret && last.nodeType === Node.TEXT_NODE) caret = { node: last, off: last.length }
   const parent = node.parentNode
+  if (!parent) return false
   for (const n of out) parent.insertBefore(n, node)
   parent.removeChild(node)
   if (caret?.node?.nodeType === Node.TEXT_NODE) {

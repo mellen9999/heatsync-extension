@@ -370,7 +370,7 @@ describe('wiring in main.js', () => {
   test('a merged tab asks the gate before appending, and the render otherwise', () => {
     expect(append).toMatch(/const merged = isMultiPlatformTab\(tabId\)/)
     expect(append).toMatch(
-      /merged &&\s*\(!mtCanAppend\(msg, tabId, _ff\.dups\) \|\|\s*mayBeSimulcastLeg\([^)]*\)[^)]*\)\)\s*\) \{\s*scheduleMergedRender\(\)/,
+      /merged &&\s*\(!mtCanAppend\(msg, tabId, _ff\.dups\) \|\|\s*msg\.hsSentRoom \|\|[^\n]*\n\s*mayBeSimulcastLeg\([^)]*\)[^)]*\)\)\s*\) \{\s*scheduleMergedRender\(\)/,
     )
   })
   test('the append never trims a merged tab (the platform-blind slice is single-platform only)', () => {

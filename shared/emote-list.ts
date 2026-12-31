@@ -17,7 +17,27 @@
 import type { Emote } from './emote-law'
 
 export const LIST_MAX = 5000
+/**
+ * How many favorites the ACCOUNT carries (the synced setting `emoteFavorites`, a list code's favs) and
+ * what every other app keeps of it: the extension reads 32 and writes its 32 back, so a longer account
+ * list would be cut there, and the cut copy would then replace it. A device can hold more (FAV_KEEP);
+ * the account's copy is its FAV_MAX most recently used (shared/emote-fav-lru.ts).
+ */
 export const FAV_MAX = 32
+/**
+ * The most bytes of JSON the account's favorites may be: the server refuses a synced value over 10 KB
+ * (server/routes/settings.ts MAX_VALUE_BYTES = 10240) and the extension adds nothing past 9000. The worst
+ * realistic record, `{name 50, url https://cdn.heatsync.org/uploads/<64 hex>.webp, provider, hash 64,
+ * zeroWidth, animated}`, is 295 bytes: 32 of them are 9473, so 30 fit and the budget, not the count,
+ * decides (a 7tv record is 189 bytes: 32 of them are 6081). Past it the least recently used go.
+ */
+export const FAV_BYTES = 9000
+/**
+ * The most favorites a device keeps. Nothing of these goes over the wire, so only this browser's
+ * store bounds them: the worst record plus its last-used time (`"u":` and 13 digits, 313 bytes) times 300
+ * is 94 KB, under 2% of the 5 MB a browser gives a site. Past it the one used longest ago goes.
+ */
+export const FAV_KEEP = 300
 /** the longest a name or alias may be: the ticket gate drops a longer one (server/lib/emote-ticket-resolve.ts) */
 export const NAME_MAX = 50
 export const CODE_MAX = 200000

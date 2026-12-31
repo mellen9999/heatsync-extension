@@ -1461,6 +1461,7 @@ function initInput() {
   input.addEventListener('input', (e) => {
     handleInputChange(e)
     catalogWarm(acWarmWord)
+    colonRest()
     // a finished modifier word beside a chip is that chip's now, not when the
     // line lands: `w! Kappa` drew a plain Kappa in the box and a wide one in chat
     if (wysiwygEnabled && input.firstElementChild) scanAndApplyModifiersInInput(input, { settled: true })
@@ -6203,9 +6204,9 @@ function checkEmojiAutocomplete() {
   }
 
   // The same list Tab cycles (findEmoteMatches, the emote law's offer): the room's
-  // emotes, yours, globals, and unicode emoji. Local-cache reads only, so this is
-  // safe to run on every debounced keystroke (no network in the hot path).
-  const matches = findEmoteMatches(`:${ctx.query}`).slice(0, EMOJI_DROPDOWN_MAX)
+  // emotes, yours, globals, and unicode emoji. Local-cache reads only (no network in the hot
+  // path); the catalog joins it a rest later (colon-catalog.js).
+  const matches = colonList(ctx.query)
   if (matches.length === 0) {
     if (emojiAcState.active) hideEmojiDropdown()
     return

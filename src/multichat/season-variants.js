@@ -186,7 +186,8 @@ function lawFoldVariants() {
   }
   if (emojiAcState.active) {
     const word = emojiAcState.plain ? emojiAcState.query : `:${emojiAcState.query}`
-    const merged = findEmoteMatches(word, { prev: emojiAcState.matches, cursor: emojiAcState.index }).slice(
+    const catalog = emojiAcState.plain ? null : colonKeptRows(emojiAcState.query)
+    const merged = findEmoteMatches(word, { catalog, prev: emojiAcState.matches, cursor: emojiAcState.index }).slice(
       0,
       EMOJI_DROPDOWN_MAX,
     )

@@ -290,6 +290,7 @@ jobs:
           bun scripts/render-emote-stack-open.ts
           bun scripts/render-emote-clock.ts
           bun scripts/render-tab-cycle.ts
+          bun scripts/render-colon-catalog.ts
           bun scripts/render-tab-cycle-kick.ts
           bun scripts/render-tab-slow.ts
           bun scripts/render-return-tail.ts

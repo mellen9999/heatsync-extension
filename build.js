@@ -1022,6 +1022,7 @@ const MULTICHAT_MODULES = [
   'set-command.js',
   'input.js',
   'tab-list.js',
+  'colon-catalog.js',
   'profile-card.js',
   'chat-logs.js',
   'pred-view.js',

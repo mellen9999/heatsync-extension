@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ はここでは読み取り専用 · タブとして追加すると送信できます",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "$CHANNEL$ に送信中 · クリック: ここだけに送信 · ctrl/shift+クリック: 外す · alt+shift+$KEY$",
     "placeholders": {

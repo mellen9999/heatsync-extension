@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ ay basa lang dito · idagdag bilang tab para makapagpadala doon",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "nagpapadala sa $CHANNEL$ · click: dito lang magpadala · ctrl/shift+click: alisin · alt+shift+$KEY$",
     "placeholders": {

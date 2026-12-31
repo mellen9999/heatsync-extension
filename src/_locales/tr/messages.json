@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ burada salt okunur · oraya göndermek için sekme olarak ekle",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "$CHANNEL$ kanalına gönderiliyor · tıklama: yalnız buraya gönder · ctrl/shift+tıklama: çıkar · alt+shift+$KEY$",
     "placeholders": {

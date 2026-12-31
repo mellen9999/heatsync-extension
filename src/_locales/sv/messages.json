@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ kan bara läsas här · lägg till den som flik för att skriva dit",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "skickar till $CHANNEL$ · klick: skicka bara hit · ctrl/shift+klick: ta bort · alt+shift+$KEY$",
     "placeholders": {

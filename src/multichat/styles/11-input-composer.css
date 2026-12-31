@@ -364,6 +364,7 @@
     .hs-mc-send-chip.is-on { background: var(--hs-fg); color: var(--hs-bg); }
     .hs-mc-send-chip.is-locked { cursor: default; }
     .hs-mc-send-chip.is-unlinked, .hs-mc-send-chip.is-off-air { text-decoration: line-through; }
+    .hs-mc-send-chip.is-read-only { text-decoration: line-through; }
     .hs-mc-send-chip:not(.is-locked):hover, .hs-mc-send-chip:not(.is-locked):active { background: var(--hs-fg); color: var(--hs-bg); }
     .hs-mc-send-chip:focus-visible { outline: 1px solid var(--hs-fg); outline-offset: -2px; }
     .hs-mc-send-chip.is-on:focus-visible { outline-color: var(--hs-bg); }

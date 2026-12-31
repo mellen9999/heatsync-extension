@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ यहाँ केवल पढ़ने के लिए है · वहाँ भेजने के लिए इसे टैब के रूप में जोड़ें",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "$CHANNEL$ को भेज रहे हैं · क्लिक: सिर्फ़ यहीं भेजें · ctrl/shift+क्लिक: हटाएँ · alt+shift+$KEY$",
     "placeholders": {

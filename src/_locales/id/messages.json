@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ hanya bisa dibaca di sini · tambahkan sebagai tab untuk mengirim ke sana",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "mengirim ke $CHANNEL$ · klik: kirim hanya ke sini · ctrl/shift+klik: hapus · alt+shift+$KEY$",
     "placeholders": {

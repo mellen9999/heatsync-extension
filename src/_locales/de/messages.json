@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ ist hier nur lesbar · als tab hinzufügen, um dort zu senden",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "sendet an $CHANNEL$ · klick: nur hierhin senden · ctrl/shift+klick: entfernen · alt+shift+$KEY$",
     "placeholders": {

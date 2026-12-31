@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ 在這裡只能閱讀 · 加成分頁即可傳送",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "正在傳送到 $CHANNEL$ · 點擊：僅傳送到這裡 · ctrl/shift+點擊：移除 · alt+shift+$KEY$",
     "placeholders": {

@@ -1325,6 +1325,7 @@ mc_send_chip_here_only	03fd2595	f1f40ad9
 mc_send_chip_off	ff9c77e9	0b9e38e8
 mc_send_chip_on	4011f870	d4eed78f
 mc_send_chip_only	856879c9	72f4478f
+mc_send_chip_read_only	75145c7e	123b50a2
 mc_send_chip_reply	7f91ba23	b050c38f
 mc_send_chip_reply_off	ffa0e540	9e824584
 mc_send_chip_unlinked	5031cfa1	4bdcba82

@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ 은(는) 여기서 읽기 전용 · 탭으로 추가하면 그곳에 보낼 수 있어요",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "$CHANNEL$에 전송 중 · 클릭: 여기에만 전송 · ctrl/shift+클릭: 제외 · alt+shift+$KEY$",
     "placeholders": {

@@ -12,11 +12,57 @@
 /** how many chips have a key (alt+shift+1..6: a tab holds six channels at most) */
 const STRIP_KEYS = 6
 
-/** the open channel tab when its send has two or more legs, else null (the chips, their words and their keys are for those alone) */
+/**
+ * The saved tab a live tab sends through: the page's own channel has no config entry, but a send from it goes by the
+ * saved tab of the same twitch or kick name (input.js sendMessage), so that tab's chips are its chips.
+ */
+function liveTwinTab() {
+  const live = typeof getLiveChannel === 'function' ? String(getLiveChannel() || '').toLowerCase() : ''
+  return (
+    (live && config.channels.find((c) => c.twitch?.toLowerCase() === live || c.kick?.toLowerCase() === live)) || null
+  )
+}
+
+/** the open channel tab (the live tab: its saved twin) when its send has two or more legs, else null (the chips, their words and their keys are for those alone) */
 function sendStripTab() {
   if (quoteState) return null
-  const ch = config.channels.find((c) => c.id === currentTab)
+  const ch = currentTab === 'live' ? liveTwinTab() : config.channels.find((c) => c.id === currentTab)
   return ch && tabLegList(ch).length > 1 ? ch : null
+}
+
+/**
+ * The chats the live tab reads lines from that no chip of the saved twin names, as chips: the page's own, and a kick or
+ * auto-linked youtube chat that has said something. With no twin (`have` null) the page's own chat is the one the line
+ * goes to (a send from the live tab goes there alone) and the rest are struck "read only here"; beside a twin, every
+ * one is. [] when there is nothing to add (or, with no twin, only one chat is read).
+ * @param {Set<string>|null} have the ids the twin's chips already hold
+ * @returns {ReturnType<typeof tabSendChips>}
+ */
+function liveReadChips(have) {
+  if (currentTab !== 'live' || quoteState || typeof getLivePlatformNames !== 'function') return []
+  const names = getLivePlatformNames()
+  const host = hostPlatform === 'yt' ? 'youtube' : hostPlatform === 'kick' ? 'kick' : 'twitch'
+  const said = (list) => !!list?.length
+  const ytName = typeof youtubeLinks !== 'undefined' ? youtubeLinks.get('__live_yt_auto__')?.channelName : ''
+  const yt = typeof channelYtMessages !== 'undefined' && said(channelYtMessages.get('__live_yt_auto__'))
+  const reads = {
+    twitch:
+      !!names.twitch && (host === 'twitch' || (typeof irc !== 'undefined' && said(irc?.getTail(names.twitch, 1)))),
+    kick:
+      !!names.kick && (host === 'kick' || (typeof kickChat !== 'undefined' && said(kickChat?.getTail(names.kick, 1)))),
+    youtube: host === 'youtube' || yt,
+  }
+  if (!have && Object.values(reads).filter(Boolean).length < 2) return []
+  const tab = {
+    id: 'live',
+    twitch: reads.twitch ? names.twitch : '',
+    kick: reads.kick ? names.kick : '',
+    youtube: reads.youtube ? `@${String(ytName || names.youtube || 'youtube').replace(/^@/, '')}` : '',
+  }
+  const ytOff = typeof ytLegIsOff === 'function' && ytLegIsOff('__live_yt_auto__')
+  return tabSendChips(tab, { [host]: true }, { ytOff })
+    .filter((c) => !have?.has(c.id))
+    .map((c) => (have || c.id !== host ? { ...c, readOnly: true } : c))
 }
 
 /**
@@ -61,7 +107,11 @@ function sendStripPlaceholder(ch) {
 
 /** a chip's full words: the platform and channel it names, what it is now, what a click does, its key; a youtube channel not on air says so first */
 const sendChipTitle = (c, i, chips, alone) =>
-  c.offAir ? `${t('mc_social_yt_not_live')} · ${sendChipDoes(c, i, chips, alone)}` : sendChipDoes(c, i, chips, alone)
+  c.readOnly
+    ? `${c.offAir ? `${t('mc_social_yt_not_live')} · ` : ''}${t('mc_send_chip_read_only', [`${c.platform}:${c.channel}`])}`
+    : c.offAir
+      ? `${t('mc_social_yt_not_live')} · ${sendChipDoes(c, i, chips, alone)}`
+      : sendChipDoes(c, i, chips, alone)
 const sendChipDoes = (c, i, chips, alone) => {
   const key = i < STRIP_KEYS ? String(i + 1) : ''
   const name = (d) => `${d.platform}:${d.channel}`
@@ -102,7 +152,7 @@ function paintSendStrip(host, chips, alone) {
     const b = host.children[i]
     // the chip wears the platform's logo; a struck chip (a leg that cannot be sent on, a channel off air) keeps its
     // letters, because a line through an official logo would alter it
-    const struck = c.unlinked || c.offAir
+    const struck = c.unlinked || c.offAir || c.readOnly
     const mark = `${struck ? 'l' : 'g'}${c.num}`
     if (b.dataset.hsMark !== mark) {
       b.dataset.hsMark = mark
@@ -110,7 +160,7 @@ function paintSendStrip(host, chips, alone) {
       else b.innerHTML = platformMarkInner(platformMark(c.platform), { num: c.num })
     }
     b.dataset.tile = c.tile
-    const cls = `hs-mc-send-chip ${c.on ? 'is-on' : 'is-off'}${c.locked ? ' is-locked' : ''}${c.unlinked ? ' is-unlinked' : ''}${c.offAir ? ' is-off-air' : ''}`
+    const cls = `hs-mc-send-chip ${c.on ? 'is-on' : 'is-off'}${c.locked ? ' is-locked' : ''}${c.unlinked ? ' is-unlinked' : ''}${c.offAir ? ' is-off-air' : ''}${c.readOnly ? ' is-read-only' : ''}`
     if (b.className !== cls) b.className = cls
     const pressed = String(c.on)
     if (b.getAttribute('aria-pressed') !== pressed) b.setAttribute('aria-pressed', pressed)
@@ -127,11 +177,14 @@ function updateSendStrip() {
   const host = document.getElementById('hs-mc-send-strip')
   if (!host) return
   const ch = sendStripTab()
-  if (!ch) {
+  const state = ch ? sendStripState(ch) : null
+  const lock = state?.lock || null
+  // the live tab sends through its saved twin, but it also reads chats the twin does not hold: a chip each, read only
+  const chips = [...(state?.chips || []), ...liveReadChips(state ? new Set(state.chips.map((c) => c.id)) : null)]
+  if (!chips.length) {
     if (!host.hidden) host.hidden = true
     return
   }
-  const { chips, lock } = sendStripState(ch)
   host.hidden = false
   if (!host.dataset.wired) {
     host.dataset.wired = '1'
@@ -173,10 +226,15 @@ const onlySendTargets = (ch, id) => Object.fromEntries(Object.keys(tabJoinedLegs
  */
 function toggleSendLeg(id, only) {
   const ch = sendStripTab()
-  if (!ch) return false
-  const { chips, lock } = sendStripState(ch)
-  const chip = chips.find((c) => c.id === id)
-  if (!chip) return false
+  const state = ch ? sendStripState(ch) : null
+  const chip = state?.chips.find((c) => c.id === id)
+  if (!ch || !state || !chip) {
+    // a chat the live tab only reads: nothing switches, the words say why
+    const read = liveReadChips(state ? new Set(state.chips.map((c) => c.id)) : null).find((c) => c.id === id)
+    if (read) showToast(sendChipTitle(read, 0, [read], false), 'info')
+    return !!read
+  }
+  const { chips, lock } = state
   if (chip.unlinked) {
     try {
       HsNotifs.emit(`leg-unlinked-${chip.platform}`, { tab: ch.id })
@@ -206,7 +264,7 @@ function toggleSendLeg(id, only) {
 /** alt+t: the tab sends to its next channel alone (stepping is "send to this one"); false when there is nowhere to step */
 function cycleSendTarget() {
   if (quoteState) return false
-  const ch = config.channels.find((c) => c.id === currentTab)
+  const ch = currentTab === 'live' ? liveTwinTab() : config.channels.find((c) => c.id === currentTab)
   if (!ch) return false
   const joined = tabJoinedLegs(ch)
   const { lock } = sendStripState(ch)

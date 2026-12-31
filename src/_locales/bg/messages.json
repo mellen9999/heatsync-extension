@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ е само за четене тук · добави го като раздел, за да пишеш там",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "изпращане до $CHANNEL$ · клик: изпращане само тук · ctrl/shift+клик: премахване · alt+shift+$KEY$",
     "placeholders": {

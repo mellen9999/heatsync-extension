@@ -8194,6 +8194,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ is read only here · add it as a tab to send there",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "sending to $CHANNEL$ · click: send here only · ctrl/shift+click: remove · alt+shift+$KEY$",
     "placeholders": {

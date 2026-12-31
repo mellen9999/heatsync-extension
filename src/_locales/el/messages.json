@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "το $CHANNEL$ είναι μόνο για ανάγνωση εδώ · πρόσθεσέ το ως καρτέλα για να στείλεις εκεί",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "αποστολή στο $CHANNEL$ · κλικ: αποστολή μόνο εδώ · ctrl/shift+κλικ: αφαίρεση · alt+shift+$KEY$",
     "placeholders": {

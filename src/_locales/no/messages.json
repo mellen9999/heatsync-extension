@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ kan bare leses her · legg den til som fane for å skrive der",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "sender til $CHANNEL$ · klikk: send bare hit · ctrl/shift+klikk: fjern · alt+shift+$KEY$",
     "placeholders": {

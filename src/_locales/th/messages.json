@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ อ่านได้อย่างเดียวที่นี่ · เพิ่มเป็นแท็บเพื่อส่งไปที่นั่น",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "กำลังส่งไป $CHANNEL$ · คลิก: ส่งที่นี่ที่เดียว · ctrl/shift+คลิก: เอาออก · alt+shift+$KEY$",
     "placeholders": {

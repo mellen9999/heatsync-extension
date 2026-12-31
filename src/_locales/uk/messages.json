@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ тут лише для читання · додай його як вкладку, щоб писати туди",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "надсилання в $CHANNEL$ · клік: надсилати тільки сюди · ctrl/shift+клік: прибрати · alt+shift+$KEY$",
     "placeholders": {

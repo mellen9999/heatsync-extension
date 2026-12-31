@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ je tu iba na čítanie · pridaj ho ako kartu, aby si tam mohol písať",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "odosiela sa do $CHANNEL$ · klik: poslať len sem · ctrl/shift+klik: odobrať · alt+shift+$KEY$",
     "placeholders": {

@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ itt csak olvasható · add hozzá fülként, hogy oda írhass",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "küldés ide: $CHANNEL$ · kattintás: csak ide küld · ctrl/shift+kattintás: levesz · alt+shift+$KEY$",
     "placeholders": {

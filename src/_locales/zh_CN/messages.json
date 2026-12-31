@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ 在这里只读 · 添加为标签页即可发送",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "正在发送到 $CHANNEL$ · 点击：仅发送到这里 · ctrl/shift+点击：移除 · alt+shift+$KEY$",
     "placeholders": {

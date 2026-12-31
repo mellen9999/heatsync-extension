@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ qui è di sola lettura · aggiungilo come scheda per scrivere lì",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "invio a $CHANNEL$ · clic: invia solo qui · ctrl/shift+clic: rimuovi · alt+shift+$KEY$",
     "placeholders": {

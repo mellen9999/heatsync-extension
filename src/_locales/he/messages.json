@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ לקריאה בלבד כאן · הוסף אותו ככרטיסייה כדי לשלוח אליו",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "שולח אל $CHANNEL$ · לחיצה: שליחה לכאן בלבד · ctrl/shift+לחיצה: הסרה · alt+shift+$KEY$",
     "placeholders": {

@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ e doar pentru citit aici · adaugă-l ca filă ca să trimiți acolo",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "se trimite la $CHANNEL$ · click: trimite doar aici · ctrl/shift+click: scoate · alt+shift+$KEY$",
     "placeholders": {

@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ is hier alleen-lezen · voeg het toe als tab om daar te sturen",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "verstuurt naar $CHANNEL$ · klik: alleen hierheen sturen · ctrl/shift+klik: weghalen · alt+shift+$KEY$",
     "placeholders": {

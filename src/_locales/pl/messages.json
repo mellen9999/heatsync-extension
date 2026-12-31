@@ -8162,6 +8162,14 @@
       }
     }
   },
+  "mc_send_chip_read_only": {
+    "message": "$CHANNEL$ jest tu tylko do odczytu · dodaj go jako kartę, żeby tam pisać",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
   "mc_send_chip_here_on": {
     "message": "wysyłanie do $CHANNEL$ · klik: wyślij tylko tutaj · ctrl/shift+klik: usuń · alt+shift+$KEY$",
     "placeholders": {

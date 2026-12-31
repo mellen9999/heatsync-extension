@@ -6,7 +6,14 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { HS_PLAT_COLORS, platformMark, platformMarkHtml } from '../src/lib/palette.js'
+import {
+  HS_PLAT_COLORS,
+  platformFeedTagHtml,
+  platformMark,
+  platformMarkHtml,
+  platformMarksHtml,
+  platformTagInto,
+} from '../src/lib/palette.js'
 
 const MC = join(import.meta.dir, '..', 'src', 'multichat')
 const src = (f) => readFileSync(join(MC, f), 'utf8')
@@ -76,5 +83,34 @@ describe('no call site hand-rolls a mark', () => {
   })
   test('the simulcast fold re-marks through the helper', () => {
     expect(body('input.js').includes("textContent = '[H]'")).toBe(false)
+  })
+})
+
+// A heatsync-only line has no platform to name. The [H] tag is gone from every list that draws a mark (chat rows,
+// whispers, feed posts, discover rows, the inbox): each helper says nothing for it, one rule.
+describe('a heatsync-only line wears no mark in any list', () => {
+  const hs = platformMark('heatsync')
+  test('chat / whisper / event mark', () => {
+    expect(platformMarkHtml('heatsync')).toBe('')
+    expect(platformMarkHtml('hs')).toBe('')
+    expect(platformMarksHtml([])).toBe('')
+  })
+  test('feed post tag', () => {
+    expect(platformFeedTagHtml(hs)).toBe('')
+    expect(platformFeedTagHtml(platformMark('kick'))).toContain('hs-feed-tag')
+  })
+  test('discover post tag writes nothing and says so', () => {
+    const el = { innerHTML: '', textContent: '' }
+    expect(platformTagInto(el, hs)).toBe(false)
+    expect(el.innerHTML + el.textContent).toBe('')
+    expect(platformTagInto(el, platformMark('kick'))).toBe(true)
+    expect(el.innerHTML + el.textContent).not.toBe('')
+  })
+  test('no list draws the mark by hand: feed and discover rows go through the helpers', () => {
+    const social = src('social.js')
+    expect(social.includes('platformFeedTagHtml(feedMark)')).toBe(true)
+    expect(social.includes('if (platformTagInto(plat, pm)) meta.appendChild(plat)')).toBe(true)
+    // the discover tag appends only what the helper wrote: a bare appendChild would draw an empty tag for [H]
+    expect(/platformTagInto\(plat, pm\)\s*\n\s*meta\.appendChild\(plat\)/.test(social)).toBe(false)
   })
 })

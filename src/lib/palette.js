@@ -70,16 +70,20 @@ export function platformMarkInner(mk, { num = '', title = '', ref = null, bare =
 
 /** a feed post's platform tag: the platform's logo, or its letters in its colour */
 export function platformFeedTagHtml(mk) {
+  if (mk.key === 'heatsync') return '' // a heatsync-only post has no platform to name: no mark (same rule as platformMarkHtml)
   const inner = platformMarkInner(mk)
   return mk.logo && canDrawLogo(mk.key, null)
     ? `<span class="hs-feed-tag hs-feed-tag-logo">${inner}</span>`
     : `<span class="hs-feed-tag" style="color:${escapeHtml(mk.color)}">${escapeHtml(mk.label)}</span>`
 }
 
-/** a discover row's platform tag, written into `el`: the logo, or the platform's letter */
+/** a discover row's platform tag, written into `el`: the logo, or the platform's letter. False (nothing written) for a
+ * heatsync-only post, which has no platform to name. */
 export function platformTagInto(el, mk) {
+  if (mk.key === 'heatsync') return false
   if (mk.logo && canDrawLogo(mk.key, null)) el.innerHTML = platformMarkInner(mk)
   else el.textContent = mk.letter
+  return true
 }
 
 // the badge spacing (.hs-mc-badge-img's 2px) is the only thing outside the logo: nothing before it

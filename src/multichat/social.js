@@ -3664,8 +3664,7 @@ function renderDiscoverPostRow(m) {
     const pm = platformMark(m.platform)
     const code = { twitch: 't', kick: 'k', yt: 'yt', heatsync: 'h' }[pm.cls] || pm.cls
     plat.className = `hs-plat hs-plat-${code} hs-discover-post-plat`
-    platformTagInto(plat, pm)
-    meta.appendChild(plat)
+    if (platformTagInto(plat, pm)) meta.appendChild(plat)
   }
 
   const user = document.createElement('span')

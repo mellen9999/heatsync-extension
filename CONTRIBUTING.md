@@ -8,7 +8,7 @@ requires [bun](https://bun.sh), plus node — the build runs `node --check` over
 git clone https://github.com/mellen9999/heatsync-extension
 cd heatsync-extension
 bun install
-git config core.hooksPath .githooks   # enable the pre-push gate (lint, typecheck, versions, both builds + bundle budget, tests + coverage)
+git config core.hooksPath .githooks   # enable the pre-push gate (lint, typecheck, versions, both builds + bundle budget; tests + coverage on a branch push, ci runs them for main)
 ```
 
 ## build

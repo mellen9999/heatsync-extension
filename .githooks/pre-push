@@ -3,9 +3,24 @@
 # fast checks only: the slow real-browser suites (render, emotes, action counts, the live sites)
 # run in the nightly (.github/workflows/nightly-heap.yml) and a release waits for it green
 # (docs/RELEASING.md). no smoke here either — that's ci's job + hangs headless. bypass: git push --no-verify
+# the unit suite + coverage floor are ci's `test` job (about two minutes on github's runners) and gate a push to main there,
+# so a push to main skips them here. a push to any other branch gets no ci run and keeps them; HS_FULL_PREPUSH=1 forces them.
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
+
+# which refs go: hooks get "local_ref local_sha remote_ref remote_sha" lines on stdin (a terminal or no line = a manual run: full)
+zero=0000000000000000000000000000000000000000
+seen=0 only_main=1
+if [ ! -t 0 ]; then
+  while read -r _ local_sha remote_ref _; do
+    [ "$local_sha" = "$zero" ] && continue # a branch delete
+    seen=$((seen + 1))
+    [ "$remote_ref" = refs/heads/main ] || only_main=0
+  done
+fi
+skip_tests=0
+[ "$seen" -gt 0 ] && [ "$only_main" = 1 ] && [ "${HS_FULL_PREPUSH:-}" != 1 ] && skip_tests=1
 
 fail=0
 run() { printf '  %-12s' "$1"; if eval "$2" >/dev/null 2>&1; then echo "ok"; else echo "FAIL"; fail=1; fi; }
@@ -26,8 +41,12 @@ run bundle    "bun scripts/check-bundle-budget.ts"
 run tracked   'test -z "$(git status --porcelain -- chrome/)"'
 run crashclass "node scripts/type-signal.mjs"
 run checkjs   "node scripts/check-checkjs-ratchet.mjs"
-run test      "bun test --coverage --coverage-reporter=lcov"
-run coverage  "bun scripts/coverage-floor.ts"
+if [ "$skip_tests" = 1 ]; then
+  echo "  tests       skipped: ci's test job gates a push to main (HS_FULL_PREPUSH=1 runs them here)"
+else
+  run test      "bun test --coverage --coverage-reporter=lcov"
+  run coverage  "bun scripts/coverage-floor.ts"
+fi
 # ci's supply-chain job runs gitleaks over the pushed commits; a storage key name read as
 # an api key once and reddened main. same scan, same range, before it leaves
 if command -v gitleaks >/dev/null 2>&1; then

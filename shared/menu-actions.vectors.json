@@ -56,6 +56,8 @@
     "shoutout": "mod",
     "pin": "mod",
     "unpin": "mod",
+    "lock_thread": "mod",
+    "unlock_thread": "mod",
     "blocked_terms": "mod",
     "chat_modes": "mod",
     "shield": "mod",

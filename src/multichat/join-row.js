@@ -99,3 +99,48 @@ function joinGoLive(msg, channel, eventClass, text) {
   renderMessages(currentTab)
   return true
 }
+
+// A go-live and the switch into the game it names are one stream start, however they reach the page (the room's frame, a
+// followed channel's line, the poll, history): one line, the went-live one (isStartEcho, stream-line-ids.js). A real
+// switch later, or into any other game, is never held back.
+const echoRow = (msg, channel, eventClass, text) => ({
+  type: 'stream-event',
+  eventClass,
+  text,
+  channel,
+  time: Date.now(),
+  ...(streamEventPlatform(msg.platform) === 'twitch' ? {} : { platform: streamEventPlatform(msg.platform) }),
+})
+
+/**
+ * A switch a frame tells that only echoes a go-live already on screen: true = draw nothing. A go-live a frame tells
+ * takes the switch rows it makes a second line out of the chats first (the switch came ahead of it).
+ */
+function echoGoLive(msg, channel, eventClass, text) {
+  const names = new Set([channel, String(msg.peer || '').toLowerCase()].filter(Boolean))
+  const row = echoRow(msg, channel, eventClass, text)
+  if (eventClass.includes('event-update')) return joinBuffers(names).some((b) => isStartEcho(b.getAll(), row))
+  if (eventClass.includes('event-online') && dropStartEchoes(joinBuffers(names), row)) renderMessages(currentTab)
+  return false
+}
+
+/** take the switch rows a went-live row echoes out of these rings and out of storage; how many went */
+function dropStartEchoes(buffers, live) {
+  let dropped = 0
+  for (const b of buffers) {
+    const all = b.getAll()
+    const gone = startEchoRows(all, live)
+    if (!gone.length) continue
+    const keep = all.filter((m) => !gone.includes(m))
+    b.clear()
+    for (const m of keep) b.push(m)
+    for (const m of gone) forgetStreamEvent(m)
+    dropped += gone.length
+  }
+  if (dropped) {
+    try {
+      _dropAllTabCaches()
+    } catch {}
+  }
+  return dropped
+}

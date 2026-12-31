@@ -1,5 +1,5 @@
 // A went-live row reads as the terminal draws it: `● went live — game` with a green dot and words (a switch's cyan), then ` · `
-// and the stream's title; a game switch is the same look, `● switched to game`, no title. Both stay on the olive row.
+// and the stream's title; a game switch is the same look, `● switched — game`, no title. Both stay on the olive row.
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -20,11 +20,21 @@ describe('streamRowLook', () => {
     expect(streamRowLook('event-follow event-online', '[cyr] ◆ went live', 't')?.kind).toBe('live')
   })
   test('a switch is the same dot and label with the game and no title', () => {
-    const l = streamRowLook('event-update', '[cyr] ◆ switched to Elden Ring', 'night two')
-    expect(l).toEqual({ kind: 'switch', glyph: '●', what: 'switched to Elden Ring', title: '' })
+    const l = streamRowLook('event-update', '[cyr] ◆ switched — Elden Ring', 'night two')
+    expect(l).toEqual({ kind: 'switch', glyph: '●', what: 'switched — Elden Ring', title: '' })
+  })
+  test('a switch reads like a go-live: the em dash, no "to" (a row stored with the old wording draws the same)', () => {
+    const live = streamRowLook('event-online', '[cyr] ◆ went live — Just Chatting')
+    for (const text of ['[cyr] ◆ switched to Just Chatting', '[cyr] ◆ switched — Just Chatting']) {
+      const sw = streamRowLook('event-update', text)
+      expect(sw?.what).toBe('switched — Just Chatting')
+      expect(sw?.what.replace('switched', 'went live')).toBe(live?.what)
+      expect(sw?.what).not.toContain(' to ')
+    }
+    expect(streamRowLook('event-update', '[cyr] ◆ switched Just Chatting')).toBeNull()
   })
   test('a followed channel switch row never draws a title, a followed go-live keeps its own', () => {
-    expect(streamRowLook('event-follow event-update', '[cyr] ◆ switched to Doom', 'rip and tear')?.title).toBe('')
+    expect(streamRowLook('event-follow event-update', '[cyr] ◆ switched — Doom', 'rip and tear')?.title).toBe('')
     expect(streamRowLook('event-follow event-online', '[cyr] ◆ went live — Doom', 'rip and tear')?.title).toBe(
       'rip and tear',
     )

@@ -150,6 +150,7 @@ declare const SLASH_SECTIONS: typeof import('../../src/multichat/slash-registry.
 declare const SPRITE_CLASS: typeof import('../../src/lib/animated-texture.js').SPRITE_CLASS
 declare const SPRITE_ON_CLASS: typeof import('../../src/lib/animated-texture.js').SPRITE_ON_CLASS
 declare const SPRITE_RUN_CLASS: typeof import('../../src/lib/animated-texture.js').SPRITE_RUN_CLASS
+declare const START_ECHO_MS: typeof import('../../src/multichat/stream-line-ids.js').START_ECHO_MS
 declare const STV_PAINT_IMG: typeof import('../../src/lib/stv-paint-css.js').STV_PAINT_IMG
 declare const SUBSYSTEMS_ALWAYS_ON: typeof import('../../src/lib/settings-schema.js').SUBSYSTEMS_ALWAYS_ON
 declare const SUB_BADGE_MOVING_FROM: typeof import('../../src/lib/plus-tenure.js').SUB_BADGE_MOVING_FROM
@@ -466,6 +467,7 @@ declare const isNumInRange: typeof import('../../src/lib/paint-core.js').isNumIn
 declare const isOurCspViolation: typeof import('../../src/lib/diag.js').isOurCspViolation
 declare const isPaintLookupSafeId: typeof import('../../src/lib/paint-spec.js').isPaintLookupSafeId
 declare const isPlainObject: typeof import('../../src/lib/paint-core.js').isPlainObject
+declare const isStartEcho: typeof import('../../src/multichat/stream-line-ids.js').isStartEcho
 declare const isValidBadgeChoice: typeof import('../../src/lib/badge-catalogue.js').isValidBadgeChoice
 declare const isViewerEmote: typeof import('../../src/multichat/emotes.js').isViewerEmote
 declare const isViewerEmoteUrl: typeof import('../../src/multichat/emotes.js').isViewerEmoteUrl
@@ -694,6 +696,7 @@ declare const splitLettersHtml: typeof import('../../src/lib/paint-spec.js').spl
 declare const spriteFor: typeof import('../../src/lib/animated-texture.js').spriteFor
 declare const spriteRefused: typeof import('../../src/lib/animated-texture.js').spriteRefused
 declare const stampSentHost: typeof import('../../src/multichat/hs-origins.js').stampSentHost
+declare const startEchoRows: typeof import('../../src/multichat/stream-line-ids.js').startEchoRows
 declare const staticEmoteSrc: typeof import('../../src/multichat/emotes.js').staticEmoteSrc
 declare const stepVolume: typeof import('../../src/lib/utils.js').stepVolume
 declare const steppedSteps: typeof import('../../src/lib/paint-core.js').steppedSteps
@@ -705,6 +708,7 @@ declare const streamEventTitle: typeof import('../../src/multichat/stream-line-i
 declare const streamEventUrl: typeof import('../../src/lib/utils.js').streamEventUrl
 declare const streamEventUserId: typeof import('../../src/multichat/stream-line-ids.js').streamEventUserId
 declare const streamRowLook: typeof import('../../src/multichat/stream-line-ids.js').streamRowLook
+declare const streamerIdFor: typeof import('../../src/multichat/stream-line-ids.js').streamerIdFor
 declare const stripWireMarks: typeof import('../../src/lib/emote-ticket.js').stripWireMarks
 declare const stvHex: typeof import('../../src/lib/stv-paint-css.js').stvHex
 declare const stvPaintCss: typeof import('../../src/lib/stv-paint-css.js').stvPaintCss

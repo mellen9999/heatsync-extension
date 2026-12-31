@@ -1354,7 +1354,8 @@ function injectStreamEventsIntoBuffers(events, recentOnly = false) {
       const buffer = irc?.channels?.get(ch)
       if (buffer) {
         const existing = buffer.getAll()
-        const isDupe = existing.some((m) => m.type === 'stream-event' && sameStreamEvent(m, evt))
+        const isDupe =
+          existing.some((m) => m.type === 'stream-event' && sameStreamEvent(m, evt)) || isStartEcho(existing, evt)
         if (!isDupe) {
           // insertOrdered, not push: unlike the realtime stream-event
           // dispatchers (which always stamp time: Date.now()), evt.time
@@ -1376,7 +1377,8 @@ function injectStreamEventsIntoBuffers(events, recentOnly = false) {
         const chBuffer = irc?.channels?.get(ch)
         if (liveBuffer !== chBuffer) {
           const existing = liveBuffer.getAll()
-          const isDupe = existing.some((m) => m.type === 'stream-event' && sameStreamEvent(m, evt))
+          const isDupe =
+            existing.some((m) => m.type === 'stream-event' && sameStreamEvent(m, evt)) || isStartEcho(existing, evt)
           if (!isDupe) {
             liveBuffer.insertOrdered(evt)
             added++
@@ -1480,6 +1482,8 @@ async function historyWentLive(channel) {
   )
   if (dupe) return
   buf.insertOrdered(evt)
+  // the switch the same stream start made (a stored row that came back on a reload) is the second line: it goes
+  dropStartEchoes(joinBuffers(new Set([ch])), evt)
   try {
     _dropAllTabCaches()
   } catch {}
@@ -1496,6 +1500,20 @@ async function saveStreamEvent(evt) {
       if (!had) events.push(evt)
       else if (evt.also?.length) had.also = evt.also
       await api.storage.local.set({ [STREAM_EVENTS_KEY]: pruneStreamEvents(events) })
+    } catch {}
+  })
+  return saveQueue
+}
+
+// a row taken out of a chat (a switch that only echoed a go-live, join-row.js) leaves the stored ring too, so a reload
+// does not bring it back
+async function forgetStreamEvent(evt) {
+  saveQueue = saveQueue.then(async () => {
+    try {
+      const data = await api.storage.local.get(STREAM_EVENTS_KEY)
+      const events = data[STREAM_EVENTS_KEY] || []
+      const kept = events.filter((e) => !(sameStreamEvent(e, evt) && e.time === evt.time))
+      if (kept.length !== events.length) await api.storage.local.set({ [STREAM_EVENTS_KEY]: kept })
     } catch {}
   })
   return saveQueue

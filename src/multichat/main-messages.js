@@ -117,7 +117,9 @@ function buildMessageDiv(m, tabId) {
     // The streamer's id on this line's platform (the frame's userId, validated)
     // seats the paint and badges at once, before any lookup. A redeem row
     // names the redeemer, not the channel, so the channel's id is not theirs.
-    const evtUid = m.actor ? '' : streamEventUserId(evtPlat, m.userId)
+    const ownUid = streamEventUserId(evtPlat, m.userId)
+    // a went-live and a switch of one channel name the streamer alike: a frame with no id borrows the one the other carried
+    const evtUid = m.actor ? '' : look ? streamerIdFor(evtPlat, chLc, ownUid) : ownUid
     const evt = hsNameParts({
       name: ch,
       userId: evtUid,
@@ -153,7 +155,7 @@ function buildMessageDiv(m, tabId) {
             : ''
         }`
       : textAfterChannel.replace(
-          /(switched to |now playing |went live \u2014 )(.+)$/,
+          /(switched to |switched \u2014 |now playing |went live \u2014 )(.+)$/,
           '$1<span class="hs-evt-game">$2</span>',
         )
     // switched-to / went-live rows: the name sits on a black cutout (.hs-name-cut) so it

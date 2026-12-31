@@ -1492,7 +1492,11 @@ async function init() {
 
         // one stream start is one row: another platform telling the same go-live or switch inside ten minutes
         // adds its mark to the row already drawn, in place (join-row.js)
-        if (/event-(online|update)/.test(eventClass) && joinGoLive(msg, channel, eventClass, text)) return
+        if (
+          /event-(online|update)/.test(eventClass) &&
+          (joinGoLive(msg, channel, eventClass, text) || echoGoLive(msg, channel, eventClass, text))
+        )
+          return
 
         // Dedup: skip if same event was shown in last 60s. Key by channel too —
         // redeem text carries no channel, so a global text key would drop an
@@ -1786,7 +1790,11 @@ async function init() {
 
         // one stream start is one row: another platform telling the same go-live or switch inside ten minutes
         // adds its mark to the row already drawn, in place (join-row.js)
-        if (/event-(online|update)/.test(eventClass) && joinGoLive(msg, channel, eventClass, text)) return
+        if (
+          /event-(online|update)/.test(eventClass) &&
+          (joinGoLive(msg, channel, eventClass, text) || echoGoLive(msg, channel, eventClass, text))
+        )
+          return
 
         // Dedup: skip if same text was shown in last 60s (same dedup map as stream_event)
         const now = Date.now()

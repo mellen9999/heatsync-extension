@@ -49,6 +49,27 @@ export function historyWentLiveEvent(channel, info, oldest, now = Date.now()) {
   }
 }
 
+const STREAMER_IDS_MAX = 500
+const streamerIds = new Map() // 'platform/channel' -> the id a row of that streamer last carried
+
+/**
+ * The streamer's id for a stream row: the row's own, else the one an earlier row of the same channel on the same
+ * platform carried. A frame without one (the poll's, a switch's) then names the streamer with the same badges, paint
+ * and colour as the go-live line beside it, not bare until a lookup answers.
+ * @param {string} platform
+ * @param {string} channel
+ * @param {string} id the row's own, already checked (streamEventUserId)
+ * @returns {string}
+ */
+export function streamerIdFor(platform, channel, id) {
+  const key = `${platform}/${String(channel || '').toLowerCase()}`
+  if (!id) return streamerIds.get(key) || ''
+  streamerIds.delete(key)
+  streamerIds.set(key, id)
+  if (streamerIds.size > STREAMER_IDS_MAX) streamerIds.delete(streamerIds.keys().next().value)
+  return id
+}
+
 /** The most characters of a stream's title a row keeps (twitch's own cap is 140). */
 const TITLE_MAX = 140
 
@@ -61,10 +82,19 @@ export function streamEventTitle(raw) {
   return typeof raw === 'string' ? raw.replace(/\s+/g, ' ').trim().slice(0, TITLE_MAX) : ''
 }
 
+/** the words of a went-live / switched row without its `[channel] ◆ ` lead */
+const wordsOf = (text) =>
+  String(text || '')
+    .replace(/^\[[^\]]+\]\s*/, '')
+    .replace(/^\u25C6\s*/, '')
+
+// a switch row is worded `switched — game`; rows stored before that read `switched to game`
+const SWITCH_WORDS = /^switched(?: to| \u2014) (.+)$/
+
 /**
- * How a went-live / switched-to row reads, as the terminal draws it: `● went live — game`, the dot and
- * the words green, then ` · ` dim and the stream's title in white; `● switched to game` the same shape in cyan, no title. Null for
- * every other row. Stored rows predate the title field: they draw without one.
+ * How a went-live / switched row reads, as the terminal draws it: `● went live — game`, the dot and
+ * the words green, then ` · ` dim and the stream's title in white; `● switched — game` the same shape in cyan, no title. Null for
+ * every other row. Stored rows predate the title field: they draw without one, and the older `switched to game` wording draws as the new one.
  * @param {string} [eventClass]
  * @param {string} [text] the row's text, `[channel] ◆ went live — game`
  * @param {string} [title]
@@ -74,14 +104,83 @@ export function streamRowLook(eventClass, text, title) {
   const classes = String(eventClass || '').split(/\s+/)
   const online = classes.includes('event-online')
   if (!online && !classes.includes('event-update')) return null
-  const what = String(text || '')
-    .replace(/^\[[^\]]+\]\s*/, '')
-    .replace(/^\u25C6\s*/, '')
-  if (!what.startsWith(online ? 'went live' : 'switched to ')) return null
+  let what = wordsOf(text)
+  if (online) {
+    if (!what.startsWith('went live')) return null
+  } else {
+    const game = SWITCH_WORDS.exec(what)?.[1]
+    if (!game) return null
+    what = `switched \u2014 ${game}`
+  }
   return {
     kind: online ? 'live' : 'switch',
     glyph: '\u25CF',
     what,
     title: online ? streamEventTitle(title) : '',
   }
+}
+
+/** A switch into the game a go-live named, this close to it (either order), is the go-live's own echo. */
+export const START_ECHO_MS = 2 * 60 * 1000
+
+/** which of the two stream-start rows this is, and the game it names (lowercase) */
+const startKind = (m) => {
+  if (m?.type !== 'stream-event') return null
+  const cls = String(m.eventClass || '')
+  const what = wordsOf(m.text)
+  if (cls.includes('event-online')) {
+    return what.startsWith('went live')
+      ? {
+          kind: 'online',
+          game: what
+            .replace(/^went live(?: \u2014 )?/, '')
+            .trim()
+            .toLowerCase(),
+        }
+      : null
+  }
+  if (!cls.includes('event-update')) return null
+  const game = SWITCH_WORDS.exec(what)?.[1]
+  return game ? { kind: 'update', game: game.trim().toLowerCase() } : null
+}
+
+const sameStream = (a, b) =>
+  String(a.channel || '').toLowerCase() === String(b.channel || '').toLowerCase() &&
+  (a.platform || 'twitch') === (b.platform || 'twitch')
+
+/**
+ * Is `sw` (a switch row) just the echo of a went-live row in `rows`: the same channel on the same platform, the same game,
+ * inside START_ECHO_MS, and no other went-live / switch row for that channel between the two. The rule is "the line the
+ * channel last announced already says this game", so a real switch away and back again, or any switch to a game the stream
+ * was not already in, is never one. Order does not matter: the switch may come first.
+ * @param {any[]} rows a chat's rows
+ * @param {any} sw the switch row
+ * @returns {boolean}
+ */
+export function isStartEcho(rows, sw) {
+  const me = startKind(sw)
+  if (me?.kind !== 'update' || !me.game) return false
+  const mine = (rows || []).filter((m) => m !== sw && sameStream(m, sw) && startKind(m))
+  for (const live of mine) {
+    const k = startKind(live)
+    if (k?.kind !== 'online' || k.game !== me.game) continue
+    const lo = Math.min(live.time || 0, sw.time || 0)
+    const hi = Math.max(live.time || 0, sw.time || 0)
+    if (hi - lo > START_ECHO_MS) continue
+    if (!mine.some((m) => m !== live && (m.time || 0) >= lo && (m.time || 0) <= hi)) return true
+  }
+  return false
+}
+
+/**
+ * The switch rows in `rows` that a went-live row `live` makes a second line (isStartEcho the other way round): the caller
+ * takes them out of the chat so only the went-live line stays.
+ * @param {any[]} rows
+ * @param {any} live the went-live row
+ * @returns {any[]}
+ */
+export function startEchoRows(rows, live) {
+  if (startKind(live)?.kind !== 'online') return []
+  const all = [...(rows || []).filter((m) => m !== live), live]
+  return all.filter((m) => m !== live && startKind(m)?.kind === 'update' && isStartEcho(all, m))
 }

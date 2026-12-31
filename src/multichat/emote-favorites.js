@@ -1,24 +1,32 @@
 // Favorite emotes: pictures you pinned. They lead the picker, and Tab when a name starts with
 // what you typed (the law's favorites, shared/emote-law.ts, docs/emote-law.md on the site).
 //
-// The list is the account's: heatsync.org's synced setting `emoteFavorites`, read and written
-// through /api/settings, so the site and every overlay show one list. It is kept in
-// chrome.storage.local between loads (the picker never waits on the network), and signed out it
-// simply stays on this device. It never rides ui_settings: 32 records would not fit beside
-// everything else in chrome.storage.sync's 8 KB.
+// The account carries the 32 most recently used: heatsync.org's synced setting `emoteFavorites`, read and
+// written through /api/settings, so the site and every overlay show one list. This device keeps up to 300,
+// each with the time it was added or last used (never sent), and a pin never says "full": past the limit the
+// one used longest ago quietly goes (shared/emote-fav-lru.ts, the site's rule as `hsFavLru`). The account's
+// copy and the device's list are kept in chrome.storage.local between loads (the picker never waits on the
+// network), and signed out they simply stay on this device. It never rides ui_settings: 32 records would not
+// fit beside everything else in chrome.storage.sync's 8 KB.
 //
 // A favorite is the picture, not the name: the same picture at another size or format is the same
 // favorite, and another emote of the same name is not.
 
+// the account's copy (32 at most, no times): what every other reader of this store (the worker, the native picker) reads
 const HS_FAV_KEY = 'emote_favorites'
+// this device's list, { list, base }: up to 300 with their times, and `base`, the account's copy as this device last saw it,
+// so a favorite the account dropped (unpinned elsewhere) is told from one that only fell out of the copy (it stays here)
+const HS_FAV_DEVICE = 'emote_favorites_device'
 // a change this device made that the account has not taken yet: it is sent again at the next
 // load instead of being overwritten by the account's older list
 const HS_FAV_UNSENT = 'emote_favorites_unsent'
 // the account the stored list belongs to
 const HS_FAV_OWNER = 'emote_favorites_owner'
-// how many, and how big: heatsync.org's rule for the setting (client/settings/registry.js)
+// how many, and how big: heatsync.org's rule (shared/emote-list.ts FAV_MAX, FAV_BYTES, FAV_KEEP; tests/favorites-lru.test.js
+// holds these three to it). The account's copy is HS_FAV_MAX and HS_FAV_BYTES; a device keeps HS_FAV_KEEP.
 const HS_FAV_MAX = 32
 const HS_FAV_BYTES = 9000
+const HS_FAV_KEEP = 300
 const HS_FAV_PROVIDERS = new Set(['7tv', 'bttv', 'ffz', 'twitch', 'kick', 'youtube', 'hs'])
 // emotes a platform draws itself: usable only where that platform hands them to you
 const HS_FAV_NATIVE = new Set(['twitch', 'kick', 'youtube'])
@@ -31,17 +39,21 @@ const HS_FAV_HOST = [
 ]
 const HS_FAV_7TV = /^https:\/\/cdn\.7tv\.app\/emote\/([0-9A-Za-z]+)\//
 
+// this device's list, in the order pinned, each record with `u` (when it was added or last used) once it has one
 let hsFavList = []
+// the account's copy as this device last saw it
+let hsFavBase = []
 
 /**
  * A stored list as records. Never trusted: the site, another device, an old build or a hand-edited
- * storage wrote it. A record that is not a name and an https picture is dropped.
+ * storage wrote it. A record that is not a name and an https picture is dropped. `clocks`: this device's
+ * own list, whose records keep the time they carry (the account's copy never does).
  */
-function hsFavClean(v) {
+function hsFavClean(v, max = HS_FAV_MAX, clocks = false) {
   const out = []
   if (!Array.isArray(v)) return out
   for (const e of v) {
-    if (out.length >= HS_FAV_MAX) break
+    if (out.length >= max) break
     if (!e || typeof e !== 'object' || typeof e.name !== 'string' || !e.name || e.name.length > 100) continue
     if (typeof e.url !== 'string' || e.url.length > 400 || !e.url.startsWith('https://')) continue
     const rec = { name: e.name, url: e.url, provider: HS_FAV_PROVIDERS.has(e.provider) ? e.provider : 'hs' }
@@ -51,6 +63,7 @@ function hsFavClean(v) {
     if (typeof e.animated === 'boolean') rec.animated = e.animated
     const cw = cwCatsOf({ cw_cats: e.cw })
     if (cw) rec.cw = cw
+    if (clocks && typeof e.u === 'number' && Number.isFinite(e.u) && e.u >= 0) rec.u = e.u
     out.push(rec)
   }
   return out
@@ -70,8 +83,12 @@ function hsFavPic(url) {
 /** is `e` ({ url, hash? }) the picture the record `f` keeps: the same image, or the same upload */
 const hsFavSame = (f, e) => hsFavPic(f.url) === hsFavPic(e.url) || (!!f.hash && f.hash === e.hash)
 const hsFavAt = (name, e) => hsFavList.findIndex((f) => f.name === name && hsFavSame(f, e))
+/** may the account take this list: never more than it carries, whatever else goes wrong */
 const hsFavFits = (list) =>
   list.length <= HS_FAV_MAX && new TextEncoder().encode(JSON.stringify(list)).length <= HS_FAV_BYTES
+const hsFavSig = (list) => JSON.stringify(list)
+/** one favorite on two lists: the word and the picture */
+const hsFavSameRec = (a, b) => a.name === b.name && hsFavSame(a, b)
 
 /** is this picture (the word and the image) pinned */
 function hsIsFavorite(name, e) {
@@ -98,13 +115,39 @@ function hsFavRecord(name, e) {
   return hsFavClean([rec])[0] || null
 }
 
-/** adopt a list from storage or the account; redraws the picker when it really changed */
-function hsFavAdopt(v) {
-  const next = hsFavClean(v)
-  if (JSON.stringify(next) === JSON.stringify(hsFavList)) return false
-  hsFavList = next
-  if (typeof markPickerDirty === 'function') markPickerDirty()
-  return true
+/** put a device list and the account's copy in force in this tab; redraws the picker when what it shows changed */
+function hsFavSet(list, base) {
+  const shown = hsFavSig(hsFavList.map(({ u, ...rec }) => rec)) !== hsFavSig(list.map(({ u, ...rec }) => rec))
+  hsFavList = list
+  hsFavBase = base
+  if (shown && typeof markPickerDirty === 'function') markPickerDirty()
+}
+
+/** the device's store as it was written, or null: not a list at all (a bad write, an old build) is no answer, never a wipe */
+function hsFavDevice(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.list) || !Array.isArray(raw.base)) return null
+  return { list: hsFavClean(raw.list, HS_FAV_KEEP, true), base: hsFavClean(raw.base) }
+}
+
+/** the account's copy changed (the worker, another tab, a load): what is removed there goes, what is new there counts as used now */
+function hsFavMeet(raw, list = hsFavList, base = hsFavBase) {
+  if (!Array.isArray(raw)) return { list, base }
+  const remote = hsFavClean(raw)
+  if (hsFavSig(remote) === hsFavSig(base)) return { list, base }
+  return { list: hsFavLru.reconcile(list, remote, base, hsFavSameRec, Date.now()), base: remote }
+}
+
+/**
+ * The device's list from what storage holds: the device's own store when it has one, else the account's copy
+ * (a list saved before there were times: it stays exactly as it was, and every record counts as oldest in order).
+ */
+function hsFavRead(copy, device) {
+  const dev = hsFavDevice(device)
+  if (!dev) {
+    const list = hsFavClean(copy)
+    return { list, base: list }
+  }
+  return hsFavMeet(copy, dev.list, dev.base)
 }
 
 /** read the account's list; it is the list unless this device holds a change it has not sent */
@@ -115,18 +158,27 @@ async function hsFavPull() {
   if (!Array.isArray(remote)) return
   // a pin made while the answer was on its way is newer than the answer
   if ((await api.storage.local.get(HS_FAV_UNSENT))[HS_FAV_UNSENT]) return
-  if (hsFavAdopt(remote)) await api.storage.local.set({ [HS_FAV_KEY]: hsFavList })
+  const met = hsFavMeet(remote)
+  if (met.base === hsFavBase) return
+  hsFavSet(met.list, met.base)
+  await api.storage.local.set({ [HS_FAV_KEY]: met.base, [HS_FAV_DEVICE]: { list: met.list, base: met.base } })
 }
 
-/** send this device's list to the account; the unsent mark clears only when the account took it */
+/** the account's copy of this device's list: its 32 most recently used that fit 9000 bytes, in order, no times */
+const hsFavCopy = () => hsFavLru.syncCopy(hsFavList)
+
+/** send the account's copy of this device's list; the unsent mark clears only when the account took it */
 async function hsFavPush() {
-  const sent = JSON.stringify(hsFavList)
-  const r = await apiFetch('/api/settings', { method: 'PUT', body: { patches: { emoteFavorites: hsFavList } } })
+  const copy = hsFavCopy()
+  // never more than the account carries: a copy that does not fit is not sent (it stays unsent, the device keeps it)
+  if (!hsFavFits(copy)) return
+  const sent = hsFavSig(copy)
+  const r = await apiFetch('/api/settings', { method: 'PUT', body: { patches: { emoteFavorites: copy } } })
   // it took it only when it says when: a server that does not know the setting yet answers ok
   // and stores nothing, so the list stays unsent and goes again at the next load
   if (r?.ok && typeof r.ts === 'number') {
     // a pin made while that was in flight is still unsent
-    if (sent === JSON.stringify(hsFavList)) await api.storage.local.remove(HS_FAV_UNSENT).catch(() => {})
+    if (sent === hsFavSig(hsFavCopy())) await api.storage.local.remove(HS_FAV_UNSENT).catch(() => {})
     return
   }
   // refused outright (not a sign-in, a timeout or a rate limit): the account's list is the list
@@ -137,28 +189,55 @@ async function hsFavPush() {
 }
 
 /**
- * Pin or unpin a picture. A new favorite goes last: the order is the order you pinned in.
+ * Pin or unpin a picture. A new favorite goes last and counts as used now: the order is the order you pinned in. It always
+ * fits: past the limit the one used longest ago quietly goes, so there is never a "full".
  * Signed out the pin stays on this device (no owner, unsent) and is merged into the account at sign-in.
  * @param {string} name
  * @param {{url:string, source?:string, provider?:string, id?:string, hash?:string, zeroWidth?:boolean, animated?:boolean}} e
- * @returns {'added'|'removed'|'full'|null} null = nothing to pin
+ * @returns {'added'|'removed'|null} null = nothing to pin
  */
 function hsToggleFavorite(name, e) {
   if (!name || typeof e?.url !== 'string' || !e.url.startsWith('https://')) return null
   const at = hsFavAt(name, e)
-  const next = hsFavList.slice()
+  let next
   if (at === -1) {
     const rec = hsFavRecord(name, e)
     if (!rec) return null
-    next.push(rec)
-    if (!hsFavFits(next)) return 'full'
-  } else next.splice(at, 1)
+    next = hsFavLru.addFav(hsFavList, rec, Date.now())
+  } else {
+    next = hsFavList.slice()
+    next.splice(at, 1)
+  }
   hsFavStore(next)
   return at === -1 ? 'added' : 'removed'
 }
 
 /**
- * Move a pinned picture up, down or to the front: the pinned order is the picker's and Tab's order.
+ * Pictures that were just used (a line left with them): each favorite among them counts as used now, so it is the last
+ * to go. Nothing at all when no favorite was in the line; only this device's store is written unless an older favorite
+ * came back into the account's copy. Never throws: a send is not held up by a favorite's clock.
+ * @param {Iterable<{name?: string, url?: string, hash?: string}>} used
+ */
+function hsNoteFavoritesUsed(used) {
+  try {
+    if (!hsFavList.length) return
+    const now = Date.now()
+    let list = hsFavList
+    for (const p of used) {
+      if (!p?.name || typeof p.url !== 'string') continue
+      list = hsFavLru.useFav(
+        list,
+        list.findIndex((f) => f.name === p.name && hsFavSame(f, p)),
+        now,
+      )
+    }
+    if (list !== hsFavList) hsFavStore(list)
+  } catch (_) {}
+}
+
+/**
+ * Move a pinned picture up, down or to the front: the pinned order is the picker's and Tab's order. A move is not
+ * a use: the record keeps its time.
  * @param {'up'|'down'|'first'} where
  * @returns {boolean} true when it moved
  */
@@ -173,10 +252,13 @@ function hsMoveFavorite(name, e, where) {
   return true
 }
 
-/** the pinned pictures as keys of your emotes (`7tv:id`, `hs:hash`), in pinned order: only a picture a list can name */
-function hsFavKeys() {
+/**
+ * the pinned pictures as keys of your emotes (`7tv:id`, `hs:hash`), in pinned order: only a picture a list can name.
+ * `account`: only what the account carries (its copy): a list code holds no more than that.
+ */
+function hsFavKeys({ account = false } = {}) {
   const out = []
-  for (const f of hsFavList) {
+  for (const f of account ? hsFavCopy() : hsFavList) {
     const key = hsFavListKey(f)
     if (key && !out.includes(key)) out.push(key)
   }
@@ -192,47 +274,53 @@ function hsFavListKey(f) {
   return f.provider === 'hs' && /^[a-f0-9]{64}$/i.test(f.hash || '') ? `hs:${f.hash.toLowerCase()}` : ''
 }
 
-/** put a new pinned list in force: this tab, the picker, and the device or the account */
+/**
+ * Put a new pinned list in force: this tab, the picker, and the device or the account. The account hears of it only
+ * when its copy (the 32 most recently used) changed: a pin that is used again moves a clock, never the account.
+ */
 function hsFavStore(next) {
-  hsFavList = next
-  if (typeof markPickerDirty === 'function') markPickerDirty()
+  const copy = hsFavLru.syncCopy(next)
+  const changed = hsFavSig(copy) !== hsFavSig(hsFavBase)
+  hsFavSet(next, copy)
+  const device = { [HS_FAV_DEVICE]: { list: next, base: copy } }
+  if (!changed) {
+    api.storage.local.set(device).catch(() => {})
+    return
+  }
   if (hsAuthToken === false) {
     // no account: the list is this device's. Nobody owns it, so sign-in knows to merge it, never replace
     api.storage.local
       .remove(HS_FAV_OWNER)
-      .then(() => api.storage.local.set({ [HS_FAV_KEY]: next, [HS_FAV_UNSENT]: true }))
+      .then(() => api.storage.local.set({ [HS_FAV_KEY]: copy, ...device, [HS_FAV_UNSENT]: true }))
       .catch(() => {})
     return
   }
   // the mark, the list and whose it is land together: a load that sees one sees them all
   const own = hsCurrentUserId ? { [HS_FAV_OWNER]: hsCurrentUserId } : {}
   api.storage.local
-    .set({ [HS_FAV_KEY]: next, [HS_FAV_UNSENT]: true, ...own })
+    .set({ [HS_FAV_KEY]: copy, ...device, [HS_FAV_UNSENT]: true, ...own })
     .then(hsFavPush)
     .catch(() => {})
 }
 
-/** the account's list with this device's pins added after it: nothing either side pinned is lost */
-function hsFavUnion(account, device) {
-  const out = account.slice()
-  for (const e of device) {
-    if (out.some((f) => f.name === e.name && hsFavSame(f, e))) continue
-    const next = [...out, e]
-    if (hsFavFits(next)) out.push(e)
-  }
-  return out
-}
-
 /**
- * Pins made while signed out meet the account's list: both kept, then sent. The account not
- * answering leaves them as they are (unowned, unsent) for the next load.
+ * Pins made while signed out meet the account's list: both kept, then sent. The account not answering
+ * leaves them as they are (unowned, unsent) for the next load. The account's favorites lead, this device's
+ * follow; each counts as used now unless the device already knew it, and the copy sent is the 32 most recent.
  */
 async function hsFavMergeDevice(device, me) {
   const r = await apiFetch('/api/settings')
   if (!r?.ok) return
-  const merged = hsFavUnion(hsFavClean(r.data?.settings?.emoteFavorites), device)
-  hsFavAdopt(merged)
-  await api.storage.local.set({ [HS_FAV_KEY]: hsFavList, [HS_FAV_OWNER]: me, [HS_FAV_UNSENT]: true })
+  const remote = hsFavClean(r.data?.settings?.emoteFavorites)
+  const merged = hsFavLru.reconcile(device, remote, [], hsFavSameRec, Date.now())
+  const copy = hsFavLru.syncCopy(merged)
+  hsFavSet(merged, copy)
+  await api.storage.local.set({
+    [HS_FAV_KEY]: copy,
+    [HS_FAV_DEVICE]: { list: merged, base: copy },
+    [HS_FAV_OWNER]: me,
+    [HS_FAV_UNSENT]: true,
+  })
   await hsFavPush()
 }
 
@@ -245,6 +333,7 @@ async function hsLoadFavorites() {
   try {
     const d = await api.storage.local.get([
       HS_FAV_KEY,
+      HS_FAV_DEVICE,
       HS_FAV_UNSENT,
       HS_FAV_OWNER,
       'user_info',
@@ -254,18 +343,20 @@ async function hsLoadFavorites() {
     const owner = d[HS_FAV_OWNER] || null
     if (!(d.auth_token_encrypted || d.auth_token)) {
       // signed out: the device's own list; one an account left behind is not shown to the next person
-      hsFavAdopt(owner ? [] : d[HS_FAV_KEY])
+      const read = owner ? { list: [], base: [] } : hsFavRead(d[HS_FAV_KEY], d[HS_FAV_DEVICE])
+      hsFavSet(read.list, read.base)
       return
     }
     const me = d.user_info?.id ? String(d.user_info.id) : null
     if (me && !owner && d[HS_FAV_UNSENT]) {
-      const device = hsFavClean(d[HS_FAV_KEY])
+      const device = hsFavRead(d[HS_FAV_KEY], d[HS_FAV_DEVICE]).list
       if (device.length) return await hsFavMergeDevice(device, me)
       await api.storage.local.remove(HS_FAV_UNSENT)
     }
     const theirs = !!me && !!owner && owner !== me
-    if (theirs) await api.storage.local.remove([HS_FAV_KEY, HS_FAV_UNSENT])
-    hsFavAdopt(theirs ? [] : d[HS_FAV_KEY])
+    if (theirs) await api.storage.local.remove([HS_FAV_KEY, HS_FAV_DEVICE, HS_FAV_UNSENT])
+    const read = theirs ? { list: [], base: [] } : hsFavRead(d[HS_FAV_KEY], d[HS_FAV_DEVICE])
+    hsFavSet(read.list, read.base)
     if (me && owner !== me) await api.storage.local.set({ [HS_FAV_OWNER]: me })
     // sent only as the account that made it: until this device knows who is signed in, it waits
     if (d[HS_FAV_UNSENT] && !theirs) {
@@ -277,12 +368,25 @@ async function hsLoadFavorites() {
 }
 
 /**
- * Another tab, or the account (a pin made on heatsync.org or another device), changed the list;
- * or someone signed in here.
+ * Another tab (its device store), the worker or the account (a pin made on heatsync.org or another device: the
+ * account's copy), changed the list; or someone signed in here.
  */
 function hsFavStorageChanged(changes, area) {
   if (area !== 'local') return
-  if (changes[HS_FAV_KEY]) hsFavAdopt(changes[HS_FAV_KEY].newValue)
+  const dev = changes[HS_FAV_DEVICE]
+  const copy = changes[HS_FAV_KEY]
+  if (dev?.newValue !== undefined) {
+    const next = hsFavDevice(dev.newValue)
+    if (next) hsFavSet(next.list, next.base)
+  } else if (dev || (copy && copy.newValue === undefined)) {
+    // taken away (a sign-out): the list goes with it
+    hsFavSet([], [])
+  }
+  // the account's copy, when it is not what this tab already holds, is news from elsewhere
+  if (copy?.newValue !== undefined) {
+    const met = hsFavMeet(copy.newValue)
+    if (met.base !== hsFavBase) hsFavSet(met.list, met.base)
+  }
   const tok = changes.auth_token_encrypted || changes.auth_token
   const who = changes.user_info
   const signedIn = tok?.newValue && !tok.oldValue
@@ -423,10 +527,7 @@ function hsFavMenuItems(info) {
   const name = info.emoteName
   if (hsIsFavorite(name, e))
     return [{ act: 'unpin', label: t('mc_fav_remove'), fn: () => hsToggleFavorite(name, e) }, 'sep']
-  const add = () => {
-    if (hsToggleFavorite(name, e) === 'full') showToast(t('mc_fav_full'), 'error')
-  }
-  return [{ act: 'pin', label: t('mc_fav_add'), fn: add }, 'sep']
+  return [{ act: 'pin', label: t('mc_fav_add'), fn: () => hsToggleFavorite(name, e) }, 'sep']
 }
 
 /**

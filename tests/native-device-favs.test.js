@@ -7,13 +7,18 @@ import { join } from 'node:path'
 const read = (p) => readFileSync(join(import.meta.dir, '..', p), 'utf8')
 const SRC = read('src/content/native-device-favs.js')
 
-function load(stored, throws = false) {
+function load(stored, throws = false, device) {
   const browser = {
     storage: {
       local: {
         get: async (k) => {
           if (throws) throw new Error('storage gone')
-          return stored === undefined ? {} : { [k]: stored }
+          // `stored` is the account's copy; `device` is this device's own store, when it has one
+          const keys = [].concat(k)
+          const out = {}
+          if (stored !== undefined && keys.includes('emote_favorites')) out.emote_favorites = stored
+          if (device !== undefined && keys.includes('emote_favorites_device')) out.emote_favorites_device = device
+          return out
         },
       },
     },
@@ -57,4 +62,14 @@ test('the picker reads them only signed out, shows them on the mine tab, and the
   expect(btn).toContain('pickerShown(isLoggedIn ? inventoryEmotesCache : deviceFavsCache)')
   expect(btn).toMatch(/currentTab === 'mine' && !isLoggedIn\) \{\n\s*const note/)
   expect(read('build.js')).toContain("'content/native-device-favs.js'")
+})
+
+test("the device's own list shows whole (past the account's 32), and a store that is no list falls back to the copy", async () => {
+  const many = Array.from({ length: 40 }, (_, i) => fav({ name: `e${i}`, u: i }))
+  const got = await load([fav({ name: 'copy' })], false, { list: many, base: [] }).hsNativeDeviceFavsLoad()
+  expect(got).toHaveLength(40)
+  expect(got[39].name).toBe('e39')
+  expect(got[0]).not.toHaveProperty('u')
+  const junk = await load([fav({ name: 'copy' })], false, 'junk').hsNativeDeviceFavsLoad()
+  expect(junk.map((e) => e.name)).toEqual(['copy'])
 })

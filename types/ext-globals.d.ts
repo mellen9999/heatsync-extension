@@ -17,6 +17,8 @@ declare const hsChatGifs: any
 declare const hsTabLegs: any
 // scripts/lib/user-commands-bundle.mjs: your own slash commands (shared/user-commands.ts) as one global in the multichat bundle
 declare const hsUserCmds: any
+// scripts/lib/fav-lru-bundle.mjs: the favorites rule (shared/emote-fav-lru.ts) as one global in the multichat bundle
+declare const hsFavLru: any
 // scripts/lib/follow-event-filters-bundle.mjs: the edit rules for which followed channels show event lines (shared/follow-event-filters.ts), one global in the multichat bundle
 declare const hsFollowEvt: any
 

@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "즐겨찾기에서 제거"
   },
-  "mc_fav_full": {
-    "message": "즐겨찾기가 가득 찼습니다 — 먼저 하나를 제거하세요"
-  },
   "mc_settings_sec_privacy": {
     "message": "개인정보"
   },

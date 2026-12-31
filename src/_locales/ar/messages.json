@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "أزل من المفضلة"
   },
-  "mc_fav_full": {
-    "message": "المفضلة ممتلئة — أزل واحدًا أولًا"
-  },
   "mc_settings_sec_privacy": {
     "message": "الخصوصية"
   },

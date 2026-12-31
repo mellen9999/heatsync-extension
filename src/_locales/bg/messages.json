@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "премахни от любими"
   },
-  "mc_fav_full": {
-    "message": "любимите са пълни — първо махни един"
-  },
   "mc_settings_sec_privacy": {
     "message": "поверителност"
   },

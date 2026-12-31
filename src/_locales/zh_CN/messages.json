@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "取消收藏"
   },
-  "mc_fav_full": {
-    "message": "收藏已满 — 请先移除一个"
-  },
   "mc_settings_sec_privacy": {
     "message": "隐私"
   },

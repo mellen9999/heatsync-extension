@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { emoteLawSource, LAW_GLOBAL } from '../scripts/lib/emote-law-bundle.mjs'
+import { FAV_LRU_GLOBAL, favLruSource } from '../scripts/lib/fav-lru-bundle.mjs'
 import { FOLLOW_EVT_GLOBAL, followEventFiltersSource } from '../scripts/lib/follow-event-filters-bundle.mjs'
 import { scopeSiteModule } from '../scripts/lib/scope-site-module.mjs'
 import { LEGS_GLOBAL, tabLegsSource } from '../scripts/lib/tab-legs-bundle.mjs'
@@ -23,6 +24,8 @@ const READ = readFileSync(join(ROOT, 'src', 'multichat', 'emote-law-read.js'), '
 globalThis[LEGS_GLOBAL] = new Function(`${tabLegsSource(ROOT)}\nreturn ${LEGS_GLOBAL}`)()
 // your own slash commands (shared/user-commands.ts), the global user-commands.js reads
 globalThis[USER_CMDS_GLOBAL] = new Function(`${userCommandsSource(ROOT)}\nreturn ${USER_CMDS_GLOBAL}`)()
+// the favorites rule (shared/emote-fav-lru.ts), the global emote-favorites.js reads
+globalThis[FAV_LRU_GLOBAL] = new Function(`${favLruSource(ROOT)}\nreturn ${FAV_LRU_GLOBAL}`)()
 // a person's own patterns (shared/user-regex.ts), the global live-search.js and mention-rules.js read and the rules engine is handed
 globalThis[USER_REGEX_GLOBAL] = new Function(`${userRegexSource(ROOT)}\nreturn ${USER_REGEX_GLOBAL}`)()
 // which followed channels show their event lines (shared/follow-event-filters.ts), the global follow-events.js reads

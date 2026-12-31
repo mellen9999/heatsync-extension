@@ -27,6 +27,8 @@ function world({ room = {}, mine = {}, globals = {} } = {}) {
   rig.kv.set('user_info', { id: 7 })
   return rig
 }
+// the list without the time each record carries on this device (a record's `u` is the device's, never the account's)
+const favs = (rig) => rig.favorites().map(({ u: _u, ...rec }) => rec)
 const tab = (rig, typed) => rig.findEmoteMatches(typed).map((x) => `${x.name} ${x.url}`)
 const tiles = (rig) => rig.hsFavTiles(rig.where()).map(([n, e]) => `${n} ${e.url} ${e.state}`)
 
@@ -85,10 +87,10 @@ describe('a favorite is the picture', () => {
   test('the same picture at another size or format is the same favorite, kept at one url', () => {
     const rig = world({ globals: { Wlol: stv('W') } })
     rig.hsToggleFavorite('Wlol', { url: 'https://cdn.7tv.app/emote/W/1x_static.avif', source: '7tv' })
-    expect(rig.favorites()).toEqual([{ name: 'Wlol', url: stv('W').url, provider: '7tv', id: 'W' }])
+    expect(favs(rig)).toEqual([{ name: 'Wlol', url: stv('W').url, provider: '7tv', id: 'W' }])
     expect(rig.hsIsFavorite('Wlol', { url: 'https://cdn.7tv.app/emote/W/4x.webp' })).toBe(true)
     expect(rig.hsToggleFavorite('Wlol', { url: 'https://cdn.7tv.app/emote/W/3x.gif' })).toBe('removed')
-    expect(rig.favorites()).toEqual([])
+    expect(favs(rig)).toEqual([])
   })
 
   test('one of our own uploads is the same favorite at any rung, and under either host by its hash', () => {
@@ -177,7 +179,7 @@ describe("the list is the account's", () => {
     expect(rig.kv.get('emote_favorites')).toEqual([{ name: 'Wlol', url: stv('W').url, provider: '7tv', id: 'W' }])
     expect(rig.kv.get('emote_favorites_owner')).toBe('7')
     expect(rig.calls).toEqual([
-      { path: '/api/settings', method: 'PUT', body: { patches: { emoteFavorites: rig.favorites() } } },
+      { path: '/api/settings', method: 'PUT', body: { patches: { emoteFavorites: favs(rig) } } },
     ])
     expect(rig.kv.has('emote_favorites_unsent')).toBe(false)
   })
@@ -217,7 +219,7 @@ describe("the list is the account's", () => {
     rig.hsToggleFavorite('Wlol', stv('W'))
     await tick()
     await tick()
-    expect(rig.favorites()).toEqual(theirs)
+    expect(favs(rig)).toEqual(theirs)
     expect(rig.kv.has('emote_favorites_unsent')).toBe(false)
     expect(rig.kv.get('emote_favorites')).toEqual(theirs)
   })
@@ -227,11 +229,11 @@ describe("the list is the account's", () => {
     const theirs = [{ name: 'Kept', url: stv('K').url, provider: '7tv', id: 'K' }]
     rig.fetch = () => ({ ok: true, data: { settings: { emoteFavorites: theirs }, updated_at: null } })
     await rig.hsLoadFavorites()
-    expect(rig.favorites()).toEqual(theirs)
+    expect(favs(rig)).toEqual(theirs)
     expect(rig.kv.get('emote_favorites')).toEqual(theirs)
     rig.fetch = () => ({ ok: true, data: { settings: {} } })
     await rig.hsLoadFavorites()
-    expect(rig.favorites()).toEqual(theirs)
+    expect(favs(rig)).toEqual(theirs)
     expect(rig.calls.every((c) => c.method === 'GET')).toBe(true)
   })
 
@@ -242,7 +244,7 @@ describe("the list is the account's", () => {
     rig.kv.set('emote_favorites_owner', '99')
     rig.fetch = () => ({ ok: true, data: { settings: {} } })
     await rig.hsLoadFavorites()
-    expect(rig.favorites()).toEqual([])
+    expect(favs(rig)).toEqual([])
     expect(rig.kv.has('emote_favorites')).toBe(false)
     expect(rig.kv.get('emote_favorites_owner')).toBe('7')
     expect(rig.calls.some((c) => c.method === 'PUT')).toBe(false)
@@ -270,7 +272,7 @@ describe("the list is the account's", () => {
     rig.kv.delete('auth_token')
     rig.sign(false)
     await rig.hsLoadFavorites()
-    expect(rig.favorites()).toEqual([])
+    expect(favs(rig)).toEqual([])
     const info = { emoteName: 'Wlol', emoteUrl: stv('W').url, source: '7tv', wrapper: { dataset: {} } }
     expect(rig.hsFavMenuItems(info)[0].label).toBe('mc_fav_add')
     expect(rig.hsToggleFavorite('Wlol', stv('W'))).toBe('added')
@@ -294,7 +296,7 @@ describe("the list is the account's", () => {
     rig.kv.delete('auth_token')
     rig.sign(false)
     await rig.hsLoadFavorites()
-    expect(rig.favorites()).toEqual([])
+    expect(favs(rig)).toEqual([])
     rig.hsToggleFavorite('Wlol', stv('W'))
     await tick()
     await tick()
@@ -356,28 +358,30 @@ describe("the list is the account's", () => {
     expect(rig.dirty).toBe(1)
     // signing out wipes the store: the list goes with it
     rig.hsFavStorageChanged({ emote_favorites: { oldValue: [] } }, 'local')
-    expect(rig.favorites()).toEqual([])
+    expect(favs(rig)).toEqual([])
   })
 })
 
 describe('what is kept is bounded and never trusted', () => {
-  test('the 33rd pin is refused and changes nothing', async () => {
+  test('the 33rd pin is taken: no "full" anywhere, the account is sent its 32 and the oldest of them quietly drops', async () => {
     const rig = world()
     for (let i = 0; i < 32; i++) expect(rig.hsToggleFavorite(`E${i}`, stv(`ID${i}`))).toBe('added')
     await tick()
     rig.calls.length = 0
-    expect(rig.hsToggleFavorite('Over', stv('OVER'))).toBe('full')
-    expect(rig.favorites()).toHaveLength(32)
+    expect(rig.hsToggleFavorite('Over', stv('OVER'))).toBe('added')
+    expect(rig.favorites()).toHaveLength(33)
     await tick()
-    expect(rig.calls).toEqual([])
+    const sent = rig.calls.at(-1).body.patches.emoteFavorites
+    expect(sent).toHaveLength(32)
+    expect(sent.map((f) => f.name)).not.toContain('E0')
     const items = rig.hsFavMenuItems({
-      emoteName: 'Over',
-      emoteUrl: stv('OVER').url,
+      emoteName: 'Over2',
+      emoteUrl: stv('OVER2').url,
       source: '7tv',
       wrapper: { dataset: {} },
     })
     items[0].fn()
-    expect(rig.toasts).toEqual(['mc_fav_full'])
+    expect(rig.toasts).toEqual([])
   })
 
   test('a stored list is cleaned: junk dropped, unknown providers ours, extra fields gone, 32 at most', () => {
@@ -423,11 +427,11 @@ describe('the menu row', () => {
     const add = rig.hsFavMenuItems(info)
     expect(add.map((x) => x.label || x)).toEqual(['mc_fav_add', 'sep'])
     add[0].fn()
-    expect(rig.favorites()).toEqual([{ name: 'Wlol', url: real.url, provider: '7tv', id: 'W', animated: true }])
+    expect(favs(rig)).toEqual([{ name: 'Wlol', url: real.url, provider: '7tv', id: 'W', animated: true }])
     const del = rig.hsFavMenuItems(info)
     expect(del[0].label).toBe('mc_fav_remove')
     del[0].fn()
-    expect(rig.favorites()).toEqual([])
+    expect(favs(rig)).toEqual([])
   })
 
   test('an emote on a chat row no map here holds is pinned from the row; a bare image with no row is not', () => {
@@ -439,7 +443,7 @@ describe('the menu row', () => {
       wrapper: { dataset: { emoteHash: 'hh' } },
     }
     rig.hsFavMenuItems(row)[0].fn()
-    expect(rig.favorites()).toEqual([{ name: 'Seen', url: stv('SEEN').url, provider: '7tv', id: 'SEEN', hash: 'hh' }])
+    expect(favs(rig)).toEqual([{ name: 'Seen', url: stv('SEEN').url, provider: '7tv', id: 'SEEN', hash: 'hh' }])
     expect(rig.hsFavMenuItems({ emoteName: 'Bare', emoteUrl: stv('B').url, source: '7tv', wrapper: null })).toEqual([])
   })
 
@@ -455,7 +459,7 @@ describe('the menu row', () => {
     const items = rig.hsFavMenuItems({ emoteName: 'Away', emoteUrl: tile.url, source: '7tv', wrapper: null, targetEl })
     expect(items[0].label).toBe('mc_fav_remove')
     items[0].fn()
-    expect(rig.favorites()).toEqual([])
+    expect(favs(rig)).toEqual([])
   })
 })
 
@@ -496,7 +500,7 @@ describe('the background', () => {
   test('signing out wipes the list with the rest of the account', () => {
     const auth = readFileSync(join(import.meta.dir, '..', 'src', 'background', '02-auth-live.js'), 'utf8')
     const wipe = auth.slice(auth.indexOf('Auth cookie removed'), auth.indexOf("type: 'auth_changed', loggedIn: false"))
-    for (const k of ['emote_favorites', 'emote_favorites_unsent', 'emote_favorites_owner'])
+    for (const k of ['emote_favorites', 'emote_favorites_device', 'emote_favorites_unsent', 'emote_favorites_owner'])
       expect(wipe).toContain(`'${k}'`)
   })
 })

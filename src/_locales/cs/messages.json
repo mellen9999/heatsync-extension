@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "odebrat z oblíbených"
   },
-  "mc_fav_full": {
-    "message": "oblíbené jsou plné — nejdřív jeden odeber"
-  },
   "mc_settings_sec_privacy": {
     "message": "soukromí"
   },

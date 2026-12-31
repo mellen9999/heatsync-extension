@@ -62,6 +62,8 @@ const FILES = [
   ['shared/emote-seasons.ts', 'shared/emote-seasons.ts'],
   ['shared/emote-usage.ts', 'shared/emote-usage.ts'],
   ['shared/emote-mark.ts', 'shared/emote-mark.ts'],
+  ['shared/emote-fav-lru.ts', 'shared/emote-fav-lru.ts'],
+  ['shared/emote-list.ts', 'shared/emote-list.ts'],
   ['shared/emote-law.vectors.json', 'shared/emote-law.vectors.json'],
   ['shared/emote-mark.vectors.json', 'shared/emote-mark.vectors.json'],
   ['shared/emote-mods.vectors.json', 'shared/emote-mods.vectors.json'],

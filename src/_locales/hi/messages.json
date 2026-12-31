@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "पसंदीदा से हटाएं"
   },
-  "mc_fav_full": {
-    "message": "पसंदीदा भर गए — पहले एक हटाएं"
-  },
   "mc_settings_sec_privacy": {
     "message": "गोपनीयता"
   },

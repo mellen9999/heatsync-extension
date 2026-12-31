@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "favorilerden çıkar"
   },
-  "mc_fav_full": {
-    "message": "favoriler dolu — önce birini çıkar"
-  },
   "mc_settings_sec_privacy": {
     "message": "gizlilik"
   },

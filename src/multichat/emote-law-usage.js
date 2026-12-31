@@ -66,6 +66,8 @@ function lawNoteSent(used) {
     const keys = used.map((u) => `${u.name}\n${_acPicKey(u.url)}`)
     localStorage.setItem(LAW_RECENT_KEY, JSON.stringify(hsEmoteLaw.pushRecents(loadRecentEmotes(), keys)))
   } catch (_) {}
+  // a favorite in the line counts as used: after the send has left, never on the keystroke path
+  if (typeof hsNoteFavoritesUsed === 'function') setTimeout(() => hsNoteFavoritesUsed(used), 0)
 }
 
 /**

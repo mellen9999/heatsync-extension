@@ -61,7 +61,15 @@ function forgetAccount(chosen) {
   cwAccount = null
   browser.storage.local
     .remove([
-      ...(chosen ? ['emote_inventory', 'emote_favorites', 'emote_favorites_unsent', 'emote_favorites_owner'] : []),
+      ...(chosen
+        ? [
+            'emote_inventory',
+            'emote_favorites',
+            'emote_favorites_device',
+            'emote_favorites_unsent',
+            'emote_favorites_owner',
+          ]
+        : []),
       'blocked_emotes',
       'auth_token_encrypted',
       'auth_token',

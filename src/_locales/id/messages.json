@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "hapus dari favorit"
   },
-  "mc_fav_full": {
-    "message": "favorit penuh — hapus satu dulu"
-  },
   "mc_settings_sec_privacy": {
     "message": "privasi"
   },

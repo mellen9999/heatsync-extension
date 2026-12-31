@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "eltávolítás a kedvencekből"
   },
-  "mc_fav_full": {
-    "message": "a kedvencek megteltek — előbb vegyél ki egyet"
-  },
   "mc_settings_sec_privacy": {
     "message": "adatvédelem"
   },

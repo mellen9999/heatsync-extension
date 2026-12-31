@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "poista suosikeista"
   },
-  "mc_fav_full": {
-    "message": "suosikit täynnä — poista ensin yksi"
-  },
   "mc_settings_sec_privacy": {
     "message": "yksityisyys"
   },

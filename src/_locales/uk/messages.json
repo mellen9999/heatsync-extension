@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "прибрати з обраного"
   },
-  "mc_fav_full": {
-    "message": "обране заповнене — спершу прибери один"
-  },
   "mc_settings_sec_privacy": {
     "message": "приватність"
   },

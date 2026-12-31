@@ -29,6 +29,7 @@ import { emojiPairsSource } from './scripts/lib/emoji-pairs.mjs'
 import { emoteHistorySource } from './scripts/lib/emote-history-bundle.mjs'
 import { emoteLawSource, lawIsUsed, seasonsSource } from './scripts/lib/emote-law-bundle.mjs'
 import { emoteListSource } from './scripts/lib/emote-list-bundle.mjs'
+import { favLruSource } from './scripts/lib/fav-lru-bundle.mjs'
 import { followEventFiltersSource } from './scripts/lib/follow-event-filters-bundle.mjs'
 import { scopeSiteModule } from './scripts/lib/scope-site-module.mjs'
 import { tabLegsSource } from './scripts/lib/tab-legs-bundle.mjs'
@@ -1206,6 +1207,9 @@ function readMultichatModules() {
   // Your own slash commands (shared/user-commands.ts, a byte copy of the site's) as one namespace: the name and size
   // rules, the {1} {2+} {input} {channel} {user} expansion, the loop refusal. user-commands.js reads it.
   combined += `\n// --- shared/user-commands.ts ---\n${userCommandsSource(__dirname)}\n`
+  // The favorites rule (shared/emote-fav-lru.ts, a byte copy of the site's) as one namespace: a pin never says full, the
+  // one used longest ago quietly goes, the account's copy is the 32 most recently used. emote-favorites.js reads it.
+  combined += `\n// --- shared/emote-fav-lru.ts ---\n${favLruSource(__dirname)}\n`
   // A person's own patterns (shared/user-regex.ts, a byte copy of the site's) as one namespace: the chat filter
   // rules, the search box and the alert editor run them here, never on the browser's own engine.
   combined += `\n// --- shared/user-regex.ts ---\n${userRegexSource(__dirname)}\n`

@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "αφαίρεση από τα αγαπημένα"
   },
-  "mc_fav_full": {
-    "message": "τα αγαπημένα γέμισαν — αφαίρεσε πρώτα ένα"
-  },
   "mc_settings_sec_privacy": {
     "message": "απόρρητο"
   },

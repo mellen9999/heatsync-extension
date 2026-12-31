@@ -7744,9 +7744,6 @@
   "mc_fav_remove": {
     "message": "remove from favorites"
   },
-  "mc_fav_full": {
-    "message": "favorites full — remove one first"
-  },
   "mc_settings_sec_privacy": {
     "message": "privacy"
   },

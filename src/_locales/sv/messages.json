@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "ta bort från favoriter"
   },
-  "mc_fav_full": {
-    "message": "favoriter fulla — ta bort en först"
-  },
   "mc_settings_sec_privacy": {
     "message": "integritet"
   },

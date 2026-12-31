@@ -63,6 +63,11 @@
 # tests/helpers/emote-world.ts, copied too). They keep the site's shared/ layout so the helper's
 # own imports resolve unchanged. build.js transpiles the .ts into the multichat bundle.
 #
+# shared/emote-fav-lru.ts (+ the favorites limits in shared/emote-list.ts) is the favorites rule: a pin never says full, past the
+# limit the one used longest ago quietly goes, the account carries the 32 most recently used and each device up to 300 with their
+# times. build.js bundles it as `hsFavLru` (scripts/lib/fav-lru-bundle.mjs); tests/favorites-lru.test.js runs
+# tests/favorites-lru.vectors.json against that same bundle.
+#
 # shared/emote-mark.{ts,vectors.json} is the picker tile's who-sees-it mark and its one-name-one-tile
 # rule as law data (docs/emote-law.md, offer + tile mark): the extension's picker, Tab and tile words
 # read tileSays through the law bundle (`hsEmoteLaw.tileSays`), and tests/emote-mark-vectors.test.ts
@@ -182,6 +187,7 @@ for pair in \
   shared/emote-mark.ts:shared/emote-mark.ts \
   shared/emote-law.vectors.json:shared/emote-law.vectors.json \
   shared/emote-list.ts:shared/emote-list.ts \
+  shared/emote-fav-lru.ts:shared/emote-fav-lru.ts \
   shared/emote-list.vectors.json:shared/emote-list.vectors.json \
   shared/emote-list.vectors.history:shared/emote-list.vectors.history \
   shared/emote-history.ts:shared/emote-history.ts \

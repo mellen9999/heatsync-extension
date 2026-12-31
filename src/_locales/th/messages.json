@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "นำออกจากรายการโปรด"
   },
-  "mc_fav_full": {
-    "message": "รายการโปรดเต็มแล้ว — นำออกหนึ่งรายการก่อน"
-  },
   "mc_settings_sec_privacy": {
     "message": "ความเป็นส่วนตัว"
   },

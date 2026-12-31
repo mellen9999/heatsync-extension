@@ -415,7 +415,6 @@ mc_error_no_permission	02727d81	4d280c52
 mc_error_not_logged_in	4c80d01f	f98d5acc
 mc_error_poll_active	8c8170c7	c4c71fc0
 mc_fav_add	98ecac74	8cbd6c42
-mc_fav_full	b65f1121	dee1d0d1
 mc_fav_remove	ea412ee6	2c05f401
 mc_fe_channels	d9e0c3bb	29909971
 mc_fe_channels_hint	b588be53	2f99e68d

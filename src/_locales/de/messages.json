@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "aus favoriten entfernen"
   },
-  "mc_fav_full": {
-    "message": "favoriten voll — erst einen entfernen"
-  },
   "mc_settings_sec_privacy": {
     "message": "datenschutz"
   },

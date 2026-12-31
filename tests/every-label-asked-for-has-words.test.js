@@ -51,7 +51,7 @@ describe('every label the code asks for has words', () => {
     const missing = []
     for (const loc of locs) {
       const d = words(loc)
-      for (const k of ['mc_picker_favorites', 'mc_fav_add', 'mc_fav_remove', 'mc_fav_full'])
+      for (const k of ['mc_picker_favorites', 'mc_fav_add', 'mc_fav_remove'])
         if (!d[k]?.message) missing.push(`${loc}: ${k}`)
     }
     expect(missing).toEqual([])

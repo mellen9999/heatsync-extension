@@ -7712,9 +7712,6 @@
   "mc_fav_remove": {
     "message": "お気に入りから削除"
   },
-  "mc_fav_full": {
-    "message": "お気に入りがいっぱいです — 先に1つ削除してください"
-  },
   "mc_settings_sec_privacy": {
     "message": "プライバシー"
   },

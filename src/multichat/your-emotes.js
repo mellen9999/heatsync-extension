@@ -184,7 +184,7 @@ async function hsYoursOpen() {
   }
   if (device()) trail = await hsYoursAsk({ op: 'trail_state' })
   const pin = (r) => {
-    if (hsToggleFavorite(r.word, hsYoursEmote(r)) === 'full') showToast(t('mc_fav_full'), 'error')
+    hsToggleFavorite(r.word, hsYoursEmote(r))
     refresh()
   }
   const onDevice = () => rows.filter((r) => !r.account).length
@@ -312,7 +312,7 @@ async function hsYoursRename(r, reload) {
 }
 
 async function hsYoursCopy() {
-  const r = await hsYoursAsk({ op: 'code', favs: hsFavKeys() })
+  const r = await hsYoursAsk({ op: 'code', favs: hsFavKeys({ account: true }) })
   if (!r?.ok) return void showToast(t('mc_yours_copy_failed'), 'error')
   const ok = await window.HS.copyText(r.code)
   if (ok) showToast(t('mc_yours_copied', [String(r.count)]), 'success')

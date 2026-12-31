@@ -112,9 +112,9 @@ describe('the multichat wiring (read from its callers)', () => {
     expect(src('multichat', 'main-messages.js')).toContain("'event-shoutout': 'raid'")
   })
   test('the row is olive, a shoutout lights the tab and a progress tick does not, and the diff rebuilds a re-worded row', () => {
-    expect(src('multichat', 'fill-family.js')).toMatch(
-      /event-\(\?:update\|online\|offline\|hype\|poll\|pred\|emote\|shoutout\)/,
-    )
+    const fills = src('multichat', 'fill-family.js')
+    expect(fills).toMatch(/event-\(\?:update\|online\)\\b\/, 'stream'/)
+    expect(fills).toMatch(/event-\(\?:offline\|hype\|poll\|pred\|emote\|shoutout\)\\b\/, 'olive'/)
     const light = src('multichat', 'stream-tab-light.js')
     expect(light).toContain("'stream:shoutout'")
     expect(light).not.toContain('hype-progress')

@@ -64,10 +64,10 @@ describe('kick event rows reach a merged tab as kick events', () => {
   })
 })
 
-describe('"switched to" is one sentence for every platform', () => {
+describe('"switched —" is one sentence for every platform', () => {
   test('a game change reads the same for a kick, twitch or youtube channel; a repeat of the same game says nothing', async () => {
     const { streamEventBody } = await import('../src/lib/stream-event-text.js')
-    expect(streamEventBody('update', { game: 'Chess', prevGame: 'Just Chatting' })).toBe('switched to Chess')
+    expect(streamEventBody('update', { game: 'Chess', prevGame: 'Just Chatting' })).toBe('switched \u2014 Chess')
     expect(streamEventBody('update', { game: 'Chess', prevGame: 'Chess' })).toBe(null)
     expect(streamEventBody('online', { game: 'Chess' })).toBe('went live \u2014 Chess')
     expect(streamEventBody('offline', {})).toBe('went offline')

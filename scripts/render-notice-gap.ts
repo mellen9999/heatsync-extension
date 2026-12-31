@@ -71,14 +71,15 @@ try {
       const logo = el.querySelector('.hs-plat-logo')?.getBoundingClientRect()
       const badge = el.querySelector('.hs-mc-badge-img:not(.hs-plat-logo)')?.getBoundingClientRect()
       const name = (el.querySelector('.hs-name-cut .hs-mc-user, .hs-name-cut a, .hs-mc-user') as HTMLElement | null)?.getBoundingClientRect()
-      const cut = el.querySelector(':scope > .hs-name-cut')?.getBoundingClientRect()
+      const cutEl = el.querySelector(':scope > .hs-name-cut')
+      const cut = cutEl?.getBoundingClientRect()
       return {
         kind,
         badged: !!badge,
         logoToFirst: logo && (badge || name) ? px((badge || name)!.left - logo.right) : null,
         badgeToName: badge && name ? px(name.left - badge.right) : null,
         // a filled row's cutout starts where the item before it ends: the 2px that item leaves is black, not the fill
-        cutFromPrev: cut && cut.previousElementSibling ? px(cut.left - cut.previousElementSibling.getBoundingClientRect().right) : null,
+        cutFromPrev: cut && cutEl?.previousElementSibling ? px(cut.left - cutEl.previousElementSibling.getBoundingClientRect().right) : null,
         cutPastName: cut && name ? px(cut.right - name.right) : null,
       }
     })

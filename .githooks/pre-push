@@ -41,6 +41,9 @@ run bundle    "bun scripts/check-bundle-budget.ts"
 run tracked   'test -z "$(git status --porcelain -- chrome/)"'
 run crashclass "node scripts/type-signal.mjs"
 run checkjs   "node scripts/check-checkjs-ratchet.mjs"
+# the line ceilings are a unit test, so a push to main skipped them and main went red twice
+# on one day (input.js, 12-31). under a second: they run on every push
+run ceilings  "bun test tests/loc-ceilings.test.js"
 if [ "$skip_tests" = 1 ]; then
   echo "  tests       skipped: ci's test job gates a push to main (HS_FULL_PREPUSH=1 runs them here)"
 else

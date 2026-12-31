@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "重複メッセージ"
   },
+  "mc_thread_locked": {
+    "message": "このスレッドはロックされています"
+  },
   "mc_social_failed_post": {
     "message": "投稿失敗"
   },

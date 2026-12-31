@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "重複訊息"
   },
+  "mc_thread_locked": {
+    "message": "此串已鎖定"
+  },
   "mc_social_failed_post": {
     "message": "發布失敗"
   },

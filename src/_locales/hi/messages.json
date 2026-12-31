@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "डुप्लीकेट संदेश"
   },
+  "mc_thread_locked": {
+    "message": "यह थ्रेड बंद है"
+  },
   "mc_social_failed_post": {
     "message": "पोस्ट करना विफल"
   },

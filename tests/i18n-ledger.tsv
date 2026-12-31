@@ -1817,6 +1817,7 @@ mc_theme_note_fg	ebaaca00	e4a1e035
 mc_theme_paste	ded516e8	3e55ca39
 mc_theme_red	40f480dc	50564dc1
 mc_theme_yellow	05bf6449	3ac5ba7a
+mc_thread_locked	e6f4c3dd	a66933ca
 mc_tip_corpus_msgs	e2f1f8a0	79660575
 mc_tip_corpus_since	0e7acd2f	3aa18ed9
 mc_tip_corpus_since_ch	144e92c2	5a7d2ae6

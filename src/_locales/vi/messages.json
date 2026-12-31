@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "tin nhắn trùng"
   },
+  "mc_thread_locked": {
+    "message": "chủ đề này đã bị khóa"
+  },
   "mc_social_failed_post": {
     "message": "không đăng được"
   },

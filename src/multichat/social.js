@@ -3209,12 +3209,15 @@ function hsWaitWords(seconds) {
 
 /**
  * Why a feed post was refused, in the reader's words. A post with no account that came too fast
- * (server lib/anon-post-pace.ts: code anon_slow_down) says how long to wait.
+ * (server lib/anon-post-pace.ts: code anon_slow_down) says how long to wait. A reply to a thread an admin
+ * has locked is a 403 with code thread_locked.
  */
 function feedPostFailText(resp, fallbackKey) {
   if (resp?.status === 429 && resp.code === 'anon_slow_down') return t('mc_anon_slow_down', [hsWaitWords(resp.resetIn)])
   if (resp?.status === 429) return t('mc_social_slow_down')
   if (resp?.status === 409) return t('mc_social_duplicate')
+  // an admin locked the thread: no more replies (server lib/thread-lock.ts)
+  if (resp?.status === 403 && resp.code === 'thread_locked') return t('mc_thread_locked')
   return t(fallbackKey)
 }
 

@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "дублирано съобщение"
   },
+  "mc_thread_locked": {
+    "message": "темата е заключена"
+  },
   "mc_social_failed_post": {
     "message": "публикуването се провали"
   },

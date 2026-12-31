@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "رسالة مكرّرة"
   },
+  "mc_thread_locked": {
+    "message": "هذا الموضوع مقفل"
+  },
   "mc_social_failed_post": {
     "message": "فشل النشر"
   },

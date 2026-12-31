@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "pesan duplikat"
   },
+  "mc_thread_locked": {
+    "message": "utas ini terkunci"
+  },
   "mc_social_failed_post": {
     "message": "gagal posting"
   },

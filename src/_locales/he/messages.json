@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "הודעה כפולה"
   },
+  "mc_thread_locked": {
+    "message": "השרשור הזה נעול"
+  },
   "mc_social_failed_post": {
     "message": "פרסום נכשל"
   },

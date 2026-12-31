@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "duplikált üzenet"
   },
+  "mc_thread_locked": {
+    "message": "ez a szál le van zárva"
+  },
   "mc_social_failed_post": {
     "message": "posztolás sikertelen"
   },

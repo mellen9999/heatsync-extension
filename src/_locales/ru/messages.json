@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "дубликат сообщения"
   },
+  "mc_thread_locked": {
+    "message": "эта тема закрыта"
+  },
   "mc_social_failed_post": {
     "message": "не удалось запостить"
   },

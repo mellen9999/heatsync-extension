@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "dubblettmeddelande"
   },
+  "mc_thread_locked": {
+    "message": "den här tråden är låst"
+  },
   "mc_social_failed_post": {
     "message": "kunde inte posta"
   },

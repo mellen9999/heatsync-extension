@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "message dupliqué"
   },
+  "mc_thread_locked": {
+    "message": "ce fil est verrouillé"
+  },
   "mc_social_failed_post": {
     "message": "échec de la publication"
   },

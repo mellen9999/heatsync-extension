@@ -134,6 +134,18 @@ describe('too fast without an account: the wait, in words', () => {
     expect(h.toasts).toContainEqual(['mc_social_slow_down', 'error'])
   })
 
+  test('a reply into a locked thread says the thread is locked, not "failed to post"', async () => {
+    const h = harness({ answer: { ok: false, status: 403, code: 'thread_locked', error: 'thread is locked' } })
+    expect(await h.postFeedMessage('late reply', { replyTo: 'abc123' })).toBe(false)
+    expect(h.toasts).toContainEqual(['mc_thread_locked', 'error'])
+  })
+
+  test('any other 403 keeps the plain failure line', async () => {
+    const h = harness({ answer: { ok: false, status: 403, code: 'something_else' } })
+    await h.postFeedMessage('x')
+    expect(h.toasts).toContainEqual(['mc_social_failed_post', 'error'])
+  })
+
   test('the background hands the wait through', () => {
     expect(BG_SRC).toMatch(/code: data\?\.code,\s+resetIn: data\?\.resetIn/)
   })
@@ -144,6 +156,7 @@ describe('too fast without an account: the wait, in words', () => {
     for (const l of readdirSync(dir)) {
       const m = JSON.parse(readFileSync(join(dir, l, 'messages.json'), 'utf8'))
       expect(m.mc_anon_slow_down?.message, l).toContain('$1')
+      expect(m.mc_thread_locked?.message, l).toBeTruthy()
     }
   })
 })

@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "mesej pendua"
   },
+  "mc_thread_locked": {
+    "message": "bebenang ini dikunci"
+  },
   "mc_social_failed_post": {
     "message": "gagal siar"
   },

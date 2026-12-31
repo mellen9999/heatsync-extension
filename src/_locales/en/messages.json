@@ -755,6 +755,9 @@
   "mc_social_duplicate": {
     "message": "duplicate message"
   },
+  "mc_thread_locked": {
+    "message": "this thread is locked"
+  },
   "mc_social_failed_post": {
     "message": "failed to post"
   },

@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "mensagem duplicada"
   },
+  "mc_thread_locked": {
+    "message": "este tópico está bloqueado"
+  },
   "mc_social_failed_post": {
     "message": "falha ao publicar"
   },

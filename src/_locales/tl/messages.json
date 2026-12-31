@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "duplicate na message"
   },
+  "mc_thread_locked": {
+    "message": "naka-lock ang thread na ito"
+  },
   "mc_social_failed_post": {
     "message": "hindi na-post"
   },

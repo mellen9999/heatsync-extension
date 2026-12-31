@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "kaksoisviesti"
   },
+  "mc_thread_locked": {
+    "message": "tämä ketju on lukittu"
+  },
   "mc_social_failed_post": {
     "message": "julkaisu epäonnistui"
   },

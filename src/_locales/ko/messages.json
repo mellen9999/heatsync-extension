@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "중복 메시지"
   },
+  "mc_thread_locked": {
+    "message": "이 스레드는 잠겨 있습니다"
+  },
   "mc_social_failed_post": {
     "message": "포스트 실패"
   },

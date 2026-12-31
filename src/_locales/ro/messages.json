@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "mesaj duplicat"
   },
+  "mc_thread_locked": {
+    "message": "acest fir este blocat"
+  },
   "mc_social_failed_post": {
     "message": "postare eșuată"
   },

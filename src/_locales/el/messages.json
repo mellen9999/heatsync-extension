@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "διπλότυπο μήνυμα"
   },
+  "mc_thread_locked": {
+    "message": "αυτό το νήμα είναι κλειδωμένο"
+  },
   "mc_social_failed_post": {
     "message": "η δημοσίευση απέτυχε"
   },

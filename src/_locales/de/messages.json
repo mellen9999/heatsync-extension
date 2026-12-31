@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "doppelte Nachricht"
   },
+  "mc_thread_locked": {
+    "message": "dieser thread ist gesperrt"
+  },
   "mc_social_failed_post": {
     "message": "posten fehlgeschlagen"
   },

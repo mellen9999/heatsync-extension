@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "ข้อความซ้ำ"
   },
+  "mc_thread_locked": {
+    "message": "เธรดนี้ถูกล็อก"
+  },
   "mc_social_failed_post": {
     "message": "โพสต์ล้มเหลว"
   },

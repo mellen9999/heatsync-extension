@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "dubbel bericht"
   },
+  "mc_thread_locked": {
+    "message": "deze thread is vergrendeld"
+  },
   "mc_social_failed_post": {
     "message": "plaatsen mislukt"
   },

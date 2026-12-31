@@ -754,6 +754,9 @@
   "mc_social_duplicate": {
     "message": "duplicitní zpráva"
   },
+  "mc_thread_locked": {
+    "message": "toto vlákno je zamčené"
+  },
   "mc_social_failed_post": {
     "message": "publikování selhalo"
   },

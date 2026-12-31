@@ -165,12 +165,23 @@ describe('a held frame, then message:approved', () => {
     expect(calls).toHaveLength(1)
   })
 
-  test('a flagged answer keeps the box as it was and asks for nothing', async () => {
+  test('a flagged answer asks for nothing and the box names the category, with show, as a post that arrived flagged', async () => {
     const row = draw(api, feed)
     expect(api.feedApplyModeration({ id: '00004a', categories: ['nsfw'], flagged: true })).toBe(2)
     await settle()
     expect(calls).toHaveLength(0)
-    expect(row.querySelector('.hs-mc-held-post')).not.toBeNull()
+    expect(feed.media_held).toEqual(['nsfw'])
+    const arrived = draw(api, frame({ media_held: ['nsfw'], moderation_pending: undefined }))
+    row.innerHTML = api.buildFeedMediaHtml(feed)
+    expect(row.innerHTML).toBe(arrived.innerHTML)
+    expect(row.textContent).toContain('[media hidden — nsfw]')
+    expect(row.querySelector('.hs-mc-held-post-show')).not.toBeNull()
+  })
+
+  test('a flag that names no category is read like an approval', async () => {
+    api.feedApplyModeration({ id: '00004a', categories: [], flagged: true })
+    await settle()
+    expect(calls).toHaveLength(1)
   })
 
   test("the poster's own copy (the file came back from the POST) is left alone", async () => {

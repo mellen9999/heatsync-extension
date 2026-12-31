@@ -365,9 +365,15 @@ function feedApplyModeration(d) {
           : { action: 'approve', isFlagged: false, flaggedCategories: [] }
     }
     // the frame left the picture out while the scan ran: an approval fetches it (the box fills in place, so the
-    // list is not repainted for it); a flag keeps the box as it was
-    if (!d.flagged && feedHeldForScan(m)) asks = true
-    else n++
+    // list is not repainted for it); a flag names the held category on the box, as a post that arrived flagged
+    // is drawn (a flag with no category has nothing to hold: it is read like an approval)
+    const waiting = feedHeldForScan(m)
+    const held = Array.isArray(d.categories) ? d.categories : []
+    if (waiting && (!d.flagged || !held.length)) asks = true
+    else {
+      if (waiting) m.media_held = held.slice()
+      n++
+    }
     delete m.moderation_pending
   }
   if (asks) feedFetchHeldMedia(d.id)

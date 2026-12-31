@@ -1469,6 +1469,10 @@ function initInput() {
     // instead of updateCharCount re-serializing the whole input a 3rd time.
     updateCharCount(pendingMessage)
   })
+  // an emoji keyboard's pick arrives as a composition: the chip waits for its end
+  input.addEventListener('compositionend', (e) => {
+    if (wysiwygEnabled && hsChipRawEmoji({ data: e.data })) updateCharCount((pendingMessage = getInputText()))
+  })
   // Draft guard: ctrl+w (delete-word muscle memory) is a reserved browser
   // shortcut that closes the tab even with an input focused — pages can't
   // cancel the shortcut itself, but a beforeunload prompt while a draft is
@@ -4129,6 +4133,11 @@ function imagifyValidWordsInTextNode(textNode) {
       replacements.push(document.createTextNode(part))
       continue
     }
+    if (hsEmojiWord(part)) {
+      replacements.push(hsEmojiChip(part)) // a recalled or restored emoji is the chat row's chip too
+      didChange = true
+      continue
+    }
     // Blocked emotes must stay plain text here — keep them out of the chip
     // builder so a blocked emote reaching a text node (paste/undo/recall/
     // unwrap) can't render as a live image and defeat the block.
@@ -4354,6 +4363,12 @@ function handleInputChange(_e) {
   // Reset autocomplete cycling on any text change
   if (acState.active) {
     hideAutocomplete()
+  }
+
+  // a bare emoji put in the box (picker tile, emoji keyboard, paste) is the chat row's chip (composer-emoji.js)
+  if (wysiwygEnabled && hsChipRawEmoji(_e)) {
+    pendingMessage = getInputText()
+    return
   }
 
   // Live emoji conversion in contenteditable: :shortcode: → emoji span

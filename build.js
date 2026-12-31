@@ -1013,6 +1013,7 @@ const MULTICHAT_MODULES = [
   'sent-history.js',
   'user-commands.js',
   'composer-attrs.js',
+  'composer-emoji.js',
   'page-bg.js',
   'theme.js',
   'composer-chip-fit.js',

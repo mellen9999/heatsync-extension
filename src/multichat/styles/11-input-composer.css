@@ -182,6 +182,12 @@
          visible here as in any chat row, and the old white-bg drop-shadow halo
          would be invisible on black. */
     }
+    /* an emoji chip is centred on the text as an emote's is: its box is the emote's height (10-emotes.css) and
+       rested on the text's bottom edge it stood 7px high, the text and caret 7px low beside it, and the box grew with
+       one of each. Its own centre sits 0.33em above its baseline (the chat row's rule), so lift it by the text's centre less that. */
+    #hs-mc-input .hs-mc-emoji {
+      vertical-align: round(nearest, calc(var(--hs-mc-base-size, 15px) * 0.33 - 0.33em), 1px);
+    }
     /* a chip whose picture is still downloading: its name is drawn behind it (src/lib/picture-ready.js), centred in the line */
     #hs-mc-input .hs-input-emote[data-pending] { background-position: 0 50%; }
     /* firefox draws an unloaded img's alt text itself: with the card up that is the name twice, so only then is it hidden */

@@ -704,7 +704,7 @@ function buildMessageDiv(m, tabId) {
   // a youtube logo links to the line's own video, else the tab's live one, else the channel's page (yt-mark-ref.js)
   const markRef = markPlats.includes('youtube') ? ytMarkRef(m, tabId) : null
   const plat = mark.cls
-  // after the chatterino badge, before the name: sub flair, sub badge, heat bar. twitch rows; kick and youtube rows wear
+  // after the chatterino badge, before the name: sub flair, sub badge, heat badge. twitch rows; kick and youtube rows wear
   // the sub badge only. your own line on any chat (the first echo of a multi-chat send is the one kept, often the kick or youtube copy)
   const marksHtml =
     plat === 'twitch'

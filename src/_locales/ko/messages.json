@@ -1021,10 +1021,22 @@
     "message": "heatsync 사용자의 twitch 구독 배지를 이름 앞에 표시"
   },
   "mc_settings_heat_bars": {
-    "message": "히트 바"
+    "message": "히트 배지"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "이름 앞의 얇은 막대로 채터가 얻은 히트를 표시"
+    "message": "이름 앞의 이모지로 채터가 얼마나 뜨거운지 표시"
+  },
+  "mc_heat_spark": {
+    "message": "불씨"
+  },
+  "mc_heat_warm": {
+    "message": "따뜻함"
+  },
+  "mc_heat_hot": {
+    "message": "뜨거움"
+  },
+  "mc_heat_blowing": {
+    "message": "폭발"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "heatsync 이모트 표시"

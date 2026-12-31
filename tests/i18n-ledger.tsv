@@ -510,6 +510,10 @@ mc_gif_search_placeholder	5bdab0b6	1139c86b
 mc_gif_searching	cd351153	c319c986
 mc_gif_status	7ffd48a4	b083907e
 mc_gif_type_to_search	23cd551d	ab6d65b3
+mc_heat_blowing	7ff37948	d314ecc4
+mc_heat_hot	fec3a7d4	a32ecae2
+mc_heat_spark	3f2f216a	de18bbf6
+mc_heat_warm	81fa6638	b8d86dad
 mc_held_drugs	b39861d4	d1e8db26
 mc_held_embed	5d05294c	d5ff0e0b
 mc_held_hate	52a08589	6d2948e6
@@ -1517,8 +1521,8 @@ mc_settings_font_size	0dbb9961	0e3f8684
 mc_settings_font_size_desc	da080b54	7545be7b
 mc_settings_gift_subs	f8f2508a	ecf2167a
 mc_settings_gift_subs_desc	556f8d0b	4e788176
-mc_settings_heat_bars	7aa6464f	e7e6585c
-mc_settings_heat_bars_desc	cdb028e6	42ae5848
+mc_settings_heat_bars	799eeecd	126b2252
+mc_settings_heat_bars_desc	7876657d	67f74b70
 mc_settings_hide_bots	8c7ee4dd	140d9936
 mc_settings_hide_bots_desc	e973e00e	62daf271
 mc_settings_hide_commands	5f40ec70	2b8e7662

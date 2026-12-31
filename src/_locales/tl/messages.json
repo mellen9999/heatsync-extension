@@ -1021,10 +1021,22 @@
     "message": "ang twitch sub badge ng isang heatsync user bago ang pangalan"
   },
   "mc_settings_heat_bars": {
-    "message": "heat bar"
+    "message": "heat badge"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "manipis na bar bago ang pangalan na nagpapakita kung gaano karaming init ang nakuha ng chatter"
+    "message": "emoji bago ang pangalan na nagpapakita kung gaano kainit ang chatter"
+  },
+  "mc_heat_spark": {
+    "message": "pasimula"
+  },
+  "mc_heat_warm": {
+    "message": "maligamgam"
+  },
+  "mc_heat_hot": {
+    "message": "mainit"
+  },
+  "mc_heat_blowing": {
+    "message": "sumasabog"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "ipakita ang heatsync emotes"

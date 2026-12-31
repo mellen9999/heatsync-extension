@@ -1021,10 +1021,22 @@
     "message": "heatsync-käyttäjän twitch-sub-merkki ennen nimeä"
   },
   "mc_settings_heat_bars": {
-    "message": "lämpöpalkit"
+    "message": "lämpömerkit"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "ohut palkki nimen edessä, joka näyttää kuinka paljon lämpöä chattaaja on ansainnut"
+    "message": "emoji nimen edessä, joka näyttää kuinka kuuma chattaaja on"
+  },
+  "mc_heat_spark": {
+    "message": "kipinä"
+  },
+  "mc_heat_warm": {
+    "message": "lämmin"
+  },
+  "mc_heat_hot": {
+    "message": "kuuma"
+  },
+  "mc_heat_blowing": {
+    "message": "räjähtää"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "näytä heatsync-emotet"

@@ -1021,10 +1021,22 @@
     "message": "heatsync यूज़र का twitch सब बैज उसके नाम से पहले"
   },
   "mc_settings_heat_bars": {
-    "message": "हीट बार"
+    "message": "हीट बैज"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "नाम से पहले एक पतली पट्टी जो दिखाती है कि चैटर ने कितनी हीट कमाई है"
+    "message": "नाम से पहले एक इमोजी जो दिखाता है कि चैटर कितना गर्म है"
+  },
+  "mc_heat_spark": {
+    "message": "चिंगारी"
+  },
+  "mc_heat_warm": {
+    "message": "गुनगुना"
+  },
+  "mc_heat_hot": {
+    "message": "गरम"
+  },
+  "mc_heat_blowing": {
+    "message": "धमाका"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "heatsync इमोट दिखाओ"

@@ -1021,10 +1021,22 @@
     "message": "insigna de abonat twitch a unui utilizator heatsync înaintea numelui"
   },
   "mc_settings_heat_bars": {
-    "message": "bare de căldură"
+    "message": "insigne de căldură"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "o bară subțire înaintea numelui care arată câtă căldură a câștigat un chatter"
+    "message": "un emoji înaintea numelui care arată cât de fierbinte este un chatter"
+  },
+  "mc_heat_spark": {
+    "message": "scânteie"
+  },
+  "mc_heat_warm": {
+    "message": "călduț"
+  },
+  "mc_heat_hot": {
+    "message": "fierbinte"
+  },
+  "mc_heat_blowing": {
+    "message": "explodează"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "arată emote-urile heatsync"

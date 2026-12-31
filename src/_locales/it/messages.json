@@ -1021,10 +1021,22 @@
     "message": "il badge sub di twitch di un utente heatsync prima del nome"
   },
   "mc_settings_heat_bars": {
-    "message": "barre di calore"
+    "message": "badge di calore"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "una barra sottile prima del nome che mostra quanto calore ha guadagnato un chatter"
+    "message": "un emoji prima del nome che mostra quanto è caldo un chatter"
+  },
+  "mc_heat_spark": {
+    "message": "scintilla"
+  },
+  "mc_heat_warm": {
+    "message": "tiepido"
+  },
+  "mc_heat_hot": {
+    "message": "caldo"
+  },
+  "mc_heat_blowing": {
+    "message": "esplode"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "mostra emote heatsync"

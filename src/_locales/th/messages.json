@@ -1021,10 +1021,22 @@
     "message": "ป้ายซับ twitch ของผู้ใช้ heatsync ก่อนชื่อ"
   },
   "mc_settings_heat_bars": {
-    "message": "แถบความร้อน"
+    "message": "ป้ายความร้อน"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "แถบบางก่อนชื่อที่แสดงว่าผู้แชทได้รับความร้อนเท่าไร"
+    "message": "อีโมจิก่อนชื่อที่แสดงว่าผู้แชทร้อนแรงแค่ไหน"
+  },
+  "mc_heat_spark": {
+    "message": "ประกาย"
+  },
+  "mc_heat_warm": {
+    "message": "อุ่น"
+  },
+  "mc_heat_hot": {
+    "message": "ร้อน"
+  },
+  "mc_heat_blowing": {
+    "message": "ระเบิด"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "แสดงอีโมต heatsync"

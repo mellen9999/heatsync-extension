@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import {
-  hsMarksBar,
+  hsMarksBadge,
   hsMarksFlair,
   hsMarksHtml,
   hsMarksImageOk,
@@ -11,28 +11,23 @@ import {
 import { bgSource } from './bg-src.js'
 import { mainSource } from './main-src.js'
 
-describe('heat bar tiers (heatsync-chat contract)', () => {
+describe("heat badge ladder (the site's heat set, read on the 7-day number)", () => {
   const ladder = [
     [0, null],
-    [4, null],
-    [5, ['▎', 'w']],
-    [19, ['▎', 'w']],
-    [20, ['▍', 'w']],
-    [49, ['▍', 'w']],
-    [50, ['▍', 'y']],
-    [99, ['▍', 'y']],
-    [100, ['▌', 'y']],
-    [200, ['▌', 'y']],
-    [500, ['▌', 'y']],
-    [999, ['▌', 'y']],
-    [1000, ['▊', 'r']],
-    [5000, ['▊', 'r']],
-    [1e12, ['▊', 'r']],
+    [9, null],
+    [10, ['⚡', 'spark']],
+    [99, ['⚡', 'spark']],
+    [100, ['🌡️', 'warm']],
+    [499, ['🌡️', 'warm']],
+    [500, ['🌶️', 'hot']],
+    [1999, ['🌶️', 'hot']],
+    [2000, ['🌋', 'blowing']],
+    [1e12, ['🌋', 'blowing']],
   ]
   for (const [heat, want] of ladder) {
     test(`heat ${heat}`, () => {
-      const b = hsMarksBar(heat)
-      expect(b ? [b.glyph, b.ink] : null).toEqual(want)
+      const b = hsMarksBadge(heat)
+      expect(b ? [b.emoji, b.key] : null).toEqual(want)
     })
   }
   test('scores off the wire are bounded', () => {
@@ -43,12 +38,19 @@ describe('heat bar tiers (heatsync-chat contract)', () => {
 })
 
 describe('who wears what', () => {
-  test('a bar for a score, when bars are on; never a flame', () => {
-    expect(hsMarksWear(true, 7).bar).not.toBeNull()
-    expect(hsMarksWear(true, 3)).toEqual({ bar: null })
-    expect(hsMarksWear(false, 300)).toEqual({ bar: null })
+  test('a badge for a score, when the switch is on; never a flame', () => {
+    expect(hsMarksWear(true, 70).badge).not.toBeNull()
+    expect(hsMarksWear(true, 3)).toEqual({ badge: null })
+    expect(hsMarksWear(false, 300)).toEqual({ badge: null })
     for (const on of [false, true])
-      for (const h of [0, 4, 5, 999, 5000]) expect(hsMarksWear(on, h)).not.toHaveProperty('flame')
+      for (const h of [0, 9, 10, 999, 5000]) expect(hsMarksWear(on, h)).not.toHaveProperty('flame')
+  })
+  test('no bar glyph is left anywhere in the leaf or its host', () => {
+    const fs = require('node:fs')
+    for (const f of ['name-marks.js', 'name-marks-data.js'])
+      expect(fs.readFileSync(new URL(`../src/multichat/${f}`, import.meta.url), 'utf8')).not.toMatch(/[▎▍▌▊]/)
+    const css = fs.readFileSync(new URL('../src/multichat/styles/08-message-rows.css', import.meta.url), 'utf8')
+    expect(css).not.toMatch(/hs-mark-heat-[wyr]\b/)
   })
 })
 
@@ -91,7 +93,7 @@ describe('logins and flair rows are validated', () => {
 })
 
 describe('markup', () => {
-  test("order: flair, the host's sub badge, bar; escaped; no flame", () => {
+  test("order: flair, the host's sub badge, heat badge; escaped; no flame", () => {
     const flair = { url: 'https://static-cdn.jtvnw.net/a"b', title: 'x" onerror="y sub' }
     const html = hsMarksHtml(flair, hsMarksWear(true, 120), '<img class="hs-sub-badge">')
     expect(html.indexOf('hs-mark-flair')).toBeLessThan(html.indexOf('hs-sub-badge'))
@@ -100,6 +102,14 @@ describe('markup', () => {
     expect(html).not.toContain('onerror="y')
     expect(html).not.toContain('\u{1F525}')
     expect(html).not.toContain('hs-mark-flame')
+  })
+  test('the heat badge is the emoji, with the level word as its hover and label', () => {
+    const html = hsMarksHtml(null, hsMarksWear(true, 120))
+    expect(html).toBe('<span class="hs-mark-heat" role="img" aria-label="warm" title="warm">🌡️</span>')
+    const said = hsMarksHtml(null, hsMarksWear(true, 5000), '', { blowing: 'explodiert' })
+    expect(said).toContain('title="explodiert"')
+    expect(said).toContain('🌋')
+    expect(hsMarksHtml(null, hsMarksWear(true, 5000), '', { blowing: '"><b>' })).not.toContain('<b>')
   })
   test('nothing to wear: nothing drawn', () => {
     expect(hsMarksHtml(null, hsMarksWear(true, 2))).toBe('')

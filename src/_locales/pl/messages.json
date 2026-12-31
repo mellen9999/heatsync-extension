@@ -1021,10 +1021,22 @@
     "message": "odznaka suba twitch użytkownika heatsync przed jego nazwą"
   },
   "mc_settings_heat_bars": {
-    "message": "paski żaru"
+    "message": "odznaki żaru"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "cienki pasek przed nazwą pokazujący, ile żaru zdobył czatujący"
+    "message": "emoji przed nazwą pokazujące, jak gorący jest czatujący"
+  },
+  "mc_heat_spark": {
+    "message": "iskra"
+  },
+  "mc_heat_warm": {
+    "message": "ciepło"
+  },
+  "mc_heat_hot": {
+    "message": "gorąco"
+  },
+  "mc_heat_blowing": {
+    "message": "wybucha"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "pokaż emotki heatsync"

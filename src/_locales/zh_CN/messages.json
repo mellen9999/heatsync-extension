@@ -1021,10 +1021,22 @@
     "message": "在 heatsync 用户名字前显示其 twitch 订阅徽章"
   },
   "mc_settings_heat_bars": {
-    "message": "热度条"
+    "message": "热度徽章"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "名字前的细条，显示聊天者获得的热度"
+    "message": "名字前的表情符号，显示聊天者有多热"
+  },
+  "mc_heat_spark": {
+    "message": "火花"
+  },
+  "mc_heat_warm": {
+    "message": "暖"
+  },
+  "mc_heat_hot": {
+    "message": "热"
+  },
+  "mc_heat_blowing": {
+    "message": "爆了"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "显示 heatsync 表情"

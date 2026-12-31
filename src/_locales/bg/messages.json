@@ -1021,10 +1021,22 @@
     "message": "абонаментната значка в twitch на потребител на heatsync преди името му"
   },
   "mc_settings_heat_bars": {
-    "message": "ленти за топлина"
+    "message": "значки за топлина"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "тънка лента пред името, показваща колко топлина е натрупал чатър"
+    "message": "емоджи пред името, показващо колко е топъл чатърът"
+  },
+  "mc_heat_spark": {
+    "message": "искра"
+  },
+  "mc_heat_warm": {
+    "message": "топло"
+  },
+  "mc_heat_hot": {
+    "message": "горещо"
+  },
+  "mc_heat_blowing": {
+    "message": "гърми"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "покажи heatsync emotes"

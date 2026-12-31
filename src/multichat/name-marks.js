@@ -1,9 +1,9 @@
 // What a TWITCH chat line wears before the name, besides badges: the sub flair, the heatsync sub badge
-// (the host draws it and hands it in), a heat bar. Every decision lives here so the extension, the site and the rust app agree
+// (the host draws it and hands it in), a heat badge. Every decision lives here so the extension, the site and the rust app agree
 // (heatsync-chat docs/contract.md "render rules"). Self-contained — no imports: the site vendors
 // this file byte for byte (scripts/sync-ext-copies.sh), so it must stay free of bundle-scope names.
 //
-// order before the name: chatterino badge (the callers' third-party badges), sub flair, heatsync sub badge, heat bar.
+// order before the name: chatterino badge (the callers' third-party badges), sub flair, heatsync sub badge, heat badge.
 // all server data here is hostile: bounded + validated.
 
 const HSM_FLAIR_BATCH = 50
@@ -39,21 +39,26 @@ function hsMarksScore(v) {
   return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(Math.min(v, HSM_HEAT_CAP)) : 0
 }
 
-/** The bar a score draws: { glyph, ink:'w'|'y'|'r' } or null under 5.
- * white while cold, yellow warming, red from 1000; thicker as it climbs. */
-function hsMarksBar(heat) {
+// the heat ladder, top first: the same numbers as client/config/colors.js HEAT_THRESHOLDS (spark 10, warm 100, hot 500, blowing up 2000),
+// copied here because this file imports nothing; tests/unit/heat-badge-ladder.test.ts pins the two equal. `key` is the host's word key
+// (web_about_ladder_<key>), `name` the plain-text twin used when the host brings no words of its own.
+const HSM_HEAT_BADGES = [
+  { min: 2000, emoji: '🌋', key: 'blowing', name: 'blowing up' },
+  { min: 500, emoji: '🌶️', key: 'hot', name: 'hot' },
+  { min: 100, emoji: '🌡️', key: 'warm', name: 'warm' },
+  { min: 10, emoji: '⚡', key: 'spark', name: 'spark' },
+]
+
+/** The badge a score wears: { emoji, key, name } for its highest level, or null under 10. */
+function hsMarksBadge(heat) {
   const h = hsMarksScore(heat)
-  if (h < 5) return null
-  if (h < 20) return { glyph: '▎', ink: 'w' }
-  if (h < 50) return { glyph: '▍', ink: 'w' }
-  if (h < 100) return { glyph: '▍', ink: 'y' }
-  if (h < 1000) return { glyph: '▌', ink: 'y' }
-  return { glyph: '▊', ink: 'r' }
+  for (const b of HSM_HEAT_BADGES) if (h >= b.min) return b
+  return null
 }
 
-/** Which heat marks a line wears: the bar for a score, when bars are on. */
+/** Which heat marks a line wears: the badge for a score, when the switch is on. */
 function hsMarksWear(barsOn, heat) {
-  return { bar: barsOn ? hsMarksBar(heat) : null }
+  return { badge: barsOn ? hsMarksBadge(heat) : null }
 }
 
 /** An image on the shared allowlist: https, no userinfo / port / control bytes, <= 512, exact host or `.`-suffix. */
@@ -80,15 +85,19 @@ function _hsmEsc(s) {
 }
 
 /** The markup for the marks a line wears (flair already validated by hsMarksFlair), '' for none.
- * sub: the host's own markup for the heatsync sub badge ('' for none), set between the flair and the bar. */
-function hsMarksHtml(flair, wear, sub = '') {
+ * sub: the host's own markup for the heatsync sub badge ('' for none), set between the flair and the heat badge.
+ * words: the host's translated level names by key ({ spark: '...' }), else the english names. */
+function hsMarksHtml(flair, wear, sub = '', words = null) {
   let out = ''
   if (flair) {
     const t = _hsmEsc(flair.title)
     out += `<img class="hs-mark-flair" src="${_hsmEsc(flair.url)}" alt="${t}" title="${t}" width="18" height="18" decoding="async">`
   }
   out += sub
-  if (wear?.bar) out += `<span class="hs-mark-heat hs-mark-heat-${wear.bar.ink}" title="heat">${wear.bar.glyph}</span>`
+  if (wear?.badge) {
+    const w = _hsmEsc(typeof words?.[wear.badge.key] === 'string' && words[wear.badge.key] ? words[wear.badge.key] : wear.badge.name)
+    out += `<span class="hs-mark-heat" role="img" aria-label="${w}" title="${w}">${wear.badge.emoji}</span>`
+  }
   return out
 }
 
@@ -96,10 +105,11 @@ export {
   HSM_FLAIR_BATCH,
   HSM_FLAIR_MAX,
   HSM_FLAIR_TTL,
+  HSM_HEAT_BADGES,
   HSM_HEAT_BATCH,
   HSM_HEAT_MAX,
   HSM_HEAT_TTL,
-  hsMarksBar,
+  hsMarksBadge,
   hsMarksFlair,
   hsMarksHtml,
   hsMarksImageOk,

@@ -1021,10 +1021,22 @@
     "message": "το σήμα συνδρομητή twitch ενός χρήστη heatsync πριν από το όνομά του"
   },
   "mc_settings_heat_bars": {
-    "message": "μπάρες θερμότητας"
+    "message": "σήματα θερμότητας"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "μια λεπτή μπάρα πριν από το όνομα που δείχνει πόση θερμότητα έχει κερδίσει ένας χρήστης"
+    "message": "ένα emoji πριν από το όνομα που δείχνει πόσο ζεστός είναι ένας χρήστης"
+  },
+  "mc_heat_spark": {
+    "message": "σπίθα"
+  },
+  "mc_heat_warm": {
+    "message": "ζεστό"
+  },
+  "mc_heat_hot": {
+    "message": "καυτό"
+  },
+  "mc_heat_blowing": {
+    "message": "τα σπάει"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "εμφάνιση emotes heatsync"

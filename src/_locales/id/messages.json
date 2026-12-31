@@ -1021,10 +1021,22 @@
     "message": "lencana sub twitch pengguna heatsync sebelum namanya"
   },
   "mc_settings_heat_bars": {
-    "message": "bilah panas"
+    "message": "lencana panas"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "bilah tipis sebelum nama yang menunjukkan berapa banyak panas yang diperoleh chatter"
+    "message": "emoji sebelum nama yang menunjukkan seberapa panas seorang chatter"
+  },
+  "mc_heat_spark": {
+    "message": "percikan"
+  },
+  "mc_heat_warm": {
+    "message": "hangat"
+  },
+  "mc_heat_hot": {
+    "message": "panas"
+  },
+  "mc_heat_blowing": {
+    "message": "meledak"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "tampilkan emote heatsync"

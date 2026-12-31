@@ -753,7 +753,7 @@ const SETTINGS = [
     ],
   },
 
-  // name marks (name-marks.js): sub flair, heat bar before a twitch chatter's name
+  // name marks (name-marks.js): sub flair, heat badge before a twitch chatter's name
   {
     key: 'subFlair',
     type: 'bool',

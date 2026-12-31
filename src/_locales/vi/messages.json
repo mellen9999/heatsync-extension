@@ -1021,10 +1021,22 @@
     "message": "huy hiệu sub twitch của người dùng heatsync trước tên"
   },
   "mc_settings_heat_bars": {
-    "message": "thanh nhiệt"
+    "message": "huy hiệu nhiệt"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "thanh mỏng trước tên cho biết người chat đã kiếm được bao nhiêu nhiệt"
+    "message": "emoji trước tên cho biết người chat đang nóng đến mức nào"
+  },
+  "mc_heat_spark": {
+    "message": "tia lửa"
+  },
+  "mc_heat_warm": {
+    "message": "ấm"
+  },
+  "mc_heat_hot": {
+    "message": "hot"
+  },
+  "mc_heat_blowing": {
+    "message": "bùng nổ"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "hiện emote heatsync"

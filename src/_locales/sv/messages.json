@@ -1021,10 +1021,22 @@
     "message": "en heatsync-användares twitch sub-badge före namnet"
   },
   "mc_settings_heat_bars": {
-    "message": "värmestaplar"
+    "message": "värmemärken"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "ett tunt streck före namnet som visar hur mycket värme en chattare har tjänat"
+    "message": "en emoji före namnet som visar hur het en chattare är"
+  },
+  "mc_heat_spark": {
+    "message": "gnista"
+  },
+  "mc_heat_warm": {
+    "message": "varm"
+  },
+  "mc_heat_hot": {
+    "message": "het"
+  },
+  "mc_heat_blowing": {
+    "message": "exploderar"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "visa heatsync-emotes"

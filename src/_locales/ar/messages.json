@@ -1021,10 +1021,22 @@
     "message": "شارة اشتراك twitch لمستخدم heatsync قبل اسمه"
   },
   "mc_settings_heat_bars": {
-    "message": "أشرطة الحرارة"
+    "message": "شارات الحرارة"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "شريط رفيع قبل الاسم يعرض مقدار الحرارة التي جمعها المتحدث"
+    "message": "رمز تعبيري قبل الاسم يعرض مدى سخونة المتحدث"
+  },
+  "mc_heat_spark": {
+    "message": "شرارة"
+  },
+  "mc_heat_warm": {
+    "message": "دافئ"
+  },
+  "mc_heat_hot": {
+    "message": "ساخن"
+  },
+  "mc_heat_blowing": {
+    "message": "ينفجر"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "عرض إيموتات heatsync"

@@ -1021,10 +1021,22 @@
     "message": "heatsync ユーザーの twitch サブバッジを名前の前に表示"
   },
   "mc_settings_heat_bars": {
-    "message": "ヒートバー"
+    "message": "ヒートバッジ"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "名前の前に細いバーで、チャッターが獲得したヒートを表示"
+    "message": "名前の前に絵文字で、チャッターの熱さを表示"
+  },
+  "mc_heat_spark": {
+    "message": "火種"
+  },
+  "mc_heat_warm": {
+    "message": "ウォーム"
+  },
+  "mc_heat_hot": {
+    "message": "ホット"
+  },
+  "mc_heat_blowing": {
+    "message": "大炎上"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "heatsync エモートを表示"

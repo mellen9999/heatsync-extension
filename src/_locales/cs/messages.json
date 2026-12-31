@@ -1021,10 +1021,22 @@
     "message": "twitch sub odznak uživatele heatsync před jeho jménem"
   },
   "mc_settings_heat_bars": {
-    "message": "pruhy žáru"
+    "message": "odznaky žáru"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "tenký pruh před jménem ukazující, kolik žáru chatař získal"
+    "message": "emoji před jménem ukazující, jak žhavý chatař je"
+  },
+  "mc_heat_spark": {
+    "message": "jiskra"
+  },
+  "mc_heat_warm": {
+    "message": "teplé"
+  },
+  "mc_heat_hot": {
+    "message": "žhavé"
+  },
+  "mc_heat_blowing": {
+    "message": "exploduje"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "zobrazovat heatsync emotky"

@@ -1021,10 +1021,22 @@
     "message": "bir heatsync kullanıcısının twitch sub rozeti, adının önünde"
   },
   "mc_settings_heat_bars": {
-    "message": "ısı çubukları"
+    "message": "ısı rozetleri"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "adın önünde, sohbet edenin ne kadar ısı kazandığını gösteren ince bir çubuk"
+    "message": "adın önünde, sohbet edenin ne kadar sıcak olduğunu gösteren bir emoji"
+  },
+  "mc_heat_spark": {
+    "message": "kıvılcım"
+  },
+  "mc_heat_warm": {
+    "message": "ılık"
+  },
+  "mc_heat_hot": {
+    "message": "sıcak"
+  },
+  "mc_heat_blowing": {
+    "message": "patlıyor"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "heatsync emote'larını göster"

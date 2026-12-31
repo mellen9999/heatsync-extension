@@ -89,7 +89,7 @@ describe('the sub badge sits in the marks span', () => {
     expect(twitchRow(api, '42')).not.toContain('hs-sub-badge')
     expect(asked).toEqual(['42'])
   })
-  test('after the flair, before the heat bar', () => {
+  test('after the flair, before the heat badge', () => {
     const { api } = subRig({ 42: MEMBER_SINCE })
     api._hsmSets.flair.map.set('42', {
       v: { url: 'https://static-cdn.jtvnw.net/b/1', title: 'x sub' },
@@ -136,7 +136,7 @@ describe('the sub badge sits in the marks span', () => {
   })
 })
 
-describe('the heat title speaks the viewer language', () => {
+describe('the heat badge speaks the viewer language', () => {
   const pseudo = (key) => `<${key}>`
   const wearer = (tr, heat) => {
     const { api } = rig(tr)
@@ -144,12 +144,18 @@ describe('the heat title speaks the viewer language', () => {
     return api.hsMarksRowHtml({ user: 'me', userId: '42', platform: 'twitch' }, '42')
   }
 
-  test('english is exactly what the vendored module prints', () => {
-    expect(wearer(t, 120)).toContain(' title="heat">')
+  test('the level word is the hover and the label, per level', () => {
+    for (const [heat, key] of [
+      [10, 'spark'],
+      [120, 'warm'],
+      [600, 'hot'],
+      [5000, 'blowing'],
+    ])
+      expect(wearer(pseudo, heat)).toContain(` title="&#60;mc_heat_${key}&#62;"`)
   })
 
-  test('another locale replaces it, escaped', () => {
-    expect(wearer(pseudo, 120)).toContain(' title="&#60;lib_opt_heat&#62;">')
+  test('english is the site words', () => {
+    expect(wearer(t, 5000)).toContain(' title="blowing up">')
   })
 })
 

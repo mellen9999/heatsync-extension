@@ -16,15 +16,14 @@ let _hsmTimer = null
 let _hsmFails = 0
 let _hsmWaitUntil = 0
 
-/** the two switches (subFlair, heatBars), both on by default; false only when the viewer turned it off */
+/** the two switches (subFlair, heatBars: the heat badge), both on by default; false only when the viewer turned it off */
 function hsMarksOn(key) {
   return getSetting(key) !== false
 }
 
-// what a value draws: the flair image, or the bar's glyph + ink. a change in it means a repaint
+// what a value draws: the flair image, or the heat badge's level. a change in it means a repaint
 function _hsmSig(kind, v) {
-  const b = kind === 'heat' ? hsMarksBar(v) : null
-  return kind === 'heat' ? `${b?.glyph}${b?.ink}` : v?.url
+  return kind === 'heat' ? hsMarksBadge(v)?.key : v?.url
 }
 
 /** the held value for key (flair: validated {url,title}|null; heat: score), asking when unknown/stale */
@@ -137,13 +136,20 @@ function hsMarksOtherKey(m) {
   return typeof resolveSenderEmoteKey === 'function' ? resolveSenderEmoteKey(m) : null
 }
 
-// name-marks.js is vendored byte for byte and prints the heat title in english; the host says it in the viewer's
-// language. anchored on the class so no escaped user text can match
-function hsMarksL10n(html) {
-  return html.replace(
-    /(class="hs-mark-heat hs-mark-heat-\w+") title="heat"/,
-    (_, cls) => `${cls} title="${_hsmEsc(t('lib_opt_heat'))}"`,
-  )
+// the heat badge's hover words, the site's level words in the viewer's language (name-marks.js takes them by level key)
+const _HSM_WORDS = {
+  get spark() {
+    return t('mc_heat_spark')
+  },
+  get warm() {
+    return t('mc_heat_warm')
+  },
+  get hot() {
+    return t('mc_heat_hot')
+  },
+  get blowing() {
+    return t('mc_heat_blowing')
+  },
 }
 
 /** the sub badge of an active heatsync plus member ('' for anyone else, and while the answer is on its way: the
@@ -160,7 +166,7 @@ function hsMarksSub(m, uid) {
   return since ? subBadgeHtml(since) : ''
 }
 
-/** the marks span a twitch row carries before its name: sub flair, sub badge, heat bar. Always there, even empty:
+/** the marks span a twitch row carries before its name: sub flair, sub badge, heat badge. Always there, even empty:
  * hsMarksRepaint fills it when an answer lands */
 function hsMarksRowHtml(m, uid) {
   const flairOn = hsMarksOn('subFlair')
@@ -168,7 +174,7 @@ function hsMarksRowHtml(m, uid) {
   const login = String(m?.user ?? '').toLowerCase()
   const flair = flairOn && /^\d{1,20}$/.test(uid) ? _hsmGet('flair', uid) : null
   const heat = barsOn && hsMarksValidLogin(login) ? _hsmGet('heat', login) : 0
-  return `<span class="hs-mc-marks">${hsMarksL10n(hsMarksHtml(flair, hsMarksWear(barsOn, heat), hsMarksSub(m, uid)))}</span>`
+  return `<span class="hs-mc-marks">${hsMarksHtml(flair, hsMarksWear(barsOn, heat), hsMarksSub(m, uid), _HSM_WORDS)}</span>`
 }
 
 /** the marks span of someone else's kick or youtube row: the sub badge only (flair and heat are twitch's) */
@@ -179,7 +185,7 @@ function hsMarksOtherRowHtml(m, uidTwitch) {
 
 /** your own line on kick or youtube. a send to several chats keeps whichever echo lands first, so the row
  * standing for your send is often not the twitch copy. it wears your twitch self's marks (your twitch login
- * for the heat bar, the row's twitch-space uid for flair and sub badge, never a kick or youtube id), so every
+ * for the heat badge, the row's twitch-space uid for flair and sub badge, never a kick or youtube id), so every
  * one of your lines carries the same marks */
 function hsMarksSelfRowHtml(uidTwitch) {
   const login = typeof selfNamesFor === 'function' ? selfNamesFor('twitch')[0] || '' : ''

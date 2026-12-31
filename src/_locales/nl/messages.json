@@ -1021,10 +1021,22 @@
     "message": "de twitch sub-badge van een heatsync-gebruiker voor zijn naam"
   },
   "mc_settings_heat_bars": {
-    "message": "hitte-balken"
+    "message": "hitte-badges"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "een dunne balk voor de naam die toont hoeveel hitte een chatter heeft verdiend"
+    "message": "een emoji voor de naam die toont hoe heet een chatter is"
+  },
+  "mc_heat_spark": {
+    "message": "vonk"
+  },
+  "mc_heat_warm": {
+    "message": "warm"
+  },
+  "mc_heat_hot": {
+    "message": "heet"
+  },
+  "mc_heat_blowing": {
+    "message": "ontploft"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "toon heatsync-emotes"

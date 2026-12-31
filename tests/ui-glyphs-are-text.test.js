@@ -16,6 +16,8 @@ const ALLOW_FILES = {
   'background/10-kick-yt.js':
     'one fallback alt text of an emote picture (the picture is what shows), not a mark we draw',
   'multichat/emoji-tab.js': 'the emoji picker tab: emoji are what it offers',
+  'multichat/name-marks.js':
+    "the leaf holds the four heat emoji (spark, warm, hot, blowing up) a hot chatter's badge is, vendored byte for byte from the site (the owner's call, 12-31)",
 }
 // a line allowed inside one file, with its reason
 const ALLOW_LINES = {

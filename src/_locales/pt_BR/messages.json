@@ -1021,10 +1021,22 @@
     "message": "o emblema de sub da twitch de um usuário heatsync antes do nome"
   },
   "mc_settings_heat_bars": {
-    "message": "barras de calor"
+    "message": "emblemas de calor"
   },
   "mc_settings_heat_bars_desc": {
-    "message": "uma barra fina antes do nome mostrando quanto calor um chatter ganhou"
+    "message": "um emoji antes do nome mostrando o quão quente um chatter está"
+  },
+  "mc_heat_spark": {
+    "message": "faísca"
+  },
+  "mc_heat_warm": {
+    "message": "morno"
+  },
+  "mc_heat_hot": {
+    "message": "quente"
+  },
+  "mc_heat_blowing": {
+    "message": "explodindo"
   },
   "mc_settings_render_inventory_emotes": {
     "message": "mostrar emotes do heatsync"

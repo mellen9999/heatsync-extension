@@ -203,6 +203,7 @@ declare const canonPlatform: typeof import('../../src/lib/user-key.js').canonPla
 declare const canonicalFillSpec: typeof import('../../src/lib/paint-authoring.js').canonicalFillSpec
 declare const canonicalFillStops: typeof import('../../src/lib/paint-authoring.js').canonicalFillStops
 declare const capModLogPerChannel: typeof import('../../src/multichat/mod-log.js').capModLogPerChannel
+declare const carryEmoteImgs: typeof import('../../src/multichat/merged-tab.js').carryEmoteImgs
 declare const chainedTextShadows: typeof import('../../src/lib/paint-spec.js').chainedTextShadows
 declare const channelEmoteCaches: typeof import('../../src/multichat/emotes.js').channelEmoteCaches
 declare const classifyYtMembership: typeof import('../../src/lib/utils.js').classifyYtMembership

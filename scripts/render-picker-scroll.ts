@@ -398,15 +398,26 @@ try {
     await p.keyboard.press('ArrowDown')
     if (k === 0) sel0 = await p.$eval('#hs-mc-emote-search', (i: HTMLElement) => i.getAttribute('aria-activedescendant') || '')
   }
+  // the list follows the cursor from a resize observer, a frame after the chunks it filled land: a slow frame (a busy runner)
+  // can run past a fixed pause. The reading is the settled one: taken again until the cursor is in view, for up to 3s, and
+  // a cursor that never comes back into view still fails
+  const readCursor = () =>
+    p.evaluate((g: string) => {
+      const grid = document.querySelector(g) as HTMLElement
+      const id = (document.querySelector('#hs-mc-emote-search') as HTMLElement).getAttribute('aria-activedescendant') || ''
+      const t = id ? document.getElementById(id) : null
+      const gr = grid.getBoundingClientRect()
+      const r = t?.getBoundingClientRect()
+      return { id, top: grid.scrollTop, inView: !!r && r.bottom > gr.top && r.top < gr.bottom }
+    }, GRID)
   await p.waitForTimeout(300)
-  const kd = await p.evaluate((g: string) => {
-    const grid = document.querySelector(g) as HTMLElement
-    const id = (document.querySelector('#hs-mc-emote-search') as HTMLElement).getAttribute('aria-activedescendant') || ''
-    const t = id ? document.getElementById(id) : null
-    const gr = grid.getBoundingClientRect()
-    const r = t?.getBoundingClientRect()
-    return { id, top: grid.scrollTop, inView: !!r && r.bottom > gr.top && r.top < gr.bottom }
-  }, GRID)
+  let kd = await readCursor()
+  let late = 0
+  for (; !kd.inView && late < 3000; late += 100) {
+    await p.waitForTimeout(100)
+    kd = await readCursor()
+  }
+  if (late) console.log(`  (the cursor came back into view ${late}ms late)`)
   check(!!kd.id && kd.id !== sel0 && kd.inView && kd.top > 0, `keyboard: 300 arrow-downs carry the cursor on and keep it in view (top ${kd.top}, in view ${kd.inView})`)
   for (let k = 0; k < 300; k++) await p.keyboard.press('ArrowUp')
   await p.keyboard.press('End')

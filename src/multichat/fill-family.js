@@ -2,11 +2,12 @@
 // rule-colour map are the site's shared/brand/tokens.json (mirrored as lib/brand-tokens.js);
 // the CSS that paints them is styles/21-brand-rows.css, also a byte copy. This file only
 // classifies THIS renderer's rows into the shared vocabulary:
-//   hs-filled hs-fill-<olive|purple|navy|teal|green|red|rule> hs-row-label hs-name-cut
+//   hs-filled hs-fill-<olive|stream|purple|navy|teal|green|red|rule> hs-row-label hs-name-cut
 // Mirrors the site's client/chat/fill-family.js.
 
 const EVENT_FILL = [
-  [/event-(?:update|online|offline|hype|poll|pred|emote|shoutout)\b/, 'olive'],
+  [/event-(?:update|online)\b/, 'stream'], // went live / switched: the darker yellow, so the green and cyan words read
+  [/event-(?:offline|hype|poll|pred|emote|shoutout)\b/, 'olive'],
   [/event-raid\b/, 'purple'],
   [/event-(?:sub|yt-superchat|yt-supersticker|yt-membership|yt-milestone|yt-gift)\b/, 'navy'],
   [/event-redeem\b/, 'teal'],

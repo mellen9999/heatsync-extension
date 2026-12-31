@@ -50,7 +50,7 @@ try {
   await until(p, () => irc.frames.some((f: string) => f.startsWith('PASS oauth:')), 15000).catch(() => false)
 
   const SCAN = `(() => {
-    const OK = new Set(['#000000','#ff0000','#00ff00','#ffff00','#8888ff','#ff00ff','#00ffff','#ffffff','#444444','#808080','#bcbcbc','#808000','#800080','#000080','#008080','#5f0000','#870000','#ff8700','#c8a8ff','#00ad03'])
+    const OK = new Set(['#000000','#ff0000','#00ff00','#ffff00','#8888ff','#ff00ff','#00ffff','#ffffff','#444444','#808080','#bcbcbc','#808000','#5f5f00','#800080','#000080','#008080','#5f0000','#870000','#ff8700','#c8a8ff','#00ad03'])
     const hex = (c) => { const m = /rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/.exec(c); if (!m) return null; if (m[4] !== undefined && +m[4] === 0) return null; const h = (n) => (+n).toString(16).padStart(2,'0'); return '#' + h(m[1]) + h(m[2]) + h(m[3]) + (m[4] !== undefined && +m[4] < 1 ? '@a' + m[4] : '') }
     const roots = [...document.querySelectorAll('[id^="hs-"], [class*="hs-"]')].filter((e) => !e.closest('#host-content'))
     const seen = new Set(roots)

@@ -256,7 +256,7 @@ function greyOn(base, ground, ratio) {
  * @typedef {Base8 & {
  *   id: string,
  *   zebra: string, dim: string, dimStripe: string, hoverBg: string, hoverFg: string,
- *   fills: {olive: string, purple: string, navy: string, teal: string, maroon: string, green: string},
+ *   fills: {olive: string, stream: string, purple: string, navy: string, teal: string, maroon: string, green: string},
  *   mention: {bg: string, stripe: string},
  *   heat: {zero: string, cold: string, spark: string, warm: string, hot: string, erupting: string, mythic: string},
  *   nameRatio: number
@@ -278,7 +278,8 @@ function idOf(b) {
  *   hoverBg/Fg reverse video: fg on bg swapped
  *   fills      the dim twin of each accent, half way from bg to the accent at ANSI strength; backed off
  *              until its label reads (accent label >= 3:1, fg label >= 4.5:1)
- *              olive<-yellow purple<-magenta navy<-blue teal<-cyan maroon<-red green<-green
+ *              olive<-yellow purple<-magenta navy<-blue teal<-cyan maroon<-red green<-green; stream (went live /
+ *              switched) is yellow at the mention red's strength, 95/255, the label being the text colour
  *   mention    the fill of a row that needs you: red at 95/255 (bg) and 135/255 (stripe) over bg
  *   heat       the temperature ramp: dim, fg, fg, yellow, yellow, red, red
  *   nameRatio  3:1 against the zebra stripe, as the black-relative ratio boostReadability takes as minRatio
@@ -301,6 +302,7 @@ export function deriveTheme(base) {
   }
   const fills = {
     olive: fill(yellow, yellow, FILL_LABEL_MIN_RATIO),
+    stream: fill(yellow, fg, FILL_FG_MIN_RATIO, MENTION_K),
     purple: fill(magenta, fg, FILL_FG_MIN_RATIO),
     navy: fill(blue, blue, FILL_LABEL_MIN_RATIO),
     teal: fill(cyan, cyan, FILL_LABEL_MIN_RATIO),
@@ -450,8 +452,8 @@ export function decodeTheme(code) {
  *   magenta --color-magenta --color-magenta-dim --brand-magenta
  *   cyan    --color-cyan --color-cyan-dim --brand-cyan --sel-bg
  *   derived --brand-zebra --zebra-bg --brand-dim --dim-gray --brand-dim-stripe --dim-gray-stripe
- *           --brand-fill-olive/purple/navy/teal/maroon/green --brand-fill-red --brand-fill-red-stripe
- *           --brand-label-olive/purple/navy/teal/red/maroon/green
+ *           --brand-fill-olive/stream/purple/navy/teal/maroon/green --brand-fill-red --brand-fill-red-stripe
+ *           --brand-label-olive/stream/purple/navy/teal/red/maroon/green
  *   heat    --heat-zero --heat-cold --heat-spark --heat-warm --heat-hot --heat-erupting --heat-mythic
  *           (new: HEAT_RAMP in client/config/colors.js points at these)
  *
@@ -482,7 +484,7 @@ export function themeVars(t) {
   set(t.yellow, 'brand-label-olive')
   set(t.blue, 'brand-label-navy')
   set(t.cyan, 'brand-label-teal')
-  set(t.fg, 'brand-label-purple', 'brand-label-red', 'brand-label-maroon', 'brand-label-green')
+  set(t.fg, 'brand-label-stream', 'brand-label-purple', 'brand-label-red', 'brand-label-maroon', 'brand-label-green')
   for (const n of Object.keys(t.heat)) set(t.heat[n], `heat-${n}`)
   return v
 }

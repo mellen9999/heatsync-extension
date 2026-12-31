@@ -62,7 +62,7 @@ const scanRows = (p: any, markCls: string): Promise<{ rows: number; keys: number
       }
       const PLAIN_OK = new Set(['transparent', '#000000', '#444444'])
       // the fixed fill set: olive purple navy teal red(+stripe) + the rule-colour twins (maroon, green)
-      const FILL_OK = new Set(['#808000', '#800080', '#000080', '#008080', '#5f0000', '#870000', '#800000', '#008000'])
+      const FILL_OK = new Set(['#808000', '#5f5f00', '#800080', '#000080', '#008080', '#5f0000', '#870000', '#800000', '#008000'])
       const FILLED_CLS =
         /\b(hs-filled|hs-row-mention|hs-mc-rule-highlight|hs-mc-first-msg|hs-mc-user-intro|hs-mc-highlighted|hs-mc-redeemed|hs-mc-animated|hs-mc-automod|hs-mc-kicks|hs-mc-superchat|hs-mc-notice-[a-z-]+)\b/
       const SYSTEM_CLS = /\b(hs-mc-system|hs-mc-stream-event|hs-mc-automod|hs-mc-kicks|hs-mc-superchat|hs-mc-notice-[a-z-]+)\b/

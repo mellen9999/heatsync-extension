@@ -519,7 +519,7 @@ describe('single-definition colours', () => {
     expect(js).toMatch(/HS_MOD_GREEN = '#00ad03'/)
   })
 
-  test("dim gray is used for exactly these roles: reply-context, the reply prefix in the message box, a send chip that is off, fully-read tabs, the settings panel (inactive buttons, scrollbar track), a log line's #channel tag, a mod-cleared row's text, a mod-action line's text, a chat line's time, a tab card's counts and times, a blocked emote's dashed box in an expanded stack, the dot between a went-live / switched row and its title (as the terminal draws it), in a message menu a name inside a row, and a user card's labels and meta", () => {
+  test("dim gray is used for exactly these roles: reply-context, the reply prefix in the message box, a send chip that is off, fully-read tabs, the settings panel (inactive buttons, scrollbar track), a log line's #channel tag, a mod-cleared row's text, a mod-action line's text, a chat line's time, a tab card's counts and times, a blocked emote's dashed box in an expanded stack, in a message menu a name inside a row, and a user card's labels and meta", () => {
     const users = []
     for (const f of readdirSync(STYLES).filter((x) => x.endsWith('.css'))) {
       const css = readFileSync(join(STYLES, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
@@ -549,7 +549,6 @@ describe('single-definition colours', () => {
       '.hs-mc-set-range::-moz-range-track',
       '.hs-mc-set-subtab-body, .hs-mc-set-subtabs',
       '.hs-mc-set-subtab-body::-webkit-scrollbar-track, .hs-mc-set-subtabs::-webkit-scrollbar-track',
-      '.hs-mc-stream-event.hs-evt-look .hs-evt-sep',
       // a chat line's time on a plain row (the desktop app's stamp); a zebra stripe and a filled row have their own
       '.hs-mc-ts',
       // the tab card's counts and times (viewers, uptime) and its offline line: meta the title reads first

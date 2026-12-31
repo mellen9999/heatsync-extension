@@ -500,12 +500,12 @@
       font-size: var(--hs-chat-font, var(--brand-row-font));
       line-height: var(--brand-row-line);
     }
-    /* went live / switched to, on the olive row (21-brand-rows.css): one look, the dot, the label and the game in the
-       row's own colour (green for live, cyan for a switch; red does not read on the olive, and this overrides the
-       row's yellow label), the separator dim, the title white */
+    /* went live / switched, on the stream row (21-brand-rows.css, #5f5f00): one look, the dot, the label and the game in the
+       row's own colour (green for live, cyan for a switch; red does not read on the yellow, and this overrides the
+       row's label), the separator white, the title white */
     .hs-mc-stream-event.hs-evt-live   .hs-evt-what { color: var(--hs-green); }
     .hs-mc-stream-event.hs-evt-switch .hs-evt-what { color: var(--hs-cyan); }
-    .hs-mc-stream-event.hs-evt-look .hs-evt-sep { color: var(--hs-dim); }
+    .hs-mc-stream-event.hs-evt-look .hs-evt-sep { color: var(--hs-fg); }
     .hs-mc-stream-event.hs-evt-look .hs-evt-title { color: var(--hs-fg); }
     /* a #tag in the title is magenta as in every line (16-social-feed.css); the olive row gets it on a black cutout, as a name */
     .hs-mc-stream-event.hs-filled .hs-evt-title .hs-hashtag { background: var(--hs-bg); padding: 0 var(--brand-cut-pad-x); }

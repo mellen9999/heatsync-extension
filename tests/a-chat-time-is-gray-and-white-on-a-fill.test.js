@@ -53,7 +53,7 @@ test('a zebra stripe row wears the lighter gray that reads on the stripe', () =>
   expect(stampColor(['hs-feed-msg', 'hs-mc-zebra'])).toBe('#bcbcbc')
 })
 test('every filled row wears white: olive, purple, navy, teal, green, red, rule, a notice, a stream event', () => {
-  for (const f of ['olive', 'purple', 'navy', 'teal', 'green', 'red', 'rule']) {
+  for (const f of ['olive', 'stream', 'purple', 'navy', 'teal', 'green', 'red', 'rule']) {
     expect(stampColor(['hs-mc-msg', ...FILL, `hs-fill-${f}`])).toBe('#ffffff')
     expect(stampColor(['hs-mc-stream-event', ...FILL, `hs-fill-${f}`])).toBe('#ffffff')
     expect(stampColor(['hs-mc-msg', 'hs-mc-system', ...FILL, `hs-fill-${f}`])).toBe('#ffffff')

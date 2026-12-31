@@ -340,7 +340,7 @@ await leg(
       s.main.evaluate(() => {
         const r = (el: Element) => {
           const b = el.getBoundingClientRect()
-          return { top: Math.round(b.top * 100) / 100, bottom: Math.round(b.bottom * 100) / 100, height: Math.round(b.height * 100) / 100 }
+          return { top: Math.round(b.top * 100) / 100, bottom: Math.round(b.bottom * 100) / 100, height: Math.round(b.height * 100) / 100, width: Math.round(b.width * 100) / 100 }
         }
         const strip = document.getElementById('hs-mc-send-strip')
         const input = document.getElementById('hs-mc-input')

@@ -11,7 +11,8 @@ import { PLATFORMS, closeContext, errors, fail, fixtureHtml, ok, until } from '.
  * One channel on all three platforms is a tab with three legs, so the strip shows without a login. Measured as the
  * browser lays it out (getBoundingClientRect), not as the css reads: the strip's top, bottom and height must equal the
  * box's, to the pixel, on the twitch / kick / youtube docks and both popouts, at a desktop width and a phone width,
- * with the box empty and with a line long enough to wrap. Nothing here asks what the height should be: the box
+ * with the box empty and with a line long enough to wrap. The chips are also one width (the letters differ: T is
+ * narrower than K and Y in the page's own font; the strip's equal columns make the widest set it). Nothing here asks what the height should be: the box
  * decides it, the chips follow (an emote chip or a second line grows the box, and a fixed height stops matching).
  *
  * OUT=/path keeps a screenshot of each page (default: nothing is written).
@@ -30,7 +31,7 @@ const PAGES = [
   { name: 'youtube dock', plat: 2, url: 'https://www.youtube.com/watch?v=RENDERLIVEXX' },
 ]
 
-export type Box = { top: number; bottom: number; height: number }
+export type Box = { top: number; bottom: number; height: number; width?: number }
 export type Measure = { strip: Box; inner: Box; input: Box; chips: Box[]; panelW: number }
 
 /**
@@ -45,6 +46,8 @@ export function stripProblem(m: Measure): string | null {
   if (!same(m.strip, m.input)) return `strip ${fmt(m.strip)} vs box ${fmt(m.input)}`
   const bad = m.chips.findIndex((c) => !same(c, m.inner))
   if (bad >= 0) return `chip ${bad + 1} ${fmt(m.chips[bad])} vs the strip's inside ${fmt(m.inner)}`
+  const w = m.chips.map((c) => c.width ?? 0)
+  if (w.some((x) => Math.abs(x - w[0]) > 0.5)) return `chips are not one width: ${w.join(', ')}`
   return null
 }
 const fmt = (b: Box) => `top ${b.top} bottom ${b.bottom} h ${b.height}`
@@ -53,7 +56,7 @@ const read = (p: any): Promise<Measure> =>
   p.evaluate(() => {
     const r = (el: Element) => {
       const b = el.getBoundingClientRect()
-      return { top: Math.round(b.top * 100) / 100, bottom: Math.round(b.bottom * 100) / 100, height: Math.round(b.height * 100) / 100 }
+      return { top: Math.round(b.top * 100) / 100, bottom: Math.round(b.bottom * 100) / 100, height: Math.round(b.height * 100) / 100, width: Math.round(b.width * 100) / 100 }
     }
     const strip = document.getElementById('hs-mc-send-strip')!
     const chips = [...strip.querySelectorAll('.hs-mc-send-chip')].map(r)

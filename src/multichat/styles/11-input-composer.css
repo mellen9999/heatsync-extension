@@ -354,9 +354,9 @@
     #hs-mc-charcount[hidden] { display: none; }
     /* the send chips (send-strip.js): `[T] [K] [Y]`, a square chip per leg of a tab with two or more, at the box's left
        edge on the box's own line (the desktop app's chips). On = reverse video (white behind black), off = dim; the
-       weight never changes. No names (the chip's title has the words, the box's placeholder says where the line goes)
-       and no row of its own, so the bar is no taller. Chips that do not fit scroll in their own span, never wrap. */
-    #hs-mc-send-strip { flex: 0 0 auto; align-self: stretch; display: flex; align-items: stretch; gap: 0; min-height: var(--hs-box-row); max-width: 45%; margin: 0; box-sizing: border-box; border: 0; background: var(--hs-bg); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; font-size: var(--hs-mc-base-size, 15px); line-height: 20px; }
+       weight never changes. No names (the chip's title has the words, the box's placeholder says where the line goes),
+       one width for every chip (equal columns: the widest letters set it, the rest sit centred in it) and no row of its own, so the bar is no taller. Chips that do not fit scroll in their own span, never wrap. */
+    #hs-mc-send-strip { flex: 0 0 auto; align-self: stretch; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; gap: 0; min-height: var(--hs-box-row); max-width: 45%; margin: 0; box-sizing: border-box; border: 0; background: var(--hs-bg); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; font-size: var(--hs-mc-base-size, 15px); line-height: 20px; }
     #hs-mc-send-strip::-webkit-scrollbar { display: none; }
     #hs-mc-send-strip[hidden] { display: none; }
     .hs-mc-send-chip { display: inline-flex; align-items: center; justify-content: center; color: var(--hs-dim); flex: 0 0 auto; margin: 0; padding: 0 4px; border: 0; border-radius: 0; background: var(--hs-bg); font: inherit; line-height: var(--hs-box-row); cursor: pointer; white-space: nowrap; }

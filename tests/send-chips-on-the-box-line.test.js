@@ -260,6 +260,17 @@ describe('the chips cost no row', () => {
     expect(BAR).not.toMatch(/hs-mc-send-(tag|lead|note)/)
   })
 
+  test('every chip is one width: the strip is equal columns, a chip centres its letters (a real browser measures it in the render check)', () => {
+    const rule = CSS.match(/#hs-mc-send-strip \{[^}]*\}/)[0]
+    expect(rule).toMatch(/display: grid/)
+    expect(rule).toMatch(/grid-auto-flow: column/)
+    expect(rule).toMatch(/grid-auto-columns: 1fr/)
+    expect(rule).not.toMatch(/display: flex/)
+    const chip = CSS.match(/\.hs-mc-send-chip \{[^}]*\}/)[0]
+    expect(chip).toMatch(/justify-content: center/)
+    expect(chip).not.toMatch(/(?<!min-)width:/)
+  })
+
   test('one line that scrolls in its own span when six do not fit, square, 15px like the desktop app, never bold', () => {
     const rule = CSS.match(/#hs-mc-send-strip \{[^}]*\}/)[0]
     expect(rule).not.toMatch(/flex-wrap|flex: 1 0 100%/)

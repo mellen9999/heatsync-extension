@@ -5061,6 +5061,7 @@ export {
   blockedEmoteNames,
   blockedFallbackForName,
   blockedFallbacksForName,
+  boxEmoteSrc,
   channelEmoteCaches,
   deriveStaticEmoteSrc,
   detectEmoteSource,

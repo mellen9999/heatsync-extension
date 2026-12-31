@@ -194,6 +194,7 @@ declare const blockedEmoteNames: typeof import('../../src/multichat/emotes.js').
 declare const blockedFallbackForName: typeof import('../../src/multichat/emotes.js').blockedFallbackForName
 declare const blockedFallbacksForName: typeof import('../../src/multichat/emotes.js').blockedFallbacksForName
 declare const boostReadability: typeof import('../../src/lib/utils.js').boostReadability
+declare const boxEmoteSrc: typeof import('../../src/multichat/emotes.js').boxEmoteSrc
 declare const buildEmoteRefs: typeof import('../../src/lib/emote-refs.js').buildEmoteRefs
 declare const buildHsBadgeToken: typeof import('../../src/multichat/badges.js').buildHsBadgeToken
 declare const buildLiveSearchMatcher: typeof import('../../src/multichat/live-search.js').buildLiveSearchMatcher

@@ -2148,6 +2148,7 @@ function appendMessage(msg, tabId) {
   if (
     merged &&
     (!mtCanAppend(msg, tabId, _ff.dups) ||
+      msg.hsSentRoom || // your send to twitch too: the fold lends it twitch's room, so its first draw reads it there
       mayBeSimulcastLeg(msg, document.getElementById('hs-mc-messages')?.children || []))
   ) {
     scheduleMergedRender()

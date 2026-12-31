@@ -23,6 +23,7 @@
     "test:ctrlk": "bun run build.js chrome --minify && bun scripts/render-ctrlk.ts",
     "shots:store": "bun run build.js chrome --minify --no-test && bun scripts/render-store-shots.ts",
     "test:tabflash": "bun run build.js chrome --minify --no-test && bun scripts/render-mentions-flash.ts",
+    "test:sendflash": "bun run build.js chrome --minify --no-test && bun scripts/render-send-flash.ts",
     "test:tabbox": "bun run build.js chrome --minify --no-test && bun scripts/render-tab-box.ts",
     "test:paint-gate": "bun scripts/render-paint-gate.ts",
     "test:rtl": "bun run build.js chrome --minify && bun scripts/render-rtl.ts",

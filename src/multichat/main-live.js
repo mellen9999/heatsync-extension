@@ -645,6 +645,9 @@ function _renderMessagesImpl(id, opts) {
           nd.classList.toggle('hs-mc-zebra', keepStripe)
           nd.classList.toggle('hs-zebra', keepStripe)
           carryReadLine(existing, nd)
+          // redrawn for a leg or a mark, not a setting that changes how pictures look: they stay the very same nodes
+          if (existing.dataset.hsEpoch === String(_renderEpoch) && typeof carryEmoteImgs === 'function')
+            carryEmoteImgs(existing, nd)
           zebraRebuilt = true
           _unindexMessageDiv(existing)
           msgsEl.replaceChild(nd, existing)

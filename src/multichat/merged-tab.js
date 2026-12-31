@@ -268,7 +268,9 @@ function lendBadges(row, m, lent, prev) {
   // has a hashed or picked one), and its room is the one the row's words read in, whoever sent it
   const fromTwitch = legPlatform(m) === 'twitch' && legPlatform(row) !== 'twitch'
   const room = fromTwitch && m.channel ? { channel: m.channel, platform: 'twitch' } : null
-  const had = lent.get(row)
+  const lentBefore = lent.get(row)
+  // a room the send itself lent (sentRoomLend) is no leg's badges: the first leg's still stand after it
+  const had = lentBefore && !lentBefore.sent ? lentBefore : null
   // the first leg's badges and colour stand; a later twitch leg still adds the room they lack
   if (had) {
     if (room && !had.room) {
@@ -282,14 +284,38 @@ function lendBadges(row, m, lent, prev) {
   const badges = hasBadges(m) && (!hasBadges(row) || legPlatform(row) !== 'twitch') ? m.badges : null
   const color = fromTwitch && m.color ? m.color : null
   if (!badges && !color && !room) return
+  const sentRoom = lentBefore?.room
   lent.set(row, {
     ...(badges ? { badges } : {}),
     ...(color ? { color } : {}),
-    ...(room ? { room } : {}),
+    ...(room || sentRoom ? { room: room || sentRoom } : {}),
     channel: m.channel,
     platform: legPlatform(m),
   })
-  if (!prev.has(row) || (room && !prev.get(row).room)) _legBadgesFresh.add(row)
+  // redrawn once when it first lends something the drawn row lacks: a room the send already lent it is not one
+  const was = prev.get(row)
+  if (!was || (was.sent && (badges || color)) || (room && !was.room)) _legBadgesFresh.add(row)
+}
+// A send to twitch too names the room its words read in before any twitch copy lands (input.js noteSentTwitchRoom).
+// A lend of its own, flagged so the first twitch leg still lends its badges and colour over it.
+function sentRoomLend(row, lent) {
+  if (!row.hsSentRoom || lent.has(row)) return
+  lent.set(row, {
+    room: { channel: row.hsSentRoom, platform: 'twitch' },
+    channel: row.hsSentRoom,
+    platform: 'twitch',
+    sent: true,
+  })
+}
+// A row drawn again in place (a leg folded in: its badges, its mark) keeps the emote pictures it already showed. The
+// new row's pictures that are the old row's, byte for byte and in order, are the old nodes: nothing is torn down and
+// put back, so no frame draws the line without them and an animated one does not start over.
+function carryEmoteImgs(oldRow, newRow) {
+  const was = oldRow?.querySelectorAll?.('.hs-mc-text img')
+  const now = newRow?.querySelectorAll?.('.hs-mc-text img')
+  if (!was?.length || was.length !== now?.length) return
+  for (let i = 0; i < now.length; i++) if (was[i].outerHTML !== now[i].outerHTML) return
+  for (let i = 0; i < now.length; i++) now[i].replaceWith(was[i])
 }
 // what a leg says about the line that the standing copy may not: a reply's context, a /me. The row standing for
 // the send draws them when its own copy has none (kick's copy of a reply to a twitch chatter, or of a /me, which
@@ -373,6 +399,7 @@ function foldSimulcastLegs(msgs, hiddenLegs) {
       continue
     }
     out.push(m)
+    sentRoomLend(m, lent)
     if (m.hsSendId) bySend.set(m.hsSendId, m)
     if (key) byMessage.set(key, m)
   }
@@ -417,6 +444,7 @@ function mayBeSimulcastLeg(m, rowEls) {
 }
 
 export {
+  carryEmoteImgs,
   clearLegBadges,
   foldedLegsOf,
   foldSimulcastLegs,

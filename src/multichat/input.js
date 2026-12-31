@@ -251,10 +251,23 @@ function isSentEcho(msgText, msgPlatform, msg) {
     if (entry.rendered)
       return (typeof hsEntryMulti === 'function' && hsEntryMulti(entry, platform), stampSentHost(msg, 0), true)
     entry.rendered = true
-    if (msg) entry.row = msg // the tab's own row (never stored): a later leg retags it
+    if (msg) {
+      entry.row = msg // the tab's own row (never stored): a later leg retags it
+      noteSentTwitchRoom(entry, msg, platform)
+    }
     return false
   }
   return false
+}
+
+// Kick's copy of a send that went to twitch too stands for the line (it relays through this extension, so it is
+// the first to land) and kick's room has no 7tv set where twitch's does: a typed 7tv word drew as text until twitch's
+// copy folded in, then turned into the picture (the "flash once" on a line you just sent). The send knows the room
+// it went to, so the merged fold lends it from the row's first draw (merged-tab.js), not only once the twitch copy lands.
+function noteSentTwitchRoom(entry, msg, platform) {
+  if (platform !== 'kick' || !entry.legs?.includes('twitch')) return
+  const room = typeof getChannelLookup === 'function' ? getChannelLookup().kick.get(msg.channel)?.twitch : ''
+  if (room) msg.hsSentRoom = String(room).toLowerCase()
 }
 
 // Retro-fold: fold own-send platform echoes that RENDERED BEFORE the

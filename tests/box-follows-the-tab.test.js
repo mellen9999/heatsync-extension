@@ -44,6 +44,8 @@ const reread = new Function(
   'emoteIsBlocked',
   'lookupEmoteRenderOrder',
   'blockedEmoteNames',
+  'hsEmojiWord',
+  'hsEmojiChip',
   'getSelection',
   `${fn(INPUT, 'chipToText')}
 ${fn(INPUT, 'imagifyValidWordsInTextNode')}
@@ -57,6 +59,9 @@ return rereadInputChips`,
   () => false,
   () => null,
   new Set(),
+  // an emoji word is the chip rule of composer-emoji.js (tests/a-bare-emoji-in-the-box-is-a-chip.test.js): none here
+  () => false,
+  () => null,
   // the caret itself is held in a real browser (render-emote-collisions, case m)
   () => win.getSelection(),
 )

@@ -10,7 +10,7 @@ import { rmSync } from 'node:fs'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
 import { mkTmp } from './lib/tmp'
-import { titleEmoteChecks } from './render/title-emotes'
+import { titleEmoteChecks, titleMentionChecks } from './render/title-emotes'
 import { titleSets } from './render/title-emotes-sets'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
@@ -90,7 +90,7 @@ try {
   await p.waitForTimeout(3000)
 
   let n = 0
-  await titleEmoteChecks({
+  const driver: Parameters<typeof titleMentionChecks>[0] = {
     evaluate: (fn, arg) => p.evaluate(fn as any, arg),
     wait: (ms) => p.waitForTimeout(ms),
     goLive: (ch, title, game) =>
@@ -107,7 +107,11 @@ try {
     check,
     home: CH,
     streamers: STREAMERS,
-  })
+    goSwitch: (ch: string, game: string, prevGame: string) =>
+      toTab({ type: 'follow_stream_event', eventType: 'stream:update', channel: ch, platform: 'twitch', game, prevGame, fresh: true }, CH),
+  }
+  await titleEmoteChecks(driver)
+  await titleMentionChecks(driver)
   if (process.env.SHOT) await p.locator('#hs-mc-messages').screenshot({ path: process.env.SHOT })
   check(!errs.length, `no page errors ${JSON.stringify(errs.slice(0, 2))}`)
 } finally {

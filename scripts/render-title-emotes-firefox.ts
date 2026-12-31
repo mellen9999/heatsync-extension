@@ -9,7 +9,7 @@
 import { startSession } from './e2e/s30-driver'
 import { haveCertTools, startFixtureWeb } from './lib/ff-web'
 import { assertFirefoxBuilt, FF_EXT_DIR } from './lib/firefox'
-import { titleEmoteChecks } from './render/title-emotes'
+import { titleEmoteChecks, titleMentionChecks } from './render/title-emotes'
 import { titleSets } from './render/title-emotes-sets'
 
 const CH = 'probechan'
@@ -45,7 +45,7 @@ try {
   await new Promise((r) => setTimeout(r, 3000))
 
   let n = 0
-  await titleEmoteChecks({
+  const driver: Parameters<typeof titleMentionChecks>[0] = {
     evaluate: (fn, arg) => s.main.evaluate(fn as any, arg),
     wait: (ms) => new Promise((r) => setTimeout(r, ms)),
     goLive: (ch, title, game) =>
@@ -64,7 +64,16 @@ try {
     check,
     home: CH,
     streamers: STREAMERS,
-  })
+    goSwitch: (ch: string, game: string, prevGame: string) =>
+      s.ext<number>(
+        `const tabs = (await browser.tabs.query({})).filter((t) => (t.url || '').includes('twitch.tv/' + a.home))
+         for (const t of tabs) await browser.tabs.sendMessage(t.id, { type: 'follow_stream_event', eventType: 'stream:update', channel: a.ch, platform: 'twitch', game: a.game, prevGame: a.prevGame, fresh: true }).catch(() => {})
+         return tabs.length`,
+        { home: CH, ch, game, prevGame },
+      ),
+  }
+  await titleEmoteChecks(driver)
+  await titleMentionChecks(driver)
   const errs = await s.ff.addonErrors()
   check(!errs.length, `firefox: the add-on logged no errors ${JSON.stringify(errs.slice(0, 2))}`)
 } finally {

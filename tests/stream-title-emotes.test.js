@@ -43,6 +43,20 @@ let hold = false // a background that has not answered yet
 let scrolled = 0
 const box = { scrollHeight: 100, scrollTop: 0 }
 // a span is a few text nodes; a template keeps the html it is given, and a node replaced by it becomes that html
+// the mention pass chat rows use: the stub wraps each @name the way highlightMentionsInHtml does (an anchor with
+// hs-mc-mention), so the title's call into it, and its hand-off to the real hsCutMentions, is what is under test
+const mentionCalls = []
+const stubMentions = (html, platform, room) => {
+  mentionCalls.push({ platform, room })
+  return html.replace(
+    /(^|\s)@([A-Za-z0-9_]{3,25})/g,
+    '$1<a class="hs-mc-user hs-mc-mention hs-mention" data-username="$2">@$2</a>',
+  )
+}
+const cutStart = mainSource().indexOf('function hsCutMentions(')
+const realCut = new Function(
+  `${mainSource().slice(cutStart, mainSource().indexOf('\n}\n', cutStart) + 2)}\nreturn hsCutMentions`,
+)()
 const doc = {
   getElementById: () => box,
   createElement: () => ({
@@ -59,7 +73,8 @@ const textNode = (v) => ({
   },
 })
 const linkNode = () => ({ nodeType: 1 })
-const spanOf = (...nodes) => ({ dataset: {}, childNodes: nodes, textContent: 'x' })
+const spanOf = (...nodes) => ({ dataset: {}, childNodes: nodes, textContent: 'x', closest: () => null })
+const filledSpan = (...nodes) => ({ ...spanOf(...nodes), closest: (sel) => (sel === '.hs-filled' ? {} : null) })
 const drawn = (span) => span.childNodes.map((n) => n.html ?? n.nodeValue ?? '<a>').join('')
 const mod = new Function(
   'escapeHtml',
@@ -71,6 +86,8 @@ const mod = new Function(
   'isScrolledUp',
   'channelLegHeld',
   'appendTextWithHashtags',
+  'highlightMentionsInHtml',
+  'hsCutMentions',
   `${read('src', 'multichat', 'stream-title-emotes.js')}\n` +
     'return { streamTitleFresh, streamTitleRoom, streamTitleHtml, streamTitleDraw, streamTitlesRepaint, streamTitleAsk, titleAsked, titleQueue }',
 )(
@@ -86,6 +103,8 @@ const mod = new Function(
   false,
   globalThis.channelLegHeld, // emote-rooms.js, preloaded as the bundle global it is
   (span, text) => span.childNodes.push(textNode(text)), // the one DOM hashtag builder: a run of words, here one
+  (html, platform, room) => stubMentions(html, platform, room),
+  realCut,
 )
 const stv = (name, id) => ({ name, url: `https://cdn.7tv.app/emote/${id}/2x.webp`, source: '7tv', hash: id })
 const wait = () => new Promise((r) => setTimeout(r, 0))
@@ -97,6 +116,7 @@ beforeEach(async () => {
   emoteCache.clear()
   mod.titleAsked.clear()
   mod.titleQueue.length = 0
+  mentionCalls.length = 0
   sent.length = 0
   hold = false
   scrolled = 0
@@ -282,6 +302,65 @@ describe('a span is drawn, and drawn again when the set lands', () => {
     mod.streamTitleDraw(s, '<img src=x onerror=1> PogU', 'cyr', 'twitch')
     expect(drawn(s)).not.toContain('<img src=x')
     expect(drawn(s)).toContain('&lt;img')
+  })
+})
+
+describe('an @name in a title is a mention as in chat, cut out on black on a filled row', () => {
+  test('on a filled row the @name is a mention anchor inside .hs-name-cut, the words around it stay plain', () => {
+    const s = filledSpan(textNode('come see @asmongold247 play'))
+    mod.streamTitleDraw(s, 'come see @asmongold247 play', 'zackrawrr', 'twitch', false)
+    const html = drawn(s)
+    expect(html).toBe(
+      'come see <span class="hs-name-cut"><a class="hs-mc-user hs-mc-mention hs-mention" data-username="asmongold247">@asmongold247</a></span> play',
+    )
+    expect(mentionCalls).toEqual([{ platform: 'twitch', room: 'zackrawrr' }])
+  })
+  test('a kick title asks the mention pass as kick, a youtube title as youtube, and both draw it', () => {
+    const k = filledSpan(textNode('hi @asmongold247'))
+    mod.streamTitleDraw(k, 'hi @asmongold247', 'asmongold', 'kick', false)
+    const y = filledSpan(textNode('hi @asmongold247'))
+    mod.streamTitleDraw(y, 'hi @asmongold247', 'someone', 'youtube', false)
+    expect(mentionCalls.map((c) => c.platform)).toEqual(['kick', 'youtube'])
+    expect(drawn(k)).toContain('hs-name-cut')
+    expect(drawn(y)).toContain('hs-name-cut')
+  })
+  test('a row that is not filled keeps the bare mention, no cutout', () => {
+    const s = spanOf(textNode('hi @bob_1'))
+    mod.streamTitleDraw(s, 'hi @bob_1', 'cyr', 'twitch', false)
+    expect(drawn(s)).toContain('hs-mc-mention')
+    expect(drawn(s)).not.toContain('hs-name-cut')
+  })
+  test('a title with no @name is left as it was: no node replaced', () => {
+    const n = textNode('plain words')
+    const s = filledSpan(n)
+    mod.streamTitleDraw(s, 'plain words', 'cyr', 'twitch', false)
+    expect(n.html).toBeUndefined()
+  })
+  test('a mention and a streamer emote in one title: both drawn, the emote a picture', () => {
+    build('cyr', [stv('PogU', 'AAA')], 'twitch')
+    const s = filledSpan(textNode('PogU with @bob_1'))
+    mod.streamTitleDraw(s, 'PogU with @bob_1', 'cyr', 'twitch', false)
+    expect(drawn(s)).toContain('AAA')
+    expect(drawn(s)).toContain('<span class="hs-name-cut"><a ')
+  })
+  test('a set that lands later redraws the title from its words, the mention drawn again beside the picture', () => {
+    const s = filledSpan(textNode('PogU @bob_1'))
+    mod.streamTitleDraw(s, 'PogU @bob_1', 'cyr', 'twitch')
+    expect(drawn(s)).toContain('hs-name-cut')
+    expect(s.dataset.hsTdone).toBeUndefined()
+  })
+  test('hostile words are still escaped around a mention', () => {
+    const s = filledSpan(textNode('<img src=x onerror=1> @bob_1'))
+    mod.streamTitleDraw(s, '<img src=x onerror=1> @bob_1', 'cyr', 'twitch', false)
+    expect(drawn(s)).not.toContain('<img src=x')
+    expect(drawn(s)).toContain('&lt;img')
+  })
+  test('one copy: the title uses chat rows own highlighter and cutout, and carries no mention pattern of its own', () => {
+    const src = read('src', 'multichat', 'stream-title-emotes.js')
+    expect(src).toContain('highlightMentionsInHtml(')
+    expect(src).toContain('hsCutMentions(')
+    expect(src).not.toContain('hs-mc-mention')
+    expect(src).not.toMatch(/\[A-Za-z0-9_\]\{3,25\}/)
   })
 })
 

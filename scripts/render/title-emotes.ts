@@ -77,3 +77,76 @@ export async function titleEmoteChecks(d: TitleDriver) {
   const again = await rowOf(x)
   d.check(again.imgs[0]?.src.includes(`/${x}-pog/`) === true, "d. the first row kept its streamer's picture")
 }
+
+/**
+ * The @name checks of "a notice's title draws a mention like chat": the chat line and the go-live title name the same
+ * chatter and wear the same colour, the title's name is cut out on black while its words stay white on the olive
+ * row, a switched-to row (its game, no title) draws no mention at all.
+ *
+ *   f. @chatter in a chat line is a mention in the chatter's colour (the reference)
+ *   g. the same @name in a go-live title is a mention in that colour, inside the black cutout; a name nobody has
+ *      heard is a mention too (an @name always is), in its palette colour
+ *   h. the words of the title stay white, the row stays olive, only the names are cut out
+ *   i. a switched-to row with an @name in its game draws no mention (the game is plain words)
+ */
+export async function titleMentionChecks(d: TitleDriver & { goSwitch: (ch: string, game: string, prevGame: string) => Promise<unknown> }) {
+  // fresh streamers: a row for a channel that already went live is the one the emote checks drew
+  const x = `${d.streamers[0]}m`
+  const y = `${d.streamers[1]}m`
+  const until = async (f: () => Promise<boolean>, ms = 25_000) => {
+    for (let w = 0; w < ms && !(await f()); w += 300) await d.wait(300)
+    return f()
+  }
+  d.line('hello @chatter')
+  await until(() => d.evaluate(() => !!document.querySelector('#hs-mc-messages .hs-mc-msg a.hs-mc-mention')))
+  const chat = await d.evaluate(() => {
+    const a = document.querySelector('#hs-mc-messages .hs-mc-msg a.hs-mc-mention') as HTMLElement | null
+    return { found: !!a, colour: a ? getComputedStyle(a).color : '', cut: !!a?.closest('.hs-name-cut'), text: a?.textContent || '' }
+  })
+  d.check(chat.found && chat.text === '@chatter', `f. @chatter in a chat line is a mention (${JSON.stringify(chat)})`)
+  d.check(chat.colour === 'rgb(0, 255, 0)', `f. in the chatter's colour (${chat.colour})`)
+  d.check(!chat.cut, 'f. a plain chat line has no black cutout')
+
+  const title = 'ft @chatter and @nobody_heard_of ok'
+  await d.goLive(x, title, 'Chess')
+  const rowOf = (ch: string, cls: string) =>
+    d.evaluate(
+      ({ ch, cls }: { ch: string; cls: string }) => {
+        const rows = [...document.querySelectorAll(`#hs-mc-messages .hs-mc-stream-event.${cls}`)] as HTMLElement[]
+        const row = rows.find((r) => (r.dataset.hsEvtChannel || r.querySelector('.hs-evt-user')?.textContent || '').toLowerCase() === ch)
+        if (!row) return null
+        const t = row.querySelector('.hs-evt-title') as HTMLElement | null
+        const ms = [...row.querySelectorAll('a.hs-mc-mention')] as HTMLElement[]
+        const cutEl = row.querySelector('.hs-name-cut .hs-mc-mention')?.closest('.hs-name-cut') as HTMLElement | null
+        return {
+          mentions: ms.map((a) => ({ text: a.textContent || '', colour: getComputedStyle(a).color, cut: !!a.closest('.hs-name-cut'), inTitle: !!a.closest('.hs-evt-title') })),
+          titleText: t?.textContent || '',
+          titleColour: t ? getComputedStyle(t).color : '',
+          rowBg: getComputedStyle(row).backgroundColor,
+          cutBg: cutEl ? getComputedStyle(cutEl).backgroundColor : '',
+          cuts: row.querySelectorAll('.hs-name-cut').length,
+        }
+      },
+      { ch, cls },
+    )
+  d.check(await until(async () => ((await rowOf(x, 'event-online'))?.mentions.length ?? 0) >= 2), 'g. the go-live title drew its two @names as mentions')
+  const live = (await rowOf(x, 'event-online'))!
+  console.log(`  ${JSON.stringify(live)}`)
+  const m0 = live.mentions.find((m) => m.text === '@chatter')
+  const m1 = live.mentions.find((m) => m.text === '@nobody_heard_of')
+  d.check(!!m0 && m0.inTitle && m0.cut, 'g. @chatter in the title sits in the black cutout')
+  d.check(m0?.colour === chat.colour, `g. and wears the colour the chat line gave it (${m0?.colour} / ${chat.colour})`)
+  d.check(!!m1 && m1.cut && m1.colour !== 'rgb(255, 255, 255)', `g. an @name nobody heard is a mention too, in its palette colour (${m1?.colour})`)
+  d.check(live.cutBg === 'rgb(0, 0, 0)', `g. the cutout is black (${live.cutBg})`)
+  d.check(live.titleText === title, `h. the title's words are unchanged (${JSON.stringify(live.titleText)})`)
+  d.check(live.titleColour === 'rgb(255, 255, 255)', `h. the title's own words stay white (${live.titleColour})`)
+  d.check(live.rowBg !== 'rgba(0, 0, 0, 0)' && live.rowBg !== 'rgb(0, 0, 0)', `h. the row keeps its olive fill (${live.rowBg})`)
+  d.check(live.cuts === 1 + live.mentions.length, `h. only the name and the two @names are cut out (${live.cuts})`)
+
+  await d.goLive(y, 'plain', 'Doom')
+  await d.goSwitch(y, 'Chess @chatter', 'Doom')
+  d.check(await until(async () => !!(await rowOf(y, 'event-update'))), 'i. the switched-to row drew')
+  const sw = (await rowOf(y, 'event-update'))!
+  d.check(sw.mentions.length === 0, `i. no @name in a switched-to line is a mention (${JSON.stringify(sw.mentions)})`)
+  d.check(sw.cuts === 1, `i. only the streamer's name is cut out (${sw.cuts})`)
+}

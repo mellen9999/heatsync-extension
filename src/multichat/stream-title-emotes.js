@@ -82,7 +82,7 @@ function streamTitleHtml(title, channel, platform, fresh = true) {
     if (fresh) streamTitleAsk(room)
     return plain
   }
-  // skipMentions: an @word in a title is words, not a link to someone's page
+  // skipMentions: the mentions are drawn once, by streamTitleDraw, over the whole run (the same pass chat rows use)
   return processEmotes(plain, room.channel, null, null, undefined, true, null, /** @type {any} */ (room.platform))
 }
 
@@ -98,21 +98,25 @@ function streamTitleHtml(title, channel, platform, fresh = true) {
  * @param {boolean} [fresh] the row is news (streamTitleFresh): only then is a missing set asked for
  */
 function streamTitleDraw(span, title, channel, platform, fresh = true) {
+  if (!title) return
   const room = streamTitleRoom(channel, platform)
-  if (!room || !title) return
-  const held = streamTitleSetHeld(room)
-  span.dataset.hsTch = room.channel
-  span.dataset.hsTplat = room.platform
-  span.dataset.hsTtext = title
-  if (held || !fresh) span.dataset.hsTdone = '1'
-  if (!held) {
-    if (fresh) streamTitleAsk(room)
-    return
+  const held = !!room && streamTitleSetHeld(room)
+  if (room) {
+    span.dataset.hsTch = room.channel
+    span.dataset.hsTplat = room.platform
+    span.dataset.hsTtext = title
+    if (held || !fresh) span.dataset.hsTdone = '1'
+    if (!held && fresh) streamTitleAsk(room)
   }
+  // an @name in the words is a mention as in any line (colour, paint, hover card), cut out on black where the
+  // row is filled: the notice's words stay white. The same two functions chat rows use, no second copy
+  const cut = !!span.closest?.('.hs-filled')
   for (const node of [...span.childNodes]) {
     if (node.nodeType !== 3) continue
     const words = node.nodeValue || ''
-    const html = streamTitleHtml(words, room.channel, room.platform, false)
+    const plain = held && room ? streamTitleHtml(words, room.channel, room.platform, false) : escapeHtml(words)
+    const marked = highlightMentionsInHtml(plain, platform, channel)
+    const html = cut ? hsCutMentions(marked) : marked
     if (html === escapeHtml(words)) continue
     const t = document.createElement('template')
     t.innerHTML = html

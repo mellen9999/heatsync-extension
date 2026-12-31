@@ -32,6 +32,7 @@
  */
 
 import { describe, expect, test } from 'bun:test'
+import { Window } from 'happy-dom'
 import { escapeHtml, outsideTags } from '../src/lib/utils.js'
 import { mainSource } from './main-src.js'
 
@@ -189,5 +190,51 @@ describe('a tag that drops the underscores is still the person', () => {
   test('a name that spoke exactly as typed is never redirected', () => {
     const { fn } = makeHighlighter({ spoke: ['bob', 'bob_'] })
     expect(anchorsFor(fn('@bob', 'twitch'), 'bob')).toHaveLength(1)
+  })
+})
+
+// highlightMentionsInHtml and hsCutMentions are html-sink pass-throughs (tests/html-sinks.js PASS_THROUGH): their
+// output is as safe as the html they are handed. This is the hostile-input test that backs that: escaped hostile
+// words around a mention (the went-live title's own path, stream-title-emotes.js) come out with nothing live.
+describe('a mention pass over escaped hostile words stays inert', () => {
+  const cutStart = MAIN_SRC.indexOf('function hsCutMentions(')
+  const hsCutMentions = new Function(
+    `${MAIN_SRC.slice(cutStart, MAIN_SRC.indexOf('\n}\n', cutStart) + 2)}\nreturn hsCutMentions`,
+  )()
+  const hazards = (html) => {
+    const win = new Window()
+    win.document.body.innerHTML = html
+    const out = []
+    for (const el of win.document.body.querySelectorAll('*')) {
+      const tag = el.tagName.toLowerCase()
+      if (['script', 'iframe', 'object', 'embed', 'link', 'meta', 'style', 'base', 'form'].includes(tag)) out.push(tag)
+      for (const a of el.attributes) {
+        if (/^on/i.test(a.name)) out.push(`${tag}[${a.name}]`)
+        if (a.name === 'href' && /^\s*javascript:/i.test(a.value)) out.push(`${tag}[href=javascript:]`)
+      }
+    }
+    win.close?.()
+    return out
+  }
+  const FRAGMENTS = [
+    '<img src=x onerror=alert(1)>',
+    '"><svg/onload=alert(1)>',
+    "' onmouseover='alert(1)",
+    '<a href="javascript:alert(1)">x</a>',
+    '</span><script>alert(1)</script>',
+  ]
+  test('the harness sees a handler when there is one', () => {
+    expect(hazards('<img src=x onerror=1>')).toEqual(['img[onerror]'])
+    expect(hazards('<b>fine</b>')).toEqual([])
+  })
+  test('every fragment, escaped, beside an @name and a heard name: a mention is drawn, nothing live', () => {
+    const { fn } = makeHighlighter({ colors: [['vorbo', '#ff8700']], spoke: ['vorbo'] })
+    for (const f of FRAGMENTS) {
+      const out = hsCutMentions(fn(`${escapeHtml(f)} @stranger_1 vorbo ${escapeHtml(f)}`, 'twitch'))
+      expect(hazards(out), f).toEqual([])
+      expect(anchorsFor(out, 'stranger_1')).toHaveLength(1)
+      expect(anchorsFor(out, 'vorbo')).toHaveLength(1)
+      expect(out).toContain('hs-name-cut')
+    }
   })
 })

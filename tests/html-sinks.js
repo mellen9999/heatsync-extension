@@ -55,8 +55,8 @@ export const ESCAPE_HELPERS = new Set([
   'encodeURIComponent',
   '_hsmEsc', // name-marks.js's private copy of escapeHtml
 ])
-/** renderers that escape nothing themselves: their output is safe exactly when their first argument is (tests/process-emotes-hostile.test.js) */
-export const PASS_THROUGH = new Set(['processEmotes'])
+/** renderers that escape nothing themselves: their output is safe exactly when their first argument is (tests/process-emotes-hostile.test.js; the two mention passes: tests/bare-mention-gating.test.js) */
+export const PASS_THROUGH = new Set(['processEmotes', 'highlightMentionsInHtml', 'hsCutMentions'])
 /**
  * Shared-lib renderers whose OUTPUT is safe for any input: they escape what they are
  * handed and print the rest as numbers. src/lib is mirrored byte-for-byte with the

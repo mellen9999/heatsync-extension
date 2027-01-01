@@ -65,7 +65,8 @@ describe('own lines and a closed ownership interval', () => {
 
 describe('wiring', () => {
   test('removing an emote records its interval, and own-line lookup consults it', () => {
-    expect(SRC).toContain('rememberPastOwnership(emoteName, _re, Date.now())')
+    expect(SRC).toContain('rememberLeftOwnEmote(emoteName, _re)')
+    expect(SRC).toContain('rememberPastOwnership(name, entry, Date.now())')
     expect(SRC).toContain('(_rf ? pastOwnershipAt(raw, msgTime) : null)')
   })
 })

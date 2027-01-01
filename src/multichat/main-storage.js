@@ -652,9 +652,8 @@ function listenForSettingsChanges() {
           emoteCache.delete(name)
         }
       }
-      for (const name of viewerPersonalEmotes.keys()) {
-        if (!inventoryEmotes.has(name)) viewerPersonalEmotes.delete(name)
-      }
+      // a name that left your set keeps its picture on the lines you sent while you held it
+      applyLeftOwnEmotes()
       // Flip already-rendered wrappers in chat: owned ↔ unadded so a just-
       // posted emote that the viewer then removes turns orange instead of
       // staying green. No-op on names whose membership didn't change.

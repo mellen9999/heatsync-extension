@@ -1828,7 +1828,11 @@ function handleWSMessage(msg) {
         // A reconnect means any account:changed sent while we were away is lost,
         // so re-read the account (linked platforms decide whose emotes are yours).
         // The first auth of a worker is skipped: startup already fetched it.
-        if (wsAuthedOnce) fetchUserInfo().catch(() => {})
+        if (wsAuthedOnce) {
+          fetchUserInfo().catch(() => {})
+          // the same for your emote set: a removal pushed while we were away is lost, so read it once
+          scheduleInventoryRefresh()
+        }
         wsAuthedOnce = true
         break
 
@@ -1916,8 +1920,8 @@ function handleWSMessage(msg) {
 
       case 'emote:removed':
         // Could be broadcast (other users) OR personal inventory removal
-        if (msg.slot !== undefined) {
-          // Personal inventory removal (has slot number)
+        if (msg.slot !== undefined || msg.hardDeleted) {
+          // Personal inventory removal (has slot number), or the emote deleted for everyone
           log(' 🗑️ EMOTE REMOVED FROM YOUR INVENTORY:', msg.name, 'slot:', msg.slot)
           scheduleInventoryRefresh()
         } else if (msg.username) {

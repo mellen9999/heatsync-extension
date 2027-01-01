@@ -1613,12 +1613,21 @@ let inventoryFetchOK = false // Last fetch succeeded — gate persist writes so 
 let authConsecutiveFails = 0
 let globalEmotesFetchPromise = null // In-flight guard for fetchGlobalEmotes
 
+// Your emote set changed somewhere else (a push), or this worker just came back (a reconnect): read it
+// again, once. A burst of pushes is one read, and a read already out is waited for, since it may have
+// started before the change. The read skips the 10s throttle: a push is news, not a poll.
+// The seam for the server's per-user set version: compare it to the last one seen here and return early
+// when they match (one line); until the frame carries it, every push and every reconnect reads.
 function scheduleInventoryRefresh() {
   if (inventoryRefreshTimer) clearTimeout(inventoryRefreshTimer)
-  inventoryRefreshTimer = setTimeout(() => {
+  inventoryRefreshTimer = setTimeout(async () => {
     inventoryRefreshTimer = null
-    fetchEmoteInventory()
-  }, 2000)
+    try {
+      if (inventoryFetchPromise) await inventoryFetchPromise
+    } catch {}
+    lastInventoryFetch = 0
+    fetchEmoteInventory().catch(() => {})
+  }, 300)
 }
 let unreadNotifCount = 0 // Unread notification count for extension badge
 // Survive SW eviction: the counter only lived in memory, so any eviction

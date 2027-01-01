@@ -2194,10 +2194,7 @@ function applyLocalRemoval(emoteName, pt) {
   // remove path on inventoryEmotes.has(emoteName).
   const _re = viewerPersonalEmotes.get(emoteName)
   const _hash = inventoryHashes.get(emoteName)
-  if (_re?.url) {
-    rememberRemovedEmote(emoteName, _re.url, _re.source, _re.zeroWidth)
-    rememberPastOwnership(emoteName, _re, Date.now())
-  }
+  rememberLeftOwnEmote(emoteName, _re)
   inventoryEmotes.delete(emoteName)
   inventoryHashes.delete(emoteName)
   viewerPersonalEmotes.delete(emoteName)
@@ -2785,6 +2782,67 @@ function pastOwnershipAt(name, msgTime) {
     }
   }
   return null
+}
+// One of your own emotes left your set, however it left (your right-click, the page's menu, the site,
+// another device): the lines you sent while you held it keep its picture, live and after a restart
+// (the site's rule: removing is no eraser, only a takedown is). Both records are bounded + persisted.
+function rememberLeftOwnEmote(name, entry) {
+  if (!entry?.url) return
+  rememberRemovedEmote(name, entry.url, entry.source, entry.zeroWidth)
+  rememberPastOwnership(name, entry, Date.now())
+}
+// The inventory list no longer holds these names: drop each from your set and remember what it was.
+// An optimistic seed (a just-picked emote no poll has listed yet: no slot, no hash) never was in your
+// set, so leaving is no removal of it.
+function dropLeftOwnEmotes() {
+  const left = []
+  for (const [name, e] of viewerPersonalEmotes) {
+    if (inventoryEmotes.has(name)) continue
+    if (e?.slot != null || e?.hash) rememberLeftOwnEmote(name, e)
+    left.push({ name, url: e?.url })
+  }
+  for (const { name } of left) viewerPersonalEmotes.delete(name)
+  return left.map((l) => l.name)
+}
+// The same, for a removal that came from elsewhere (another app, the site): what a right-click here does
+// beside the list itself. Rows drawn keep what they drew; the next draw of one reads the remembered copy;
+// the box's chips read their word again. One pass per inventory read, never on a keystroke.
+function applyLeftOwnEmotes() {
+  const picks = []
+  for (const [name, e] of viewerPersonalEmotes)
+    if (!inventoryEmotes.has(name) && e?.url) picks.push({ name, url: e.url })
+  const left = dropLeftOwnEmotes()
+  if (!left.length) return left
+  try {
+    if (typeof invalidateRenderedForEmotes === 'function') invalidateRenderedForEmotes(left)
+    if (typeof dropPick === 'function' && typeof lawBox === 'function') for (const p of picks) dropPick(p, lawBox())
+    if (typeof rereadInputChips === 'function') rereadInputChips()
+  } catch {}
+  return left
+}
+// Read back what a restart keeps: the removed-emote fallback and the ownership intervals. A name this
+// page already holds stays as it is: a removal a second ago is not yet on disk (the write waits a
+// second), and a reload in that second must not lose it.
+function restoreOwnRemovalHistory(rf, po) {
+  if (rf && typeof rf === 'object') {
+    for (const [name, e] of Object.entries(rf)) {
+      if (e?.url && !removedEmoteFallback.has(name))
+        removedEmoteFallback.set(name, {
+          url: e.url,
+          source: e.source || 'heatsync',
+          zeroWidth: !!e.zeroWidth,
+          state: 'unadded',
+          removedAt: Number(e.removedAt) || 0,
+        })
+    }
+  }
+  if (po && typeof po === 'object') {
+    for (const [name, list] of Object.entries(po)) {
+      if (!Array.isArray(list) || pastOwnership.has(name)) continue
+      const ok = list.filter((iv) => iv?.url && Number.isFinite(iv.to))
+      if (ok.length) pastOwnership.set(name, ok)
+    }
+  }
 }
 let _removedFallbackPersistTimer = null
 function persistRemovedFallback() {
@@ -3567,29 +3625,7 @@ async function loadEmotes() {
         'hs_own_emote_past',
       ])
       // Restore removed-emote render fallback (persists across refresh).
-      removedEmoteFallback.clear()
-      const rf = stored.hs_removed_emote_fallback
-      if (rf && typeof rf === 'object') {
-        for (const [name, e] of Object.entries(rf)) {
-          if (e?.url)
-            removedEmoteFallback.set(name, {
-              url: e.url,
-              source: e.source || 'heatsync',
-              zeroWidth: !!e.zeroWidth,
-              state: 'unadded',
-              removedAt: Number(e.removedAt) || 0,
-            })
-        }
-      }
-      pastOwnership.clear()
-      const po = stored.hs_own_emote_past
-      if (po && typeof po === 'object') {
-        for (const [name, list] of Object.entries(po)) {
-          if (!Array.isArray(list)) continue
-          const ok = list.filter((iv) => iv?.url && Number.isFinite(iv.to))
-          if (ok.length) pastOwnership.set(name, ok)
-        }
-      }
+      restoreOwnRemovalHistory(stored.hs_removed_emote_fallback, stored.hs_own_emote_past)
       // Restore block-state render fallback so the dashed box survives refresh
       // (rebuildBlockedNames at the tail of this fn seeds blockedEmoteNames from it).
       blockedEmoteFallback.clear()
@@ -5066,6 +5102,8 @@ export {
   deriveStaticEmoteSrc,
   detectEmoteSource,
   dropEmoteFromAllSenders,
+  applyLeftOwnEmotes,
+  dropLeftOwnEmotes,
   emoteBlockKey,
   emoteCache,
   emoteImgHtml,
@@ -5095,8 +5133,10 @@ export {
   processEmotes,
   reapHsIdleEmoteRows,
   rememberBlockedEmote,
+  rememberLeftOwnEmote,
   removedEmoteFallback,
   replaceSenderEmotes,
+  restoreOwnRemovalHistory,
   scheduleHsEmoteIdleSweep,
   senderEmoteSets,
   showEmotePicker,

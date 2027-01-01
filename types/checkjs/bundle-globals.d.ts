@@ -246,6 +246,8 @@ declare const diagSnapshot: typeof import('../../src/lib/diag.js').diagSnapshot
 declare const displayedBadgeId: typeof import('../../src/lib/badge-catalogue.js').displayedBadgeId
 declare const draftPicks: typeof import('../../src/lib/emote-refs.js').draftPicks
 declare const dropEmoteFromAllSenders: typeof import('../../src/multichat/emotes.js').dropEmoteFromAllSenders
+declare const applyLeftOwnEmotes: typeof import('../../src/multichat/emotes.js').applyLeftOwnEmotes
+declare const dropLeftOwnEmotes: typeof import('../../src/multichat/emotes.js').dropLeftOwnEmotes
 declare const dropPick: typeof import('../../src/lib/emote-refs.js').dropPick
 declare const earnedBadgeIds: typeof import('../../src/lib/badge-catalogue.js').earnedBadgeIds
 declare const editableFillSpec: typeof import('../../src/lib/paint-authoring.js').editableFillSpec

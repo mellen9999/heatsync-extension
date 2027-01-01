@@ -562,3 +562,7 @@ function lawFavorites(views) {
   }
   return out
 }
+
+// the native twitch / kick page's menu (content.js, the same page and world) offers this row too: one list, one cap,
+// never a second store. `info` is hsFavMenuItems's; null for a picture that cannot be named.
+if (typeof window !== 'undefined') window.__hsFavKit = { row: (info) => hsFavMenuItems(info)[0] || null }

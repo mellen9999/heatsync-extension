@@ -1802,7 +1802,7 @@
     )
   }
 
-  // ─── Right-click menu on YT emotes: block / unblock ───────────────────────────
+  // ─── Right-click menu on YT emotes: block / unblock / remove ───────────────────────────
 
   document.addEventListener(
     'contextmenu',
@@ -1836,6 +1836,21 @@
           },
         )
       }
+      // the same own-emote row the twitch page offers: the room's copy of a picture you saved is yours too
+      // (content/page-owned.js), so it can leave your set from here
+      const held = new Set(lastInventory.map((x) => x?.hash))
+      const ownedHash = was
+        ? ''
+        : hsOwnedHash(
+            held,
+            lastInventory.find((x) => x?.name === emote.name),
+            emote.hash,
+            emote.url,
+          )
+      const removeOwned = () =>
+        safeSendMessage({ type: 'remove_from_inventory', emoteHash: ownedHash, emoteName: emote.name }).then((r) =>
+          showYtToast(emoteNoticeOf('remove', r, emote.name).text),
+        )
       hsPageMenu(
         e.clientX,
         e.clientY,
@@ -1846,6 +1861,7 @@
             label: was ? t('mc_input_unblock') : t('content_card_block'),
             fn: toggle,
           },
+          ...(ownedHash ? [{ act: 'remove_from_set', label: t('mc_input_remove_from_set'), fn: removeOwned }] : []),
           {
             act: 'copy_name',
             label: t('mc_input_copy_emote_name'),

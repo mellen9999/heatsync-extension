@@ -17,9 +17,11 @@ function fn(src, head) {
   return src.slice(start, src.indexOf('\n  }\n', start) + 5)
 }
 const dedent = (code) => code.replace(/^ {2}/gm, '')
-const CODE = ['  function hsPicOf(', '  function ownedHashOf(', '  function openPageEmoteMenu(']
-  .map((h) => dedent(fn(CONTENT, h)))
-  .join('\n')
+const OWNED = readFileSync(join(import.meta.dir, '..', 'src', 'content', 'page-owned.js'), 'utf8')
+const CODE = [
+  OWNED,
+  ...['  function ownedHashOf(', '  function openPageEmoteMenu('].map((h) => dedent(fn(CONTENT, h))),
+].join('\n')
 
 const CARDS = 'https://cdn.7tv.app/emote/01G1PZV2BG0009P4EEGHN9X79F'
 

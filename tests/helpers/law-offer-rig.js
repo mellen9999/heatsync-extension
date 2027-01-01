@@ -58,6 +58,8 @@ export function lawOfferRig({
     dirty: 0,
     toasts: [],
     remote: new Map(),
+    // the page's window: where the favorites module hands the native page its menu row (__hsFavKit)
+    win: {},
     // the catalog's answer to an away favorite's content-warning check (emote-favorites.js hsFavCwAsk): query -> results
     catalogAsk: async () => null,
     // the background's answer to a season-variants ask (every ask is kept in `rig.asked`); a late answer is an `hs-season-variants` event in `rig.events`
@@ -76,6 +78,7 @@ export function lawOfferRig({
   }
   const scope = {
     hsEmoteLaw: globalThis.hsEmoteLaw,
+    window: rig.win,
     hsFavLru: globalThis.hsFavLru,
     viewerPersonalEmotes,
     emoteCache,

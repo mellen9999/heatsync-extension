@@ -762,7 +762,7 @@ const LIB_EXTRAS = {
     'emote-cw.js',
     'native-menu.js',
   ],
-  'youtube-content.js': ['config.js', 'modifiers.js'],
+  'youtube-content.js': ['config.js', 'modifiers.js', 'emote-notice.js'],
   'autocomplete-hook.js': ['modifiers.js'],
   'heatsync-button.js': ['reserved-paths.js', 'platform-logos.js', 'palette.js', 'emote-notice.js', 'emote-cw.js'],
   'chat-injector.js': [],
@@ -793,6 +793,7 @@ const ENTRY_MODULES = {
     'lib/paint-spec.js',
     'multichat/emote-rungs.js',
     'content/page-menu.js',
+    'content/page-owned.js',
   ],
   'content.js': [
     'lib/stv-badge-url.js',
@@ -809,6 +810,7 @@ const ENTRY_MODULES = {
     'multichat/x-glyph.js',
     'multichat/emote-rungs.js',
     'content/page-menu.js',
+    'content/page-owned.js',
   ],
   'heatsync-button.js': [
     'multichat/x-glyph.js',

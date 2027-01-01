@@ -6577,30 +6577,14 @@
     }
   }
 
-  // The picture behind a url, whatever its size or file type: the provider's own id for 7tv, bttv and ffz
-  // (`cdn.7tv.app/ID`), else the address with its size cut off. '' for nothing.
-  function hsPicOf(url) {
-    const u = String(url || '')
-      .replace(/^https?:\/\//i, '')
-      .replace(/[?#].*$/, '')
-    const id = /^(cdn\.7tv\.app|cdn\.betterttv\.net|cdn\.frankerfacez\.com)\/emote\/([^/]+)/i.exec(u)
-    return id
-      ? `${id[1].toLowerCase()}/${id[2]}`
-      : u.replace(/\/(?:\d+x?(?:\.(?:webp|avif|png|gif))?|default|fullsize)$/i, '')
-  }
-
-  // The hash your set holds for the emote a wrapper draws, or '' when it is not yours. The room's copy of a picture
-  // you also saved wears its own hash (its provider id, or a digest of its url), the saved one the server's: yours is
-  // the same picture under the same word, whatever hash each carries (rule 10: another picture of the word is not).
+  // The hash your set holds for the emote a wrapper draws, or '' when it is not yours (content/page-owned.js:
+  // the room's copy of a picture you saved wears another hash than your set's).
   function ownedHashOf(emoteName, hash, url) {
-    if (inventoryHashSet.has(hash)) return hash
-    const mine = cachedInventoryEmotes?.get(emoteName)
-    const pic = hsPicOf(url)
-    return mine?.hash && pic && hsPicOf(mine.url) === pic ? mine.hash : ''
+    return hsOwnedHash(inventoryHashSet, cachedInventoryEmotes?.get(emoteName), hash, url)
   }
 
   // The right-click menu of a heatsync emote on the page: a right-click opens it and acts on nothing.
-  // blocked → unblock · in your set → block, remove from set · else → block (same rules as the panel's menu).
+  // favorites · blocked → unblock · in your set → block, remove from set · else → block (same rules as the panel's menu).
   // `then` runs once a row has been taken (a stack stays open after it).
   function openPageEmoteMenu(e, wrapper, then = () => {}) {
     const hash = wrapper.dataset.emoteHash
@@ -6610,6 +6594,14 @@
     const img = wrapper.querySelector('img')
     const ownedHash = ownedHashOf(emoteName, hash, img?.dataset.emoteUrl || img?.src)
     const rows = []
+    // add to / remove from favorites: the panel's own row over the panel's own list (multichat/emote-favorites.js),
+    // first, as on the site. No panel in this tab, no row.
+    const fav = window.__hsFavKit?.row({
+      emoteName,
+      emoteUrl: img?.dataset.emoteUrl || img?.src,
+      wrapper,
+    })
+    if (fav) rows.push(fav)
     if (blockedEmotes.has(hash)) {
       rows.push({
         act: 'unblock',

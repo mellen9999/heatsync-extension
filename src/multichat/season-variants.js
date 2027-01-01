@@ -49,8 +49,11 @@ async function lawAskVariants(season, names) {
       const variants = resp?.variants
       if (!variants || typeof variants !== 'object') throw new Error(resp?.error || 'no answer')
       for (const n of batch) {
-        if (!Object.hasOwn(variants, n)) continue
-        const v = variants[n]
+        // a whole answer (not `partial`) that leaves a name out has none for it: the site's backstop answers
+        // `{ variants: {} }` while no time zone is in the season, and a name so answered is plain, not asked again
+        const has = Object.hasOwn(variants, n)
+        if (!has && resp.partial === true) continue
+        const v = has ? variants[n] : null
         const ok = v && v.name === n && v.season === season && typeof v.url === 'string' && SV_CDN.test(v.url)
         svKnown.set(`${season}\n${n}`, ok ? v : null)
         svCooling.delete(`${season}\n${n}`)

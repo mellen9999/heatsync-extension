@@ -332,9 +332,27 @@ function lawPin(name, e) {
 // the step that pinned (or put a name back) has drawn its own chip.
 const followPicks = () => queueMicrotask(rereadInputChips)
 
+/**
+ * A draft's picks as the send reads them now: a season's own picture taken while its season was in force is a
+ * pick only while it still is (a box left open over new year's midnight sends the plain word). The draft is
+ * never touched and nothing is saved or dropped; a copy is made only when a pick has died.
+ * @param {any} picks
+ */
+const lawLivePicks = (picks) => {
+  const dead = (e) => e.season && e.season !== lawSeason(getSetting('holidayEmotesFirst'))?.season
+  const live = (m) => (m && [...m.values()].some(dead) ? new Map([...m].filter(([, e]) => !dead(e))) : m)
+  return picks && { ...picks, picked: live(picks.picked), remote: live(picks.remote) }
+}
+
 /** lawSendCtx over the overlay's own sets: your emotes, the globals, every channel's */
 const lawCtx = (legs, picks) =>
-  lawSendCtx({ legs, mine: viewerPersonalEmotes, globals: emoteCache, caches: channelEmoteCaches, picks })
+  lawSendCtx({
+    legs,
+    mine: viewerPersonalEmotes,
+    globals: emoteCache,
+    caches: channelEmoteCaches,
+    picks: lawLivePicks(picks),
+  })
 
 /**
  * The picture a word is in the open tab's room: what typing it sends, no picks. One name = one

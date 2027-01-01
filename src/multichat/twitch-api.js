@@ -833,7 +833,7 @@ function renderNoPrediction(balance, channelId, isMod, cpImage, cpName) {
   return wrap
 }
 
-function renderRewards(rewards, balance, channelId) {
+function renderRewards(rewards, balance, channelId, channelLogin) {
   const section = document.createElement('div')
   section.className = 'hs-mc-rewards'
 
@@ -873,6 +873,7 @@ function renderRewards(rewards, balance, channelId) {
     card.dataset.cost = reward.cost
     card.dataset.title = reward.title
     card.dataset.channelId = channelId
+    card.dataset.channel = channelLogin
     if (reward.isUserInputRequired) card.dataset.textRequired = '1'
     if (reward.prompt) card.dataset.prompt = reward.prompt
     card.style.setProperty('--rc', reward.backgroundColor || HS_PLAT_COLORS.twitch)
@@ -968,10 +969,9 @@ function attachRewardHandlers() {
           btn.disabled = true
           btn.textContent = '...'
           const result = await redeemChannelReward(
+            card.dataset.channel,
             card.dataset.channelId,
             card.dataset.rewardId,
-            parseInt(card.dataset.cost, 10),
-            card.dataset.title,
             text,
           )
           if (result.error) {
@@ -996,12 +996,7 @@ function attachRewardHandlers() {
       const origText = titleEl.textContent
       titleEl.textContent = '...'
       card.style.pointerEvents = 'none'
-      const result = await redeemChannelReward(
-        card.dataset.channelId,
-        card.dataset.rewardId,
-        parseInt(card.dataset.cost, 10),
-        card.dataset.title,
-      )
+      const result = await redeemChannelReward(card.dataset.channel, card.dataset.channelId, card.dataset.rewardId)
       if (result.error) {
         titleEl.textContent = '!'
         card.title = result.error
@@ -1877,7 +1872,9 @@ async function renderTwitchTab() {
       claimCommunityPoints(rewardsResult.availableClaim, rewardsResult.channelId)
     }
     if (rewardsResult?.rewards?.length) {
-      rewardsSlot.appendChild(renderRewards(rewardsResult.rewards, rewardsResult.balance, rewardsResult.channelId))
+      rewardsSlot.appendChild(
+        renderRewards(rewardsResult.rewards, rewardsResult.balance, rewardsResult.channelId, channel),
+      )
       attachRewardHandlers()
     }
   })
@@ -3132,10 +3129,10 @@ async function placePredictionBet(eventId, outcomeId, points, _transactionId) {
   }
 }
 
-async function fetchChannelRewards(channelLogin) {
+async function fetchChannelRewards(channelLogin, fresh) {
   const safe = channelLogin.replace(/[^a-z0-9_]/g, '')
   if (!safe) return null
-  if (_rewardsCacheChannel === safe && _rewardsCache && Date.now() - _rewardsCache.fetchedAt < 60000) {
+  if (!fresh && _rewardsCacheChannel === safe && _rewardsCache && Date.now() - _rewardsCache.fetchedAt < 60000) {
     return _rewardsCache
   }
   const token = getTwitchAuthToken()
@@ -3211,17 +3208,41 @@ const REDEEM_OP = 'RedeemCustomReward'
 // twitch's own redeem errors are UPPER_SNAKE codes (NOT_ENOUGH_POINTS, ...): a real answer, not worth a retry.
 const isTwitchCode = (e) => /^[A-Z][A-Z0-9_]+$/.test(e || '')
 
-async function redeemChannelReward(channelId, rewardId, cost, title, textInput) {
-  const token = getTwitchAuthToken()
-  if (!token) return { error: 'not logged in' }
+// what twitch's own client sends: the reward's cost, title and prompt as twitch holds them, word for word.
+// twitch checks them against the reward and answers PROPERTIES_MISMATCH when any differs: a missing prompt
+// counts, as does a cost or title that changed since the list was read, so nothing is trimmed or guessed here.
+function redeemInput(reward, channelId, transactionID, textInput) {
   const input = {
     channelID: channelId,
-    rewardID: rewardId,
-    cost,
-    title,
-    transactionID: crypto.randomUUID(),
+    cost: reward.cost,
+    prompt: reward.prompt ?? null,
+    rewardID: reward.id,
+    title: reward.title,
+    transactionID,
   }
   if (textInput) input.textInput = textInput
+  return input
+}
+
+// the reward is read fresh just before it is spent (the list on screen may be a minute old). A mismatch reads it
+// once more and retries once under the same transactionID, so twitch counts one redeem at most; never a loop.
+async function redeemChannelReward(channelLogin, channelId, rewardId, textInput) {
+  const token = getTwitchAuthToken()
+  if (!token) return { error: 'not logged in' }
+  const pick = (r) => r?.rewards?.find((x) => x.id === rewardId)
+  const reward = pick(await fetchChannelRewards(channelLogin, true)) || pick(_rewardsCache)
+  if (!reward) return { error: 'reward not found' }
+  if (reward.isPaused) return { error: 'reward is paused' }
+  if (!reward.isInStock) return { error: 'reward is out of stock' }
+  const transactionID = crypto.randomUUID()
+  const first = await sendRedeem(redeemInput(reward, channelId, transactionID, textInput), token)
+  if (first.error !== 'PROPERTIES_MISMATCH') return first
+  const again = pick(await fetchChannelRewards(channelLogin, true))
+  if (!again) return first
+  return sendRedeem(redeemInput(again, channelId, transactionID, textInput), token)
+}
+
+async function sendRedeem(input, token) {
   const why = []
   try {
     const viaApollo = await apolloMutate({

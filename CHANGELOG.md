@@ -1,5 +1,35 @@
 # changelog
 
+## [1.7.236] — 2026-12-31
+
+### added
+- **a hot chatter wears a heat emoji before the name** in place of the heat bar, on 7-day heat: ⚡ 10, 🌡️ 100, 🌶️ 500, 🌋 2000. the setting keeps its place and is now called heat badges.
+- **the live tab draws a chip for every chat it reads**, and a struck chip says why: read only here, not live, not linked.
+- **a pin never says full**: past the limit the one used longest ago quietly drops. the account keeps its 32 newest, this device keeps up to 300.
+- **a reply to a locked thread says "this thread is locked"**, in your language.
+- **a picture held for its scan fills in when the scan approves**, with no refresh, and a flag on a held post names its category.
+- **a youtube chatter's card** has recent lines, mute and @mention.
+
+### changed
+- **went live and switched rows read "● switched — game"** on a darker yellow fill with a white dot; one stream start is one row, in either order.
+- **@names in a went-live title are coloured** like chat's, with their paint.
+- **`:word` searches every emote heatsync knows**, not only the room's, yours and the globals, and `:desert:` shows once, not `::desert::`.
+- **an emoji in the message box draws at emote size**, like a chat row's, whether typed, picked, pasted or recalled.
+- **an animated emote in the message box follows the animate emotes setting**: never and hover hold it still.
+- **no [H] on a heatsync-only post** in the feed or the discover list.
+- the hot list, the muted and blocked lists and a pushed room emote change update in place, with no refresh.
+- the popup says the heatsync login is optional, the composer names twitch.tv or kick.com, and the tour is look, menu, how to chat.
+
+### fixed
+- **a just-uploaded emote falls back to our own server** when the cdn copy is not there yet, and asks again at 2s, 5s, 15s, 45s, then slower for 15 minutes.
+- a link ending in a #fragment stays one whole link in chat, history, titles, whispers and the feed.
+- a line you send to twitch and kick draws its 7tv word as the picture from the first frame.
+- the [T] [K] [Y] chips in the box are one width; a send chip is one line.
+- a went-live or switched row spaces logo, badge and name like a chat line.
+- a youtube send with no youtube login says log into youtube, not try again.
+- the close x on a video's bar sits inside the bar and the pane.
+- the dead yellow status dot css is gone.
+
 ## [1.7.235] — 2026-12-30
 
 ### added

@@ -924,6 +924,17 @@ function renderRewards(rewards, balance, channelId) {
   return section
 }
 
+// a failed redeem says why, in words on the screen for a while: the reason used to sit in a hover tooltip
+// that went away with the "!" two seconds later, so a failure read as nothing at all.
+function showRewardWhy(anchor, reason, inside) {
+  const el = document.createElement('div')
+  el.className = 'hs-mc-reward-reason hs-mc-reward-why'
+  el.textContent = String(reason || 'redemption failed').toLowerCase()
+  if (inside) anchor.appendChild(el)
+  else anchor.after(el)
+  setTimeout(() => el.remove(), 8000)
+}
+
 function attachRewardHandlers() {
   const container = document.getElementById('hs-mc-tab-twitch')
   if (!container) return
@@ -966,6 +977,7 @@ function attachRewardHandlers() {
           if (result.error) {
             btn.textContent = '!'
             btn.title = result.error
+            showRewardWhy(row, result.error)
             setTimeout(() => {
               btn.textContent = t('mc_reward_redeem')
               btn.disabled = false
@@ -993,6 +1005,7 @@ function attachRewardHandlers() {
       if (result.error) {
         titleEl.textContent = '!'
         card.title = result.error
+        showRewardWhy(card.querySelector('.hs-mc-reward-info') || card, result.error, true)
         setTimeout(() => {
           titleEl.textContent = origText
           card.style.pointerEvents = ''
@@ -3189,55 +3202,81 @@ async function fetchChannelRewards(channelLogin) {
   }
 }
 
+// twitch names its redeem operation RedeemCustomReward (the apollo document, the persisted query). The old
+// name here, RedeemCommunityPointsCustomReward, is the schema's input type: no hash was ever captured under
+// it, so every redeem fell to a raw mutation with no integrity token, and twitch refused it (a bare "!").
+// Order: twitch's own apollo client (carries the integrity token), then the captured-hash proxy, then raw.
+// transactionID is made once: a retry down the list is the same redeem, twitch counts it once.
+const REDEEM_OP = 'RedeemCustomReward'
+// twitch's own redeem errors are UPPER_SNAKE codes (NOT_ENOUGH_POINTS, ...): a real answer, not worth a retry.
+const isTwitchCode = (e) => /^[A-Z][A-Z0-9_]+$/.test(e || '')
+
 async function redeemChannelReward(channelId, rewardId, cost, title, textInput) {
   const token = getTwitchAuthToken()
   if (!token) return { error: 'not logged in' }
+  const input = {
+    channelID: channelId,
+    rewardID: rewardId,
+    cost,
+    title,
+    transactionID: crypto.randomUUID(),
+  }
+  if (textInput) input.textInput = textInput
+  const why = []
   try {
-    const input = {
-      channelID: channelId,
-      rewardID: rewardId,
-      cost,
-      title,
-      transactionID: crypto.randomUUID(),
-    }
-    if (textInput) input.textInput = textInput
-    // Try proxy first (uses captured hash + integrity)
+    const viaApollo = await apolloMutate({
+      searchTerm: 'RedeemCustomReward',
+      variables: { input },
+      resultField: 'redeemCommunityPointsCustomReward',
+    })
+    if (viaApollo.ok) return { ok: true }
+    if (isTwitchCode(viaApollo.error)) return { error: viaApollo.error }
+    why.push(viaApollo.error || 'no answer from twitch')
     try {
-      const data = await gqlProxy('RedeemCommunityPointsCustomReward', { input })
+      const data = await gqlProxy(REDEEM_OP, { input })
       const d = Array.isArray(data) ? data[0] : data
-      if (d?.errors?.length) return { error: d.errors[0].message }
-      const err = d?.data?.redeemCommunityPointsCustomReward?.error
-      if (err) return { error: err.code || 'redemption failed' }
-      return { ok: true }
+      if (d?.errors?.length) why.push(d.errors[0].message)
+      else {
+        const err = d?.data?.redeemCommunityPointsCustomReward?.error
+        if (err) return { error: err.code || 'redemption failed' }
+        return { ok: true }
+      }
     } catch (proxyErr) {
-      console.warn('[hs] redeem gql proxy failed, raw fallback:', proxyErr?.message || proxyErr)
-      // Fallback to raw GQL mutation
-      const resp = await fetch(TWITCH_GQL, {
-        method: 'POST',
-        headers: {
-          'Client-Id': TWITCH_CLIENT_ID,
-          'Content-Type': 'application/json',
-          Authorization: `OAuth ${token}`,
-        },
-        body: JSON.stringify({
-          query: `mutation($input: RedeemCommunityPointsCustomRewardInput!) {
+      why.push(proxyErr?.message || String(proxyErr))
+    }
+    // last resort: a raw mutation. Twitch wants an integrity token on redeems, so this mostly answers why.
+    const resp = await fetch(TWITCH_GQL, {
+      method: 'POST',
+      headers: {
+        'Client-Id': TWITCH_CLIENT_ID,
+        'Content-Type': 'application/json',
+        Authorization: `OAuth ${token}`,
+      },
+      body: JSON.stringify({
+        query: `mutation($input: RedeemCommunityPointsCustomRewardInput!) {
             redeemCommunityPointsCustomReward(input: $input) {
               redemption { id }
               error { code }
             }
           }`,
-          variables: { input },
-        }),
-      })
-      if (!resp.ok) return { error: `HTTP ${resp.status}` }
-      const data = await resp.json()
-      if (data?.errors?.length) return { error: data.errors[0].message }
-      const err = data?.data?.redeemCommunityPointsCustomReward?.error
-      if (err) return { error: err.code || 'redemption failed' }
-      return { ok: true }
+        variables: { input },
+      }),
+    })
+    if (!resp.ok) {
+      why.push(`HTTP ${resp.status}`)
+      return { error: why.join(' / ') }
     }
+    const data = await resp.json()
+    if (data?.errors?.length) {
+      why.push(data.errors[0].message)
+      return { error: why.join(' / ') }
+    }
+    const err = data?.data?.redeemCommunityPointsCustomReward?.error
+    if (err) return { error: err.code || 'redemption failed' }
+    return { ok: true }
   } catch (e) {
-    return { error: e.message }
+    why.push(e.message)
+    return { error: why.join(' / ') }
   }
 }
 

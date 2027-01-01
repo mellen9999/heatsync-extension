@@ -66,7 +66,7 @@ describe('gql-request proxy mutation rate limit', () => {
       'VotePoll',
       'FollowButton_FollowUser',
       'FollowButton_UnfollowUser',
-      'RedeemCommunityPointsCustomReward',
+      'RedeemCustomReward',
       'ClaimCommunityPoints',
       'SetFollowersOnlyModeSetting',
       'Chat_ShareResub_UseResubToken',

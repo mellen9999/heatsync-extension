@@ -1037,7 +1037,7 @@
       const ALLOWED_GQL_OPS = [
         'CommunityPointsContext',
         'ChannelPointsContext',
-        'RedeemCommunityPointsCustomReward',
+        'RedeemCustomReward',
         'ClaimCommunityPoints',
         'VotePoll',
         'Chat_ShareResub_UseResubToken',

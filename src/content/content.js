@@ -5213,22 +5213,16 @@
     // blocked emote in one drew unblocked in every row that came after the block (real twitch).
     markBlockedNativeEmotes(messageElement)
 
-    const textElements = messageElement.querySelectorAll('.text-fragment, span.font-normal')
-    if (textElements.length === 0) {
-      // an emotes-only line still has a speaker Tab must find
-      const who = messageElement
-        .querySelector('.chat-author__display-name, [data-a-target="chat-message-username"], button.inline.font-bold')
-        ?.textContent.trim()
-      if (who) recordRecentChatter(who.toLowerCase(), who)
-      return
-    }
-
-    // Query author element once — passed to highlightUserMentions/colorUsernameMentions to avoid re-querying
+    // the speaker first: an emotes-only line (no text element, left just below) is still someone Tab must find
     const usernameElement = messageElement.querySelector(
       '.chat-author__display-name, [data-a-target="chat-message-username"], button.inline.font-bold',
     )
     const username = usernameElement ? usernameElement.textContent.trim() : ''
     const lowerUser = username ? username.toLowerCase() : ''
+    if (username) recordRecentChatter(lowerUser, username)
+
+    const textElements = messageElement.querySelectorAll('.text-fragment, span.font-normal')
+    if (textElements.length === 0) return
 
     if (username) {
       // Add to known chatters (for username coloring) - HeatSync API color > Twitch native > white
@@ -5241,9 +5235,6 @@
         knownChatters.set(lowerUser, color)
         while (knownChatters.size > 500) knownChatters.delete(knownChatters.keys().next().value)
       }
-      // Stamp recency for native tab-complete (preserves canonical display case).
-      recordRecentChatter(lowerUser, username)
-
       // Extract sub tenure from Twitch subscriber badge alt text
       if (!subTenureMap.has(lowerUser)) {
         const badgeImgs = messageElement.querySelectorAll('[data-a-target="chat-badge"] img, .chat-badge img')

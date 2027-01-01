@@ -147,3 +147,50 @@ describe('a not-live row speaks of the channel', () => {
     expect(hrefOf(platformMarkHtml('youtube', { ref: only }))).toBe(`https://www.youtube.com/watch?v=${VID}`)
   })
 })
+
+describe('a youtube notice names its own channel', () => {
+  // a tab that reads no youtube channel: the row is followed-channel news or a hot-chat callout, drawn there
+  const twitchTab = { id: 'x', twitch: 'x' }
+  const ref = (m, tabId = 'x') => resolver({ tabs: [twitchTab] })(m, tabId)
+  const drawn = (m, tabId) => platformMarkHtml('youtube', { ref: ref(m, tabId) })
+
+  test('the chat-is-exploding row of a youtube channel draws the logo, linking that channel', () => {
+    const m = { type: 'moment', momentPlatform: 'youtube', momentChannel: 'drdisrespect' }
+    expect(logo(drawn(m))).toBe(true)
+    expect(hrefOf(drawn(m))).toBe('https://www.youtube.com/@drdisrespect')
+    expect(logo(drawn(m, 'live'))).toBe(true)
+  })
+  test('went live, switched, offline, raid and the rest of a youtube stream row draw it too', () => {
+    for (const eventClass of ['event-online', 'event-update', 'event-offline', 'event-raid', 'event-shoutout']) {
+      const m = { type: 'stream-event', platform: 'youtube', eventClass, channel: 'drdisrespect' }
+      expect(hrefOf(drawn(m))).toBe('https://www.youtube.com/@drdisrespect')
+    }
+    const uc = { type: 'stream-event', platform: 'youtube', channel: UC }
+    expect(hrefOf(drawn(uc))).toBe(`https://www.youtube.com/channel/${UC}`)
+  })
+  test('the row of twitch that a youtube leg joined links the youtube channel that told it', () => {
+    const m = {
+      type: 'stream-event',
+      platform: 'twitch',
+      also: ['youtube'],
+      channel: 'drdisrespect',
+      alsoYt: 'drdisrespect_yt',
+    }
+    expect(hrefOf(drawn(m))).toBe('https://www.youtube.com/@drdisrespect_yt')
+    expect(logo(drawn({ ...m, alsoYt: undefined }))).toBe(false)
+  })
+  test('the tab channel still wins when the tab has one; a viewer row never reads its channel field', () => {
+    const tab = { id: 'p', youtube: `https://www.youtube.com/channel/${UC}` }
+    const m = { type: 'moment', momentPlatform: 'youtube', momentChannel: 'drdisrespect' }
+    expect(hrefOf(platformMarkHtml('youtube', { ref: resolver({ tabs: [tab] })(m, 'p') }))).toBe(
+      `https://www.youtube.com/channel/${UC}`,
+    )
+    const superchat = { type: 'stream-event', platform: 'youtube', channel: 'tabid', actor: 'viewer', user: 'viewer' }
+    expect(logo(drawn(superchat))).toBe(false)
+  })
+  test('a name that is no handle keeps the letter: never a link built from a display name', () => {
+    const m = { type: 'moment', momentPlatform: 'youtube', momentChannel: 'Dr Dis "Respect"' }
+    expect(logo(drawn(m))).toBe(false)
+    expect(drawn(m)).toContain('[Y]')
+  })
+})

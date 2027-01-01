@@ -67,6 +67,8 @@ function joinStreamRow(buffers, names, evt, now = Date.now()) {
       m.also = joinedPlatforms(m.platform, [...(m.also || []), plat]).filter(
         (p) => p !== streamEventPlatform(m.platform),
       )
+      // the youtube mark of the row links to the channel that told it, when the row's own platform is another
+      if (plat === 'youtube' && evt.channel) m.alsoYt = String(evt.channel)
       m._rev = (m._rev | 0) + 1
       return m
     }
@@ -93,7 +95,7 @@ function joinBuffers(names) {
  */
 function joinGoLive(msg, channel, eventClass, text) {
   const names = new Set([channel, String(msg.peer || '').toLowerCase()].filter(Boolean))
-  const row = joinStreamRow(joinBuffers(names), names, { eventClass, text, platform: msg.platform })
+  const row = joinStreamRow(joinBuffers(names), names, { eventClass, text, platform: msg.platform, channel })
   if (!row) return false
   saveStreamEvent(row)
   renderMessages(currentTab)

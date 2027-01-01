@@ -20,6 +20,22 @@ function ytMarkRef(m, tabId, { channelFirst = false } = {}) {
   const k = ytLegKeys(leg ? leg.value : tab?.youtube)
   const folded = m ? foldedLegsOf(m).find((l) => l.platform === 'youtube' && l.videoId) : null
   const live = m?.videoId || folded?.videoId || link?.videoId || k.vid || ''
-  const known = !!(k.uc || k.handle)
-  return { videoId: channelFirst && known ? '' : live, channelId: k.uc, handle: k.handle }
+  // a notice names its own channel (a went-live, a hot-chat callout: the channel it is about), so its logo links there in
+  // a tab that reads no youtube channel of its own. a chat line names a viewer, its `channel` is the tab: never read
+  const own = String(
+    (m?.type === 'moment'
+      ? m.momentPlatform === 'youtube'
+        ? m.momentChannel
+        : ''
+      : m?.type === 'stream-event' && !m.actor && !m.user
+        ? m.platform === 'youtube'
+          ? m.channel
+          : m.alsoYt
+        : '') ?? '',
+  ).replace(/^@/, '')
+  const ownUc = /^UC[\w-]{22}$/.test(own)
+  const channelId = k.uc || (ownUc ? own : '')
+  const handle = k.handle || (ownUc ? '' : own)
+  const known = !!(channelId || handle)
+  return { videoId: channelFirst && known ? '' : live, channelId, handle }
 }

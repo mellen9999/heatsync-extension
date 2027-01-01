@@ -1553,6 +1553,12 @@
     body:not(.hs-player-safe).hs-platform-yt.hs-mode-theatre.hs-chat-bottom ytd-watch-flexy[theater] #player-full-bleed-container {
       padding-bottom: var(--hs-chat-h, 35vh) !important;
     }
+    /* top/bottom dock in theatre: centre the narrower player box (no transform: youtube animates it) */
+    body:not(.hs-player-safe).hs-platform-yt:not(.hs-offline):is(.hs-chat-top, .hs-chat-bottom).hs-mode-theatre ytd-watch-flexy[theater]:not([fullscreen]) #player-container {
+      left: 0 !important;
+      right: 0 !important;
+      margin-inline: auto !important;
+    }
     /* chat-right theatre: youtube-host.js fits the player row to the real player, but the row under
        it (title, buttons, description) is still laid out for the whole window and centred, so its
        right end (share, save, youtube's own chat button) sat under the panel. Start it at the left

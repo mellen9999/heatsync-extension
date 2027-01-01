@@ -1510,7 +1510,10 @@ function detectOfflineState() {
       // pages 11-15; #movie_player itself never gets that class). Flowing
       // messages below still show the panel on a live stream if that class
       // ever goes missing.
-      const ytPlayerLive = !!document.querySelector('#movie_player .ytp-time-display.ytp-live')
+      // an ad drops ytp-live for its whole length: while one plays keep what the panel was doing (no off/on jump)
+      const ytPlayerLive =
+        !!document.querySelector('#movie_player .ytp-time-display.ytp-live') ||
+        (!document.body.classList.contains('hs-offline') && !!document.querySelector('#movie_player.ad-showing'))
       const liveChatFramePresent = !!frameEl && !isReplayChat && (!!chatSrc || ytPlayerLive)
       const ytAutoLiveMsgs = _ytFlowing
       const ownsChat = ytOwnsChat()

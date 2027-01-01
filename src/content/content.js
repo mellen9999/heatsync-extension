@@ -4242,48 +4242,32 @@
     }
   })()
 
-  // Recently-active chatters — feeds the native autocomplete hooks so a chatter
-  // you just saw talk leads bare-word Tab completion above emotes (parity with the
-  // overlay's getRecencyMap). Time-windowed (last 10 min, cap 150 unique) so
-  // "recent" matches what the user sees, not a flat count that ages out in seconds
-  // on fast chat. Newest kept at the Map tail via delete-then-set.
-  const RECENT_CHATTER_MAX = 150
-  const RECENT_CHATTER_WINDOW_MS = 10 * 60 * 1000
-  const recentChatterTimes = new Map() // lower -> { dn, t }
+  // Everyone seen in the rows this page draws (the history rows at load included), newest last (delete-then-set):
+  // the native Tab reads it for a bare word and for `@word`, so nobody in the panel drops out of the list. Nothing is
+  // pushed anywhere while chat runs: the MAIN-world hook asks at Tab ('heatsync-chatter-ask'), and only the ones that
+  // spoke in the last 10 min (r: 1) lead the emotes, the rest follow them (the overlay's and the site's order).
+  const CHATTER_SEEN_MAX = 2000
+  const CHATTER_RECENT_MS = 10 * 60 * 1000
+  const CHATTER_HITS_MAX = 50
+  const chatterSeen = new Map() // lower -> { dn, t }
   function recordRecentChatter(lower, display) {
     if (!lower) return
-    recentChatterTimes.delete(lower)
-    recentChatterTimes.set(lower, { dn: display || lower, t: Date.now() })
-    while (recentChatterTimes.size > 600) recentChatterTimes.delete(recentChatterTimes.keys().next().value)
-    scheduleRecentChatterBridge()
+    chatterSeen.delete(lower)
+    chatterSeen.set(lower, { dn: display || lower, t: Date.now() })
+    while (chatterSeen.size > CHATTER_SEEN_MAX) chatterSeen.delete(chatterSeen.keys().next().value)
   }
-  function buildRecentChatterList() {
-    // newest-first, within the time window, capped — { name: display, l: lower }
-    // Absolute floor (last 10 REAL minutes), not relative to the newest entry —
-    // otherwise a channel that went quiet would still lead with whoever talked in
-    // its final pre-quiet 10 min. Stamps are Date.now(), so this is exact.
-    const entries = [...recentChatterTimes.entries()]
-    const floor = Date.now() - RECENT_CHATTER_WINDOW_MS
+  // newest first: the names starting with `word`, { name: display, l: lower, r: 1 when it spoke in the last 10 real minutes }
+  function chatterHits(word) {
+    const q = String(word || '').toLowerCase()
+    if (!q) return []
+    const floor = Date.now() - CHATTER_RECENT_MS
+    const entries = [...chatterSeen]
     const out = []
-    for (let k = entries.length - 1; k >= 0 && out.length < RECENT_CHATTER_MAX; k--) {
+    for (let k = entries.length - 1; k >= 0 && out.length < CHATTER_HITS_MAX; k--) {
       const [l, v] = entries[k]
-      if (v.t && v.t < floor) break
-      out.push({ name: v.dn, l })
+      if (l.startsWith(q)) out.push({ name: v.dn, l, r: v.t >= floor ? 1 : 0 })
     }
     return out
-  }
-  let _recentChatterBridgeTimer = null
-  function scheduleRecentChatterBridge() {
-    // Twitch's hook is MAIN-world — push the serialized list onto the DOM bridge,
-    // throttled (recency changes every message; autocomplete reads the cache).
-    if (_recentChatterBridgeTimer) return
-    _recentChatterBridgeTimer = cleanup.setTimeout(() => {
-      _recentChatterBridgeTimer = null
-      try {
-        const bridge = document.getElementById('heatsync-emote-bridge')
-        if (bridge) bridge.dataset.recentChatters = JSON.stringify(buildRecentChatterList())
-      } catch (_) {}
-    }, 1500)
   }
 
   // Sub tenure tracking — extracted from Twitch badge alt text (subscriber badge)
@@ -5230,7 +5214,14 @@
     markBlockedNativeEmotes(messageElement)
 
     const textElements = messageElement.querySelectorAll('.text-fragment, span.font-normal')
-    if (textElements.length === 0) return
+    if (textElements.length === 0) {
+      // an emotes-only line still has a speaker Tab must find
+      const who = messageElement
+        .querySelector('.chat-author__display-name, [data-a-target="chat-message-username"], button.inline.font-bold')
+        ?.textContent.trim()
+      if (who) recordRecentChatter(who.toLowerCase(), who)
+      return
+    }
 
     // Query author element once — passed to highlightUserMentions/colorUsernameMentions to avoid re-querying
     const usernameElement = messageElement.querySelector(
@@ -9167,6 +9158,15 @@
     { signal },
   )
 
+  document.addEventListener(
+    'heatsync-chatter-ask',
+    () => {
+      const bridge = document.getElementById('heatsync-emote-bridge')
+      if (bridge) bridge.dataset.chatterHits = JSON.stringify(chatterHits(bridge.dataset.chatterQ || ''))
+    },
+    { signal },
+  )
+
   // Tab on kick's own box: the emote law's one list (multichat-core, same isolated world), over this
   // page's channel (nativeOfferRows). Emoji rows insert as the character.
   function findEmoteMatches(partialWord) {
@@ -10007,5 +10007,10 @@
 
   // Expose the recency list for the Kick autocomplete hook (ISOLATED, shares this
   // window). Twitch's hook is MAIN-world and reads the DOM bridge instead.
-  window.heatsyncGetRecentChatters = buildRecentChatterList
+  window.heatsyncGetRecentChatters = () => {
+    const floor = Date.now() - CHATTER_RECENT_MS
+    const out = []
+    for (const [l, v] of chatterSeen) if (v.t >= floor) out.push({ name: v.dn, l })
+    return out.reverse().slice(0, 150)
+  }
 })()

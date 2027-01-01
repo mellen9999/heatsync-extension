@@ -374,23 +374,34 @@
     }
   }
 
-  // Recently-active chatters from content.js (ISOLATED), published on the same
-  // DOM bridge (dataset.recentChatters): [{ name: display, l: lower }], newest
-  // first, time-windowed. Cached by raw-string compare like getEmotesForFix.
-  let _rcRaw = ''
-  let _rcCache = []
-  function getRecentChattersFromBridge() {
+  // Chatters seen in the page's rows (history at load included), asked of content.js (ISOLATED) at Tab over the DOM
+  // bridge, like lawRows: the names starting with `word`, newest first, [{ name: display, l: lower, r: 1 if they
+  // spoke in the last 10 min }]. Nothing is kept or pushed while chat runs.
+  function askChatters(word) {
     const bridge = document.getElementById('heatsync-emote-bridge')
-    if (!bridge) return []
+    if (!bridge || !word) return []
+    bridge.dataset.chatterQ = word
+    bridge.dataset.chatterHits = '[]'
+    document.dispatchEvent(new Event('heatsync-chatter-ask'))
     try {
-      const raw = bridge.dataset.recentChatters || '[]'
-      if (raw === _rcRaw) return _rcCache
-      _rcRaw = raw
-      _rcCache = JSON.parse(raw)
-      return _rcCache
+      return JSON.parse(bridge.dataset.chatterHits || '[]')
     } catch {
       return []
     }
+  }
+
+  // `@word` is the page's people alone (twitch's own list answers when there are none). A bare word has the ones who spoke
+  // in the last 10 min lead the emotes (parity with the overlay), the rest of the panel after them, as the site orders it.
+  function chatterCycle(isAt, hits, matches) {
+    const who = hits.map((c) => ({ name: c.name, nameLower: c.l, isUser: true, recent: !!c.r }))
+    if (isAt) return who
+    if (!who.length) return matches
+    return who
+      .filter((c) => c.recent)
+      .concat(
+        matches,
+        who.filter((c) => !c.recent),
+      )
   }
 
   function fixHeatsyncUrl(value) {
@@ -1905,21 +1916,11 @@
             const emojiSearch = currentSearch.startsWith(':') ? currentSearch.slice(1) : null
             const emoteSearch = emojiSearch || currentSearch
             const matches = lawRows(currentSearch)
-            // Recent-chatter lead: a chatter who just talked and whose name
-            // prefix-matches leads the cycle above all emotes (parity with the
-            // overlay). Bare word only; inserted as the plain name. Source: content.js
-            // via the DOM bridge, already newest-first + time-windowed. Inserted PLAIN
-            // (no @) — respect what the user typed; they didn't type @.
-            let cycleFinal = matches
-            if (!emojiSearch && !currentSearch.startsWith('@')) {
-              const recentChatters = []
-              for (const c of getRecentChattersFromBridge()) {
-                if (c.l?.startsWith(emoteSearch)) {
-                  recentChatters.push({ name: c.name, nameLower: c.l, isUser: true })
-                }
-              }
-              if (recentChatters.length) cycleFinal = recentChatters.concat(matches)
-            }
+            // People from the page's rows (content.js), read at Tab only, never per keystroke. Inserted PLAIN: a typed `@` stays.
+            const isAt = currentSearch.startsWith('@')
+            const cycleFinal = emojiSearch
+              ? matches
+              : chatterCycle(isAt, askChatters(isAt ? emoteSearch.slice(1) : emoteSearch), matches)
             cycleState.matches = cycleFinal
             cycleState.searchTerm = currentSearch
             cycleState.index = 0
@@ -1936,7 +1937,7 @@
             // to complete a non-owned emote, and native cycling needs ≥2 entries to
             // even engage (so a lone local could otherwise never reach the catalog).
             cycleState.tabWhenReady = null
-            if (!emojiSearch && cycleFinal.length <= 1) {
+            if (!emojiSearch && !isAt && cycleFinal.length <= 1) {
               if (cycleFinal.length === 0) cycleState.tabWhenReady = currentSearch
               fetch7tvCycleMatches(currentSearch)
             }

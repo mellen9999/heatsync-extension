@@ -3228,6 +3228,7 @@ async function redeemChannelReward(channelId, rewardId, cost, title, textInput) 
       searchTerm: 'RedeemCustomReward',
       variables: { input },
       resultField: 'redeemCommunityPointsCustomReward',
+      rawQuery: '', // never sent: the main-world gate refuses any rawQuery on a mutation
     })
     if (viaApollo.ok) return { ok: true }
     if (isTwitchCode(viaApollo.error)) return { error: viaApollo.error }

@@ -85,6 +85,8 @@
   "mc_feed_volume": ["fr", "id", "it", "nl", "pt_BR", "pt_PT", "tl"],
   "mc_follows_count": ["da", "de", "el", "id", "it", "ms", "nl", "no", "pl", "ro", "sv", "tl", "vi"],
   "mc_gif_mode_insert": ["ar", "bg", "cs", "da", "de", "el", "fi", "fr", "he", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "no", "pl", "ro", "ru", "sk", "sv", "th", "tr", "uk", "vi", "zh_CN", "zh_TW"],
+  "mc_heat_hot": ["vi"],
+  "mc_heat_warm": ["de", "nl"],
   "mc_held_drugs": ["nl"],
   "mc_held_hate": ["tl"],
   "mc_held_nsfw": ["ar", "bg", "cs", "da", "de", "el", "es", "fi", "fr", "he", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "no", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sv", "th", "tl", "tr", "uk", "vi", "zh_CN", "zh_TW"],

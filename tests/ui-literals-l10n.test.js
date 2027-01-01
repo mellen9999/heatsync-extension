@@ -25,7 +25,7 @@ const USES = {
   ],
   'tab-mode.js': ['mc_tabmode_fixed', 'mc_tabmode_no_close'],
   'social.js': ['mc_social_anonymous'],
-  'name-marks-data.js': ['lib_opt_heat'],
+  'name-marks-data.js': ['mc_heat_spark', 'mc_heat_warm', 'mc_heat_hot', 'mc_heat_blowing'],
   'feed-embed.js': [
     'mc_held_media',
     'mc_held_embed',

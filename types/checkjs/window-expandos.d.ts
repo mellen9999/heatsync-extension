@@ -36,6 +36,7 @@ interface Window {
   _hsMcLastInOverlay?: any
   __hsMcLookupMsg?: any
   __hsMcWalkThread?: any
+  __hsFavKit?: any
   __hsNativePick?: any
   __hsNsStats?: any
   __hsOverlayCommand?: any

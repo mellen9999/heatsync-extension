@@ -35,6 +35,7 @@ function menuFor({ wrapperHash, wrapperUrl, inventory, blocked = [] }) {
     querySelector: () => img,
   }
   const env = {
+    window: {},
     inventoryHashSet: new Set(inventory.map((e) => e.hash)),
     cachedInventoryEmotes: new Map(inventory.map((e) => [e.name, e])),
     blockedEmotes: new Set(blocked),

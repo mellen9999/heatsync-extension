@@ -5093,6 +5093,7 @@ function renderEmoteStack(stack) {
 export {
   _buildChannelEmoteCache,
   activeTabEmotePools,
+  applyLeftOwnEmotes,
   blockedEmoteFallback,
   blockedEmoteNames,
   blockedFallbackForName,
@@ -5102,7 +5103,6 @@ export {
   deriveStaticEmoteSrc,
   detectEmoteSource,
   dropEmoteFromAllSenders,
-  applyLeftOwnEmotes,
   dropLeftOwnEmotes,
   emoteBlockKey,
   emoteCache,

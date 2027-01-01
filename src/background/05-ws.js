@@ -1828,11 +1828,10 @@ function handleWSMessage(msg) {
         // A reconnect means any account:changed sent while we were away is lost,
         // so re-read the account (linked platforms decide whose emotes are yours).
         // The first auth of a worker is skipped: startup already fetched it.
-        if (wsAuthedOnce) {
-          fetchUserInfo().catch(() => {})
-          // the same for your emote set: a removal pushed while we were away is lost, so read it once
-          scheduleInventoryRefresh()
-        }
+        if (wsAuthedOnce) fetchUserInfo().catch(() => {})
+        // the same for your emote set: a removal pushed while we were away is lost. `emotes:ver` says whether it
+        // moved; a server that does not say gets one read
+        if (wsAuthedOnce) armEmoteVerFallback()
         wsAuthedOnce = true
         break
 
@@ -1923,6 +1922,7 @@ function handleWSMessage(msg) {
         if (msg.slot !== undefined || msg.hardDeleted) {
           // Personal inventory removal (has slot number), or the emote deleted for everyone
           log(' 🗑️ EMOTE REMOVED FROM YOUR INVENTORY:', msg.name, 'slot:', msg.slot)
+          dropOwnInventoryRow(msg)
           scheduleInventoryRefresh()
         } else if (msg.username) {
           // Broadcast from other user. New servers send senderKeys (the exact
@@ -1987,6 +1987,10 @@ function handleWSMessage(msg) {
         if (platform && provider && channel) rereadChannelSet(platform, channel, provider)
         break
       }
+
+      case 'emotes:ver':
+        onEmoteVer(msg.ver)
+        break
 
       case 'emotes:refresh':
         // Bulk inventory change from the site (apply saved set, channel-import,

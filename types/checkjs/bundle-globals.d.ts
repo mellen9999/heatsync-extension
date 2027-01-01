@@ -182,6 +182,7 @@ declare const anchorWhenStarted: typeof import('../../src/lib/animation-phase.js
 declare const api: typeof import('../../src/lib/browser-api.js').api
 declare const applyHsCrowdDial: typeof import('../../src/multichat/paints.js').applyHsCrowdDial
 declare const applyHsPaintToElement: typeof import('../../src/multichat/paints.js').applyHsPaintToElement
+declare const applyLeftOwnEmotes: typeof import('../../src/multichat/emotes.js').applyLeftOwnEmotes
 declare const applyModLogFrame: typeof import('../../src/multichat/mod-log.js').applyModLogFrame
 declare const attachPickerCloseHandler: typeof import('../../src/multichat/picker-nav.js').attachPickerCloseHandler
 declare const badgeById: typeof import('../../src/lib/badge-catalogue.js').badgeById
@@ -246,7 +247,6 @@ declare const diagSnapshot: typeof import('../../src/lib/diag.js').diagSnapshot
 declare const displayedBadgeId: typeof import('../../src/lib/badge-catalogue.js').displayedBadgeId
 declare const draftPicks: typeof import('../../src/lib/emote-refs.js').draftPicks
 declare const dropEmoteFromAllSenders: typeof import('../../src/multichat/emotes.js').dropEmoteFromAllSenders
-declare const applyLeftOwnEmotes: typeof import('../../src/multichat/emotes.js').applyLeftOwnEmotes
 declare const dropLeftOwnEmotes: typeof import('../../src/multichat/emotes.js').dropLeftOwnEmotes
 declare const dropPick: typeof import('../../src/lib/emote-refs.js').dropPick
 declare const earnedBadgeIds: typeof import('../../src/lib/badge-catalogue.js').earnedBadgeIds
@@ -633,6 +633,7 @@ declare const reinjectHsPaintSheet: typeof import('../../src/multichat/paints.js
 declare const releaseFarChunks: typeof import('../../src/multichat/picker-chunks.js').releaseFarChunks
 declare const reloadI18n: typeof import('../../src/lib/browser-api.js').reloadI18n
 declare const rememberBlockedEmote: typeof import('../../src/multichat/emotes.js').rememberBlockedEmote
+declare const rememberLeftOwnEmote: typeof import('../../src/multichat/emotes.js').rememberLeftOwnEmote
 declare const remountAllHsFillLayers: typeof import('../../src/multichat/paints.js').remountAllHsFillLayers
 declare const removedEmoteFallback: typeof import('../../src/multichat/emotes.js').removedEmoteFallback
 declare const renderHotPicker: typeof import('../../src/multichat/hot-streams.js').renderHotPicker
@@ -648,6 +649,7 @@ declare const resolveSceneTints: typeof import('../../src/lib/scene-spec.js').re
 declare const resolveTypedModChannel: typeof import('../../src/lib/utils.js').resolveTypedModChannel
 declare const resolveVolumeWheelStep: typeof import('../../src/lib/utils.js').resolveVolumeWheelStep
 declare const resolveYtLiveLabel: typeof import('../../src/lib/utils.js').resolveYtLiveLabel
+declare const restoreOwnRemovalHistory: typeof import('../../src/multichat/emotes.js').restoreOwnRemovalHistory
 declare const resumeDraftPicks: typeof import('../../src/lib/emote-refs.js').resumeDraftPicks
 declare const resumeInPhase: typeof import('../../src/lib/animation-phase.js').resumeInPhase
 declare const resyncAnimationPhase: typeof import('../../src/lib/animation-phase.js').resyncAnimationPhase

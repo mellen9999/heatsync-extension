@@ -1613,11 +1613,15 @@ let inventoryFetchOK = false // Last fetch succeeded — gate persist writes so 
 let authConsecutiveFails = 0
 let globalEmotesFetchPromise = null // In-flight guard for fetchGlobalEmotes
 
+// `ver` of the last /api/user/emotes answer applied, null while unknown (a server that sends none). Only an
+// answer sets it, never an event: the set counter goes +1 on every add, remove, rename, move or bulk change.
+let heldEmoteVer = null
+let emoteVerWait = null // the reconnect fallback: a server that never says `emotes:ver` gets one read
+const EMOTE_VER_WAIT_MS = 4000
+
 // Your emote set changed somewhere else (a push), or this worker just came back (a reconnect): read it
 // again, once. A burst of pushes is one read, and a read already out is waited for, since it may have
 // started before the change. The read skips the 10s throttle: a push is news, not a poll.
-// The seam for the server's per-user set version: compare it to the last one seen here and return early
-// when they match (one line); until the frame carries it, every push and every reconnect reads.
 function scheduleInventoryRefresh() {
   if (inventoryRefreshTimer) clearTimeout(inventoryRefreshTimer)
   inventoryRefreshTimer = setTimeout(async () => {
@@ -1628,6 +1632,45 @@ function scheduleInventoryRefresh() {
     lastInventoryFetch = 0
     fetchEmoteInventory().catch(() => {})
   }, 300)
+}
+
+// `emotes:ver {ver}`, sent right after `authenticated`: a set that moved while we were away is read once,
+// one that did not costs nothing. Held version unknown: nothing. Frame without a number: read once.
+function onEmoteVer(ver) {
+  clearTimeout(emoteVerWait)
+  emoteVerWait = null
+  if (heldEmoteVer === null) return
+  if (Number.isSafeInteger(ver) && ver === heldEmoteVer) return
+  scheduleInventoryRefresh()
+}
+
+// A reconnect: the server that says `emotes:ver` decides; one that does not gets a single read after a few seconds.
+function armEmoteVerFallback() {
+  clearTimeout(emoteVerWait)
+  emoteVerWait = setTimeout(() => {
+    emoteVerWait = null
+    scheduleInventoryRefresh()
+  }, EMOTE_VER_WAIT_MS)
+}
+
+// `emote:removed` from your own account, acted on alone: the row leaves the list by its hash, else its slot, else
+// its name (your account's rows only, never this device's list or a subscription's), and the tabs are told at once.
+// The re-read that follows (scheduleInventoryRefresh) is the check.
+function dropOwnInventoryRow(msg) {
+  const by = msg.hash
+    ? (e) => e.hash === msg.hash
+    : Number.isInteger(msg.slot)
+      ? (e) => e.slot === msg.slot
+      : typeof msg.name === 'string' && msg.name
+        ? (e) => e.name === msg.name
+        : null
+  if (!by) return false
+  const next = emoteInventory.filter((e) => e.device || e.subscription || !by(e))
+  if (next.length === emoteInventory.length) return false
+  emoteInventory = inventoryTold = next
+  browser.storage.local.set({ emote_inventory: next }).catch(() => {})
+  broadcastToTabs({ type: 'inventory_update', emotes: next })
+  return true
 }
 let unreadNotifCount = 0 // Unread notification count for extension badge
 // Survive SW eviction: the counter only lived in memory, so any eviction

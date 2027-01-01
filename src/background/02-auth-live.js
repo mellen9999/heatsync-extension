@@ -1206,6 +1206,7 @@ function fetchEmoteInventory() {
       authConsecutiveFails = 0
       lastInventoryFetch = Date.now()
       inventoryFetchOK = true
+      heldEmoteVer = Number.isSafeInteger(data.ver) ? data.ver : null
       if (unchanged) return
       inventoryTold = emoteInventory
       broadcastToTabs({ type: 'inventory_update', emotes: emoteInventory })

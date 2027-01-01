@@ -39,6 +39,35 @@ export function seasonOf(month: number): Season | null {
   return null
 }
 
+const HOUR = 3600_000
+
+/**
+ * When the window in which `season` is on somewhere on earth ends (ms since the epoch, UTC), or null when the
+ * season is on nowhere at `nowMs`. The window runs from 14h before a season month's 1st 00:00 UTC (UTC+14 is
+ * already in it) to 12h after that month's last day ends UTC (UTC-12 is the last to leave it). The server uses
+ * this, never a viewer's own clock: a viewer's local date decides what THEY see; this only lets the server stop
+ * answering once no viewer anywhere can be in season. Repeats every year by itself: months only, no year.
+ */
+export function seasonWindowEnd(season: Season, nowMs: number): number | null {
+  if (!Number.isFinite(nowMs)) return null
+  const { months } = SEASONS[season]
+  const d = new Date(nowMs)
+  const y = d.getUTCFullYear()
+  const m = d.getUTCMonth()
+  // the UTC month holding the instant, the one before (a zone still behind the new month) and the one after
+  // (a zone already in it): a window is that month's UTC edges moved by the zone offsets
+  for (const at of [m - 1, m, m + 1]) {
+    if (!months.includes((((at % 12) + 12) % 12) + 1)) continue
+    const start = Date.UTC(y, at, 1) - 14 * HOUR
+    const end = Date.UTC(y, at + 1, 1) + 12 * HOUR
+    if (nowMs >= start && nowMs < end) return end
+  }
+  return null
+}
+
+/** is `season` on in at least one time zone at this instant (ms since the epoch, UTC) */
+export const seasonOnSomewhere = (season: Season, nowMs: number): boolean => seasonWindowEnd(season, nowMs) !== null
+
 const isLetter = (c: string | undefined) => !!c && c.toLowerCase() !== c.toUpperCase()
 const isUpper = (c: string) => c !== c.toLowerCase()
 const isLower = (c: string) => c !== c.toUpperCase()

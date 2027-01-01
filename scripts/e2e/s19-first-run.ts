@@ -194,7 +194,7 @@ export async function s19FirstRun() {
         const idx = Number.parseInt(num, 10) - 1
         const id = ids[idx]
         // the same things tour.js points at
-        const sel: Record<string, string> = { hide: '#hs-mc-collapse-btn' }
+        const sel: Record<string, string> = { send: '#hs-mc-input' }
         let tgt: DOMRect | null = null
         if (id === 'menu') {
           const rows = [...document.querySelectorAll('#hs-mc-messages .hs-mc-msg')] as HTMLElement[]

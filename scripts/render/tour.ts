@@ -164,7 +164,7 @@ export async function tourCheck() {
     // ── three cards, one idea each ───────────────────────────────────────
     const first = await reading()
     if (first.n !== '1/3' || !/your look/.test(first.title)) fail(`card 1 should be the look card, got ${JSON.stringify(first)}`)
-    const wanted = [/your look/, /right-click/, /hide and show/]
+    const wanted = [/your look/, /right-click/, /log into twitch/]
     const lookRows = () =>
       p.evaluate(() =>
         [...document.querySelectorAll('#hs-mc-tour .hs-mc-tour-row')]
@@ -259,8 +259,8 @@ export async function tourCheck() {
     if ((await reading()).n !== '3/3') fail('could not reach the last card')
     if ((await lookRows()).length) fail(`the last card should hold no switches, got: ${(await lookRows()).join()}`)
     if (!(await p.evaluate(() => !(document.querySelector('#hs-mc-tour .hs-mc-tour-more') as HTMLElement).hidden))) fail('the last card has no "more in settings" button')
-    if (!(await arrowUp())) fail('the hide card should point an arrow at the hide button')
-    ok('the last card is plain words with an arrow at the hide button and a way on to settings')
+    if (!(await arrowUp())) fail('the send card should point an arrow at the message box')
+    ok('the last card is plain words with an arrow at the message box and a way on to settings')
     // back to the look card, the tallest, for the layout check and the switches below
     await p.click('#hs-mc-tour .hs-mc-tour-back')
     await p.click('#hs-mc-tour .hs-mc-tour-back')

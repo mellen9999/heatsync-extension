@@ -93,6 +93,10 @@ export async function followLinksCheck() {
     const openCard = async (user: string, uid: number, mid: string) => {
       say(user, uid, mid)
       await p.waitForSelector(`#hs-mc-messages .hs-mc-user[data-username="${user}"]`, { timeout: 15_000 })
+      // the pointer still rests on the last name clicked, so its hover card opens and can sit over the new line;
+      // a click never moves the pointer off an intercepted target, so it waited out 30s (nightly 53173133190)
+      await p.mouse.move(5, 5)
+      await p.waitForFunction(() => !document.querySelector('#hs-user-tooltip.visible'), null, { timeout: 5_000 })
       await p.click(`#hs-mc-messages .hs-mc-user[data-username="${user}"]`)
       await p.waitForSelector('#hs-mc-messages .hs-card', { timeout: 15_000 })
     }

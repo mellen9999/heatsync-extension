@@ -18,11 +18,50 @@
  */
 import { rmSync } from 'node:fs'
 import { join } from 'node:path'
+import { deflateSync } from 'node:zlib'
 import { launchWithExtension } from './lib/chromium'
 import { startMockIrc } from './lib/mock-irc'
 import { mkTmp } from './lib/tmp'
 
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
+// a stand-in picture is the size its rung says (a 32px emote: 32px at 1x, 64 at 2x, 128 at 4x), since an emote
+// smaller than the row draws at its own size (emote-own-size.js): a one-pixel file would draw one pixel high
+const CRC = Array.from({ length: 256 }, (_, n) => {
+  let c = n
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
+  return c >>> 0
+})
+const crc32 = (b: Buffer) => {
+  let c = 0xffffffff
+  for (const x of b) c = CRC[(c ^ x) & 0xff] ^ (c >>> 8)
+  return (c ^ 0xffffffff) >>> 0
+}
+const chunk = (type: string, data: Buffer) => {
+  const head = Buffer.alloc(8)
+  head.writeUInt32BE(data.length, 0)
+  head.write(type, 4, 'latin1')
+  const tail = Buffer.alloc(4)
+  tail.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), data])), 0)
+  return Buffer.concat([head, data, tail])
+}
+const solidPng = (px: number) => {
+  const ihdr = Buffer.alloc(13)
+  ihdr.writeUInt32BE(px, 0)
+  ihdr.writeUInt32BE(px, 4)
+  ihdr.set([8, 6, 0, 0, 0], 8) // 8-bit rgba
+  const row = Buffer.concat([Buffer.from([0]), Buffer.alloc(px * 4, 0x80)])
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr),
+    chunk('IDAT', deflateSync(Buffer.concat(Array.from({ length: px }, () => row)))),
+    chunk('IEND', Buffer.alloc(0)),
+  ])
+}
+const PNG_BY_RUNG = new Map<number, Buffer>()
+const pngFor = (url: string) => {
+  const rung = Number(/\/([1-4])x/.exec(url)?.[1] ?? 1)
+  if (!PNG_BY_RUNG.has(rung)) PNG_BY_RUNG.set(rung, solidPng(32 * rung))
+  return PNG_BY_RUNG.get(rung) as Buffer
+}
 // four 16x16 frames, 250ms each: the strip the sprite rung plays
 const GIF = Buffer.from(
   'R0lGODlhEAAQAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAGQAAACwAAAAAEAAQAAAIHQABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFgQEBACH5BAEZAAEALAAAAAAQABAAgQD/AAAAAAAAAAAAAAgdAAEIHEiwoMGDCBMqXMiwocOHECNKnEixosWBAQEAIfkEARkAAQAsAAAAABAAEACBAAD/AAAAAAAAAAAACB0AAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYEBAQAh+QQBGQABACwAAAAAEAAQAIH//wAAAAAAAAAAAAAIHQABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFgQEBADs=',
@@ -68,11 +107,11 @@ try {
   await c.route('https://heatsync.org/**', (r: any) => r.abort())
   for (const h of ['https://api.frankerfacez.com/**', 'https://7tv.io/**', 'https://api.7tv.app/**', 'https://api.betterttv.net/**'])
     await c.route(h, (r: any) => r.abort())
-  // the animated picture is a real four-frame gif (any rung of it), the wide one a bar, every other a pixel
+  // the animated picture is a real four-frame gif (any rung of it), the wide one a bar, every other a square of the size its rung says
   await c.route('https://cdn.7tv.app/**', (r: any) => {
     const u = r.request().url()
     if (u.includes('/SPIN')) return r.fulfill({ status: 200, contentType: 'image/gif', body: GIF, headers: CORS })
-    return r.fulfill({ status: 200, contentType: 'image/png', body: u.includes('/WIDE') ? WIDE : PNG, headers: CORS })
+    return r.fulfill({ status: 200, contentType: 'image/png', body: u.includes('/WIDE') ? WIDE : pngFor(u), headers: CORS })
   })
   await c.route('https://www.twitch.tv/**', (r: any) => r.fulfill({ status: 200, contentType: 'text/html', body: html }))
   await c.addCookies([

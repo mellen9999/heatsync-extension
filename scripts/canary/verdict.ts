@@ -16,6 +16,16 @@ export function decide(first: Problem[], again: Problem[] | null): { counted: Pr
   return { counted: first.filter((p) => keys.has(p.check)).sort(byWeight), flaked: first.filter((p) => !keys.has(p.check)) }
 }
 
+/**
+ * Youtube's captcha wall (google.com/sorry) for the runner's datacenter ip: youtube refusing the
+ * runner, not the extension (the nightly's rule, scripts/e2e/yt-wall.ts). On CI, a youtube host
+ * whose every look ended on the wall is not checked, said out loud; on a desk it still counts.
+ */
+export const WALL_WHY = 'youtube walled this runner (google.com/sorry), not counted'
+export function walledOut(host: Host, walls: boolean[], ci: boolean): Outcome | null {
+  return ci && host === 'youtube' && walls.length > 0 && walls.every(Boolean) ? { host, status: 'skipped', why: WALL_WHY } : null
+}
+
 /** the panel first (what a person loses), then the page's landmarks, then the smaller checks */
 const WEIGHT = ['panel', 'panel position', 'top bar', 'rows', 'composer']
 const byWeight = (a: Problem, b: Problem) => {

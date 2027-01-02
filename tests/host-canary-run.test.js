@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { diffSkeletons } from '../scripts/canary/diff.ts'
 import { prevByHost, readLeg, takenOf } from '../scripts/canary/page.ts'
-import { pageable, reasonOf, staleCrossed, staleReason } from '../scripts/canary/verdict.ts'
+import { pageable, reasonOf, staleCrossed, staleReason, walledOut } from '../scripts/canary/verdict.ts'
 
 const fix = (f) => JSON.parse(readFileSync(join(import.meta.dir, 'fixtures', 'host', f), 'utf8'))
 const P = (check, text = check) => ({ check, text })
@@ -189,5 +189,23 @@ describe('a skeleton that grew old', () => {
   test('the replay suite carries no date', () => {
     const src = readFileSync(join(import.meta.dir, 'host-skeleton-replays.test.js'), 'utf8')
     expect(src).not.toMatch(/Date\.now|new Date/)
+  })
+})
+
+describe("youtube's captcha wall on the runner (01-02 10:12Z: youtube panel never mounted 2/2, both looks on google.com/sorry)", () => {
+  test('on CI, every look walled: youtube is not checked, said out loud, and does not page', () => {
+    const o = walledOut('youtube', [true, true], true)
+    expect(o).toEqual({ host: 'youtube', status: 'skipped', why: expect.stringContaining('google.com/sorry') })
+    expect(pageable([ok('kick'), ok('twitch'), o], {}).page).toBe(false)
+    expect(walledOut('youtube', [true], true)?.status).toBe('skipped')
+  })
+
+  test('a look that got past the wall counts, a desk counts, and kick or twitch never is excused', () => {
+    expect(walledOut('youtube', [true, false], true)).toBeNull()
+    expect(walledOut('youtube', [false, true], true)).toBeNull()
+    expect(walledOut('youtube', [], true)).toBeNull()
+    expect(walledOut('youtube', [true, true], false)).toBeNull()
+    expect(walledOut('kick', [true, true], true)).toBeNull()
+    expect(walledOut('twitch', [true, true], true)).toBeNull()
   })
 })

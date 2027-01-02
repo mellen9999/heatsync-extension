@@ -19,9 +19,10 @@ import { launch, liveChannels, liveKickCalmer, liveYtVideo, OUT, panel, rowsFlow
 import { collect, format, type Host, judge, LANDMARKS, type Problem, type Skeleton } from './landmarks'
 import { blankChat, chatIsBlank } from './blank'
 import { costSentence, ELEMENT_LIMIT, askWorker, fixerEngaged, fixerSentence, measureCost, measureHoverToggle, TOGGLE_LIMIT, toggleSentence, waitFixer } from './cost'
+import { isYtWall } from '../e2e/yt-wall'
 import { plain } from './plain'
 import { sentBy, watchSent } from './sent'
-import { decide, type Outcome, sentence } from './verdict'
+import { decide, type Outcome, sentence, walledOut } from './verdict'
 
 const HOSTS: Host[] = ['kick', 'twitch', 'youtube']
 const args = process.argv.slice(2)
@@ -31,7 +32,8 @@ const OUTDIR = OUT
 const RUN_LIMIT_MS = 9 * 60_000
 const today = () => new Date().toISOString().slice(0, 10)
 
-type Looked = { problems: Problem[]; skeleton: Skeleton | null }
+/** walled: the page ended on youtube's captcha wall (google.com/sorry) */
+type Looked = { problems: Problem[]; skeleton: Skeleton | null; walled: boolean }
 const VARS = ['--hs-kick-topnav-h', '--hs-kick-sidebar-w', '--hs-twitch-topnav-h', '--hs-twitch-sidenav-w']
 
 /** the one live page this host gets: a channel's url, or null with the reason it has none */
@@ -118,7 +120,7 @@ export async function look(env: Awaited<ReturnType<typeof launch>>, host: Host, 
       if (await chatIsBlank(p)) await p.screenshot({ path: join(OUTDIR, `canary-${host}.png`) }).catch(() => {})
       else console.log(`${host}: no picture, the chat could not be hidden`)
     }
-    return { problems, skeleton }
+    return { problems, skeleton, walled: isYtWall(p.url()) }
   } finally {
     await p.close().catch(() => {})
   }
@@ -163,7 +165,7 @@ async function main() {
       try {
         first = await look(env, host, t.url)
       } catch (e) {
-        first = { problems: [{ check: 'run', text: `the look failed to run (${plain(e, 100)})` }], skeleton: null }
+        first = { problems: [{ check: 'run', text: `the look failed to run (${plain(e, 100)})` }], skeleton: null, walled: false }
       }
       if (first.skeleton) writeFileSync(join(OUTDIR, `host-skeleton-${host}.json`), format(first.skeleton))
       if (!first.problems.length) {
@@ -172,6 +174,11 @@ async function main() {
       }
       const again = await lookFresh(host, t.url)
       const v = decide(first.problems, again && again.problems)
+      const wall = v.counted.length ? walledOut(host, [first.walled, ...(again ? [again.walled] : [])], !!process.env.CI) : null
+      if (wall) {
+        outs.push(wall)
+        continue
+      }
       if (again?.skeleton && v.counted.length) writeFileSync(join(OUTDIR, `host-skeleton-${host}.json`), format(again.skeleton))
       outs.push(v.counted.length ? { host, status: 'fail', counted: v.counted, ran: again ? 2 : 1 } : { host, status: 'ok', flaked: v.flaked })
     }

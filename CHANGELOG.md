@@ -1,5 +1,21 @@
 # changelog
 
+## [1.7.237] — 2027-01-02
+
+### changed
+- **an emote smaller than the chat row draws at its own size**, centred, never stretched up; the site's rule, 32px cap.
+- **an emote that leaves your set keeps its picture on the lines you sent while you held it**, whichever way it left, and after a restart.
+
+### fixed
+- **channel point redeem works again**: it asks twitch through its own client and sends the reward as twitch holds it. a failure says why on screen.
+- **an emote removed on the site or another app leaves your set at once**, and a reconnect catches up on what changed while you were away.
+- **a closed page tab leaves its room**, so no went-live lines draw for a channel nobody has open.
+- **a channel you hid on your account draws no went-live, switched, offline, spike or raid line**, in the panel or on the page.
+- **a season copy you picked in the box stops being a pick when its season ends.**
+- **the page menu offers remove for a saved emote on youtube and favorites on twitch**, and matches a saved 7tv picture by its word as well as its hash.
+- **an ad no longer flips the youtube panel off on a livestream**, and a top or bottom dock centres the player in theatre.
+- **twitch's box tab finds every name in the panel**, history rows and @word included.
+
 ## [1.7.236] — 2026-12-31
 
 ### added

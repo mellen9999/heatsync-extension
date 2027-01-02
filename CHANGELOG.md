@@ -9,6 +9,7 @@
 ### fixed
 - **channel point redeem works again**: it asks twitch through its own client and sends the reward as twitch holds it. a failure says why on screen.
 - **an emote removed on the site or another app leaves your set at once**, and a reconnect catches up on what changed while you were away.
+- **youtube notices show the youtube logo in every tab**: the chat-is-exploding, went-live, switched, offline, raid and shoutout rows name their own channel, so the logo stands where [Y] did even in a tab that reads no youtube channel.
 - **a closed page tab leaves its room**, so no went-live lines draw for a channel nobody has open.
 - **a channel you hid on your account draws no went-live, switched, offline, spike or raid line**, in the panel or on the page.
 - **a season copy you picked in the box stops being a pick when its season ends.**

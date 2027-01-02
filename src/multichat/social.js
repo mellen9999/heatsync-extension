@@ -697,6 +697,7 @@ async function loadHsAuth() {
   hsLocalFollowsInit()
   hsPostTicketsInit()
   if (hsAuthToken) hsMergeDeviceData()
+  feWarm()
   wdSync()
   if (typeof _refreshKickHostSession === 'function') _refreshKickHostSession()
   if (typeof updateInputPlaceholder === 'function') updateInputPlaceholder()
@@ -727,6 +728,8 @@ async function loadHsAuth() {
             retryAuthFailedWhispers()
           }
           if (!wasAuthed && hsAuthToken) hsMergeDeviceData()
+          feForget()
+          feWarm()
           // Reset feed/discover/pinned data on auth change so the next
           // tab open re-fetches with new auth.
           feedLoaded = false

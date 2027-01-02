@@ -13,6 +13,7 @@
 //   feLoadCategories()         live category names for the game box's suggestions
 //   feRows() / feFilterRows()  every channel row; the rows a search shows; feWindow() the rows a scroll position draws
 //   feToggle / feSetAll / feAddGame / feRemoveGame / feClearGames   the edits: shown at once, then sent
+//   feAccountHides(p, c)       does the account's list hide this channel's lines (the gate; feWarm reads it without the panel)
 //   feOnPush(msg)              the lists were edited on another client (the `follow_event_filters_changed` push)
 
 const FE_FOLLOWS_TTL_MS = 5 * 60_000
@@ -65,6 +66,26 @@ function feAdopt(channels, games) {
     }
   }
   return changed
+}
+
+/** does the account's list hide this channel's event lines (the gate every yellow line asks, follow-event-hide.js) */
+function feAccountHides(platform, channel) {
+  if (!hsAuthToken || !feData.loaded) return false
+  const key = hsFollowEvt.followEventKey(platform, channel)
+  // the server's own rule: in 'only' mode a name that is no channel is not on the list either
+  return key ? !hsFollowEvt.isChannelShown(feData.channels, key) : feData.channels.mode === 'only'
+}
+
+/** signed in, read the two lists now, with no panel open: at start, at login, and when the socket is back (a change sent while it was away is never replayed) */
+function feWarm() {
+  if (hsAuthToken) void feLoadSettings().catch((e) => log('[follow-events] read failed', e))
+}
+
+/** signed out: what the last account's list said is not the next person's */
+function feForget() {
+  feData.loaded = false
+  feData.channels = FE_BLANK()
+  feData.games = []
 }
 
 /** read the account's two lists. A change this device has not sent yet is newer than the answer, and stays. */

@@ -19,6 +19,8 @@ function handleMomentSpike(d) {
     ) ||
     (typeof getCurrentChannel === 'function' && (getCurrentChannel() || '').toLowerCase() === chLc)
   if (!relevant) return
+  // a channel whose events the person hid (follow-event-hide.js) calls no spike either
+  if (hsFollowChannelHidden(d.platform, d.channel)) return
   const key = `${d.platform}:${d.channel}`
   const now = Date.now()
   if (now - (_momentSeen.get(key) || 0) < 10 * 60_000) return

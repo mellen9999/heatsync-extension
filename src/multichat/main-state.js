@@ -1842,6 +1842,8 @@ if (!_onceGuardsMain.profileColorListener) {
       if (msg?.type === 'follows_changed') return void pcRefreshAfterFollowChange()
       if (msg?.type === 'you_changed') return void hsYouChanged(msg.what, msg.id)
       // the socket is back: a profile:updated sent while it was away is never replayed, so the card in front of you re-reads
+      // a change to the hidden-channels list sent while the socket was away is never replayed: read it again
+      if (msg?.type === 'ws_connected') feWarm()
       if (msg?.type === 'ws_connected') return void pcRefreshCardFor([activeProfileCard?.data?.id])
       if (msg?.type !== 'profile_color') return
       applyLiveProfileColor(msg.usernames, msg.color)

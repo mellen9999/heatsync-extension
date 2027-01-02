@@ -21,6 +21,10 @@ const hsFollowHidden = new Map()
 
 const hsFollowKey = (platform, channel) => `${streamEventPlatform(platform)}|${String(channel || '').toLowerCase()}`
 const hsIsFollowEvent = (m) => m?.type === 'stream-event' && /(^|\s)event-follow(\s|$)/.test(m.eventClass || '')
+// the channel's own yellow lines, whichever door they came by (the follow frame or the room's): went live, switched,
+// offline, raids and shoutouts. a channel hidden hides all of them, its own tab included; what chatters say is untouched
+const hsIsYellowEvent = (m) =>
+  m?.type === 'stream-event' && /(^|\s)event-(online|offline|update|raid|shoutout)(\s|$)/.test(m.eventClass || '')
 
 const HS_FEH_DEVICE_KEY = 'hs_follow_hidden_device'
 const HS_FEH_DEVICE_MAX = 300
@@ -93,10 +97,11 @@ function hsFollowRowsOut(platform, channel) {
   }
 }
 
-/** is this stream-event message a line from a channel the person hid (so it must not be drawn) */
-function hsFollowEventHidden(m) {
-  if ((!hsFollowHidden.size && !hsFollowDevice.size) || !hsIsFollowEvent(m)) return false
-  const key = hsFollowKey(m.platform, m.channel)
+/** is this channel one the person hid: on the account (read at start, live from another device, again on a reconnect), on this device, or hidden here a moment ago */
+function hsFollowChannelHidden(platform, channel) {
+  if (typeof feAccountHides === 'function' && feAccountHides(platform, channel)) return true
+  if (!hsFollowHidden.size && !hsFollowDevice.size) return false
+  const key = hsFollowKey(platform, channel)
   if (hsFollowDevice.has(key)) return true
   const at = hsFollowHidden.get(key)
   if (at === undefined) return false
@@ -105,6 +110,11 @@ function hsFollowEventHidden(m) {
     return false
   }
   return true
+}
+
+/** is this stream-event message a yellow line from a channel the person hid (so it must not be drawn) */
+function hsFollowEventHidden(m) {
+  return hsIsYellowEvent(m) && hsFollowChannelHidden(m.platform, m.channel)
 }
 
 try {

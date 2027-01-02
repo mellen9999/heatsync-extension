@@ -14,6 +14,7 @@ const KEPT = [
   'MAX_FOLLOW_EVENT_CHANNELS',
   'MAX_FOLLOW_EVENT_GAMES',
   'MAX_FOLLOW_EVENT_GAME_LEN',
+  'followEventKey',
   'isChannelShown',
   'normalizeFollowEventChannels',
   'normalizeFollowEventGames',

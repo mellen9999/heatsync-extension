@@ -116,7 +116,7 @@ describe('the menu item', () => {
 })
 
 describe('the gate buildMessageDiv asks', () => {
-  test("a hidden channel's follow line is held back, by platform, any case; its own tab events and other channels are not", async () => {
+  test("a hidden channel's follow line is held back, by platform, any case; its redeems and other channels are not", async () => {
     const r = rig()
     await r.followEventHideMenu(row('kai')).item.fn()
     expect(r.hsFollowEventHidden(line())).toBe(true)
@@ -124,7 +124,7 @@ describe('the gate buildMessageDiv asks', () => {
     expect(r.hsFollowEventHidden(line({ platform: undefined }))).toBe(true)
     expect(r.hsFollowEventHidden(line({ platform: 'kick' }))).toBe(false)
     expect(r.hsFollowEventHidden(line({ channel: 'other' }))).toBe(false)
-    expect(r.hsFollowEventHidden(line({ eventClass: 'event-online' }))).toBe(false)
+    expect(r.hsFollowEventHidden(line({ eventClass: 'event-redeem' }))).toBe(false)
     expect(r.hsFollowEventHidden({ type: 'msg', channel: 'kai' })).toBe(false)
   })
 

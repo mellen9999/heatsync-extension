@@ -2775,6 +2775,15 @@ function handleWSMessage(msg) {
       case 'stream:update':
       case 'stream:online':
       case 'stream:offline': {
+        // A room's news is for a room a tab holds. A frame for one nobody holds any more (sent before the leave
+        // landed, or by a room the worker never let go of) draws nothing: the followed-channel door is
+        // follow:stream:*, handled below, and is not touched.
+        if (
+          (msg.platform === 'twitch' || msg.platform === 'kick') &&
+          msg.channel &&
+          !roomIsHeld(`${msg.platform}/${msg.channel}`)
+        )
+          break
         // Dedup: same channel+event within 60s (prevents dupes from stream:* and follow:stream:*)
         // per platform: the same person's go-live on another platform is a telling of its own (it joins the row)
         const streamKey = `${msg.platform || ''}:${msg.channel}:${msg.type}:${msg.game || ''}`
@@ -3251,9 +3260,14 @@ function scheduleReconnect() {
 // Join channel room for emote broadcasting
 async function joinChannel(platform, channelName, channelId = null, senderTabId = null) {
   const channelKey = `${platform}/${channelName}`
+  let moved = null
   if (senderTabId) {
+    const was = tabChannels.get(senderTabId)?.channel
+    if (was && was.toLowerCase() !== channelKey.toLowerCase()) moved = was
     tabChannels.set(senderTabId, { channel: channelKey, channelOwner: null })
     saveTabChannels()
+    // the page moved on to another channel: the one it left is no one's room now
+    if (moved) leaveRoomIfUnheld(moved)
   }
   log(' 🚪 Setting channel:', channelKey, 'id:', channelId, 'tab:', senderTabId)
 

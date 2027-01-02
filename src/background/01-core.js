@@ -1466,13 +1466,35 @@ function dropScopedExtraJoins(tabId, only) {
   }
 }
 
+// A page tab's room ends with the page: the tab closed, moved to another channel, or left the platform. The
+// server sends a room's went-live and game-switch news to every socket still in it, so a room kept after its tab
+// is gone draws lines for a channel nobody has open. A room a saved tab holds, or another tab's page is on,
+// stays. Never touches saved data: only the socket's own membership.
+function roomIsHeld(key) {
+  const k = String(key || '').toLowerCase()
+  if (joinedExtraChannels.has(k)) return true
+  for (const t of tabChannels.values()) if (t?.channel?.toLowerCase() === k) return true
+  return false
+}
+
+function leaveRoomIfUnheld(key) {
+  const k = String(key || '').toLowerCase()
+  if (!k || roomIsHeld(k)) return
+  const { platform, channel } = splitChKey(k)
+  if (!platform || !channel) return
+  wsSend({ type: 'channel:leave', platform, channel })
+  if (platform === 'kick') kickTapLeave(channel)
+}
+
 // Clean up tab tracking on close
 onTabGone((tabId) => {
   dropScopedExtraJoins(tabId)
   feedThreadSet(tabId, null)
   feedAuthorSet(tabId, null)
+  const gone = tabChannels.get(tabId)?.channel
   tabChannels.delete(tabId)
   saveTabChannels()
+  leaveRoomIfUnheld(gone)
   _cachedTabs = null // Invalidate tab cache
 })
 
@@ -1486,8 +1508,10 @@ browser.tabs.onUpdated.addListener((tabId, changeInfo) => {
     dropScopedExtraJoins(tabId)
   }
   if (tabChannels.has(tabId) && changeInfo.url && !/twitch\.tv|kick\.com|youtube\.com/.test(changeInfo.url)) {
+    const gone = tabChannels.get(tabId)?.channel
     tabChannels.delete(tabId)
     saveTabChannels()
+    leaveRoomIfUnheld(gone)
   }
   // URL change = real navigation (not SPA). Clear drain dedup so the next
   // status:complete on this tabId can fire a fresh drain.

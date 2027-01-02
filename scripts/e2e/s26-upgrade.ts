@@ -42,7 +42,7 @@ const VOLATILE: Record<string, string> = {
   'local.hs_badge_art_v1': 'cache of badge art titles, re-stamped `at` on every refetch (multichat/twitch-api.js:2438)',
   'local.hs_cosmetics_7tv_v1': 'cache of 7tv cosmetics, re-stamped `at` on every refetch (multichat/cosmetics.js:28)',
   'local.hs_cosmetics_v1': 'cache of heatsync cosmetics, re-stamped `at` on every refetch (multichat/paints.js:588)',
-  'local.hs_emote_boxw_v1': 'cache of measured emote widths, re-stamped `at` on every write (multichat/emotes.js:4113)',
+  'local.hs_emote_boxw_v2': 'cache of measured emote widths, re-stamped `at` on every write (multichat/emotes.js:4113)',
   'local.hs_7tv_global_cache': 'cache of 7tv\'s global emote list, fetched again after an update so its newer fields (flags, season) land (background/04-emotes.js:518)',
   'local.sender_emote_sets': 'cache of chatters\' 7tv sets, thrown away when its format version moves and fetched again (multichat/emotes.js:3138)',
   'local.sender_emote_sets_v': 'format version of the cache above; written again when a fetch lands, so a later start can move it (multichat/emotes.js:2903,3138)',

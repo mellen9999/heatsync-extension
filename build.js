@@ -958,6 +958,7 @@ const MULTICHAT_MODULES = [
   'auth-irc.js',
   'kick-send.js',
   'emote-rungs.js',
+  'emote-own-size.js',
   'emote-big.js',
   'emote-sprite.js',
   'emote-rooms.js',

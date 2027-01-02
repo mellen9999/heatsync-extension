@@ -282,7 +282,7 @@ describe('the box a big line reserves', () => {
       storage: {
         local: {
           get: async () => ({
-            hs_emote_boxw_v1: { at: Date.now(), items: [['https://cdn.7tv.app/emote/Kappa/1x.webp', 36]] },
+            hs_emote_boxw_v2: { at: Date.now(), items: [['https://cdn.7tv.app/emote/Kappa/1x.webp', 36]] },
           }),
         },
       },

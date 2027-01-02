@@ -3984,7 +3984,8 @@ const _hsEmoteBoxW = new Map() // chat url -> integer px (ceil of natural box wi
 // the first paint had none: each image loaded at width 0 and pushed the text after it
 // sideways, row after row, as they trickled in. They are saved (newest 1500, 30 days) and
 // read back before the first row renders, so a returning emote reserves its box from frame one.
-const HS_BOXW_KEY = 'hs_emote_boxw_v1'
+// v2: the v1 widths were learned at a full 32px for every emote, a small one now draws at its own size
+const HS_BOXW_KEY = 'hs_emote_boxw_v2'
 const HS_BOXW_SAVE_MAX = 1500
 const HS_BOXW_TTL = 30 * 24 * 60 * 60 * 1000
 let _hsBoxWSaveTimer = null
@@ -3994,7 +3995,13 @@ function scheduleEmoteBoxWSave() {
     _hsBoxWSaveTimer = null
     try {
       browser.storage.local
-        .set({ [HS_BOXW_KEY]: { at: Date.now(), items: [..._hsEmoteBoxW].slice(-HS_BOXW_SAVE_MAX) } })
+        .set({
+          [HS_BOXW_KEY]: {
+            at: Date.now(),
+            items: [..._hsEmoteBoxW].slice(-HS_BOXW_SAVE_MAX),
+            nat: [..._hsEmoteNat].slice(-HS_BOXW_SAVE_MAX),
+          },
+        })
         .catch(() => {})
     } catch (_) {}
   }, 5000)
@@ -4006,6 +4013,9 @@ async function hydrateEmoteBoxWidths() {
     for (const [url, w] of blob.items || []) {
       if (typeof url === 'string' && Number.isInteger(w) && w > 0 && w < 600 && !_hsEmoteBoxW.has(url))
         _hsEmoteBoxW.set(url, w)
+    }
+    for (const [url, n] of /** @type {any} */ (blob).nat || []) {
+      if (typeof url === 'string' && n > 0 && n < 1 && !_hsEmoteNat.has(url)) _hsEmoteNat.set(url, n)
     }
   } catch (_) {}
 }
@@ -4149,6 +4159,8 @@ function hsSnapEmoteBox(img) {
     // off-screen after refresh"). offsetWidth is the untransformed layout width,
     // which is also what the following text actually flows after (transforms don't
     // move siblings), so it's the correct measure for the box-reservation too.
+    // a small emote draws at its own size (emote-own-size.js): learnt and set on its wrapper before the widths are read
+    for (const { im } of items) if (hsNatLearn(im)) scheduleEmoteBoxWSave()
     for (const it of items) {
       it.w = hsEmoteBoxWidth(it.box, it.im)
       // The img's own wrapper — inside a stack it's a grid item under
@@ -4652,7 +4664,10 @@ function processEmotes(
       // a kick-CDN emote with wide art crops to it (see _kickCrop); a 7TV copy has its own aspect
       const _crop = useCachedUrl ? null : _kickCrop.get(emoteId)
       if (!useCachedUrl && _crop === undefined) _kickCropRequest(emoteId)
-      const wAttr = _crop ? ` style="${_kickCropStyle(_crop)}"` : _boxW ? ` style="width:${_boxW}px"` : ''
+      const wAttr = hsNatStyle(
+        _crop ? ` style="${_kickCropStyle(_crop)}"` : _boxW ? ` style="width:${_boxW}px"` : '',
+        chatUrl,
+      )
       const cropClass = _crop ? ' hs-kick-crop' : ''
       const _os = useCachedUrl ? _hsEmoteOversize(cached) : 0
       const osAttr = _os ? ` style="--hs-os:${_os}"` : ''
@@ -4878,7 +4893,7 @@ function processEmotes(
       const _boxW = _big
         ? hsBigBoxW(_hsEmoteBoxW.get(getChatResUrl(emote.url, emote.variants)))
         : _hsEmoteBoxW.get(rawChatUrl)
-      const wAttr = _boxW ? ` style="width:${_boxW}px"` : ''
+      const wAttr = hsNatStyle(_boxW ? ` style="width:${_boxW}px"` : '', rawChatUrl)
       const _os = _hsEmoteOversize(emote)
       const osAttr = _os ? ` style="--hs-os:${_os}"` : ''
       // Inventory provenance for the hover tooltip — see _lookup above.

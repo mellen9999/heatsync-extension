@@ -68,7 +68,7 @@ const VOLATILE: Record<string, string> = {
   'local.hs_badge_art_v1': 'cache of badge art titles, re-stamped on every refetch (multichat/twitch-api.js)',
   'local.hs_cosmetics_7tv_v1': 'cache of 7tv cosmetics, re-stamped on every refetch (multichat/cosmetics.js)',
   'local.hs_cosmetics_v1': 'cache of heatsync cosmetics, re-stamped on every refetch (multichat/paints.js)',
-  'local.hs_emote_boxw_v1': 'cache of measured emote widths, re-stamped on every write (multichat/emotes.js)',
+  'local.hs_emote_boxw_v2': 'cache of measured emote widths, re-stamped on every write (multichat/emotes.js)',
   'local.hs_diag_page': "the page's own health note, rewritten with a timestamp on every page (background/08-diag-push.js)",
   'local.hs_health_at': 'timestamp of the last health write (background/01-core.js)',
   'local.hs_tab_seen_v1': 'last-seen time per tab, moves every visit (multichat/main-state.js)',
